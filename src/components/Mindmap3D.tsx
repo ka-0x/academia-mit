@@ -833,7 +833,7 @@ export default function Mindmap3D({ graph, base }: Props) {
             ref={stageRef}
             role="application"
             aria-roledescription="3D prerequisite graph"
-            aria-label={`3D graph of ${graph.stats.subjects} subjects and ${graph.stats.edges} prerequisite links from the Course 6 and Course 18 roadmaps. Drag or use the arrow keys to rotate. Plus and minus zoom. Zero resets the view. Columns of the list below give the same information.`}
+            aria-label={`3D graph of ${graph.stats.subjects} subjects and ${graph.stats.edges} prerequisite links from the Course 6, Course 15-3 and Course 18 roadmaps. Drag or use the arrow keys to rotate. Plus and minus zoom. Zero resets the view. Columns of the list below give the same information.`}
             tabIndex={0}
             onKeyDown={onKeyDown}
           >
@@ -1048,7 +1048,7 @@ export default function Mindmap3D({ graph, base }: Props) {
         <summary>Read all {graph.stats.subjects} subjects as a list</summary>
         <div className="mm-list-wrap">
           <table className="mm-table">
-            <caption className="sr-only">Every subject from the Course 6 and Course 18 roadmaps, with prerequisites and unlocks</caption>
+            <caption className="sr-only">Every subject from the Course 6, Course 15-3 and Course 18 roadmaps, with prerequisites and unlocks</caption>
             <thead>
               <tr>
                 <th scope="col">Subject</th>
