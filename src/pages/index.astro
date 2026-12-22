@@ -12,7 +12,6 @@ import { getKhaos, getNow, getSite } from '../lib/site';
 import { buildViewData, flattenCourses, getTracks, progressOf } from '../lib/curriculum';
 import { formatDate, readingTime } from '../lib/format';
 import { withBase } from '../lib/url';
-import { khaosMark } from '../lib/brand';
 
 const site = getSite();
 const now = getNow();
@@ -93,13 +92,19 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
             <line x1="0" y1={i * 51.2} x2="512" y2={i * 51.2} />
           ))}
         </svg>
-        <svg class="hero-mark" viewBox={khaosMark.viewBox} focusable="false">
-          <path class="k-fill" d={khaosMark.d} fill-rule="evenodd"></path>
-          <g class="k-outlines">
-            {khaosMark.contours.map((d, index) => (
-              <path class={`k-outline k-outline-${index + 1}`} d={d} pathLength="1"></path>
+        <svg class="hero-mark" viewBox="0 0 512 512" focusable="false" aria-hidden="true">
+          <g class="orb-rings">
+            <circle class="orb-ring orb-ring-1" cx="256" cy="256" r="200" />
+            <circle class="orb-ring orb-ring-2" cx="256" cy="256" r="140" />
+            <circle class="orb-ring orb-ring-3" cx="256" cy="256" r="80" />
+          </g>
+          <g class="orb-spokes">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <line x1="256" y1="56" x2="256" y2="256" transform={`rotate(${i * 30} 256 256)`} />
             ))}
           </g>
+          <circle class="orb-core" cx="256" cy="256" r="14" />
+          <circle class="orb-core-glow" cx="256" cy="256" r="40" />
         </svg>
       </div>
     </div>

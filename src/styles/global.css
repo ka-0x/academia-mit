@@ -1877,6 +1877,91 @@ a.card:hover {
   z-index: 1;
 }
 
+/* Home-page hero mark: a continuously animating orbital composition.
+   The Khaos Group K mark is kept everywhere else (header, footer, favicon,
+   OG image); this is a more eye-catching, modern mark for the hero only. */
+.hero-mark .orb-ring {
+  fill: none;
+  stroke: #f2c230;
+  stroke-width: 1.2;
+  transform-origin: 256px 256px;
+}
+
+.hero-mark .orb-ring-1 {
+  opacity: 0.35;
+  stroke-dasharray: 4 6;
+  animation: orb-ring-spin 24s linear infinite;
+}
+
+.hero-mark .orb-ring-2 {
+  opacity: 0.55;
+  stroke-dasharray: 2 4;
+  animation: orb-ring-spin 16s linear infinite reverse;
+}
+
+.hero-mark .orb-ring-3 {
+  opacity: 0.8;
+  animation: orb-pulse 3.2s ease-in-out infinite;
+}
+
+.hero-mark .orb-spokes {
+  transform-origin: 256px 256px;
+  animation: orb-ring-spin 40s linear infinite;
+}
+
+.hero-mark .orb-spokes line {
+  stroke: #f2c230;
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.hero-mark .orb-core-glow {
+  fill: #f2c230;
+  opacity: 0.12;
+  transform-origin: 256px 256px;
+  animation: orb-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-mark .orb-core {
+  fill: #f2c230;
+  transform-origin: 256px 256px;
+  animation: orb-core-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes orb-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.22;
+  }
+}
+
+@keyframes orb-core-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+
 /* Hero mark: the traced Khaos Group outline draws itself, then the gold fill fades in. */
 .hero-mark .k-outline {
   fill: none;
