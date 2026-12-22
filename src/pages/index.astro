@@ -93,18 +93,40 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
           ))}
         </svg>
         <svg class="hero-mark" viewBox="0 0 512 512" focusable="false" aria-hidden="true">
-          <g class="orb-rings">
-            <circle class="orb-ring orb-ring-1" cx="256" cy="256" r="200" />
-            <circle class="orb-ring orb-ring-2" cx="256" cy="256" r="140" />
-            <circle class="orb-ring orb-ring-3" cx="256" cy="256" r="80" />
-          </g>
-          <g class="orb-spokes">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <line x1="256" y1="56" x2="256" y2="256" transform={`rotate(${i * 30} 256 256)`} />
-            ))}
-          </g>
-          <circle class="orb-core" cx="256" cy="256" r="14" />
-          <circle class="orb-core-glow" cx="256" cy="256" r="40" />
+          <defs>
+            <path id="k-arm-upper" d="M 150 90 Q 230 170 370 256" />
+            <path id="k-arm-lower" d="M 150 422 Q 230 342 370 256" />
+          </defs>
+          <!-- stem -->
+          <line class="k-stem" x1="150" y1="90" x2="150" y2="422" />
+          <!-- upper arm -->
+          <path class="k-arm" d="M 150 90 Q 230 170 370 256" />
+          <!-- lower arm -->
+          <path class="k-arm" d="M 150 422 Q 230 342 370 256" />
+          <!-- travelling dots -->
+          <circle class="k-dot" r="6">
+            <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#k-arm-upper" />
+            </animateMotion>
+          </circle>
+          <circle class="k-dot" r="6">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s" rotate="auto">
+              <mpath href="#k-arm-lower" />
+            </animateMotion>
+          </circle>
+          <circle class="k-dot" r="5">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.65s" rotate="auto">
+              <mpath href="#k-arm-upper" />
+            </animateMotion>
+          </circle>
+          <circle class="k-dot" r="5">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.95s" rotate="auto">
+              <mpath href="#k-arm-lower" />
+            </animateMotion>
+          </circle>
+          <!-- centre node -->
+          <circle class="k-node" cx="370" cy="256" r="12" />
+          <circle class="k-node-glow" cx="370" cy="256" r="28" />
         </svg>
       </div>
     </div>

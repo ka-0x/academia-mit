@@ -1877,88 +1877,57 @@ a.card:hover {
   z-index: 1;
 }
 
-/* Home-page hero mark: a continuously animating orbital composition.
+/* Home-page hero mark: a continuously animating K built from geometric arcs.
    The Khaos Group K mark is kept everywhere else (header, footer, favicon,
    OG image); this is a more eye-catching, modern mark for the hero only. */
-.hero-mark .orb-ring {
+.hero-mark .k-stem {
+  stroke: #f2c230;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.hero-mark .k-arm {
   fill: none;
   stroke: #f2c230;
-  stroke-width: 1.2;
-  transform-origin: 256px 256px;
-}
-
-.hero-mark .orb-ring-1 {
-  opacity: 0.35;
-  stroke-dasharray: 4 6;
-  animation: orb-ring-spin 24s linear infinite;
-}
-
-.hero-mark .orb-ring-2 {
-  opacity: 0.55;
-  stroke-dasharray: 2 4;
-  animation: orb-ring-spin 16s linear infinite reverse;
-}
-
-.hero-mark .orb-ring-3 {
-  opacity: 0.8;
-  animation: orb-pulse 3.2s ease-in-out infinite;
-}
-
-.hero-mark .orb-spokes {
-  transform-origin: 256px 256px;
-  animation: orb-ring-spin 40s linear infinite;
-}
-
-.hero-mark .orb-spokes line {
-  stroke: #f2c230;
-  stroke-width: 1;
+  stroke-width: 2.5;
   stroke-linecap: round;
-  opacity: 0.4;
+  opacity: 0.85;
+  stroke-dasharray: 6 4;
+  animation: k-arm-flow 3s linear infinite;
 }
 
-.hero-mark .orb-core-glow {
+.hero-mark .k-dot {
   fill: #f2c230;
-  opacity: 0.12;
-  transform-origin: 256px 256px;
-  animation: orb-pulse 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(242, 194, 48, 0.7));
 }
 
-.hero-mark .orb-core {
+.hero-mark .k-node-glow {
   fill: #f2c230;
-  transform-origin: 256px 256px;
-  animation: orb-core-pulse 2.4s ease-in-out infinite;
+  opacity: 0.15;
+  animation: k-node-pulse 2s ease-in-out infinite;
 }
 
-@keyframes orb-ring-spin {
-  from {
-    transform: rotate(0deg);
-  }
+.hero-mark .k-node {
+  fill: #f2c230;
+  animation: k-node-pulse 2s ease-in-out infinite;
+}
+
+@keyframes k-arm-flow {
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: -20;
   }
 }
 
-@keyframes orb-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.12;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.22;
-  }
-}
-
-@keyframes orb-core-pulse {
+@keyframes k-node-pulse {
   0%,
   100% {
     transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.35);
-    opacity: 0.7;
+    transform: scale(1.4);
+    opacity: 0.6;
   }
 }
 
@@ -5161,6 +5130,14 @@ html.js .magnetic {
 
   .hero-mark .k-fill {
     opacity: 1;
+    animation: none;
+  }
+
+  .hero-mark .k-dot {
+    display: none;
+  }
+
+  .hero-mark .k-arm {
     animation: none;
   }
 
