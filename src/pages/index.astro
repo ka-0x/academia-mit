@@ -12,8 +12,63 @@ import { getKhaos, getNow, getSite } from '../lib/site';
 import { buildViewData, flattenCourses, getTracks, progressOf } from '../lib/curriculum';
 import { formatDate, readingTime } from '../lib/format';
 import { withBase } from '../lib/url';
+import { khaosMark } from '../lib/brand';
 
 const site = getSite();
+
+// The home hero shows the Khaos Group K mark (traced from the logo PDF) on its dark
+// tile. Frontmatter builds the extra geometry: a periodic Fourier-sum wave that
+// drifts behind the K, and the three contour paths used by the draw, pulse and spark
+// animations.
+const kD = khaosMark.d;
+const kContours = khaosMark.contours;
+const WAVE_PERIOD = 512;
+const waveHarmonics = [
+  { n: 3, amp: 30, phase: 0.4 },
+  { n: 5, amp: 17, phase: 1.2 },
+  { n: 7, amp: 9, phase: 2.1 },
+  { n: 13, amp: 5, phase: 0.8 },
+];
+const wavePath = (y0: number) => {
+  let d = '';
+  for (let x = 0; x <= WAVE_PERIOD * 2; x += 4) {
+    const y =
+      y0 -
+      waveHarmonics.reduce(
+        (sum, h) => sum + h.amp * Math.sin((2 * Math.PI * h.n * x) / WAVE_PERIOD + h.phase),
+        0,
+      );
+    d += `${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)} `;
+  }
+  return d.trim();
+};
+const waveMain = wavePath(262);
+const waveEcho = wavePath(292);
+const markTicks = Array.from({ length: 72 }, (_, i) => {
+  const a = (i * 5 * Math.PI) / 180;
+  const long = i % 6 === 0;
+  const r1 = long ? 284 : 292;
+  return {
+    x1: (340 + Math.sin(a) * r1).toFixed(1),
+    y1: (340 - Math.cos(a) * r1).toFixed(1),
+    x2: (340 + Math.sin(a) * 300).toFixed(1),
+    y2: (340 - Math.cos(a) * 300).toFixed(1),
+    long,
+  };
+});
+const markCorners = [
+  [64, 64, 1, 1],
+  [616, 64, -1, 1],
+  [64, 616, 1, -1],
+  [616, 616, -1, -1],
+];
+const markSparks = [
+  { contour: 1, dur: '3.8s', begin: '2.2s' },
+  { contour: 1, dur: '5.4s', begin: '4.1s' },
+  { contour: 2, dur: '5.2s', begin: '2.4s' },
+  { contour: 2, dur: '7.6s', begin: '5.3s' },
+  { contour: 3, dur: '4.6s', begin: '3.1s' },
+];
 const now = getNow();
 const khaos = getKhaos();
 
@@ -83,7 +138,7 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
         </div>
       </div>
 
-      <div class="hero-mark-wrap" aria-hidden="true">
+      <div class="hero-mark-wrap" aria-hidden="true" data-hero-k>
         <svg class="hero-lattice" viewBox="0 0 512 512" focusable="false" aria-hidden="true">
           {Array.from({ length: 11 }).map((_, i) => (
             <line x1={i * 51.2} y1="0" x2={i * 51.2} y2="512" />
@@ -92,41 +147,173 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
             <line x1="0" y1={i * 51.2} x2="512" y2={i * 51.2} />
           ))}
         </svg>
-        <svg class="hero-mark" viewBox="0 0 512 512" focusable="false" aria-hidden="true">
+        <svg class="hero-mark" viewBox="0 0 680 680" focusable="false" aria-hidden="true">
           <defs>
-            <path id="k-arm-upper" d="M 150 90 Q 230 170 370 256" />
-            <path id="k-arm-lower" d="M 150 422 Q 230 342 370 256" />
+            <radialGradient id="hk-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f2c230" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#f2c230" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#f2c230" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hk-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe07a" />
+              <stop offset="42%" stop-color="#f2c230" />
+              <stop offset="100%" stop-color="#d9a51f" />
+            </linearGradient>
+            <linearGradient id="hk-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+              <stop offset="42%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="hk-bezel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f2c230" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#f2c230" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#f2c230" stop-opacity="0.8" />
+            </linearGradient>
+            <linearGradient id="hk-glint" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fff6d8" stop-opacity="0" />
+              <stop offset="42%" stop-color="#fff6d8" stop-opacity="0.85" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="58%" stop-color="#fff6d8" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#fff6d8" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="hk-lamp" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffbe8" stop-opacity="0.9" />
+              <stop offset="35%" stop-color="#ffe680" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#ffe680" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="hk-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="#f2c230" stroke-opacity="0.08" stroke-width="1" />
+            </pattern>
+            <clipPath id="hk-tile-clip">
+              <rect x="84" y="84" width="512" height="512" rx="104" />
+            </clipPath>
+            <mask id="hk-k-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+              <path d={kD} fill="#fff" fill-rule="evenodd" />
+            </mask>
+            {kContours.map((d, index) => (
+              <path id={`hk-c${index + 1}`} d={d} />
+            ))}
           </defs>
-          <!-- stem -->
-          <line class="k-stem" x1="150" y1="90" x2="150" y2="422" />
-          <!-- upper arm -->
-          <path class="k-arm" d="M 150 90 Q 230 170 370 256" />
-          <!-- lower arm -->
-          <path class="k-arm" d="M 150 422 Q 230 342 370 256" />
-          <!-- travelling dots -->
-          <circle class="k-dot" r="6">
-            <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
-              <mpath href="#k-arm-upper" />
-            </animateMotion>
-          </circle>
-          <circle class="k-dot" r="6">
-            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s" rotate="auto">
-              <mpath href="#k-arm-lower" />
-            </animateMotion>
-          </circle>
-          <circle class="k-dot" r="5">
-            <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.65s" rotate="auto">
-              <mpath href="#k-arm-upper" />
-            </animateMotion>
-          </circle>
-          <circle class="k-dot" r="5">
-            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.95s" rotate="auto">
-              <mpath href="#k-arm-lower" />
-            </animateMotion>
-          </circle>
-          <!-- centre node -->
-          <circle class="k-node" cx="370" cy="256" r="12" />
-          <circle class="k-node-glow" cx="370" cy="256" r="28" />
+
+          <!-- halo and measurement frame, drawn behind the tile -->
+          <circle class="hk-halo" cx="340" cy="340" r="330" fill="url(#hk-halo)" />
+          <g class="hk-frame">
+            <line class="hk-axis" x1="22" y1="340" x2="658" y2="340" />
+            <line class="hk-axis" x1="340" y1="22" x2="340" y2="658" />
+            <circle class="hk-ring" cx="340" cy="340" r="300" />
+            <g class="hk-ticks">
+              {markTicks.map((tick) => (
+                <line
+                  class="hk-tick"
+                  x1={tick.x1}
+                  y1={tick.y1}
+                  x2={tick.x2}
+                  y2={tick.y2}
+                  stroke-width={tick.long ? 2.6 : 1.4}
+                />
+              ))}
+            </g>
+          </g>
+          <text class="hk-label" x="350" y="70">
+            jω
+          </text>
+          <text class="hk-label" x="648" y="352">
+            σ
+          </text>
+          {markCorners.map(([x, y, sx, sy]) => (
+            <path class="hk-cnr" d={`M${x + sx * 26} ${y} H${x} V${y + sy * 26}`} />
+          ))}
+
+          <!-- the logo tile, exactly as in the Khaos Group mark -->
+          <g class="hk-tile">
+            <rect x="84" y="84" width="512" height="512" rx="104" fill="#0b0b0c" />
+            <g clip-path="url(#hk-tile-clip)">
+              <rect x="84" y="84" width="512" height="512" fill="url(#hk-grid)" />
+
+              <!-- a periodic Fourier-sum wave drifts behind the K and shows through its dark channels -->
+              <g transform="translate(84 84)">
+                <g class="hk-wave">
+                  <path d={waveEcho} />
+                  <path d={waveMain} />
+                </g>
+              </g>
+
+              <g transform="translate(84 84)">
+                <!-- on-load trace of the three contours -->
+                <g class="hk-draw">
+                  {kContours.map((d, index) => (
+                    <path
+                      class={`hk-outline hk-outline-${index + 1}`}
+                      pathLength="1"
+                      d={d}
+                    />
+                  ))}
+                </g>
+
+                <!-- the gold K mark -->
+                <path class="hk-fill" d={kD} fill="url(#hk-gold)" fill-rule="evenodd" />
+
+                <!-- glint sweep and pointer lamp, both clipped to the mark shape -->
+                <g mask="url(#hk-k-mask)">
+                  <g class="hk-glint">
+                    <rect
+                      x="-110"
+                      y="-140"
+                      width="220"
+                      height="820"
+                      fill="url(#hk-glint)"
+                      transform="rotate(24 0 0)"
+                    />
+                  </g>
+                  <circle class="hk-lamp" cx="0" cy="0" r="150" fill="url(#hk-lamp)" />
+                </g>
+
+                <!-- current pulses running along the three K contours -->
+                {kContours.map((d, index) => (
+                  <g class={`hk-flow hk-flow-${index + 1}`}>
+                    <path class="hk-flow-halo" pathLength="1000" d={d} />
+                    <path class="hk-flow-core" pathLength="1000" d={d} />
+                  </g>
+                ))}
+
+                <!-- sparks riding the contours -->
+                {markSparks.map((spark) => (
+                  <g class="hk-spark">
+                    <circle class="hk-spark-halo" r="13" />
+                    <circle class="hk-spark-core" r="4.5" />
+                    <animateMotion
+                      dur={spark.dur}
+                      begin={spark.begin}
+                      repeatCount="indefinite"
+                    >
+                      <mpath href={`#hk-c${spark.contour}`} />
+                    </animateMotion>
+                  </g>
+                ))}
+              </g>
+
+              <rect x="84" y="84" width="512" height="512" fill="url(#hk-sheen)" />
+            </g>
+
+            <!-- bezel and a light pulse that runs around the tile border -->
+            <rect
+              class="hk-bezel"
+              x="85.6"
+              y="85.6"
+              width="508.8"
+              height="508.8"
+              rx="102.4"
+              stroke-width="3.2"
+            />
+            <rect
+              class="hk-runner"
+              x="85.6"
+              y="85.6"
+              width="508.8"
+              height="508.8"
+              rx="102.4"
+              pathLength="1000"
+            />
+          </g>
         </svg>
       </div>
     </div>
@@ -360,4 +547,69 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
   </section>
 
   <GitHubActivity />
+
+  <script>
+    // Pointer tilt and lamp highlight for the home hero mark. The CSS variables
+    // --kx/--ky move a soft highlight across the gold K. Reduced-motion users and
+    // coarse pointers keep the plain, untilted animation.
+    const wrap = document.querySelector<HTMLElement>('[data-hero-k]');
+    const svg = wrap?.querySelector<SVGSVGElement>('.hero-mark');
+    if (wrap && svg) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let raf = 0;
+      let inside = false;
+      const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+      const render = () => {
+        raf = 0;
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        svg.style.transform = `perspective(1100px) rotateX(${curY.toFixed(2)}deg) rotateY(${curX.toFixed(2)}deg)`;
+        const settled = Math.abs(targetX - curX) < 0.02 && Math.abs(targetY - curY) < 0.02;
+        if (!settled) {
+          raf = requestAnimationFrame(render);
+        } else {
+          svg.style.transform = `perspective(1100px) rotateX(${targetY.toFixed(2)}deg) rotateY(${targetX.toFixed(2)}deg)`;
+        }
+      };
+      const kick = () => {
+        if (!raf) raf = requestAnimationFrame(render);
+      };
+      wrap.addEventListener('pointermove', (event) => {
+        if (reduce.matches || !fine.matches || event.pointerType === 'touch') return;
+        const rect = svg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const nx = (event.clientX - rect.left) / rect.width;
+        const ny = (event.clientY - rect.top) / rect.height;
+        inside = true;
+        targetX = clamp((nx - 0.5) * 2) * 7;
+        targetY = -clamp((ny - 0.5) * 2) * 5;
+        // Viewbox units, shifted into tile-local coordinates (tile origin = 84).
+        svg.style.setProperty('--kx', `${(nx * 680 - 84).toFixed(1)}px`);
+        svg.style.setProperty('--ky', `${(ny * 680 - 84).toFixed(1)}px`);
+        wrap.classList.add('is-live');
+        kick();
+      });
+      wrap.addEventListener('pointerleave', () => {
+        inside = false;
+        targetX = 0;
+        targetY = 0;
+        wrap.classList.remove('is-live');
+        kick();
+      });
+      reduce.addEventListener('change', () => {
+        if (reduce.matches) {
+          targetX = 0;
+          targetY = 0;
+          inside = false;
+          wrap.classList.remove('is-live');
+          kick();
+        }
+      });
+    }
+  </script>
 </BaseLayout>

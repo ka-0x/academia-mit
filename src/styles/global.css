@@ -1761,6 +1761,7 @@ a.card:hover {
 }
 
 .hero h1 .hero-dot {
+  display: inline;
   color: #f2c230;
 }
 
@@ -1868,114 +1869,306 @@ a.card:hover {
   }
 }
 
+/* Home hero mark: the Khaos Group K mark on its dark rounded tile, exactly as in the
+   logo, with continuous motion. On load the three contours trace in, then the gold
+   fill lands. After that, forever: current pulses run along the three K contours,
+   sparks ride those contours, a glint sweeps the gold fill, a light pulse runs
+   around the tile border, a measurement ring with ticks turns behind the tile, a
+   Fourier-sum wave drifts behind the K, and the axis dashes creep. Pointer motion
+   adds a small 3D tilt and a lamp highlight (see the home page script). */
 .hero-mark {
-  width: min(39vw, 470px);
+  width: min(41vw, 500px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 36px rgba(242, 194, 48, 0.12));
   position: relative;
   z-index: 1;
+  transform-style: preserve-3d;
 }
 
-/* Home-page hero mark: a continuously animating K built from geometric arcs.
-   The Khaos Group K mark is kept everywhere else (header, footer, favicon,
-   OG image); this is a more eye-catching, modern mark for the hero only. */
-.hero-mark .k-stem {
+.hero-mark .hk-halo {
+  opacity: 0;
+  transform-origin: 340px 340px;
+  transform-box: view-box;
+  animation:
+    hk-in 1.1s ease 0.1s forwards,
+    hk-breathe 5.5s ease-in-out 1.4s infinite;
+}
+
+.hero-mark .hk-frame {
+  opacity: 0;
+  animation: hk-in 1s ease 0.25s forwards;
+}
+
+.hero-mark .hk-axis {
   stroke: #f2c230;
-  stroke-width: 3;
+  stroke-opacity: 0.24;
+  stroke-width: 1.4;
   stroke-linecap: round;
-  opacity: 0.9;
+  stroke-dasharray: 2 9;
+  animation: hk-dash 26s linear infinite;
 }
 
-.hero-mark .k-arm {
+.hero-mark .hk-ring {
   fill: none;
   stroke: #f2c230;
-  stroke-width: 2.5;
+  stroke-opacity: 0.3;
+  stroke-width: 1.4;
   stroke-linecap: round;
-  opacity: 0.85;
-  stroke-dasharray: 6 4;
-  animation: k-arm-flow 3s linear infinite;
+  stroke-dasharray: 1 11;
 }
 
-.hero-mark .k-dot {
+.hero-mark .hk-ticks {
+  transform-origin: 340px 340px;
+  transform-box: view-box;
+  animation: hk-spin 80s linear infinite;
+}
+
+.hero-mark .hk-tick {
+  stroke: #f2c230;
+  stroke-opacity: 0.5;
+  stroke-linecap: round;
+}
+
+.hero-mark .hk-cnr {
+  fill: none;
+  stroke: #f2c230;
+  stroke-opacity: 0.5;
+  stroke-width: 2.2;
+  opacity: 0;
+  animation: hk-in 1s ease 0.55s forwards;
+}
+
+.hero-mark .hk-label {
   fill: #f2c230;
-  filter: drop-shadow(0 0 6px rgba(242, 194, 48, 0.7));
+  fill-opacity: 0.62;
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: hk-in 1s ease 0.65s forwards;
 }
 
-.hero-mark .k-node-glow {
+.hero-mark .hk-tile {
+  opacity: 0;
+  transform-origin: 340px 340px;
+  transform-box: view-box;
+  animation: hk-tile-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-mark .hk-wave {
+  animation: hk-wave 16s linear infinite;
+}
+
+.hero-mark .hk-wave path {
+  fill: none;
+  stroke: #f2c230;
+  stroke-width: 2.2;
+  stroke-opacity: 0.3;
+  stroke-linejoin: round;
+}
+
+.hero-mark .hk-wave path + path {
+  stroke-width: 2.6;
+  stroke-opacity: 0.45;
+}
+
+.hero-mark .hk-outline {
+  fill: none;
+  stroke: #ffe07a;
+  stroke-width: 4;
+  stroke-linejoin: miter;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hk-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-mark .hk-outline-1 {
+  animation-delay: 0.2s;
+}
+
+.hero-mark .hk-outline-2 {
+  animation-delay: 0.68s;
+}
+
+.hero-mark .hk-outline-3 {
+  animation-delay: 1.2s;
+}
+
+.hero-mark .hk-draw {
+  animation: hk-draw-out 0.45s ease 2s forwards;
+}
+
+.hero-mark .hk-fill {
+  opacity: 0;
+  animation: hk-fill 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+}
+
+.hero-mark .hk-flow {
+  opacity: 0;
+  animation: hk-in 0.5s ease 2.1s forwards;
+}
+
+.hero-mark .hk-flow path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 44 956;
+}
+
+.hero-mark .hk-flow-halo {
+  stroke: #f2c230;
+  stroke-width: 17;
+  opacity: 0.2;
+}
+
+.hero-mark .hk-flow-core {
+  stroke: #fff4cf;
+  stroke-width: 6;
+}
+
+.hero-mark .hk-flow-1 path {
+  animation: hk-flow 4s linear infinite;
+}
+
+.hero-mark .hk-flow-2 path {
+  animation: hk-flow 5.6s linear infinite reverse;
+}
+
+.hero-mark .hk-flow-3 path {
+  animation: hk-flow 4.6s linear infinite;
+}
+
+.hero-mark .hk-spark {
+  opacity: 0;
+  animation: hk-in 0.4s ease 2.2s forwards;
+}
+
+.hero-mark .hk-spark-halo {
   fill: #f2c230;
-  opacity: 0.15;
-  animation: k-node-pulse 2s ease-in-out infinite;
+  opacity: 0.28;
 }
 
-.hero-mark .k-node {
-  fill: #f2c230;
-  animation: k-node-pulse 2s ease-in-out infinite;
+.hero-mark .hk-spark-core {
+  fill: #fff6d8;
 }
 
-@keyframes k-arm-flow {
+.hero-mark .hk-glint {
+  animation: hk-glint 6s cubic-bezier(0.5, 0, 0.3, 1) 2.7s infinite;
+}
+
+.hero-mark .hk-lamp {
+  opacity: 0;
+  transform: translate(var(--kx, 256px), var(--ky, 256px));
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hero-mark-wrap.is-live .hk-lamp {
+  opacity: 0.6;
+}
+
+.hero-mark .hk-bezel {
+  fill: none;
+  stroke: url(#hk-bezel);
+}
+
+.hero-mark .hk-runner {
+  fill: none;
+  stroke: #ffe9a3;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 54 946;
+  animation: hk-flow 5.5s linear infinite;
+}
+
+@keyframes hk-in {
   to {
-    stroke-dashoffset: -20;
+    opacity: 1;
   }
 }
 
-@keyframes k-node-pulse {
+@keyframes hk-breathe {
   0%,
   100% {
-    transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.4);
-    opacity: 0.6;
+    opacity: 0.55;
   }
 }
 
-/* Hero mark: the traced Khaos Group outline draws itself, then the gold fill fades in. */
-.hero-mark .k-outline {
-  fill: none;
-  stroke: #f2c230;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: miter;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: k-draw 1.05s var(--ease-out) 0.15s forwards;
+@keyframes hk-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.hero-mark .k-outline-2 {
-  animation-delay: 0.7s;
+@keyframes hk-dash {
+  to {
+    stroke-dashoffset: -110;
+  }
 }
 
-.hero-mark .k-outline-3 {
-  animation-delay: 0.95s;
+@keyframes hk-tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.hero-mark .k-outlines {
-  animation: k-outlines-out 0.3s ease 1.75s forwards;
+@keyframes hk-wave {
+  to {
+    transform: translateX(-512px);
+  }
 }
 
-.hero-mark .k-fill {
-  fill: #f2c230;
-  opacity: 0;
-  animation: k-fade 0.5s ease 1.7s forwards;
-}
-
-@keyframes k-draw {
+@keyframes hk-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes k-outlines-out {
+@keyframes hk-draw-out {
   to {
     opacity: 0;
   }
 }
 
-@keyframes k-fade {
+@keyframes hk-fill {
+  from {
+    opacity: 0;
+  }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes hk-flow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes hk-glint {
+  0% {
+    transform: translateX(-460px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  34% {
+    transform: translateX(660px);
+    opacity: 1;
+  }
+  36%,
+  100% {
+    transform: translateX(660px);
+    opacity: 0;
   }
 }
 
@@ -2090,8 +2283,11 @@ html.js .ring-value[data-progress].is-filled {
     font-size: clamp(3.1rem, 17vw, 4.8rem);
   }
   .hero-mark-wrap {
-    top: 4%;
-    right: -18%;
+    top: 3%;
+    right: -12%;
+  }
+  .hero-mark {
+    width: min(64vw, 360px);
   }
 }
 
@@ -5123,22 +5319,29 @@ html.js .magnetic {
     transform: none !important;
   }
 
-  .hero-mark .k-outlines {
-    display: none;
-    animation: none;
+  .hero-mark .hk-draw,
+  .hero-mark .hk-flow,
+  .hero-mark .hk-spark,
+  .hero-mark .hk-glint,
+  .hero-mark .hk-lamp {
+    display: none !important;
   }
 
-  .hero-mark .k-fill {
-    opacity: 1;
-    animation: none;
+  .hero-mark .hk-fill,
+  .hero-mark .hk-tile,
+  .hero-mark .hk-halo,
+  .hero-mark .hk-frame,
+  .hero-mark .hk-cnr,
+  .hero-mark .hk-label {
+    opacity: 1 !important;
+    animation: none !important;
   }
 
-  .hero-mark .k-dot {
-    display: none;
-  }
-
-  .hero-mark .k-arm {
-    animation: none;
+  .hero-mark .hk-wave,
+  .hero-mark .hk-ticks,
+  .hero-mark .hk-axis,
+  .hero-mark .hk-runner {
+    animation: none !important;
   }
 
   .page-enter {
