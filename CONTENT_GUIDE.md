@@ -39,6 +39,25 @@ Before publishing, delete or replace the sample files listed in the Placeholders
 6. **Khaos Group is public-safe.** Never add investor terms, valuations, tranches, capital amounts, fundraising targets or cap tables.
 7. **Security work is authorized only.** Write-ups cover retired or permitted challenges, or issues after vendor remediation. No live exploit code against real systems.
 
+## Semester timetable and academic calendar
+
+Both live under the tracker on `/curriculum` (and the timetable also shows on `/semester`).
+
+- **Timetable: `content/semester.yaml`.** `term` is the term name, for example `Early Spring`. Each entry under `subjects` takes `code`, `title`, `school`, `units` and optional `note`:
+
+  ```yaml
+  term: "Early Spring"
+  subjects:
+    - code: "6.100A"
+      title: "Introduction to Computer Science Programming"
+      school: "MIT"
+      units: 6
+      note: "Optional note"
+  ```
+
+  The total units and subject count are computed from this file. On the page you can edit rows in the browser (saved in that browser only) and copy the matching YAML back into `content/semester.yaml` to make the change permanent.
+- **Academic calendar: `content/calendar/*.ics`.** Every `.ics` file in that folder is embedded in the page. To refresh a public feed automatically, add it to `content/calendar.yaml` (`id`, `label`, `url`); `npm run data:calendar` downloads it into `content/calendar/<id>.ics`, and the deploy workflow runs it daily. Put only public URLs there: the downloaded file is committed. Private calendar files (Hydrant or Google Calendar exports) can be imported in the browser and stay there.
+
 ### Placeholders
 
 | Where | Convention |

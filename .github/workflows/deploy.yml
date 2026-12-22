@@ -40,6 +40,9 @@ jobs:
       - name: Refresh MIT subject data
         run: npm run data:mit
 
+      - name: Refresh academic calendar feeds
+        run: npm run data:calendar
+
       - name: Build
         run: npm run build
         env:

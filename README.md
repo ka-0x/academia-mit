@@ -36,6 +36,7 @@ npm run preview   # serve dist/ at http://127.0.0.1:4321
 | `npm run generate:curriculum` | Re-parse the roadmap sources in `scripts/sources/` into `content/curriculum/*.yaml`. **This overwrites hand edits in those YAML files.** |
 | `npm run generate:roadmaps` | Re-parse `scripts/sources/course-6.md` and `course-18.md` into `src/data/roadmaps.json` for the Career Roadmap pages. Fails if any word of the source is missing. |
 | `npm run data:mit` | Refresh `src/data/mit-subjects.json` from FireRoad and MIT Hydrant (the build-time snapshot of current MIT subject data). Runs daily in the deploy workflow. |
+| `npm run data:calendar` | Download the `.ics` feeds listed in `content/calendar.yaml` into `content/calendar/` for the academic calendar on `/curriculum`. Keeps the old file if a feed fails. Runs daily in the deploy workflow. |
 | `npm run brand:build` | Rebuild `public/brand/*`, `public/og/*`, favicons and PWA icons from the deterministic SVG sources. |
 
 ## Project structure
@@ -53,7 +54,9 @@ content/
   site.yaml          Name, role, SEO description, notices, GitHub, analytics flag
   links.yaml         Social handles and URLs (null hides a link)
   now.yaml           "Now" strip and /now page
-  semester.yaml      Current term plan
+  semester.yaml      Current term plan (term, subjects with school and units)
+  calendar.yaml      Public .ics feed URLs for the academic calendar
+  calendar/          Downloaded .ics files embedded in the calendar section
   journey.yaml       Career timeline milestones
   khaos.yaml         Public-safe Khaos Group architecture, phases and principles
 public/
@@ -65,6 +68,7 @@ scripts/
   generate-curriculum.py         Roadmap parser and generator
   generate-roadmaps.py           Career Roadmap parser and generator
   fetch-mit-subjects.mjs         FireRoad + MIT Hydrant snapshot fetcher
+  fetch-calendar.mjs             .ics academic calendar feed fetcher
   build-brand-assets.mjs         SVG/PNG brand asset builder
   sources/                       The supplied roadmap text files
 src/
@@ -79,7 +83,7 @@ src/
 
 ### Routes
 
-`/` · `/journey` · `/curriculum` · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/roadmap` · `/roadmap/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
+`/` · `/journey` · `/curriculum` (tracker, `#schedule` timetable, `#calendar` academic calendar) · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/roadmap` · `/roadmap/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
 
 ## Editing content
 
@@ -89,6 +93,7 @@ Read [`CONTENT_GUIDE.md`](./CONTENT_GUIDE.md) for field-by-field schemas, copy-p
 - **Lectures, study log, links, now, semester, journey, Khaos Group** are YAML/JSON.
 - **Curriculum**: edit subjects, statuses, hours, problem sets and reflections in `content/curriculum/<track>.yaml`. If a YAML file fails validation, the build stops with a message naming the file and field.
 - **Career Roadmap** (`/roadmap`): edit `scripts/sources/course-6.md` or `course-18.md`, then run `npm run generate:roadmaps`. Every entry is rendered in source order and nothing is dropped. Each coded subject links to `/roadmap/<code>`, which shows the roadmap notes plus current MIT data (description, instructors, units, terms, rating, hours) from the snapshot, refreshed live from FireRoad in the browser. Use `npm run data:mit` to refresh the snapshot.
+- **This semester and calendar** (`/curriculum#schedule`, `/curriculum#calendar`): edit the term and its subjects (code, title, school, units, note) in `content/semester.yaml`. The timetable on the page can also be edited in the browser; use “Copy YAML” to write the change back to the file. The calendar embeds every `.ics` file in `content/calendar/`; `content/calendar.yaml` lists public feed URLs that `npm run data:calendar` downloads daily. Hydrant and Google Calendar exports can be imported in the browser.
 
 ### Placeholders and honesty rules
 

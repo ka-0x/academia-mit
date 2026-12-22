@@ -1,0 +1,10 @@
+# Academic calendar sources shown in the Calendar section on /curriculum.
+#
+# `npm run data:calendar` downloads every URL below into content/calendar/<id>.ics,
+# and the deploy workflow runs it daily, so the calendar stays current.
+# Local files in content/calendar/ are embedded too: you can also just drop an
+# exported .ics file there. Public URLs only: the downloaded file is committed.
+sources:
+  - id: mit-registrar
+    label: "MIT Registrar · Academic calendar"
+    url: "https://registrar.mit.edu/calendar-ical/current/all/all/calendar.ics"

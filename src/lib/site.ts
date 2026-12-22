@@ -111,6 +111,11 @@ const semesterSchema = z.object({
         code: nullableText,
         title: z.string().min(1),
         goal: nullableText,
+        /** School or institution, for example "MIT" or "UC Irvine". */
+        school: nullableText,
+        /** Units for the term, for example 12. Null hides the number. */
+        units: z.number().min(0).nullable().default(null),
+        note: nullableText,
       }),
     )
     .default([]),

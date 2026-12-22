@@ -49,6 +49,9 @@ const targetPercent = semester.hoursTarget && semester.hoursTarget > 0 ? Math.mi
               <article class="card card-accent">
                 <p class="card-index">{subject.code ?? 'Subject'}</p>
                 <h3 class="card-title">{subject.title}</h3>
+                {(subject.school || subject.units != null) && (
+                  <p class="card-text">{[subject.school, subject.units != null ? `${subject.units} units` : null].filter(Boolean).join(' · ')}</p>
+                )}
                 {subject.goal && <p class="card-text">{subject.goal}</p>}
               </article>
             ))}

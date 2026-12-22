@@ -24,6 +24,8 @@ export const GET: APIRoute = async () => {
   const pages: { title: string; url: string; description: string; badge: string }[] = [
     { title: 'Home', url: '/', description: 'Francis Nyoro: public learning log, portfolio and build-in-public journal.', badge: 'HM' },
     { title: 'Curriculum tracker', url: '/curriculum', description: 'All four MIT curricula: progress, prerequisite graph, stages, tiers and analytics.', badge: 'CV' },
+    { title: 'This semester timetable', url: '/curriculum#schedule', description: 'This term on my custom academic calendar: subjects, school and units, editable in the browser.', badge: 'SC' },
+    { title: 'Academic calendar', url: '/curriculum#calendar', description: 'Month calendar fed by .ics files: MIT Registrar academic calendar, Hydrant and Google Calendar imports.', badge: 'CD' },
     { title: 'Career roadmap', url: '/roadmap', description: 'Course 6 EECS and Course 18 mathematics roadmaps in order, with current MIT subject data for every subject.', badge: 'RM' },
     { title: 'Journey', url: '/journey', description: 'Career timeline: learning, research, Khaos Group and events.', badge: 'JR' },
     { title: 'This semester', url: '/semester', description: 'Current subjects, weekly plan, hours logged and goals.', badge: 'SM' },

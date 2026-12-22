@@ -15,6 +15,7 @@
     "generate:curriculum": "python3 scripts/generate-curriculum.py",
     "generate:roadmaps": "python3 scripts/generate-roadmaps.py",
     "data:mit": "node scripts/fetch-mit-subjects.mjs",
+    "data:calendar": "node scripts/fetch-calendar.mjs",
     "brand:build": "node scripts/build-brand-assets.mjs",
     "brand:trace": "python3 scripts/trace-khaos-logo.py",
     "clean:samples": "node scripts/clean-samples.mjs"
