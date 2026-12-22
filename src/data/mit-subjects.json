@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-22T09:17:27.311Z",
+ "generatedAt": "2026-12-22T12:53:46.190Z",
  "fireroad": {
   "source": "https://fireroad.mit.edu/courses/all?full=true",
-  "fetchedAt": "2026-12-22T09:17:26.994Z",
+  "fetchedAt": "2026-12-22T12:53:41.656Z",
   "subjects": {
    "18.01": {
     "subject_id": "18.01",
@@ -137,7 +137,8 @@
      "18.06"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL1"
    },
    "8.02": {
     "subject_id": "8.02",
@@ -181,7 +182,8 @@
      "8.711"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL1, GIR:PHY1"
    },
    "18.03": {
     "subject_id": "18.03",
@@ -269,7 +271,8 @@
      "18.952"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.C06": {
     "subject_id": "18.C06",
@@ -313,7 +316,8 @@
     ],
     "old_id": "18.061",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "8.03": {
     "subject_id": "8.03",
@@ -352,7 +356,8 @@
      "8.292"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, GIR:PHY2"
    },
    "18.04": {
     "subject_id": "18.04",
@@ -393,7 +398,8 @@
      "18.031"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, (18.03/18.032)"
    },
    "18.330": {
     "subject_id": "18.330",
@@ -426,7 +432,8 @@
      "18.C21B"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, (18.03/18.032)"
    },
    "6.100A": {
     "subject_id": "6.100A",
@@ -512,7 +519,8 @@
     ],
     "old_id": "6.0002",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.100A/''permission of instructor''"
    },
    "6.1200": {
     "subject_id": "6.1200",
@@ -552,7 +560,8 @@
     ],
     "old_id": "6.042",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL1"
    },
    "6.1903": {
     "subject_id": "6.1903",
@@ -595,7 +604,8 @@
     ],
     "old_id": "6.1900",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.100A"
    },
    "6.1010": {
     "subject_id": "6.1010",
@@ -635,7 +645,8 @@
     ],
     "old_id": "6.009",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1000/(6.100A, (6.100B/16.C20))"
    },
    "6.1210": {
     "subject_id": "6.1210",
@@ -674,7 +685,8 @@
     ],
     "old_id": "6.006",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.100A, (6.1200/(6.120A, (6.3700/6.3800/18.05/18.600)))"
    },
    "6.1020": {
     "subject_id": "6.1020",
@@ -712,7 +724,8 @@
     ],
     "old_id": "6.031",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1010"
    },
    "6.1220": {
     "subject_id": "6.1220",
@@ -751,7 +764,8 @@
     ],
     "old_id": "6.046",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1200, 6.1210"
    },
    "6.1400": {
     "subject_id": "6.1400",
@@ -789,7 +803,8 @@
     ],
     "old_id": "6.045",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1200, 6.1210)/''permission of instructor''"
    },
    "6.1910": {
     "subject_id": "6.1910",
@@ -829,7 +844,8 @@
     ],
     "old_id": "6.004",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(GIR:PHY2, 6.100A, (6.1903/6.1904))/''permission of instructor''"
    },
    "6.1920": {
     "subject_id": "6.1920",
@@ -863,7 +879,8 @@
     ],
     "old_id": "6.175",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.2050": {
     "subject_id": "6.2050",
@@ -901,7 +918,8 @@
     ],
     "old_id": "6.111",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910/''permission of instructor''"
    },
    "6.2060": {
     "subject_id": "6.2060",
@@ -940,7 +958,8 @@
     ],
     "old_id": "6.115",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910/6.2000/6.3000"
    },
    "6.5900": {
     "subject_id": "6.5900",
@@ -977,7 +996,8 @@
     ],
     "old_id": "6.823",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.5910": {
     "subject_id": "6.5910",
@@ -1011,7 +1031,8 @@
     ],
     "old_id": "6.375",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.5920": {
     "subject_id": "6.5920",
@@ -1042,7 +1063,8 @@
     ],
     "old_id": "6.846",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910/''permission of instructor''"
    },
    "6.5081": {
     "subject_id": "6.5081",
@@ -1076,7 +1098,8 @@
     ],
     "old_id": "6.816",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1210"
    },
    "6.5931": {
     "subject_id": "6.5931",
@@ -1114,7 +1137,8 @@
     ],
     "old_id": "6.812",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910, (6.3000/6.3900)"
    },
    "6.1810": {
     "subject_id": "6.1810",
@@ -1151,7 +1175,8 @@
     ],
     "old_id": "6.039",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.1800": {
     "subject_id": "6.1800",
@@ -1189,7 +1214,8 @@
     ],
     "old_id": "6.033",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.5821": {
     "subject_id": "6.5821",
@@ -1222,7 +1248,8 @@
      "6.7240"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1800/6.1810/''permission of instructor''"
    },
    "6.5831": {
     "subject_id": "6.5831",
@@ -1259,7 +1286,8 @@
     ],
     "old_id": "6.814",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "((6.1210/6.1220), (6.1800/6.1810))/''permission of instructor''"
    },
    "6.5840": {
     "subject_id": "6.5840",
@@ -1297,7 +1325,8 @@
     ],
     "old_id": "6.824",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1800/6.1810/''permission of instructor''"
    },
    "6.5850": {
     "subject_id": "6.5850",
@@ -1334,7 +1363,8 @@
     ],
     "old_id": "6.826",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "6.1040": {
     "subject_id": "6.1040",
@@ -1371,7 +1401,8 @@
     ],
     "old_id": "6.170",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1020, 6.1200"
    },
    "6.1060": {
     "subject_id": "6.1060",
@@ -1405,7 +1436,8 @@
     ],
     "old_id": "6.172",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1020, 6.1210, 6.1910"
    },
    "6.2000": {
     "subject_id": "6.2000",
@@ -1444,7 +1476,8 @@
     ],
     "old_id": "6.002",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2"
    },
    "6.2020": {
     "subject_id": "6.2020",
@@ -1520,7 +1553,8 @@
     ],
     "old_id": "6.101",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2000"
    },
    "6.2080": {
     "subject_id": "6.2080",
@@ -1557,7 +1591,8 @@
      "16.810"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2000"
    },
    "6.2090": {
     "subject_id": "6.2090",
@@ -1594,7 +1629,8 @@
     ],
     "old_id": "6.301",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2040/6.2080/''permission of instructor''"
    },
    "6.6000": {
     "subject_id": "6.6000",
@@ -1632,7 +1668,8 @@
     ],
     "old_id": "6.775",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2090"
    },
    "6.6010": {
     "subject_id": "6.6010",
@@ -1669,7 +1706,8 @@
     ],
     "old_id": "6.374",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910, (6.2080/6.2500)"
    },
    "6.6020": {
     "subject_id": "6.6020",
@@ -1706,7 +1744,8 @@
     ],
     "old_id": "6.776",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2080"
    },
    "6.2220": {
     "subject_id": "6.2220",
@@ -1744,7 +1783,8 @@
     ],
     "old_id": "6.131",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2000/6.3000"
    },
    "6.3000": {
     "subject_id": "6.3000",
@@ -1784,7 +1824,8 @@
     ],
     "old_id": "6.003",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.100A"
    },
    "6.3010": {
     "subject_id": "6.3010",
@@ -1822,7 +1863,8 @@
     ],
     "old_id": "6.011",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3000, (6.3700/6.3800/18.05)"
    },
    "6.3100": {
     "subject_id": "6.3100",
@@ -1862,7 +1904,8 @@
     ],
     "old_id": "6.302",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2, (18.06/18.C06)"
    },
    "6.3260": {
     "subject_id": "6.3260",
@@ -1900,7 +1943,8 @@
     ],
     "old_id": "6.207",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3700/14.30"
    },
    "6.6300": {
     "subject_id": "6.6300",
@@ -1937,7 +1981,8 @@
     ],
     "old_id": "6.630",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2, 6.3000"
    },
    "6.7411": {
     "subject_id": "6.7411",
@@ -1973,7 +2018,8 @@
      "6.2060"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.3000/6.3100/6.3400), (6.3700/6.3800/18.05)"
    },
    "6.2500": {
     "subject_id": "6.2500",
@@ -2011,7 +2057,8 @@
     ],
     "old_id": "6.012",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2000"
    },
    "6.2540": {
     "subject_id": "6.2540",
@@ -2047,7 +2094,8 @@
      "6.2600"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2"
    },
    "6.2600": {
     "subject_id": "6.2600",
@@ -2085,7 +2133,8 @@
     ],
     "old_id": "6.152",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2/GIR:CHEM/GIR:PHY2/''permission of instructor''"
    },
    "6.6500": {
     "subject_id": "6.6500",
@@ -2122,7 +2171,8 @@
     ],
     "old_id": "6.720",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "3.42/6.2500"
    },
    "6.2530": {
     "subject_id": "6.2530",
@@ -2159,7 +2209,8 @@
     ],
     "old_id": "6.701",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3000"
    },
    "6.6510": {
     "subject_id": "6.6510",
@@ -2197,7 +2248,8 @@
     ],
     "old_id": "6.730",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2300, 6.6400"
    },
    "6.1600": {
     "subject_id": "6.1600",
@@ -2234,7 +2286,8 @@
     ],
     "old_id": "6.053",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1210, (6.1800/6.1810))/''permission of instructor''"
    },
    "6.5610": {
     "subject_id": "6.5610",
@@ -2272,7 +2325,8 @@
     ],
     "old_id": "6.857",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1200, (6.1800/6.1810)"
    },
    "6.5620": {
     "subject_id": "6.5620",
@@ -2309,7 +2363,8 @@
     ],
     "old_id": "6.875",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1220/6.1400/18.4041"
    },
    "6.5630": {
     "subject_id": "6.5630",
@@ -2343,7 +2398,8 @@
     ],
     "old_id": "6.876",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.5620"
    },
    "6.5660": {
     "subject_id": "6.5660",
@@ -2377,7 +2433,8 @@
     ],
     "old_id": "6.858",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1020, (6.1800/6.1810)"
    },
    "6.5951": {
     "subject_id": "6.5951",
@@ -2410,7 +2467,8 @@
      "6.5151"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.5950": {
     "subject_id": "6.5950",
@@ -2446,7 +2504,8 @@
      "6.5151"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910"
    },
    "6.3900": {
     "subject_id": "6.3900",
@@ -2485,7 +2544,8 @@
     ],
     "old_id": "6.036",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1000/6.1210), (18.03/18.06)"
    },
    "6.3720": {
     "subject_id": "6.3720",
@@ -2523,7 +2583,8 @@
     ],
     "old_id": "6.401",
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.100A, (6.3700/6.3800/18.600)"
    },
    "6.3730": {
     "subject_id": "6.3730",
@@ -2557,7 +2618,8 @@
     ],
     "old_id": "6.419",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.100B, (18.03/18.06/18.C06), (6.3700/6.3800/14.30/16.09/18.05))/''permission of instructor''"
    },
    "6.C571": {
     "subject_id": "6.C571",
@@ -2593,7 +2655,8 @@
      "6.7230"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.C06/''permission of instructor''"
    },
    "6.1100": {
     "subject_id": "6.1100",
@@ -2631,7 +2694,8 @@
     ],
     "old_id": "6.035",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1020, 6.1910"
    },
    "6.1120": {
     "subject_id": "6.1120",
@@ -2668,7 +2732,8 @@
     ],
     "old_id": "6.818",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1020/6.1910"
    },
    "6.5060": {
     "subject_id": "6.5060",
@@ -2705,7 +2770,8 @@
     ],
     "old_id": "6.827",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1060, 6.1220"
    },
    "6.5220": {
     "subject_id": "6.5220",
@@ -2739,7 +2805,8 @@
     ],
     "old_id": "6.856",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1200/6.3700), (6.1220/6.5210)"
    },
    "6.5230": {
     "subject_id": "6.5230",
@@ -2773,7 +2840,8 @@
     ],
     "old_id": "6.851",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1220"
    },
    "6.5250": {
     "subject_id": "6.5250",
@@ -2807,7 +2875,8 @@
     ],
     "old_id": "6.852",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1220"
    },
    "6.5940": {
     "subject_id": "6.5940",
@@ -2843,7 +2912,8 @@
      "6.C511"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1910, 6.3900"
    },
    "6.6320": {
     "subject_id": "6.6320",
@@ -2880,7 +2950,8 @@
      "6.6340"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2300/8.07"
    },
    "6.6330": {
     "subject_id": "6.6330",
@@ -2917,7 +2988,8 @@
     ],
     "old_id": "6.621",
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "2.71/6.2300/8.07"
    },
    "6.2400": {
     "subject_id": "6.2400",
@@ -2953,7 +3025,8 @@
      "6.6450"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.C06"
    },
    "6.2410": {
     "subject_id": "6.2410",
@@ -2990,7 +3063,8 @@
      "6.2320"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.2400/6.6400/18.435/(8.04, 8.05)"
    },
    "18.031": {
     "subject_id": "18.031",
@@ -3065,7 +3139,8 @@
      "18.604"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.065": {
     "subject_id": "18.065",
@@ -3098,7 +3173,8 @@
      "18.03"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06"
    },
    "18.090": {
     "subject_id": "18.090",
@@ -3214,7 +3290,8 @@
      "18.619"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL1"
    },
    "18.211": {
     "subject_id": "18.211",
@@ -3250,7 +3327,8 @@
      "18.303"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, (18.06/18.700/18.701)"
    },
    "18.212": {
     "subject_id": "18.212",
@@ -3287,7 +3365,8 @@
      "18.725"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.701/18.703"
    },
    "18.300": {
     "subject_id": "18.300",
@@ -3324,7 +3403,8 @@
      "18.306"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, (18.03/18.032)"
    },
    "18.C21": {
     "subject_id": "18.C21",
@@ -3361,7 +3441,8 @@
      "18.369"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.03, 18.06"
    },
    "18.600": {
     "subject_id": "18.600",
@@ -3403,7 +3484,8 @@
      "18.604"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.650": {
     "subject_id": "18.650",
@@ -3441,7 +3523,8 @@
      "18.300"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3700/18.600"
    },
    "18.615": {
     "subject_id": "18.615",
@@ -3477,7 +3560,8 @@
      "18.677"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3700/18.600"
    },
    "18.619": {
     "subject_id": "18.619",
@@ -3514,7 +3598,8 @@
      "18.062"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.3702/6.7700/18.100A/18.100B/18.100Q"
    },
    "18.604": {
     "subject_id": "18.604",
@@ -3550,7 +3635,8 @@
      "18.745"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.05/18.600"
    },
    "18.642": {
     "subject_id": "18.642",
@@ -3586,7 +3672,8 @@
      "18.303"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.03, 18.06, (18.05/18.600)"
    },
    "18.675": {
     "subject_id": "18.675",
@@ -3622,7 +3709,8 @@
      "18.200"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.100A/18.100B/18.100P/18.100Q"
    },
    "18.676": {
     "subject_id": "18.676",
@@ -3659,7 +3747,8 @@
      "18.C21A"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.675"
    },
    "18.677": {
     "subject_id": "18.677",
@@ -3692,7 +3781,8 @@
      "6.S961"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.675"
    },
    "18.100A": {
     "subject_id": "18.100A",
@@ -3737,7 +3827,8 @@
      "18.103"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.100B": {
     "subject_id": "18.100B",
@@ -3782,7 +3873,8 @@
      "18.656"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.100P": {
     "subject_id": "18.100P",
@@ -3826,7 +3918,8 @@
      "18.02"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.100Q": {
     "subject_id": "18.100Q",
@@ -3866,7 +3959,8 @@
      "18.091"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.101": {
     "subject_id": "18.101",
@@ -3899,7 +3993,8 @@
      "18.413"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.102": {
     "subject_id": "18.102",
@@ -3936,7 +4031,8 @@
      "18.9011"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.103": {
     "subject_id": "18.103",
@@ -3969,7 +4065,8 @@
      "18.157"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.104": {
     "subject_id": "18.104",
@@ -4005,7 +4102,8 @@
      "18.100Q"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.100A/18.100B/18.100P/18.100Q"
    },
    "18.112": {
     "subject_id": "18.112",
@@ -4041,7 +4139,8 @@
      "18.117"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.655": {
     "subject_id": "18.655",
@@ -4075,7 +4174,8 @@
      "6.7730"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.650, (18.100A/18.100A/18.100P/18.100Q))/''permission of instructor''"
    },
    "18.656": {
     "subject_id": "18.656",
@@ -4112,7 +4212,8 @@
      "18.226"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.7700, 18.06, 18.6501)/''permission of instructor''"
    },
    "18.657": {
     "subject_id": "18.657",
@@ -4148,7 +4249,8 @@
      "18.118"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "18.204": {
     "subject_id": "18.204",
@@ -4186,7 +4288,8 @@
      "18.994"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "((6.1200/18.200), (18.06/18.700/18.701))/''permission of instructor''"
    },
    "18.410J": {
     "subject_id": "18.410",
@@ -4224,7 +4327,8 @@
      "18.C25"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1200, 6.1210"
    },
    "18.400J": {
     "subject_id": "18.400",
@@ -4261,7 +4365,8 @@
      "18.086"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1200, 6.1210)/''permission of instructor''"
    },
    "18.404J": {
     "subject_id": "18.404",
@@ -4297,7 +4402,8 @@
      "18.385"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "6.1200/18.200"
    },
    "18.453": {
     "subject_id": "18.453",
@@ -4330,7 +4436,8 @@
      "15.C57"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.700/18.701"
    },
    "18.335": {
     "subject_id": "18.335",
@@ -4366,7 +4473,8 @@
      "18.303"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.700/18.701"
    },
    "18.337": {
     "subject_id": "18.337",
@@ -4403,7 +4511,8 @@
      "18.413"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.700/18.701"
    },
    "18.338": {
     "subject_id": "18.338",
@@ -4440,7 +4549,8 @@
      "18.03"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.701/''permission of instructor''"
    },
    "18.416": {
     "subject_id": "18.416",
@@ -4473,7 +4583,8 @@
      "6.7810"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.1200/6.3700), (6.1220/6.5210)"
    },
    "18.424": {
     "subject_id": "18.424",
@@ -4509,7 +4620,8 @@
      "18.104"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(6.3700/18.05/18.600), (18.06/18.700/18.701)"
    },
    "18.781": {
     "subject_id": "18.781",
@@ -4582,7 +4694,8 @@
      "18.6501"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.100A/18.100B/18.100P/18.100Q/''permission of instructor''"
    },
    "18.950": {
     "subject_id": "18.950",
@@ -4618,7 +4731,8 @@
      "18.152"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.152": {
     "subject_id": "18.152",
@@ -4651,7 +4765,8 @@
      "18.157"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.303": {
     "subject_id": "18.303",
@@ -4684,7 +4799,8 @@
      "18.075"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.700"
    },
    "18.352": {
     "subject_id": "18.352",
@@ -4720,7 +4836,8 @@
      "18.3541"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2, GIR:PHY1"
    },
    "18.353J": {
     "subject_id": "18.353",
@@ -4756,7 +4873,8 @@
      "2.036"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2, (18.03/18.032)"
    },
    "18.354J": {
     "subject_id": "18.354",
@@ -4793,7 +4911,8 @@
      "18.303"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:PHY2, (18.03/18.032)"
    },
    "18.384": {
     "subject_id": "18.384",
@@ -4830,7 +4949,8 @@
      "18.100P"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "12.006/18.300/18.354/''permission of instructor''"
    },
    "18.821": {
     "subject_id": "18.821",
@@ -4869,7 +4989,8 @@
      "6.2061"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Two mathematics subjects numbered 18.100''/''above''"
    },
    "18.125": {
     "subject_id": "18.125",
@@ -4902,7 +5023,8 @@
      "18.656"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.100A/18.100B/18.100P/18.100Q"
    },
    "18.155": {
     "subject_id": "18.155",
@@ -4938,7 +5060,8 @@
      "18.01"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.102/18.103"
    },
    "18.156": {
     "subject_id": "18.156",
@@ -4971,7 +5094,8 @@
      "18.C21A"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.155"
    },
    "18.965": {
     "subject_id": "18.965",
@@ -5008,7 +5132,8 @@
      "18.9501"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.101/18.950/18.952"
    },
    "18.966": {
     "subject_id": "18.966",
@@ -5044,7 +5169,8 @@
      "18.726"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.965"
    },
    "18.952": {
     "subject_id": "18.952",
@@ -5077,7 +5203,8 @@
      "18.02"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.101, (18.700/18.701)"
    },
    "18.994": {
     "subject_id": "18.994",
@@ -5110,7 +5237,8 @@
      "18.966"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.06/18.700/18.701), (18.100A/18.100B/18.100P/18.100Q)"
    },
    "18.704": {
     "subject_id": "18.704",
@@ -5146,7 +5274,8 @@
      "18.604"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.701/(18.06, 18.703)/(18.700, 18.703)"
    },
    "18.710": {
     "subject_id": "18.710",
@@ -5180,7 +5309,8 @@
      "18.369"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.06/18.700"
    },
    "18.702": {
     "subject_id": "18.702",
@@ -5217,7 +5347,8 @@
      "18.757"
     ],
     "has_final": true,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.701"
    },
    "18.703": {
     "subject_id": "18.703",
@@ -5254,7 +5385,8 @@
      "18.783"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "GIR:CAL2"
    },
    "18.217": {
     "subject_id": "18.217",
@@ -5290,7 +5422,8 @@
      "18.994"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "18.218": {
     "subject_id": "18.218",
@@ -5327,7 +5460,8 @@
      "18.650"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "18.225": {
     "subject_id": "18.225",
@@ -5364,7 +5498,8 @@
      "18.706"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "((18.701/18.703), (18.100A/18.100B/18.100P/18.100Q))/''permission of instructor''"
    },
    "18.226": {
     "subject_id": "18.226",
@@ -5397,7 +5532,8 @@
      "18.090"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "(18.211, 18.600, (18.100A/18.100B/18.100P/18.100Q))/''permission of instructor''"
    },
    "18.367": {
     "subject_id": "18.367",
@@ -5430,7 +5566,8 @@
      "1.138"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "18.455": {
     "subject_id": "18.455",
@@ -5463,7 +5600,8 @@
      "18.306"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.453/''permission of instructor''"
    },
    "18.510": {
     "subject_id": "18.510",
@@ -5530,7 +5668,8 @@
      "18.1121"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "''Permission of instructor''"
    },
    "18.721": {
     "subject_id": "18.721",
@@ -5567,7 +5706,8 @@
      "18.456"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.702, 18.901"
    },
    "18.782": {
     "subject_id": "18.782",
@@ -5600,7 +5740,8 @@
      "18.721"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.702"
    },
    "18.783": {
     "subject_id": "18.783",
@@ -5636,7 +5777,8 @@
      "18.336"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.702/18.703/''permission of instructor''"
    },
    "18.784": {
     "subject_id": "18.784",
@@ -5673,7 +5815,8 @@
      "18.200"
     ],
     "has_final": false,
-    "is_variable_units": false
+    "is_variable_units": false,
+    "prerequisites": "18.701/(18.703, (18.06/18.700))"
    },
    "18.785": {
     "subject_id": "18.785",
@@ -5715,7 +5858,7 @@
  },
  "hydrant": {
   "source": "https://hydrant.mit.edu/latest.json",
-  "updated": "2026-12-22 08:01",
+  "updated": "2026-12-22 12:01",
   "term": {
    "urlName": "s27",
    "startDate": "2027-02-01",
@@ -5733,7 +5876,7 @@
     "2027-04-19"
    ]
   },
-  "fetchedAt": "2026-12-22T09:18:06.247Z",
+  "fetchedAt": "2026-12-22T12:53:46.190Z",
   "classes": {
    "18.01": {
     "number": "18.01",

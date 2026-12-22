@@ -27,7 +27,7 @@ const FIREROAD_FIELDS = [
   'design_units', 'total_units', 'offered_fall', 'offered_spring', 'offered_IAP', 'offered_summer',
   'rating', 'in_class_hours', 'out_of_class_hours', 'level', 'url', 'schedule', 'gir_attribute',
   'hass_attribute', 'communication_requirement', 'equivalent_subjects', 'related_subjects', 'old_id',
-  'has_final', 'is_variable_units',
+  'has_final', 'is_variable_units', 'prerequisites',
 ];
 const HYDRANT_FIELDS = [
   'number', 'name', 'description', 'inCharge', 'prereqs', 'terms', 'lectureUnits', 'labUnits',

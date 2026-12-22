@@ -10,7 +10,7 @@ This is a **static, front-end-only** Astro site. Every page is pre-rendered at b
 
 ## Stack
 
-Astro 5 · TypeScript · React 19 islands · MDX · Tailwind CSS 4 (base layer) plus a token-driven design system in `src/styles/global.css` · D3 (prerequisite graph, lazy-loaded) · Fuse.js (command palette) · KaTeX · Fontsource (self-hosted Inter and JetBrains Mono) · Sharp (brand and OG assets).
+Astro 5 · TypeScript · React 19 islands · MDX · Tailwind CSS 4 (base layer) plus a token-driven design system in `src/styles/global.css` · custom Canvas 2D 3D graph renderer (no 3D library) · Fuse.js (command palette) · KaTeX · Fontsource (self-hosted Inter and JetBrains Mono) · Sharp (brand and OG assets).
 
 No UI animation library, no backend, no database, no cookies, no analytics by default.
 
@@ -147,8 +147,8 @@ npm run preview   # open http://127.0.0.1:4321/francis-nyoro-career/
 
 ## Features at a glance
 
-- **Curriculum tracker** (`/curriculum` and `/curriculum/[track]`): track switcher including **All**; the combined view de-duplicates cross-listed subjects and shows their aliases. Views: stage roadmap (metro-line with stage nodes and subject cards), interactive prerequisite graph, priority tier view, and analytics. Filters for search, status, level tag, stage and tier are written to the URL so links are shareable.
-- **Prerequisite graph**: D3 SVG with zoom, pan, hover details, node click to open the subject, focus on selected matches, fit / zoom controls, a text filter, and a table alternative listing the same nodes and edges.
+- **Curriculum tracker** (`/curriculum` and `/curriculum/[track]`): track switcher including **All**; the combined view de-duplicates cross-listed subjects and shows their aliases. Views: stage roadmap (metro-line with stage nodes and subject cards), 3D roadmap graph, priority tier view, and analytics. Filters for search, status, level tag, stage and tier are written to the URL so links are shareable.
+- **3D roadmap graph** (`/curriculum?view=graph`): a 3D mindmap of the whole Career Roadmap — every subject from the Course 6 and Course 18 roadmaps (154 nodes) and their prerequisite links (275 edges: 109 named in the roadmap notes, 264 listed by the MIT catalog via FireRoad, 98 confirmed by both). Built at build time in `src/lib/roadmap-graph.ts`, laid out with a small force layout in `src/lib/mindmap-layout.ts`, and drawn with a dependency-free Canvas 2D perspective renderer in `src/components/Mindmap3D.tsx`. Hover or focus a node to light up its prerequisites (gold) and the subjects it unlocks (blue); click to pin a node and read its level, roadmaps and stages, units, rating, instructors, roadmap note, direct prerequisites, direct unlocks and total downstream unlocks; search by code or title, filter by roadmap, drag to rotate, scroll or pinch to zoom, Shift-drag or right-drag to pan, arrow keys / + / − / 0 for keyboard control; a collapsed table lists all 154 subjects with prerequisites and unlocks. Reduced motion is respected.
 - **Subject pages**: status, level, stage, prerequisites, topics, why it matters, resources, notes, lecture checklist, problem-set log, reflections and logged hours. Shared codes link to the cross-listed subject.
 - **Analytics**: a 20-week activity heatmap, weekly bar chart, streak, totals and milestones computed only from `content/log/study-log.json`. Hours in the study log are never added to `hoursLogged` in curriculum YAML.
 - **Tier view**: priorities per track with “not started” flags. Course 17 has no tier list in the source, so none is shown or invented.

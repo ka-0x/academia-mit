@@ -5,6 +5,7 @@ import CurriculumExplorer from '../../components/CurriculumExplorer';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { buildViewData, flattenCourses, getTracks, type TrackData } from '../../lib/curriculum';
 import { getStudyLog } from '../../lib/site';
+import { getRoadmapGraph } from '../../lib/roadmap-graph';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const tracks = await getTracks();
@@ -27,6 +28,7 @@ const tabCounts: Record<string, number> = {
   ...Object.fromEntries(tracks.map((track) => [track.track, flattenCourses(track).length])),
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const roadmapGraph = getRoadmapGraph();
 const heroAside: Record<string, string> = {
   '6-3': 'Computer Science and Engineering: programming, algorithms, architecture, systems, security and quantitative software.',
   '6-5': 'Electrical Engineering with Computing: circuits, signals, semiconductors, computer architecture and secure hardware.',
@@ -57,6 +59,6 @@ const heroAside: Record<string, string> = {
   </header>
 
   <div class="container-page section-tight">
-    <CurriculumExplorer client:load view={view} base={base} studyLog={studyLog} tabCounts={tabCounts} />
+    <CurriculumExplorer client:load view={view} base={base} studyLog={studyLog} tabCounts={tabCounts} graph={roadmapGraph} />
   </div>
 </BaseLayout>

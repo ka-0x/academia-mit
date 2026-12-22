@@ -1,6 +1,6 @@
 /*
  * Client-safe curriculum helpers. This module must not import `astro:content`,
- * because client islands (CurriculumExplorer, GraphView) bundle it.
+ * because client islands (CurriculumExplorer) bundle it.
  */
 import type { Course, ExplorerCourse, GraphData, GraphEdge } from './curriculum';
 

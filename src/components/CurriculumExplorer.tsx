@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import GraphView from './GraphView';
-import { buildGraph } from '../lib/curriculum-graph';
-import type { CourseStatus, ExplorerCourse, GraphEdge, LevelTag, TrackFilter, TrackPriorities, TrackSlug, ViewData } from '../lib/curriculum';
+import Mindmap3D from './Mindmap3D';
+import type { MindmapGraph } from '../lib/mindmap';
+import type { CourseStatus, ExplorerCourse, LevelTag, TrackFilter, TrackPriorities, TrackSlug, ViewData } from '../lib/curriculum';
 
 interface StudyLogEntry {
   date: string;
@@ -15,6 +15,8 @@ interface Props {
   base: string;
   studyLog: StudyLogEntry[];
   tabCounts: Record<string, number>;
+  /** 3D prerequisite graph of both Career Roadmaps (Course 6 + Course 18). */
+  graph: MindmapGraph;
 }
 
 type ViewTab = 'roadmap' | 'graph' | 'priorities' | 'analytics';
@@ -37,7 +39,7 @@ const LEVEL_NAMES: Record<LevelTag, string> = {
 };
 const VIEW_TABS: { id: ViewTab; label: string }[] = [
   { id: 'roadmap', label: 'Roadmap' },
-  { id: 'graph', label: 'Prerequisite graph' },
+  { id: 'graph', label: '3D roadmap' },
   { id: 'priorities', label: 'Priorities' },
   { id: 'analytics', label: 'Analytics' },
 ];
@@ -576,7 +578,7 @@ function TierView({
 /* -------------------------------------------------------------------------- */
 /* Main explorer                                                              */
 /* -------------------------------------------------------------------------- */
-export default function CurriculumExplorer({ view, base, studyLog, tabCounts }: Props) {
+export default function CurriculumExplorer({ view, base, studyLog, tabCounts, graph }: Props) {
   const [viewTab, setViewTab] = useState<ViewTab>('roadmap');
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
@@ -628,8 +630,6 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts }: 
       return true;
     });
   }, [view.courses, q, status, level, stage, tierFilter]);
-
-  const edges = useMemo<GraphEdge[]>(() => buildGraph(view.courses).edges, [view.courses]);
 
   const overall = view.counts;
   const percent = overall.total === 0 ? 0 : Math.round((overall.completed / overall.total) * 100);
@@ -704,7 +704,7 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts }: 
   }
 
   const filterCountLabel =
-    viewTab === 'roadmap' || viewTab === 'graph'
+    viewTab === 'roadmap'
       ? `${filteredCourses.length} of ${view.courses.length} subject${view.courses.length === 1 ? '' : 's'}`
       : viewTab === 'priorities'
         ? filterActive
@@ -782,7 +782,8 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts }: 
         ))}
       </div>
 
-      <div className="explorer-filters" role="search" aria-label="Filter curriculum">
+      <div className="explorer-filters" role="search" aria-label="Filter curriculum" hidden={viewTab === 'graph'}>
+        {/* The 3D roadmap tab has its own search and roadmap filter; these filters apply to the other tabs. */}
         <div className="search-field">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -993,21 +994,11 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts }: 
         {viewTab === 'graph' && (
           <div>
             <p className="explorer-note">
-              The graph shows {view.courses.length} unique subjects and {edges.length} prerequisite links. Filters highlight matching subjects and dim the rest. Click a node to open its subject page, or use the table view for a keyboard-readable list.
+              A 3D mindmap of the whole Career Roadmap: all {graph.stats.subjects} subjects from the Course 6 and Course 18 roadmaps and the{' '}
+              {graph.stats.edges} prerequisite links between them. It always shows both roadmaps; the track tabs do not change it. Hover a
+              node to light up its prerequisites and unlocks, click to pin its details, drag to rotate, scroll or pinch to zoom.
             </p>
-            {filteredCourses.length === 0 && filterActive && (
-              <div className="empty-state" style={{ marginBottom: '1rem' }}>
-                <p className="empty-state-title">No subjects match these filters</p>
-                <p>The graph is dimmed because no subject matches. Clear or change the filters to highlight subjects.</p>
-              </div>
-            )}
-            <GraphView
-              courses={view.courses}
-              edges={edges}
-              base={base}
-              track={view.track}
-              matchedIds={filterActive ? filteredCourses.map((course) => course.id) : null}
-            />
+            <Mindmap3D graph={graph} base={base} />
           </div>
         )}
 
