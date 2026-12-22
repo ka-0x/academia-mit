@@ -1882,7 +1882,9 @@ a.card:hover {
   overflow: visible;
   position: relative;
   z-index: 1;
-  transform-style: preserve-3d;
+  /* Do not set transform-style: preserve-3d here: Firefox then stops painting the
+     whole SVG. The pointer tilt only needs the perspective() function in its
+     transform, which the home page script sets directly on this element. */
 }
 
 .hero-mark .hk-halo {
