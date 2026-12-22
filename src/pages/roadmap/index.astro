@@ -3,7 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RoadmapBlocks from '../../components/RoadmapBlocks.astro';
 import RoadmapEntry from '../../components/RoadmapEntry.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Mindmap3D from '../../components/Mindmap3D';
 import { getRoadmaps, getRoadmapSubjects, roadmapStats, stageAnchor, type RoadmapStage } from '../../lib/roadmaps';
+import { getRoadmapGraph } from '../../lib/roadmap-graph';
 import { getMitSnapshot } from '../../lib/mit-snapshot';
 import { fireRoadFor, formatSnapshotDate, termLabel } from '../../lib/mit-subjects';
 import { getSite } from '../../lib/site';
@@ -11,6 +14,8 @@ import { withBase } from '../../lib/url';
 
 const roadmaps = getRoadmaps();
 const subjects = getRoadmapSubjects();
+const roadmapGraph = getRoadmapGraph();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const snapshot = getMitSnapshot();
 const site = getSite();
 const dataDate = formatSnapshotDate(snapshot.fireroad.fetchedAt ?? snapshot.generatedAt);
@@ -199,7 +204,7 @@ const description =
         ))
       }
       <a class="rm-jump-link rm-jump-alt" href={withBase('/curriculum')}>
-        <span>Curriculum tracker</span>
+        <span>Campus</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -329,6 +334,18 @@ const description =
       </section>
     ))
   }
+
+  <section id="mindmap" aria-labelledby="rm-mindmap-title" style="padding: 2rem 0 4rem;">
+    <div class="container-page">
+      <SectionHeader
+        id="rm-mindmap-title"
+        eyebrow="3D roadmap"
+        title="Prerequisite mindmap"
+        lede="Every subject from both roadmaps as a node. Links show prerequisites and what each subject unlocks. Hover to highlight related subjects; click to open a subject."
+      />
+      <Mindmap3D client:load graph={roadmapGraph} base={base} />
+    </div>
+  </section>
 
   <section class="rm-source" aria-labelledby="rm-source-title">
     <div class="container-page rm-source-grid">

@@ -1,0 +1,50 @@
+import { readFile } from 'node:fs/promises';
+import { parse } from 'yaml';
+
+export interface CampusSubject {
+  code: string;
+  title: string;
+  school: string;
+  units: number | null;
+  track: string | null;
+  subjectId: string | null;
+  status: string | null;
+  note: string | null;
+}
+
+export interface CampusTerm {
+  label: string;
+  status: 'current' | 'past';
+  note: string | null;
+  subjects: CampusSubject[];
+}
+
+export interface CampusData {
+  terms: CampusTerm[];
+}
+
+let cache: CampusData | null = null;
+
+export async function getCampus(): Promise<CampusData> {
+  if (cache) return cache;
+  const url = new URL('../../content/campus.yaml', import.meta.url);
+  const raw = await readFile(url, 'utf8');
+  const parsed = parse(raw) as { terms?: any[] };
+  const terms: CampusTerm[] = (parsed?.terms ?? []).map((term) => ({
+    label: String(term.label ?? ''),
+    status: term.status === 'past' ? 'past' : 'current',
+    note: term.note ? String(term.note) : null,
+    subjects: (term.subjects ?? []).map((subject: any) => ({
+      code: String(subject.code ?? ''),
+      title: String(subject.title ?? ''),
+      school: String(subject.school ?? ''),
+      units: subject.units == null ? null : Number(subject.units),
+      track: subject.track ? String(subject.track) : null,
+      subjectId: subject.subjectId ? String(subject.subjectId) : null,
+      status: subject.status ? String(subject.status) : null,
+      note: subject.note ? String(subject.note) : null,
+    })),
+  }));
+  cache = { terms };
+  return cache;
+}

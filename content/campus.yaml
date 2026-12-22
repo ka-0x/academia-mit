@@ -1,0 +1,60 @@
+# Campus: my class history and current school activities.
+# Terms are self-defined semesters. status: current | past.
+# Add a term here when a semester ends; its subjects become your class history.
+terms:
+  - label: "Early Spring 2026"
+    status: current
+    note: "My custom academic calendar. 7 subjects, 71 units."
+    subjects:
+      - code: "Math 1A/1B"
+        title: "Precalculus"
+        school: "UC Irvine"
+        units: 8
+        status: "in-progress"
+        note: "1A and 1B, 4 units each"
+      - code: "6.100A"
+        title: "Introduction to Computer Science Programming"
+        school: "MIT"
+        units: 6
+        track: "6-3"
+        subjectId: "6-100a"
+        status: "in-progress"
+      - code: "8.01"
+        title: "Classical Mechanics"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: null
+        status: "in-progress"
+      - code: "14.01"
+        title: "Principles of Microeconomics"
+        school: "MIT"
+        units: 12
+        track: "17"
+        subjectId: null
+        status: "in-progress"
+      - code: "3.091"
+        title: "Introduction to Solid State Chemistry"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: null
+        status: "in-progress"
+      - code: "6.001"
+        title: "Structure and Interpretation of Computer Programs"
+        school: "MIT"
+        units: 15
+        track: "6-3"
+        subjectId: null
+        status: "in-progress"
+      - code: "6.1903"
+        title: "Introduction to Low-level Programming in C and Assembly"
+        school: "MIT"
+        units: 6
+        track: "6-3"
+        subjectId: "6-1903"
+        status: "in-progress"
+  - label: "Past terms"
+    status: past
+    note: "No past terms recorded yet. Add one above when a semester ends."
+    subjects: []

@@ -1,28 +1,43 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CurriculumExplorer from '../../components/CurriculumExplorer';
+import SectionHeader from '../../components/SectionHeader.astro';
 import SemesterTimetable from '../../components/SemesterTimetable';
 import AcademicCalendar from '../../components/AcademicCalendar';
-import SectionHeader from '../../components/SectionHeader.astro';
-import { buildViewData, flattenCourses, getTracks } from '../../lib/curriculum';
-import { getSemester, getStudyLog } from '../../lib/site';
-import { getCalendarFeeds, getCalendarSources } from '../../lib/calendar';
+import { getSemester } from '../../lib/site';
+import { getCampus } from '../../lib/campus';
+import { getTracks, flattenCourses } from '../../lib/curriculum';
 import { getRoadmapSubjects } from '../../lib/roadmaps';
-import { getRoadmapGraph } from '../../lib/roadmap-graph';
+import { getCalendarFeeds, getCalendarSources } from '../../lib/calendar';
 import { withBase } from '../../lib/url';
+import { getCollection } from 'astro:content';
 
-const tracks = await getTracks();
-const view = buildViewData(tracks, 'all');
-const studyLog = getStudyLog();
-const tabCounts: Record<string, number> = {
-  all: view.courses.length,
-  ...Object.fromEntries(tracks.map((track) => [track.track, flattenCourses(track).length])),
-};
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const roadmapGraph = getRoadmapGraph();
-
-// Schedule: the term plan from content/semester.yaml, plus roadmap links where a subject has a page.
+const campus = await getCampus();
 const semester = getSemester();
+
+// Map a subject code to its tracker subject page (if it exists in a track).
+const tracks = await getTracks();
+const subjectLinkMap = new Map<string, { track: string; id: string }>();
+for (const track of tracks) {
+  for (const course of flattenCourses(track)) {
+    const key = course.code.toUpperCase().replace(/\s+/g, '');
+    if (!subjectLinkMap.has(key)) subjectLinkMap.set(key, { track: track.track, id: course.id });
+  }
+}
+const roadmapSubjects = getRoadmapSubjects();
+const roadmapLinkMap = new Map<string, string>();
+for (const subject of roadmapSubjects.values()) {
+  roadmapLinkMap.set(subject.code.toUpperCase().replace(/\s+/g, ''), subject.slug);
+}
+
+function subjectHref(code: string): string | null {
+  const key = code.toUpperCase().replace(/\s+/g, '');
+  const tracker = subjectLinkMap.get(key);
+  if (tracker) return withBase(`/curriculum/${tracker.track}/${tracker.id}`);
+  const slug = roadmapLinkMap.get(key);
+  if (slug) return withBase(`/roadmap/${slug}`);
+  return null;
+}
+
 const scheduleSubjects = semester.subjects.map((subject) => ({
   code: subject.code ?? '',
   title: subject.title,
@@ -34,94 +49,357 @@ const subjectLinks: Record<string, string> = {};
 for (const subject of getRoadmapSubjects().values()) {
   subjectLinks[subject.code.toLowerCase()] = withBase(`/roadmap/${subject.slug}`);
 }
-
-// Calendar: every .ics file in content/calendar/, baked into the page.
+for (const [code, info] of subjectLinkMap) {
+  subjectLinks[code.toLowerCase()] = withBase(`/curriculum/${info.track}/${info.id}`);
+}
 const calendarSources = getCalendarSources();
 const registrarUrl =
   getCalendarFeeds().find((feed) => feed.id === 'mit-registrar')?.url ??
   'https://registrar.mit.edu/calendar-ical/current/all/all/calendar.ics';
 const buildDay = new Date().toISOString().slice(0, 10);
+
+// Current activities: recent research, blog posts and notes.
+const researchEntries = (await getCollection('research'))
+  .filter((entry) => !entry.data.sample)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+const blogEntries = (await getCollection('blog'))
+  .filter((entry) => !entry.data.draft && !entry.data.sample)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+const noteEntries = (await getCollection('notes'))
+  .filter((entry) => !entry.data.sample)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+
+const currentTerm = campus.terms.find((term) => term.status === 'current') ?? campus.terms[0];
+const pastTerms = campus.terms.filter((term) => term.status === 'past' && term.subjects.length > 0);
+
+const statusLabel: Record<string, string> = {
+  'not-started': 'Not started',
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  paused: 'Paused',
+};
+
 ---
 
 <BaseLayout
-  title="Curriculum Tracker"
-  description="Interactive tracker for MIT Course 6-3, 6-5, 17 and 18: progress, a 3D prerequisite roadmap of Course 6 and Course 18, stages, tier lists and study analytics — plus this semester's timetable and an importable academic calendar."
+  title="Campus"
+  description="Campus: my current semester, class history, schedule, academic calendar and study activities."
 >
   <header class="page-hero">
     <div class="container-page page-hero-inner">
       <div>
-        <p class="eyebrow">Curriculum · Master tracker</p>
-        <h1>The curriculum, <span class="muted">made visible.</span></h1>
+        <p class="eyebrow">Campus · Classwork</p>
+        <h1>The campus, <span class="muted">made visible.</span></h1>
         <p class="lede">
-          Four roadmaps. Every subject, stage, prerequisite and tier list from the source documents. Switch tracks, open the 3D roadmap graph, or filter by status and level. Each control has a shareable URL.
+          My current semester, the classes I am taking or have taken, and the schedule and calendar that shape them.
+          Each class links to its notes, lectures, problem sets and resources.
         </p>
         <div class="chip-row" style="margin-top: 1.1rem;">
-          <a class="btn btn-secondary btn-sm" href={withBase('/roadmap')}>Open the career roadmap <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary btn-sm" href="#schedule">This semester</a>
-          <a class="btn btn-secondary btn-sm" href="#calendar">Academic calendar</a>
+          <a class="btn btn-secondary btn-sm" href="#current-semester">This semester</a>
+          <a class="btn btn-secondary btn-sm" href="#class-history">Class history</a>
+          <a class="btn btn-secondary btn-sm" href="#schedule">Schedule</a>
+          <a class="btn btn-secondary btn-sm" href="#calendar">Calendar</a>
         </div>
       </div>
       <div class="page-hero-aside">
         <strong>Self-study of the MIT curriculum</strong>
-        This tracker follows publicly available MIT OpenCourseWare materials and curriculum structures. It is independent and does not claim MIT enrollment, a degree or a credential.
+        This campus follows publicly available MIT OpenCourseWare materials and curriculum structures. It is independent and does not claim MIT enrollment, a degree or a credential.
       </div>
     </div>
   </header>
 
   <div class="container-page section-tight">
-    <CurriculumExplorer client:load view={view} base={base} studyLog={studyLog} tabCounts={tabCounts} graph={roadmapGraph} />
+    <section id="current-semester" aria-labelledby="current-semester-title">
+      <SectionHeader
+        eyebrow="Current semester"
+        title={currentTerm?.label ?? 'This semester'}
+        lede={currentTerm?.note ?? 'The subjects I am taking right now.'}
+      />
+      {
+        currentTerm && currentTerm.subjects.length > 0 ? (
+          <div class="campus-class-grid">
+            {currentTerm.subjects.map((subject) => {
+              const href = subjectHref(subject.code);
+              const status = subject.status ?? 'in-progress';
+              return (
+                <article class="panel campus-class-card">
+                  <div class="campus-class-top">
+                    <span class="gold mono campus-class-code">{subject.code}</span>
+                    {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                    <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+                  </div>
+                  <h3 class="campus-class-title">{subject.title}</h3>
+                  <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
+                  <div class="campus-class-actions">
+                    {href ? (
+                      <a class="btn btn-secondary btn-sm" href={href}>
+                        Open class page <span aria-hidden="true">→</span>
+                      </a>
+                    ) : (
+                      <span class="tiny faint">No class page yet.</span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="muted">No current subjects. Add them to <code>content/campus.yaml</code>.</p>
+        )
+      }
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="current-activities" aria-labelledby="current-activities-title">
+      <SectionHeader
+        eyebrow="Current activities"
+        title="What I am working on this semester"
+        lede="Research, writing and notes tied to the classes I am taking now."
+      />
+      <div class="campus-activity-grid">
+        <article class="panel campus-activity-card">
+          <p class="card-kicker" style="margin-bottom: 0.6rem;">Research</p>
+          {
+            researchEntries.length > 0 ? (
+              <ul class="campus-activity-list">
+                {researchEntries.map((entry) => (
+                  <li>
+                    <a class="text-link" href={withBase(`/research/${entry.id}`)}>
+                      {entry.data.title}
+                    </a>
+                    <span class="tiny faint">{entry.data.status}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tiny faint">No research notes yet.</p>
+            )
+          }
+          <a class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;" href={withBase('/research')}>
+            All research <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="panel campus-activity-card">
+          <p class="card-kicker" style="margin-bottom: 0.6rem;">Writing</p>
+          {
+            blogEntries.length > 0 ? (
+              <ul class="campus-activity-list">
+                {blogEntries.map((entry) => (
+                  <li>
+                    <a class="text-link" href={withBase(`/blog/${entry.id}`)}>
+                      {entry.data.title}
+                    </a>
+                    <span class="tiny faint">{entry.data.format}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tiny faint">No blog posts yet.</p>
+            )
+          }
+          <a class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;" href={withBase('/blog')}>
+            All posts <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="panel campus-activity-card">
+          <p class="card-kicker" style="margin-bottom: 0.6rem;">Notes</p>
+                      {noteEntries.length > 0 ? (
+              <ul class="campus-activity-list">
+                {noteEntries.map((entry) => {
+                  const info = subjectLinkMap.get(entry.data.course.toUpperCase().replace(/\s+/g, ''));
+                  const href = info ? withBase(`/curriculum/${info.track}/${info.id}`) : null;
+                  return (
+                    <li>
+                      {href ? (
+                        <a class="text-link" href={href}>{entry.data.title}</a>
+                      ) : (
+                        <span class="text-link" style="cursor: default;">{entry.data.title}</span>
+                      )}
+                      <span class="tiny faint">{entry.data.course}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="tiny faint">No notes yet.</p>
+            )
+          }
+          <a class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;" href={withBase('/lectures')}>
+            Lectures <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="panel campus-activity-card">
+          <p class="card-kicker" style="margin-bottom: 0.6rem;">Current topics</p>
+          <ul class="campus-activity-list">
+            {currentTerm?.subjects.map((subject) => (
+              <li>
+                <span class="mono gold">{subject.code}</span>
+                <span class="tiny faint">{subject.title}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;" href={withBase('/roadmap')}>
+            Full roadmap <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="class-history" aria-labelledby="class-history-title">
+      <SectionHeader
+        eyebrow="Class history"
+        title="Past terms"
+        lede="Classes I have completed in earlier terms, with links to their pages."
+      />
+      {
+        pastTerms.length > 0 ? (
+          pastTerms.map((term) => (
+            <div class="campus-term-block">
+              <h3 class="campus-term-title">{term.label}</h3>
+              {term.note && <p class="tiny faint" style="margin-bottom: 0.8rem;">{term.note}</p>}
+              <div class="campus-class-grid">
+                {term.subjects.map((subject) => {
+                  const href = subjectHref(subject.code);
+                  const status = subject.status ?? 'completed';
+                  return (
+                    <article class="panel campus-class-card">
+                      <div class="campus-class-top">
+                        <span class="gold mono campus-class-code">{subject.code}</span>
+                        {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                        <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+                      </div>
+                      <h3 class="campus-class-title">{subject.title}</h3>
+                      <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
+                      <div class="campus-class-actions">
+                        {href ? (
+                          <a class="btn btn-secondary btn-sm" href={href}>
+                            Open class page <span aria-hidden="true">→</span>
+                          </a>
+                        ) : (
+                          <span class="tiny faint">No class page yet.</span>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))
+        ) : (
+          <div class="panel-flat" style="padding: 1.25rem;">
+            <p class="muted">No past terms recorded yet.</p>
+            <p class="tiny faint" style="margin-top: 0.5rem;">
+              When a semester ends, add a term with <code>status: past</code> to <code>content/campus.yaml</code>. Its subjects become your class history.
+            </p>
+          </div>
+        )
+      }
+    </section>
   </div>
 
   <div class="container-page section-tight stack" style="--stack-gap: 3.5rem;">
     <section id="schedule" aria-labelledby="schedule-title">
       <SectionHeader
-        eyebrow="Schedule · This semester"
-        title="This semester's"
-        titleAccent="timetable."
         id="schedule-title"
-        lede="The subjects I plan to take on my custom academic calendar. Edit any row below: changes save in this browser, and you can copy them into content/semester.yaml to make them permanent."
+        eyebrow="Schedule"
+        title="This semester"
+        lede="The subjects, school and units for this term on my custom academic calendar."
       />
       <SemesterTimetable client:load initialTerm={semester.term ?? 'This semester'} initialSubjects={scheduleSubjects} links={subjectLinks} />
     </section>
 
     <section id="calendar" aria-labelledby="calendar-title">
       <SectionHeader
-        eyebrow="Calendar · Academic calendar"
-        title="Dates, live"
-        titleAccent="from .ics."
         id="calendar-title"
-        lede="Import a calendar file from Hydrant or Google Calendar. The MIT Registrar academic calendar is baked in and refreshed daily; imported calendars stay in this browser."
+        eyebrow="Calendar"
+        title="Academic calendar"
+        lede="Month view fed by .ics files: MIT Registrar academic calendar, Hydrant and Google Calendar imports."
       />
       <AcademicCalendar client:load initialSources={calendarSources} initialDate={buildDay} registrarUrl={registrarUrl} />
     </section>
   </div>
 </BaseLayout>
 
-<script>
-  /* In-page jumps to the sections below the tracker. The tracker rows use
-     content-visibility: auto, so their heights settle while the page scrolls;
-     a long smooth scroll would miss the section. Jump straight there instead. */
-  const jumpTo = (id: string): boolean => {
-    const target = document.getElementById(id);
-    if (!target) return false;
-    target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
-    return true;
-  };
-
-  document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = (event.target as Element | null)?.closest?.('a[href^="#"]');
-    const hash = link?.getAttribute('href') ?? '';
-    if (hash.length < 2) return;
-    const id = decodeURIComponent(hash.slice(1));
-    if (!document.getElementById(id)) return;
-    event.preventDefault();
-    history.pushState(null, '', hash);
-    jumpTo(id);
-  });
-
-  if (window.location.hash.length > 1) {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    requestAnimationFrame(() => jumpTo(id));
+<style>
+  .campus-class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
   }
-</script>
+  .campus-class-card {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .campus-class-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .campus-class-code {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .campus-class-title {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--heading);
+  }
+  .campus-class-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .campus-class-actions {
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+  .campus-status-in-progress { background: var(--status-progress-bg); color: var(--status-progress); }
+  .campus-status-completed { background: var(--status-complete-bg); color: var(--status-complete); }
+  .campus-status-not-started { background: var(--status-idle-bg); color: var(--status-idle); }
+  .campus-status-paused { background: var(--status-paused-bg); color: var(--status-paused); }
+  .campus-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .campus-activity-card {
+    padding: 1.15rem 1.25rem;
+  }
+  .campus-activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .campus-activity-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .campus-term-block {
+    margin-bottom: 2rem;
+  }
+  .campus-term-title {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+    color: var(--heading);
+  }
+</style>
+EOF
+echo "written"

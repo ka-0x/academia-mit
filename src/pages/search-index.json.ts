@@ -23,8 +23,8 @@ export const GET: APIRoute = async () => {
 
   const pages: { title: string; url: string; description: string; badge: string }[] = [
     { title: 'Home', url: '/', description: 'Francis Nyoro: public learning log, portfolio and build-in-public journal.', badge: 'HM' },
-    { title: 'Curriculum tracker', url: '/curriculum', description: 'All four MIT curricula: progress, 3D prerequisite roadmap, stages, tiers and analytics.', badge: 'CV' },
-    { title: '3D roadmap graph', url: '/curriculum?view=graph', description: 'Interactive 3D mindmap of every subject in the Course 6 and Course 18 roadmaps: hover for prerequisites and unlocks.', badge: '3D' },
+    { title: 'Campus', url: '/curriculum', description: 'My current semester, class history, schedule, academic calendar and study activities.', badge: 'CP' },
+    { title: '3D roadmap graph', url: '/roadmap#mindmap', description: 'Interactive 3D mindmap of every subject in the Course 6 and Course 18 roadmaps: hover for prerequisites and unlocks.', badge: '3D' },
     { title: 'This semester timetable', url: '/curriculum#schedule', description: 'This term on my custom academic calendar: subjects, school and units, editable in the browser.', badge: 'SC' },
     { title: 'Academic calendar', url: '/curriculum#calendar', description: 'Month calendar fed by .ics files: MIT Registrar academic calendar, Hydrant and Google Calendar imports.', badge: 'CD' },
     { title: 'Career roadmap', url: '/roadmap', description: 'Course 6 EECS and Course 18 mathematics roadmaps in order, with current MIT subject data for every subject.', badge: 'RM' },
