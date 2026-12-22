@@ -1,0 +1,66 @@
+---
+import LevelBadge from './LevelBadge.astro';
+import RoadmapBlocks from './RoadmapBlocks.astro';
+import { LEVEL_NAMES, type RoadmapEntry } from '../lib/roadmaps';
+import { getMitSnapshot } from '../lib/mit-snapshot';
+import { fireRoadFor, hydrantFor, shortFacts } from '../lib/mit-subjects';
+import { withBase } from '../lib/url';
+
+interface Props {
+  entry: RoadmapEntry;
+  roadmapId: string;
+}
+
+const { entry, roadmapId } = Astro.props;
+const snapshot = getMitSnapshot();
+const fr = entry.code ? fireRoadFor(snapshot, entry.code) : null;
+const hy = entry.code ? hydrantFor(snapshot, entry.code) : null;
+const facts = entry.code ? shortFacts(fr, hy) : [];
+const href = entry.slug ? withBase(`/roadmap/${entry.slug}`) : null;
+const kindLabel = entry.kind === 'area' ? 'Knowledge area' : entry.kind === 'note' ? 'Roadmap note' : null;
+---
+
+<article class:list={['rm-entry', `rm-entry-${entry.kind}`]} id={`entry-${roadmapId}-${entry.number}`} data-level={entry.level ?? undefined}>
+  <div class="rm-entry-top">
+    <span class="rm-entry-num" aria-hidden="true">{entry.number.padStart(2, '0')}</span>
+    {
+      entry.level && (
+        <span class="rm-level">
+          <LevelBadge level={entry.level} />
+          <span class="rm-level-name">{LEVEL_NAMES[entry.level]}</span>
+        </span>
+      )
+    }
+  </div>
+
+  <div class="rm-entry-main">
+    <h4 class="rm-entry-title">
+      {
+        href ? (
+          <a class="rm-entry-link" href={href}>
+            <span class="rm-code">{entry.code}</span> {entry.title}
+          </a>
+        ) : (
+          <>
+            {entry.codeText && <span class="rm-code">{entry.codeText}</span>}
+            {entry.codeText ? ' ' : ''}
+            {entry.title}
+          </>
+        )
+      }
+    </h4>
+    {kindLabel && <p class="rm-kind">{kindLabel}</p>}
+    <RoadmapBlocks blocks={entry.body} variant="entry" />
+    {
+      href && (
+        <div class="rm-entry-foot">
+          <span class="rm-live-dot" aria-hidden="true" />
+          <span class="rm-facts">{facts.length ? facts.join(' · ') : 'Current MIT listing'}</span>
+          <a class="rm-entry-cta" href={href}>
+            <span class="sr-only">{entry.code}: </span>Live MIT data <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )
+    }
+  </div>
+</article>

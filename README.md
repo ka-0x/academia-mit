@@ -34,6 +34,8 @@ npm run preview   # serve dist/ at http://127.0.0.1:4321
 | `npm run lint` | Run ESLint over `.astro`, `.ts`, `.tsx` and `.js`. |
 | `npm run format` / `format:check` | Prettier write / check. |
 | `npm run generate:curriculum` | Re-parse the roadmap sources in `scripts/sources/` into `content/curriculum/*.yaml`. **This overwrites hand edits in those YAML files.** |
+| `npm run generate:roadmaps` | Re-parse `scripts/sources/course-6.md` and `course-18.md` into `src/data/roadmaps.json` for the Career Roadmap pages. Fails if any word of the source is missing. |
+| `npm run data:mit` | Refresh `src/data/mit-subjects.json` from FireRoad and MIT Hydrant (the build-time snapshot of current MIT subject data). Runs daily in the deploy workflow. |
 | `npm run brand:build` | Rebuild `public/brand/*`, `public/og/*`, favicons and PWA icons from the deterministic SVG sources. |
 
 ## Project structure
@@ -61,9 +63,12 @@ public/
   robots.txt site.webmanifest
 scripts/
   generate-curriculum.py         Roadmap parser and generator
+  generate-roadmaps.py           Career Roadmap parser and generator
+  fetch-mit-subjects.mjs         FireRoad + MIT Hydrant snapshot fetcher
   build-brand-assets.mjs         SVG/PNG brand asset builder
   sources/                       The supplied roadmap text files
 src/
+  data/              roadmaps.json, mit-subjects.json (generated snapshots)
   components/        Astro components and React islands
   content.config.ts  Zod schemas for every collection
   layouts/           BaseLayout: SEO, Open Graph, JSON-LD, theme script, header/footer
@@ -74,7 +79,7 @@ src/
 
 ### Routes
 
-`/` · `/journey` · `/curriculum` · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
+`/` · `/journey` · `/curriculum` · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/roadmap` · `/roadmap/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
 
 ## Editing content
 
@@ -83,6 +88,7 @@ Read [`CONTENT_GUIDE.md`](./CONTENT_GUIDE.md) for field-by-field schemas, copy-p
 - **Blog, research, projects, events, notes** are MDX files. The body renders through Prose with KaTeX math (`$...$`, `$$...$$`), syntax-highlighted code, heading anchors and a table of contents.
 - **Lectures, study log, links, now, semester, journey, Khaos Group** are YAML/JSON.
 - **Curriculum**: edit subjects, statuses, hours, problem sets and reflections in `content/curriculum/<track>.yaml`. If a YAML file fails validation, the build stops with a message naming the file and field.
+- **Career Roadmap** (`/roadmap`): edit `scripts/sources/course-6.md` or `course-18.md`, then run `npm run generate:roadmaps`. Every entry is rendered in source order and nothing is dropped. Each coded subject links to `/roadmap/<code>`, which shows the roadmap notes plus current MIT data (description, instructors, units, terms, rating, hours) from the snapshot, refreshed live from FireRoad in the browser. Use `npm run data:mit` to refresh the snapshot.
 
 ### Placeholders and honesty rules
 

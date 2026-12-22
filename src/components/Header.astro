@@ -11,6 +11,7 @@ const activeSocials = links.socials.filter((social) => social.url);
 const primary = [
   { label: 'Home', href: '/' },
   { label: 'Curriculum', href: '/curriculum' },
+  { label: 'Roadmap', href: '/roadmap' },
   { label: 'Research', href: '/research' },
   { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
@@ -60,11 +61,10 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
     </nav>
 
     <div class="header-actions">
-      <button class="cmdk-trigger" type="button" data-cmdk-open>
+      <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Search Ctrl K — open the command palette">
         <Icon name="search" size={16} />
         <span>Search</span>
         <kbd>Ctrl K</kbd>
-        <span class="sr-only">— open the command palette</span>
       </button>
 
       <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">

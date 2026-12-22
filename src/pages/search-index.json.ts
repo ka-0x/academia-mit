@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { buildViewData, getTracks, LEVEL_NAMES } from '../lib/curriculum';
+import { getRoadmaps, getRoadmapSubjects, entrySummary, roadmapStats } from '../lib/roadmaps';
 import { formatDate } from '../lib/format';
 
 interface SearchItem {
@@ -23,6 +24,7 @@ export const GET: APIRoute = async () => {
   const pages: { title: string; url: string; description: string; badge: string }[] = [
     { title: 'Home', url: '/', description: 'Francis Nyoro: public learning log, portfolio and build-in-public journal.', badge: 'HM' },
     { title: 'Curriculum tracker', url: '/curriculum', description: 'All four MIT curricula: progress, prerequisite graph, stages, tiers and analytics.', badge: 'CV' },
+    { title: 'Career roadmap', url: '/roadmap', description: 'Course 6 EECS and Course 18 mathematics roadmaps in order, with current MIT subject data for every subject.', badge: 'RM' },
     { title: 'Journey', url: '/journey', description: 'Career timeline: learning, research, Khaos Group and events.', badge: 'JR' },
     { title: 'This semester', url: '/semester', description: 'Current subjects, weekly plan, hours logged and goals.', badge: 'SM' },
     { title: 'Lectures', url: '/lectures', description: 'Completed lectures and courses with notes and links.', badge: 'LC' },
@@ -51,6 +53,19 @@ export const GET: APIRoute = async () => {
       type: 'subject',
       meta: `Subject · Course ${course.tracks.join(', ')} · Stage ${course.stageId} · ${course.level} ${LEVEL_NAMES[course.level]}`,
       badge: course.level,
+    });
+  }
+
+  const roadmapSubjects = getRoadmapSubjects();
+  for (const subject of roadmapSubjects.values()) {
+    const roadmap = getRoadmaps().find((item) => item.id === subject.roadmapId);
+    items.push({
+      title: `${subject.code} — ${subject.title}`,
+      description: trim(entrySummary(subject.primary.entry)),
+      url: `/roadmap/${subject.slug}`,
+      type: 'subject',
+      meta: `Roadmap subject · ${subject.roadmapLabel}${roadmap ? ` (${roadmapStats(roadmap).subjects} subjects)` : ''} · Stage ${subject.primary.stageId}${subject.level ? ` · ${subject.level} ${LEVEL_NAMES[subject.level]}` : ''}`,
+      badge: subject.level ?? 'RM',
     });
   }
 

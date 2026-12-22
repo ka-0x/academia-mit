@@ -1,0 +1,7029 @@
+{
+ "roadmaps": [
+  {
+   "id": "course-6",
+   "label": "Course 6",
+   "shortLabel": "6",
+   "name": "Electrical Engineering and Computer Science",
+   "tagline": "Computer science, electrical engineering, hardware, security and quantitative software.",
+   "accent": "gold",
+   "title": "MIT COURSE 6",
+   "subtitle": "Comprehensive Computer Science, Electrical Engineering, Hardware Design, Quantitative Development and Security Research Curriculum",
+   "front": [
+    {
+     "type": "labeled",
+     "label": "Ultimate objective",
+     "text": "Develop the theoretical and practical expertise required to design high-performance computers, processors, integrated circuits, secure hardware, advanced software systems, low-latency trading infrastructure and world-class cybersecurity solutions."
+    },
+    {
+     "type": "labeled",
+     "label": "Curriculum foundation",
+     "text": "MIT Course 6-3 (Computer Science and Engineering) and Course 6-5 (Electrical Engineering with Computing)."
+    },
+    {
+     "type": "h2",
+     "text": "CLASSIFICATION"
+    },
+    {
+     "type": "p",
+     "text": "[E] Essential — Fundamental to your ambitions."
+    },
+    {
+     "type": "p",
+     "text": "[C] Core — Important foundational knowledge."
+    },
+    {
+     "type": "p",
+     "text": "[A] Advanced — Requires substantial preparation."
+    },
+    {
+     "type": "p",
+     "text": "[S] Specialization — Important for a particular research direction."
+    },
+    {
+     "type": "p",
+     "text": "[O] Optional — Valuable additional knowledge."
+    },
+    {
+     "type": "p",
+     "text": "The classifications are recommendations for your objectives, not MIT's official classifications."
+    }
+   ],
+   "legend": [
+    {
+     "tag": "E",
+     "name": "Essential",
+     "text": "Fundamental to your ambitions."
+    },
+    {
+     "tag": "C",
+     "name": "Core",
+     "text": "Important foundational knowledge."
+    },
+    {
+     "tag": "A",
+     "name": "Advanced",
+     "text": "Requires substantial preparation."
+    },
+    {
+     "tag": "S",
+     "name": "Specialization",
+     "text": "Important for a particular research direction."
+    },
+    {
+     "tag": "O",
+     "name": "Optional",
+     "text": "Valuable additional knowledge."
+    }
+   ],
+   "stages": [
+    {
+     "id": 0,
+     "label": "STAGE 0",
+     "title": "PHYSICS, MATHEMATICS AND COMPUTATIONAL PREPARATION",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects establish the foundations for both computer science and electrical engineering."
+      }
+     ],
+     "entries": [
+      {
+       "number": "1",
+       "code": "18.01",
+       "codeText": null,
+       "title": "Single Variable Calculus",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-01",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Precalculus."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides the calculus foundation for electrical engineering, optimization, signal processing, circuit analysis and mathematical modelling."
+        }
+       ]
+      },
+      {
+       "number": "2",
+       "code": "8.01",
+       "codeText": null,
+       "title": "Classical Mechanics",
+       "level": "C",
+       "kind": "course",
+       "slug": "8-01",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus preparation as required by the selected version."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops physical modelling and mathematical reasoning. It also provides part of the physics foundation needed for electrical engineering."
+        }
+       ]
+      },
+      {
+       "number": "3",
+       "code": "18.02",
+       "codeText": null,
+       "title": "Multivariable Calculus",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-02",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.01."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for electromagnetic fields, circuit modelling, optimization, control systems and advanced engineering mathematics."
+        }
+       ]
+      },
+      {
+       "number": "4",
+       "code": "8.02",
+       "codeText": null,
+       "title": "Electricity and Magnetism",
+       "level": "E",
+       "kind": "course",
+       "slug": "8-02",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "8.01 or an approved alternative, depending on the MIT version."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for understanding electromagnetic fields, electrical circuits, electronic devices, semiconductor systems and electromagnetic interference."
+        }
+       ]
+      },
+      {
+       "number": "5",
+       "code": "18.03",
+       "codeText": null,
+       "title": "Differential Equations",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-03",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02 is recommended; check the applicable MIT registration rules."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides the mathematical foundation for circuit dynamics, control systems, signal processing, electromagnetic systems and physical modelling."
+        }
+       ]
+      },
+      {
+       "number": "6",
+       "code": "18.06",
+       "codeText": null,
+       "title": "Linear Algebra",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-06",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for computer graphics, signal processing, machine learning, numerical computation, optimization and engineering simulation."
+        }
+       ]
+      },
+      {
+       "number": "7",
+       "code": "18.C06",
+       "codeText": null,
+       "title": "Linear Algebra and Optimization",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-c06",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus II."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly useful because it combines linear algebra with optimization. It supports computational engineering, quantitative development and mathematical optimization."
+        },
+        {
+         "type": "note",
+         "label": "Important",
+         "text": "18.06 and 18.C06 are alternative foundational courses in the relevant degree requirements. You do not need both for the same requirement."
+        }
+       ]
+      },
+      {
+       "number": "8",
+       "code": "8.03",
+       "codeText": null,
+       "title": "Physics III: Vibrations and Waves",
+       "level": "C",
+       "kind": "course",
+       "slug": "8-03",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Appropriate introductory physics and calculus."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops understanding of waves, oscillations, resonance and frequency-domain phenomena. These concepts are relevant to electrical engineering, signal processing and electromagnetic systems."
+        }
+       ]
+      },
+      {
+       "number": "9",
+       "code": "18.04",
+       "codeText": null,
+       "title": "Complex Variables with Applications",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-04",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus and appropriate mathematical preparation."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for circuit analysis, frequency-domain mathematics, electromagnetics, signal processing and advanced engineering applications."
+        }
+       ]
+      },
+      {
+       "number": "10",
+       "code": "18.330",
+       "codeText": null,
+       "title": "Introduction to Numerical Analysis",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-330",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus, linear algebra and programming preparation."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for numerical simulation, engineering computation, numerical optimization and computational financial systems."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "label": "STAGE 1",
+     "title": "PROGRAMMING AND FUNDAMENTAL COMPUTER SCIENCE",
+     "prose": [
+      {
+       "type": "p",
+       "text": "Your objective is to become proficient in programming before moving into low-level computing and hardware architecture."
+      }
+     ],
+     "entries": [
+      {
+       "number": "11",
+       "code": "6.100A",
+       "codeText": null,
+       "title": "Introduction to Computer Science Programming in Python",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-100a",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "None."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Establishes programming fundamentals, computational problem-solving, algorithms and data structures."
+        }
+       ]
+      },
+      {
+       "number": "12",
+       "code": "6.100B",
+       "codeText": null,
+       "title": "Introduction to Computational Thinking and Data Science",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-100b",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.100A."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops computational modelling, data analysis and scientific programming skills."
+        },
+        {
+         "type": "note",
+         "label": "Note",
+         "text": "The current Course 6-3 requirements also provide the 6.1000 pathway for students with sufficient prior programming experience. Check which route applies to your entry year."
+        }
+       ]
+      },
+      {
+       "number": "13",
+       "code": "6.1200",
+       "codeText": null,
+       "title": "Mathematics for Computer Science",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1200",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus I."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Discrete mathematics.",
+          "Mathematical proofs.",
+          "Logic.",
+          "Graph theory.",
+          "Number theory.",
+          "Combinatorics.",
+          "Discrete probability.",
+          "Algorithm analysis."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Fundamental for cryptography, algorithm design, computational complexity, cybersecurity and theoretical computer science."
+        }
+       ]
+      },
+      {
+       "number": "14",
+       "code": "6.1903",
+       "codeText": null,
+       "title": "Introduction to Low-Level Programming in C and Assembly",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1903",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.100A."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "C programming.",
+          "Pointers.",
+          "Memory representation.",
+          "Stack and heap.",
+          "Assembly language.",
+          "Machine-level instructions.",
+          "Translation from high-level languages."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "One of the most important subjects for your ambitions. It introduces the relationship between software and hardware and establishes the foundation for systems programming, exploitation research, operating systems and computer architecture."
+        }
+       ]
+      },
+      {
+       "number": "15",
+       "code": "6.1010",
+       "codeText": null,
+       "title": "Fundamentals of Programming",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-1010",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1000 or 6.100A plus the applicable follow-on programming preparation."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Programming abstractions.",
+          "Data structures.",
+          "Recursion.",
+          "Software design.",
+          "Computational problem-solving.",
+          "Programming techniques."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the programming maturity needed for complex software engineering and algorithmic implementation."
+        }
+       ]
+      },
+      {
+       "number": "16",
+       "code": "6.1210",
+       "codeText": null,
+       "title": "Introduction to Algorithms",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1210",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.100A and the applicable discrete mathematics/probability preparation."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Algorithms.",
+          "Data structures.",
+          "Algorithmic complexity.",
+          "Sorting and searching.",
+          "Graph algorithms.",
+          "Dynamic programming.",
+          "Computational problem-solving."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for low-latency software, quantitative development, efficient trading systems and performance-critical applications."
+        }
+       ]
+      },
+      {
+       "number": "17",
+       "code": "6.1020",
+       "codeText": null,
+       "title": "Software Construction",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1020",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1010."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Software correctness.",
+          "Specifications.",
+          "Testing.",
+          "Software architecture.",
+          "Concurrency.",
+          "Data abstraction.",
+          "Software maintainability."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "You want to build software that operates reliably at scale. This subject teaches the engineering principles required to create dependable software rather than merely working programs."
+        }
+       ]
+      },
+      {
+       "number": "18",
+       "code": "6.1220",
+       "codeText": null,
+       "title": "Design and Analysis of Algorithms",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-1220",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1200 and 6.1210."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Advanced algorithm design.",
+          "Dynamic programming.",
+          "Graph algorithms.",
+          "Greedy algorithms.",
+          "Amortized analysis.",
+          "Computational optimization.",
+          "Advanced data structures."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Extremely valuable for algorithmic trading, high-performance computing, data processing and computationally demanding software."
+        }
+       ]
+      },
+      {
+       "number": "19",
+       "code": "6.1400",
+       "codeText": null,
+       "title": "Computability and Complexity Theory",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-1400",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1200 and 6.1210, or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Computability.",
+          "Computational complexity.",
+          "Turing machines.",
+          "P versus NP.",
+          "Randomized computation.",
+          "Complexity classes."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops an understanding of the fundamental limitations of computation, which is important for algorithm engineering, cryptography and theoretical computer science."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "label": "STAGE 2",
+     "title": "COMPUTER ARCHITECTURE AND DIGITAL SYSTEMS",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is where you begin understanding how computers actually work internally."
+      }
+     ],
+     "entries": [
+      {
+       "number": "20",
+       "code": "6.1910",
+       "codeText": null,
+       "title": "Computation Structures",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1910",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.100A, 6.1903 or 6.1904, and Physics II (GIR), or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Digital logic.",
+          "Combinational circuits.",
+          "Sequential circuits.",
+          "Hardware description languages.",
+          "Instruction sets.",
+          "Processor design.",
+          "Pipelining.",
+          "Memory hierarchies.",
+          "Virtual memory.",
+          "Input/output.",
+          "Parallel systems."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "This is one of the most important courses for your hardware ambitions. It introduces the actual design of digital computers and processors."
+        }
+       ]
+      },
+      {
+       "number": "21",
+       "code": "6.1920",
+       "codeText": null,
+       "title": "Constructive Computer Architecture",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-1920",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Arithmetic logic units.",
+          "Pipelined processors.",
+          "Processor microarchitecture.",
+          "Branch prediction.",
+          "Cache architecture.",
+          "Cache coherence.",
+          "Multicore architectures.",
+          "Virtual memory implementation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly important for designing fast processors and understanding the architectural decisions that affect execution speed."
+        }
+       ]
+      },
+      {
+       "number": "22",
+       "code": "6.2050",
+       "codeText": null,
+       "title": "Digital Systems Laboratory",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2050",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910 or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "FPGA development.",
+          "Digital logic.",
+          "Verilog/SystemVerilog.",
+          "Finite-state machines.",
+          "Timing.",
+          "Synchronization.",
+          "Digital signal processing.",
+          "Hardware implementation and verification."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Gives you practical experience designing and implementing digital hardware. This is an essential step towards custom processor and accelerator development."
+        }
+       ]
+      },
+      {
+       "number": "23",
+       "code": "6.2060",
+       "codeText": null,
+       "title": "Microcomputer Project Laboratory",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2060",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1910, 6.2000 or 6.3000, as specified in the catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Embedded systems.",
+          "Microcontrollers.",
+          "Sensors.",
+          "Analog-to-digital conversion.",
+          "Digital control.",
+          "Hardware/software integration.",
+          "Programmable systems-on-chip."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Teaches you how complete computing systems are assembled from hardware, software and electronic components."
+        }
+       ]
+      },
+      {
+       "number": "24",
+       "code": "6.5900",
+       "codeText": null,
+       "title": "Computer System Architecture",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5900",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Modern processor architectures.",
+          "Out-of-order execution.",
+          "Speculative execution.",
+          "Superscalar processors.",
+          "Vector processing.",
+          "Multithreading.",
+          "Cache coherence.",
+          "Memory consistency.",
+          "On-chip networks."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "One of your highest-priority advanced courses. Modern trading systems depend heavily on understanding processor architecture, cache behaviour, memory latency and instruction execution."
+        }
+       ]
+      },
+      {
+       "number": "25",
+       "code": "6.5910",
+       "codeText": null,
+       "title": "Complex Digital Systems Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5910",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Large-scale digital systems.",
+          "Hardware description languages.",
+          "High-level synthesis.",
+          "Electronic design automation.",
+          "Digital hardware implementation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Helps you progress from designing small digital circuits to designing complex digital systems."
+        },
+        {
+         "type": "note",
+         "label": "Availability",
+         "text": "Not offered regularly; verify the current schedule."
+        }
+       ]
+      },
+      {
+       "number": "26",
+       "code": "6.5920",
+       "codeText": null,
+       "title": "Parallel Computing",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5920",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Parallel architectures.",
+          "Parallel algorithms.",
+          "Multicore systems.",
+          "Performance evaluation.",
+          "Parallel computation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for building high-throughput quantitative research systems, large-scale backtesting infrastructure and computational accelerators."
+        }
+       ]
+      },
+      {
+       "number": "27",
+       "code": "6.5081",
+       "codeText": null,
+       "title": "Multicore Programming",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5081",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1210."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Concurrent programming.",
+          "Synchronization.",
+          "Locking.",
+          "Concurrent data structures.",
+          "Load balancing.",
+          "Multicore scalability."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for high-performance software and systems that must process large amounts of information concurrently."
+        }
+       ]
+      },
+      {
+       "number": "28",
+       "code": "6.5931",
+       "codeText": null,
+       "title": "Hardware Architecture for Deep Learning",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5931",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1910 and 6.3000 or 6.3900."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Hardware accelerators.",
+          "Tensor processing.",
+          "Hardware/software co-design.",
+          "Energy-efficient computation.",
+          "Parallel hardware architectures."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Although primarily AI-oriented, it teaches hardware acceleration principles that can be useful when designing specialized computational hardware."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "label": "STAGE 3",
+     "title": "OPERATING SYSTEMS AND COMPUTER SYSTEMS ENGINEERING",
+     "prose": [
+      {
+       "type": "p",
+       "text": "You cannot become an exceptional systems engineer or security researcher without understanding operating systems."
+      }
+     ],
+     "entries": [
+      {
+       "number": "29",
+       "code": "6.1810",
+       "codeText": null,
+       "title": "Operating System Engineering",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1810",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Operating systems.",
+          "Kernels.",
+          "Virtual memory.",
+          "File systems.",
+          "Threads.",
+          "Context switching.",
+          "Interrupts.",
+          "System calls.",
+          "Interprocess communication.",
+          "Synchronization."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for systems programming, vulnerability research, kernel security, performance optimization and understanding how software interacts with hardware."
+        }
+       ]
+      },
+      {
+       "number": "30",
+       "code": "6.1800",
+       "codeText": null,
+       "title": "Computer Systems Engineering",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1800",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Operating systems.",
+          "Computer networks.",
+          "Distributed systems.",
+          "Performance.",
+          "Security and privacy.",
+          "Fault tolerance.",
+          "Concurrency.",
+          "Coordination.",
+          "System reliability."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the ability to design complete, reliable computer systems."
+        }
+       ]
+      },
+      {
+       "number": "31",
+       "code": "6.5821",
+       "codeText": null,
+       "title": "Computer Networks",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-5821",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1800, 6.1810 or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Network protocols.",
+          "Internet architecture.",
+          "Routing.",
+          "Transport protocols.",
+          "Congestion control.",
+          "Network security.",
+          "Wireless networking."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Extremely important for cybersecurity, distributed computing and low-latency trading infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "32",
+       "code": "6.5831",
+       "codeText": null,
+       "title": "Database Systems",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-5831",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1210 or 6.1220 and 6.1800 or 6.1810."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Database architecture.",
+          "Query optimization.",
+          "Transactions.",
+          "Concurrency control.",
+          "Recovery.",
+          "Distributed databases.",
+          "Data consistency."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for building reliable financial-data infrastructure and high-performance data-processing systems."
+        }
+       ]
+      },
+      {
+       "number": "33",
+       "code": "6.5840",
+       "codeText": null,
+       "title": "Distributed Computer Systems Engineering",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5840",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1800, 6.1810 or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Distributed systems.",
+          "Remote procedure calls.",
+          "Synchronization.",
+          "Replication.",
+          "Fault tolerance.",
+          "Consistency.",
+          "Distributed storage."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for building scalable quantitative infrastructure and large distributed computing platforms."
+        }
+       ]
+      },
+      {
+       "number": "34",
+       "code": "6.5850",
+       "codeText": null,
+       "title": "Principles of Computer Systems",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5850",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Permission of instructor."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Formal system specification.",
+          "Concurrency.",
+          "Distributed systems.",
+          "Synchronization.",
+          "Networking.",
+          "Reliability.",
+          "Verification."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides deeper theoretical foundations for building reliable and scalable computing systems."
+        }
+       ]
+      },
+      {
+       "number": "35",
+       "code": "6.1040",
+       "codeText": null,
+       "title": "Software Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-1040",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Check the current subject catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Software design.",
+          "Architecture.",
+          "Abstraction.",
+          "Software development.",
+          "Engineering practices."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Valuable for developing sophisticated software products and maintainable infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "36",
+       "code": "6.1060",
+       "codeText": null,
+       "title": "Software Performance Engineering",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1060",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1020, 6.1210 and 6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Performance measurement.",
+          "Profiling.",
+          "Cache optimization.",
+          "Memory hierarchy.",
+          "Vectorization.",
+          "Instruction-level optimization.",
+          "Parallel programming.",
+          "Scalable software."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "One of the most directly relevant courses for your quantitative development ambitions. It teaches how to make software genuinely fast rather than merely functionally correct."
+        },
+        {
+         "type": "note",
+         "label": "Availability",
+         "text": "Check the catalog for the academic year in which you intend to study it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "label": "STAGE 4",
+     "title": "ELECTRICAL CIRCUITS AND ELECTRONICS",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is the beginning of your serious electrical engineering education."
+      }
+     ],
+     "entries": [
+      {
+       "number": "37",
+       "code": "6.2000",
+       "codeText": null,
+       "title": "Electrical Circuits: Modeling and Design of Physical Systems",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2000",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Physics II (GIR)."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Resistors.",
+          "Capacitors.",
+          "Inductors.",
+          "Circuit analysis.",
+          "Linear systems.",
+          "Operational amplifiers.",
+          "Physical-system modelling.",
+          "Circuit dynamics.",
+          "Laboratory experimentation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Foundational for understanding electronic hardware, circuit design, power systems and semiconductor engineering."
+        }
+       ]
+      },
+      {
+       "number": "38",
+       "code": "6.2020",
+       "codeText": null,
+       "title": "Electronics Project Laboratory",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-2020",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current subject listing; the catalog lists no formal prerequisite."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Electronic components.",
+          "Oscilloscopes.",
+          "Multimeters.",
+          "Signal generators.",
+          "Operational amplifiers.",
+          "Transistors.",
+          "Diodes.",
+          "Practical electronics."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides hands-on electronics experience, helping bridge theoretical circuit analysis and actual hardware construction."
+        }
+       ]
+      },
+      {
+       "number": "39",
+       "code": "6.2040",
+       "codeText": null,
+       "title": "Analog Electronics Laboratory",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2040",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Analog circuit design.",
+          "Electronic components.",
+          "Amplifiers.",
+          "Circuit measurement.",
+          "Experimental design.",
+          "Laboratory implementation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for developing practical electronics engineering skills."
+        }
+       ]
+      },
+      {
+       "number": "40",
+       "code": "6.2080",
+       "codeText": null,
+       "title": "Semiconductor Electronic Circuits",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2080",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2000."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Semiconductor devices.",
+          "Diodes.",
+          "Transistors.",
+          "Amplifier circuits.",
+          "Operational amplifiers.",
+          "Small-signal and large-signal models.",
+          "Electronic design automation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for understanding transistor-based electronic circuits and designing integrated electronic systems."
+        }
+       ]
+      },
+      {
+       "number": "41",
+       "code": "6.2090",
+       "codeText": null,
+       "title": "Solid-State Circuits",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-2090",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2040, 6.2080 or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Analog integrated circuits.",
+          "MOS technologies.",
+          "Bipolar transistors.",
+          "Amplifier design.",
+          "Noise.",
+          "Linearity.",
+          "Stability.",
+          "Circuit optimization."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the circuit-design expertise required for advanced integrated electronics."
+        }
+       ]
+      },
+      {
+       "number": "42",
+       "code": "6.6000",
+       "codeText": null,
+       "title": "CMOS Analog and Mixed-Signal Circuit Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-6000",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2090."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "CMOS circuit design.",
+          "Analog electronics.",
+          "Mixed-signal systems.",
+          "Operational amplifiers.",
+          "Analog-to-digital conversion.",
+          "Digital-to-analog conversion.",
+          "Integrated filters."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for understanding the design of complex integrated circuits and electronic subsystems."
+        }
+       ]
+      },
+      {
+       "number": "43",
+       "code": "6.6010",
+       "codeText": null,
+       "title": "Analysis and Design of Digital Integrated Circuits",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-6010",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1910 and either 6.2080 or 6.2500."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Digital circuit design.",
+          "Logic gates.",
+          "Arithmetic circuits.",
+          "Sequential circuits.",
+          "Timing optimization.",
+          "Clock distribution.",
+          "Memory circuits.",
+          "Energy optimization.",
+          "Digital VLSI."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "One of the most important subjects for your custom-chip ambitions. It teaches how to optimize the circuits that make up digital processors and integrated systems."
+        }
+       ]
+      },
+      {
+       "number": "44",
+       "code": "6.6020",
+       "codeText": null,
+       "title": "High-Frequency Integrated Circuits",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6020",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2080."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "High-speed integrated circuits.",
+          "Transmission lines.",
+          "RF circuit design.",
+          "Signal integrity.",
+          "High-frequency transceivers.",
+          "Integrated circuit simulation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for high-speed communication systems, signal integrity and advanced electronic interconnects."
+        }
+       ]
+      },
+      {
+       "number": "45",
+       "code": "6.2220",
+       "codeText": null,
+       "title": "Power Electronics Laboratory",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-2220",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog and laboratory eligibility."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Power electronics.",
+          "Energy conversion.",
+          "Power circuits.",
+          "Switching converters.",
+          "Electrical power control."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for designing power systems for high-performance computing equipment and electronic hardware."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "label": "STAGE 5",
+     "title": "SIGNAL PROCESSING, CONTROL SYSTEMS AND COMMUNICATIONS",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects connect electrical engineering, computational mathematics and quantitative development."
+      }
+     ],
+     "entries": [
+      {
+       "number": "46",
+       "code": "6.3000",
+       "codeText": null,
+       "title": "Signal Processing",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-3000",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.100A."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Fourier transforms.",
+          "Discrete Fourier transforms.",
+          "Sampling.",
+          "Convolution.",
+          "Filtering.",
+          "Noise reduction.",
+          "Signal analysis."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for digital signal processing, quantitative time-series analysis, communication systems and extracting information from noisy data."
+        }
+       ]
+      },
+      {
+       "number": "47",
+       "code": "6.3010",
+       "codeText": null,
+       "title": "Signals, Systems and Inference",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-3010",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.3000 and 6.3700, 6.3800 or 18.05."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Linear systems.",
+          "State-space models.",
+          "Stochastic processes.",
+          "Correlation functions.",
+          "Power spectra.",
+          "Wiener filtering.",
+          "Statistical estimation.",
+          "Hypothesis testing."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly valuable for quantitative development because it connects signal processing with probability, estimation and statistical inference."
+        }
+       ]
+      },
+      {
+       "number": "48",
+       "code": "6.3100",
+       "codeText": null,
+       "title": "Dynamical System Modeling and Control Design",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-3100",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Dynamic systems.",
+          "Mathematical modelling.",
+          "Feedback.",
+          "Stability.",
+          "Control design."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for understanding feedback systems, system optimization and dynamic control."
+        }
+       ]
+      },
+      {
+       "number": "49",
+       "code": "6.3260",
+       "codeText": null,
+       "title": "Networks",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-3260",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Mathematical and computational analysis of networks."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for network modelling, distributed systems and understanding interconnected systems."
+        }
+       ]
+      },
+      {
+       "number": "50",
+       "code": "6.6300",
+       "codeText": null,
+       "title": "Electromagnetics",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6300",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Physics II and 6.3000."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Maxwell's equations.",
+          "Electromagnetic waves.",
+          "Radiation.",
+          "Diffraction.",
+          "Guided waves.",
+          "Antennas.",
+          "Electromagnetic energy."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for advanced electrical engineering, communication systems, electronic interconnects and electromagnetic compatibility."
+        }
+       ]
+      },
+      {
+       "number": "51",
+       "code": "6.7411",
+       "codeText": null,
+       "title": "Principles of Digital Communication",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-7411",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Digital communication.",
+          "Information transmission.",
+          "Communication systems.",
+          "Signal detection.",
+          "Noise and channel behaviour."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the foundations needed for communication engineering and network systems."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "label": "STAGE 6",
+     "title": "SEMICONDUCTORS, NANOELECTRONICS AND CHIP FABRICATION",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is one of the most important stages for your ambition to design and build your own chips."
+      },
+      {
+       "type": "p",
+       "text": "I would not skip these subjects."
+      }
+     ],
+     "entries": [
+      {
+       "number": "52",
+       "code": "6.2500",
+       "codeText": null,
+       "title": "Nanoelectronics and Computing Systems",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2500",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2000."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Semiconductor physics.",
+          "Transistor operation.",
+          "Electronic devices.",
+          "Nanoelectronics.",
+          "Materials and computing systems.",
+          "Device and system co-design."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops an understanding of the relationship between semiconductor devices and computing architecture."
+        }
+       ]
+      },
+      {
+       "number": "53",
+       "code": "6.2540",
+       "codeText": null,
+       "title": "Nanotechnology: From Atoms to Systems",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-2540",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Physics II."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Applied quantum mechanics.",
+          "Materials science.",
+          "Nanodevices.",
+          "Fabrication.",
+          "Device characterization."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for understanding how nanoscale materials and fabrication techniques enable advanced electronic devices."
+        }
+       ]
+      },
+      {
+       "number": "54",
+       "code": "6.2600",
+       "codeText": null,
+       "title": "Micro/Nano Processing Technology",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-2600",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Calculus II, Chemistry and Physics II, or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Photolithography.",
+          "Wet etching.",
+          "Dry etching.",
+          "Thin-film deposition.",
+          "Thermal processing.",
+          "Cleanroom techniques.",
+          "Device fabrication.",
+          "Materials characterization."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly important for your ambition to manufacture hardware. This subject provides exposure to the physical processes involved in creating microelectronic devices."
+        }
+       ]
+      },
+      {
+       "number": "55",
+       "code": "6.6500",
+       "codeText": null,
+       "title": "Integrated Microelectronic Devices",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-6500",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "3.42 or 6.2500."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Semiconductor physics.",
+          "P-N junctions.",
+          "MOS structures.",
+          "MOSFETs.",
+          "Bipolar junction transistors.",
+          "Device scaling.",
+          "Semiconductor design."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Deepens your understanding of the physical devices underlying integrated circuits."
+        }
+       ]
+      },
+      {
+       "number": "56",
+       "code": "6.2530",
+       "codeText": null,
+       "title": "Introduction to Nanoelectronics",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-2530",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.3000."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Nanoscale transistors.",
+          "Quantum effects.",
+          "Semiconductor materials.",
+          "Electronic transport.",
+          "Fundamental computational limits."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for understanding the physical limits of transistor scaling and future computing technologies."
+        },
+        {
+         "type": "note",
+         "label": "Availability",
+         "text": "Not offered regularly."
+        }
+       ]
+      },
+      {
+       "number": "57",
+       "code": "6.6510",
+       "codeText": null,
+       "title": "Physics for Solid-State Applications",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6510",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.2300 and 6.6400, according to the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Electrons in solids.",
+          "Lattice vibrations.",
+          "Electronic transport.",
+          "Solid-state physics.",
+          "Physical semiconductor behaviour."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the physics knowledge needed for advanced semiconductor and device research."
+        }
+       ]
+      },
+      {
+       "number": "58",
+       "code": null,
+       "codeText": "6.2540/6.2600",
+       "title": "fabrication laboratory progression",
+       "level": "E",
+       "kind": "note",
+       "slug": null,
+       "body": [
+        {
+         "type": "p",
+         "text": "These are separate subjects, not alternatives."
+        },
+        {
+         "type": "p",
+         "text": "I would take 6.2540 for the materials and nanodevice perspective and 6.2600 for practical fabrication-process knowledge when available."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "A chip designer needs to understand not only what the circuit should do but also whether the proposed design can be physically fabricated."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "label": "STAGE 7",
+     "title": "CYBERSECURITY AND SECURITY RESEARCH",
+     "prose": [
+      {
+       "type": "p",
+       "text": "I would build your security specialization around systems, architecture, cryptography and hardware rather than limiting yourself to application-level penetration testing."
+      }
+     ],
+     "entries": [
+      {
+       "number": "59",
+       "code": "6.1600",
+       "codeText": null,
+       "title": "Foundations of Computer Security",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-1600",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1210 and either 6.1800 or 6.1810, or permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Security principles.",
+          "Cryptographic foundations.",
+          "Authentication.",
+          "Access control.",
+          "Isolation.",
+          "Non-interference.",
+          "Fuzzing.",
+          "Symbolic execution.",
+          "Runtime defenses.",
+          "Side-channel attacks."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "This is an excellent foundation for serious computer security research. It connects theoretical security principles to real-world implementations and attacks."
+        }
+       ]
+      },
+      {
+       "number": "60",
+       "code": "6.5610",
+       "codeText": null,
+       "title": "Applied Cryptography",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-5610",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1220 and either 6.1800 or 6.1810."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Cryptographic implementations.",
+          "Cryptanalysis.",
+          "Zero-knowledge proofs.",
+          "Secret sharing.",
+          "Secure multiparty computation.",
+          "Public-key cryptography.",
+          "Elliptic-curve cryptography.",
+          "Lattice-based cryptography."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for advanced cryptographic engineering and security research."
+        }
+       ]
+      },
+      {
+       "number": "61",
+       "code": "6.5620",
+       "codeText": null,
+       "title": "Foundations of Cryptography",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5620",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1220, 6.1400 or an approved theoretical alternative."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Cryptographic primitives.",
+          "Public-key encryption.",
+          "Digital signatures.",
+          "Pseudorandomness.",
+          "Zero-knowledge proofs.",
+          "Homomorphic encryption.",
+          "Secure computation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides a rigorous theoretical understanding of cryptography."
+        }
+       ]
+      },
+      {
+       "number": "62",
+       "code": "6.5630",
+       "codeText": null,
+       "title": "Advanced Topics in Cryptography",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5630",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.5620."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Advanced research in modern cryptography."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important if you eventually want to conduct original cryptographic research."
+        }
+       ]
+      },
+      {
+       "number": "63",
+       "code": "6.5660",
+       "codeText": null,
+       "title": "Computer Systems Security",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-5660",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1020 and either 6.1800 or 6.1810."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Operating system security.",
+          "Privilege separation.",
+          "Capabilities.",
+          "Language-based security.",
+          "Cryptographic network protocols.",
+          "Trusted hardware.",
+          "Systems vulnerabilities.",
+          "Security engineering."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "One of the most important advanced security courses for your ambitions. It combines practical attacks with the design and implementation of secure computing systems."
+        }
+       ]
+      },
+      {
+       "number": "64",
+       "code": "6.5951",
+       "codeText": null,
+       "title": "Secure Hardware Design",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-5951",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Hardware security.",
+          "Microarchitectural side channels.",
+          "Speculative execution attacks.",
+          "RowHammer.",
+          "Trusted execution environments.",
+          "Physical attacks.",
+          "Hardware support for software security.",
+          "Digital system verification."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "This is exceptionally relevant to your combined ambitions."
+        },
+        {
+         "type": "p",
+         "text": "It connects processor architecture, digital circuit design and security research. I would consider it one of your highest-priority specialization subjects."
+        }
+       ]
+      },
+      {
+       "number": "65",
+       "code": "6.5950",
+       "codeText": null,
+       "title": "Secure Hardware Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5950",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1910."
+        },
+        {
+         "type": "p",
+         "text": "This is the graduate-level version of the corresponding undergraduate subject."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides a more advanced route into hardware security research. Choose the appropriate version rather than treating 6.5950 and 6.5951 as two independent courses."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "label": "STAGE 8",
+     "title": "ADVANCED SOFTWARE, PERFORMANCE AND QUANTITATIVE DEVELOPMENT",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects are particularly important for building a high-performance quantitative development company."
+      }
+     ],
+     "entries": [
+      {
+       "number": "66",
+       "code": "6.3900",
+       "codeText": null,
+       "title": "Introduction to Machine Learning",
+       "level": "C",
+       "kind": "course",
+       "slug": "6-3900",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Supervised learning.",
+          "Classification.",
+          "Regression.",
+          "Statistical learning.",
+          "Model evaluation.",
+          "Machine learning algorithms."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for developing computational models and data-driven software."
+        }
+       ]
+      },
+      {
+       "number": "67",
+       "code": "6.3720",
+       "codeText": null,
+       "title": "Introduction to Statistical Data Analysis",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-3720",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Statistical analysis.",
+          "Data modelling.",
+          "Statistical inference.",
+          "Experimental analysis."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly valuable for quantitative development and financial data analysis."
+        }
+       ]
+      },
+      {
+       "number": "68",
+       "code": "6.3730",
+       "codeText": null,
+       "title": "Statistics, Computation and Applications",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-3730",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Computational statistics.",
+          "Statistical modelling.",
+          "Data analysis.",
+          "Applied statistical methods."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for developing computational statistical tools and research infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "69",
+       "code": "6.C571",
+       "codeText": null,
+       "title": "Optimization Methods",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-c571",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Optimization algorithms.",
+          "Mathematical optimization.",
+          "Computational optimization.",
+          "Applied optimization methods."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for portfolio optimization, computational resource allocation, numerical algorithms and engineering design."
+        }
+       ]
+      },
+      {
+       "number": "70",
+       "code": "6.1100",
+       "codeText": null,
+       "title": "Computer Language Engineering",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-1100",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Programming language implementation.",
+          "Language design.",
+          "Compilers.",
+          "Language processing."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Valuable for building specialized software tools, compilers and domain-specific languages."
+        }
+       ]
+      },
+      {
+       "number": "71",
+       "code": "6.1120",
+       "codeText": null,
+       "title": "Dynamic Computer Language Engineering",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-1120",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for advanced programming language implementation and software systems research."
+        }
+       ]
+      },
+      {
+       "number": "72",
+       "code": "6.5060",
+       "codeText": null,
+       "title": "Algorithm Engineering",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5060",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1060 and 6.1220."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Particularly relevant to developing algorithms that are not only theoretically efficient but also perform well in real computational environments."
+        }
+       ]
+      },
+      {
+       "number": "73",
+       "code": "6.5220",
+       "codeText": null,
+       "title": "Randomized Algorithms",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5220",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced algorithmic preparation."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for randomized computational techniques, probabilistic algorithms and large-scale data processing."
+        }
+       ]
+      },
+      {
+       "number": "74",
+       "code": "6.5230",
+       "codeText": null,
+       "title": "Advanced Data Structures",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5230",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for efficient data management, low-latency software and algorithmic infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "75",
+       "code": "6.5250",
+       "codeText": null,
+       "title": "Distributed Algorithms",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5250",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced algorithms."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for developing distributed computing infrastructure and coordinating large-scale computational systems."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "label": "STAGE 9",
+     "title": "ADVANCED HARDWARE AND SPECIALIZED COMPUTING",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This stage takes you beyond ordinary computer architecture into advanced system design."
+      }
+     ],
+     "entries": [
+      {
+       "number": "76",
+       "code": "6.5940",
+       "codeText": null,
+       "title": "TinyML and Efficient Deep Learning Computing",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5940",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1910 and 6.3900."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Teaches hardware and algorithm optimization for resource-constrained computing systems."
+        }
+       ]
+      },
+      {
+       "number": "77",
+       "code": "6.5931",
+       "codeText": null,
+       "title": "Hardware Architecture for Deep Learning",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-5931",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "6.1910 and 6.3000 or 6.3900."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides experience designing specialized accelerators and optimizing hardware for computational workloads."
+        }
+       ]
+      },
+      {
+       "number": "78",
+       "code": "6.6300",
+       "codeText": null,
+       "title": "Electromagnetics",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6300",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for understanding electromagnetic effects in high-speed hardware, interconnects and communication systems."
+        }
+       ]
+      },
+      {
+       "number": "79",
+       "code": "6.6320",
+       "codeText": null,
+       "title": "Silicon Photonics",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6320",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Silicon photonics offers alternative approaches to high-bandwidth communication and integrated optical systems."
+        }
+       ]
+      },
+      {
+       "number": "80",
+       "code": "6.6330",
+       "codeText": null,
+       "title": "Fundamentals of Photonics",
+       "level": "S",
+       "kind": "course",
+       "slug": "6-6330",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides the foundations for optical technologies and photonic systems."
+        }
+       ]
+      },
+      {
+       "number": "81",
+       "code": "6.2400",
+       "codeText": null,
+       "title": "Introduction to Quantum Systems Engineering",
+       "level": "O",
+       "kind": "course",
+       "slug": "6-2400",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.06 or 18.C06."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for understanding quantum computing hardware and the engineering of quantum systems. It is not a priority for conventional HFT infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "82",
+       "code": "6.2410",
+       "codeText": null,
+       "title": "Quantum Engineering Platforms",
+       "level": "O",
+       "kind": "course",
+       "slug": "6-2410",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.2400, 6.6400, 18.435 or the specified physics alternative."
+        },
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides practical exposure to quantum hardware platforms."
+        }
+       ]
+      },
+      {
+       "number": "83",
+       "code": "6.6500",
+       "codeText": null,
+       "title": "Integrated Microelectronic Devices",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-6500",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Advanced semiconductor device knowledge is important for future custom-chip research."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "label": "STAGE 10",
+     "title": "ADVANCED SECURITY, SYSTEMS AND RESEARCH",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects should follow the relevant undergraduate foundations."
+      }
+     ],
+     "entries": [
+      {
+       "number": "84",
+       "code": "6.5630",
+       "codeText": null,
+       "title": "Advanced Topics in Cryptography",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5630",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Helps develop research expertise in advanced cryptographic systems."
+        }
+       ]
+      },
+      {
+       "number": "85",
+       "code": "6.5660",
+       "codeText": null,
+       "title": "Computer Systems Security",
+       "level": "E",
+       "kind": "course",
+       "slug": "6-5660",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops practical and theoretical expertise in secure systems engineering."
+        }
+       ]
+      },
+      {
+       "number": "86",
+       "code": "6.5950",
+       "codeText": null,
+       "title": "Secure Hardware Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5950",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Provides graduate-level exposure to hardware vulnerabilities and secure architecture."
+        }
+       ]
+      },
+      {
+       "number": "87",
+       "code": "6.5850",
+       "codeText": null,
+       "title": "Principles of Computer Systems",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5850",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for advanced research into distributed and concurrent systems."
+        }
+       ]
+      },
+      {
+       "number": "88",
+       "code": "6.5840",
+       "codeText": null,
+       "title": "Distributed Computer Systems Engineering",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5840",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for building reliable distributed computing infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "89",
+       "code": "6.5920",
+       "codeText": null,
+       "title": "Parallel Computing",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5920",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the ability to exploit parallel hardware for demanding computational tasks."
+        }
+       ]
+      },
+      {
+       "number": "90",
+       "code": "6.5910",
+       "codeText": null,
+       "title": "Complex Digital Systems Design",
+       "level": "A",
+       "kind": "course",
+       "slug": "6-5910",
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for developing the ability to design complex hardware systems using professional engineering tools."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "label": "STAGE 11",
+     "title": "ADDITIONAL SUBJECTS AND KNOWLEDGE AREAS TO EXPLORE",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These are additional learning areas that I would not omit from a long-term engineering education."
+      },
+      {
+       "type": "p",
+       "text": "Some are taught through other MIT departments, while others are research topics rather than independent Course 6 subjects."
+      }
+     ],
+     "entries": [
+      {
+       "number": "91",
+       "code": null,
+       "codeText": null,
+       "title": "Computer Microarchitecture",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Deep understanding of pipelines, caches, execution units, branch prediction and processor behaviour."
+        }
+       ]
+      },
+      {
+       "number": "92",
+       "code": null,
+       "codeText": null,
+       "title": "Hardware Description Languages",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "SystemVerilog and Verilog are essential for implementing digital hardware and processors."
+        }
+       ]
+      },
+      {
+       "number": "93",
+       "code": null,
+       "codeText": null,
+       "title": "Formal Hardware Verification",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Ensures that complex hardware behaves according to its specifications."
+        }
+       ]
+      },
+      {
+       "number": "94",
+       "code": null,
+       "codeText": null,
+       "title": "VLSI Design",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for designing integrated circuits containing millions or billions of transistors."
+        }
+       ]
+      },
+      {
+       "number": "95",
+       "code": null,
+       "codeText": null,
+       "title": "Physical Design and Electronic Design Automation",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Covers synthesis, placement, routing, timing closure and other steps needed to turn logical circuit designs into physical chips."
+        }
+       ]
+      },
+      {
+       "number": "96",
+       "code": null,
+       "codeText": null,
+       "title": "Semiconductor Process Engineering",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Necessary for understanding fabrication, manufacturing constraints, process variation and yield."
+        }
+       ]
+      },
+      {
+       "number": "97",
+       "code": null,
+       "codeText": null,
+       "title": "Computer-Aided Design of Integrated Circuits",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for professional chip design and implementation."
+        }
+       ]
+      },
+      {
+       "number": "98",
+       "code": null,
+       "codeText": null,
+       "title": "Computer Architecture Performance Modelling",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Helps predict and evaluate processor performance before building hardware."
+        }
+       ]
+      },
+      {
+       "number": "99",
+       "code": null,
+       "codeText": null,
+       "title": "Memory Systems and Cache Optimization",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Memory latency and cache behaviour can significantly influence high-performance computing and trading applications."
+        }
+       ]
+      },
+      {
+       "number": "100",
+       "code": null,
+       "codeText": null,
+       "title": "FPGA Architecture and Design",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "FPGAs allow you to prototype specialized hardware and explore acceleration and low-latency computation."
+        }
+       ]
+      },
+      {
+       "number": "101",
+       "code": null,
+       "codeText": null,
+       "title": "Hardware/Software Co-design",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Allows you to optimize hardware and software together instead of treating them as independent systems."
+        }
+       ]
+      },
+      {
+       "number": "102",
+       "code": null,
+       "codeText": null,
+       "title": "Side-Channel Analysis",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for investigating information leakage through timing, power consumption and other physical effects."
+        }
+       ]
+      },
+      {
+       "number": "103",
+       "code": null,
+       "codeText": null,
+       "title": "Microarchitectural Security",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops the ability to investigate vulnerabilities arising from processor implementation details."
+        }
+       ]
+      },
+      {
+       "number": "104",
+       "code": null,
+       "codeText": null,
+       "title": "Reverse Engineering",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for understanding undocumented software, binary programs, firmware and hardware implementations."
+        }
+       ]
+      },
+      {
+       "number": "105",
+       "code": null,
+       "codeText": null,
+       "title": "Binary Exploitation",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Develops practical understanding of memory corruption and low-level software vulnerabilities."
+        }
+       ]
+      },
+      {
+       "number": "106",
+       "code": null,
+       "codeText": null,
+       "title": "Firmware Security",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Connects hardware, embedded software, boot processes and trusted execution."
+        }
+       ]
+      },
+      {
+       "number": "107",
+       "code": null,
+       "codeText": null,
+       "title": "Secure Boot and Trusted Computing",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for building secure hardware and protecting the integrity of computing platforms."
+        }
+       ]
+      },
+      {
+       "number": "108",
+       "code": null,
+       "codeText": null,
+       "title": "Compiler Optimization",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Understanding compilers helps you produce efficient machine code and optimize performance-critical applications."
+        }
+       ]
+      },
+      {
+       "number": "109",
+       "code": null,
+       "codeText": null,
+       "title": "Low-Latency Network Engineering",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for building high-performance trading infrastructure."
+        }
+       ]
+      },
+      {
+       "number": "110",
+       "code": null,
+       "codeText": null,
+       "title": "Kernel Bypass Networking",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Helps investigate ways to reduce operating-system networking overhead in specialized systems."
+        }
+       ]
+      },
+      {
+       "number": "111",
+       "code": null,
+       "codeText": null,
+       "title": "CPU Performance Counters and Profiling",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Allows you to measure processor behaviour and identify performance bottlenecks."
+        }
+       ]
+      },
+      {
+       "number": "112",
+       "code": null,
+       "codeText": null,
+       "title": "NUMA and Memory Architecture",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for optimizing memory access on large multiprocessor systems."
+        }
+       ]
+      },
+      {
+       "number": "113",
+       "code": null,
+       "codeText": null,
+       "title": "Cache Coherence and Memory Consistency",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for understanding multicore processors and concurrent software."
+        }
+       ]
+      },
+      {
+       "number": "114",
+       "code": null,
+       "codeText": null,
+       "title": "Real-Time Systems",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Relevant to deterministic timing and latency-sensitive computing."
+        }
+       ]
+      },
+      {
+       "number": "115",
+       "code": null,
+       "codeText": null,
+       "title": "High-Performance C++",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "C++ is widely used in performance-critical financial systems, infrastructure and systems software."
+        }
+       ]
+      },
+      {
+       "number": "116",
+       "code": null,
+       "codeText": null,
+       "title": "CUDA and GPU Computing",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Useful for accelerating research workloads, simulation and large-scale numerical computation."
+        }
+       ]
+      },
+      {
+       "number": "117",
+       "code": null,
+       "codeText": null,
+       "title": "Distributed Storage and Data Engineering",
+       "level": "C",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Supports the development of reliable large-scale data systems."
+        }
+       ]
+      },
+      {
+       "number": "118",
+       "code": null,
+       "codeText": null,
+       "title": "Secure Compiler Design",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Important for producing trustworthy software toolchains and preventing implementation-level vulnerabilities."
+        }
+       ]
+      },
+      {
+       "number": "119",
+       "code": null,
+       "codeText": null,
+       "title": "Cryptographic Hardware Acceleration",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Relevant to building specialized processors for cryptographic operations."
+        }
+       ]
+      },
+      {
+       "number": "120",
+       "code": null,
+       "codeText": null,
+       "title": "Semiconductor Reliability and Testing",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Why it matters",
+         "text": "Essential for designing hardware that performs reliably under real operating conditions."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "final": {
+    "title": "FINAL PRIORITY CLASSIFICATION",
+    "intro": [
+     {
+      "type": "p",
+      "text": "If I were directing your academic development, I would prioritize the following."
+     }
+    ],
+    "tiers": [
+     {
+      "heading": "TIER 1 — MUST MASTER",
+      "number": 1,
+      "items": [
+       {
+        "number": "1",
+        "text": "6.100A — Programming in Python.",
+        "code": "6.100A",
+        "codeText": null,
+        "label": "Programming in Python.",
+        "slug": "6-100a"
+       },
+       {
+        "number": "2",
+        "text": "6.1200 — Mathematics for Computer Science.",
+        "code": "6.1200",
+        "codeText": null,
+        "label": "Mathematics for Computer Science.",
+        "slug": "6-1200"
+       },
+       {
+        "number": "3",
+        "text": "6.1903 — C and Assembly.",
+        "code": "6.1903",
+        "codeText": null,
+        "label": "C and Assembly.",
+        "slug": "6-1903"
+       },
+       {
+        "number": "4",
+        "text": "6.1210 — Introduction to Algorithms.",
+        "code": "6.1210",
+        "codeText": null,
+        "label": "Introduction to Algorithms.",
+        "slug": "6-1210"
+       },
+       {
+        "number": "5",
+        "text": "6.1020 — Software Construction.",
+        "code": "6.1020",
+        "codeText": null,
+        "label": "Software Construction.",
+        "slug": "6-1020"
+       },
+       {
+        "number": "6",
+        "text": "6.1910 — Computation Structures.",
+        "code": "6.1910",
+        "codeText": null,
+        "label": "Computation Structures.",
+        "slug": "6-1910"
+       },
+       {
+        "number": "7",
+        "text": "6.1810 — Operating System Engineering.",
+        "code": "6.1810",
+        "codeText": null,
+        "label": "Operating System Engineering.",
+        "slug": "6-1810"
+       },
+       {
+        "number": "8",
+        "text": "6.1800 — Computer Systems Engineering.",
+        "code": "6.1800",
+        "codeText": null,
+        "label": "Computer Systems Engineering.",
+        "slug": "6-1800"
+       },
+       {
+        "number": "9",
+        "text": "6.2000 — Electrical Circuits.",
+        "code": "6.2000",
+        "codeText": null,
+        "label": "Electrical Circuits.",
+        "slug": "6-2000"
+       },
+       {
+        "number": "10",
+        "text": "6.3000 — Signal Processing.",
+        "code": "6.3000",
+        "codeText": null,
+        "label": "Signal Processing.",
+        "slug": "6-3000"
+       },
+       {
+        "number": "11",
+        "text": "6.3010 — Signals, Systems and Inference.",
+        "code": "6.3010",
+        "codeText": null,
+        "label": "Signals, Systems and Inference.",
+        "slug": "6-3010"
+       },
+       {
+        "number": "12",
+        "text": "6.2050 — Digital Systems Laboratory.",
+        "code": "6.2050",
+        "codeText": null,
+        "label": "Digital Systems Laboratory.",
+        "slug": "6-2050"
+       },
+       {
+        "number": "13",
+        "text": "6.2080 — Semiconductor Electronic Circuits.",
+        "code": "6.2080",
+        "codeText": null,
+        "label": "Semiconductor Electronic Circuits.",
+        "slug": "6-2080"
+       },
+       {
+        "number": "14",
+        "text": "6.1600 — Foundations of Computer Security.",
+        "code": "6.1600",
+        "codeText": null,
+        "label": "Foundations of Computer Security.",
+        "slug": "6-1600"
+       },
+       {
+        "number": "15",
+        "text": "6.5660 — Computer Systems Security.",
+        "code": "6.5660",
+        "codeText": null,
+        "label": "Computer Systems Security.",
+        "slug": "6-5660"
+       },
+       {
+        "number": "16",
+        "text": "6.5951 — Secure Hardware Design.",
+        "code": "6.5951",
+        "codeText": null,
+        "label": "Secure Hardware Design.",
+        "slug": "6-5951"
+       },
+       {
+        "number": "17",
+        "text": "6.1060 — Software Performance Engineering.",
+        "code": "6.1060",
+        "codeText": null,
+        "label": "Software Performance Engineering.",
+        "slug": "6-1060"
+       },
+       {
+        "number": "18",
+        "text": "6.5900 — Computer System Architecture.",
+        "code": "6.5900",
+        "codeText": null,
+        "label": "Computer System Architecture.",
+        "slug": "6-5900"
+       },
+       {
+        "number": "19",
+        "text": "6.1920 — Constructive Computer Architecture.",
+        "code": "6.1920",
+        "codeText": null,
+        "label": "Constructive Computer Architecture.",
+        "slug": "6-1920"
+       },
+       {
+        "number": "20",
+        "text": "6.2600 — Micro/Nano Processing Technology.",
+        "code": "6.2600",
+        "codeText": null,
+        "label": "Micro/Nano Processing Technology.",
+        "slug": "6-2600"
+       },
+       {
+        "number": "21",
+        "text": "6.6010 — Analysis and Design of Digital Integrated Circuits.",
+        "code": "6.6010",
+        "codeText": null,
+        "label": "Analysis and Design of Digital Integrated Circuits.",
+        "slug": "6-6010"
+       },
+       {
+        "number": "22",
+        "text": "6.2500 — Nanoelectronics and Computing Systems.",
+        "code": "6.2500",
+        "codeText": null,
+        "label": "Nanoelectronics and Computing Systems.",
+        "slug": "6-2500"
+       }
+      ]
+     },
+     {
+      "heading": "TIER 2 — STRONGLY RECOMMENDED",
+      "number": 2,
+      "items": [
+       {
+        "number": "23",
+        "text": "6.2060 — Microcomputer Project Laboratory.",
+        "code": "6.2060",
+        "codeText": null,
+        "label": "Microcomputer Project Laboratory.",
+        "slug": "6-2060"
+       },
+       {
+        "number": "24",
+        "text": "6.1220 — Design and Analysis of Algorithms.",
+        "code": "6.1220",
+        "codeText": null,
+        "label": "Design and Analysis of Algorithms.",
+        "slug": "6-1220"
+       },
+       {
+        "number": "25",
+        "text": "6.1400 — Computability and Complexity Theory.",
+        "code": "6.1400",
+        "codeText": null,
+        "label": "Computability and Complexity Theory.",
+        "slug": "6-1400"
+       },
+       {
+        "number": "26",
+        "text": "6.5081 — Multicore Programming.",
+        "code": "6.5081",
+        "codeText": null,
+        "label": "Multicore Programming.",
+        "slug": "6-5081"
+       },
+       {
+        "number": "27",
+        "text": "6.5821 — Computer Networks.",
+        "code": "6.5821",
+        "codeText": null,
+        "label": "Computer Networks.",
+        "slug": "6-5821"
+       },
+       {
+        "number": "28",
+        "text": "6.5831 — Database Systems.",
+        "code": "6.5831",
+        "codeText": null,
+        "label": "Database Systems.",
+        "slug": "6-5831"
+       },
+       {
+        "number": "29",
+        "text": "6.5840 — Distributed Computer Systems Engineering.",
+        "code": "6.5840",
+        "codeText": null,
+        "label": "Distributed Computer Systems Engineering.",
+        "slug": "6-5840"
+       },
+       {
+        "number": "30",
+        "text": "6.3300/6.3010 progression — Signal and systems knowledge; use the actual current subject numbers.",
+        "code": null,
+        "codeText": null,
+        "label": "6.3300/6.3010 progression — Signal and systems knowledge; use the actual current subject numbers.",
+        "slug": null
+       },
+       {
+        "number": "31",
+        "text": "6.3900 — Introduction to Machine Learning.",
+        "code": "6.3900",
+        "codeText": null,
+        "label": "Introduction to Machine Learning.",
+        "slug": "6-3900"
+       },
+       {
+        "number": "32",
+        "text": "6.3720 — Introduction to Statistical Data Analysis.",
+        "code": "6.3720",
+        "codeText": null,
+        "label": "Introduction to Statistical Data Analysis.",
+        "slug": "6-3720"
+       },
+       {
+        "number": "33",
+        "text": "6.C571 — Optimization Methods.",
+        "code": "6.C571",
+        "codeText": null,
+        "label": "Optimization Methods.",
+        "slug": "6-c571"
+       },
+       {
+        "number": "34",
+        "text": "6.2040 — Analog Electronics Laboratory.",
+        "code": "6.2040",
+        "codeText": null,
+        "label": "Analog Electronics Laboratory.",
+        "slug": "6-2040"
+       },
+       {
+        "number": "35",
+        "text": "6.2090 — Solid-State Circuits.",
+        "code": "6.2090",
+        "codeText": null,
+        "label": "Solid-State Circuits.",
+        "slug": "6-2090"
+       },
+       {
+        "number": "36",
+        "text": "6.6000 — CMOS Analog and Mixed-Signal Circuit Design.",
+        "code": "6.6000",
+        "codeText": null,
+        "label": "CMOS Analog and Mixed-Signal Circuit Design.",
+        "slug": "6-6000"
+       },
+       {
+        "number": "37",
+        "text": "6.6500 — Integrated Microelectronic Devices.",
+        "code": "6.6500",
+        "codeText": null,
+        "label": "Integrated Microelectronic Devices.",
+        "slug": "6-6500"
+       },
+       {
+        "number": "38",
+        "text": "6.5931 — Hardware Architecture for Deep Learning.",
+        "code": "6.5931",
+        "codeText": null,
+        "label": "Hardware Architecture for Deep Learning.",
+        "slug": "6-5931"
+       },
+       {
+        "number": "39",
+        "text": "6.5900 — Computer System Architecture.",
+        "code": "6.5900",
+        "codeText": null,
+        "label": "Computer System Architecture.",
+        "slug": "6-5900"
+       },
+       {
+        "number": "40",
+        "text": "6.5220 — Randomized Algorithms.",
+        "code": "6.5220",
+        "codeText": null,
+        "label": "Randomized Algorithms.",
+        "slug": "6-5220"
+       }
+      ]
+     },
+     {
+      "heading": "TIER 3 — ADVANCED SPECIALIZATION",
+      "number": 3,
+      "items": [
+       {
+        "number": "41",
+        "text": "6.5610 — Applied Cryptography.",
+        "code": "6.5610",
+        "codeText": null,
+        "label": "Applied Cryptography.",
+        "slug": "6-5610"
+       },
+       {
+        "number": "42",
+        "text": "6.5620 — Foundations of Cryptography.",
+        "code": "6.5620",
+        "codeText": null,
+        "label": "Foundations of Cryptography.",
+        "slug": "6-5620"
+       },
+       {
+        "number": "43",
+        "text": "6.5630 — Advanced Topics in Cryptography.",
+        "code": "6.5630",
+        "codeText": null,
+        "label": "Advanced Topics in Cryptography.",
+        "slug": "6-5630"
+       },
+       {
+        "number": "44",
+        "text": "6.5950 — Secure Hardware Design.",
+        "code": "6.5950",
+        "codeText": null,
+        "label": "Secure Hardware Design.",
+        "slug": "6-5950"
+       },
+       {
+        "number": "45",
+        "text": "6.5910 — Complex Digital Systems Design.",
+        "code": "6.5910",
+        "codeText": null,
+        "label": "Complex Digital Systems Design.",
+        "slug": "6-5910"
+       },
+       {
+        "number": "46",
+        "text": "6.5920 — Parallel Computing.",
+        "code": "6.5920",
+        "codeText": null,
+        "label": "Parallel Computing.",
+        "slug": "6-5920"
+       },
+       {
+        "number": "47",
+        "text": "6.6020 — High-Frequency Integrated Circuits.",
+        "code": "6.6020",
+        "codeText": null,
+        "label": "High-Frequency Integrated Circuits.",
+        "slug": "6-6020"
+       },
+       {
+        "number": "48",
+        "text": "6.2530 — Introduction to Nanoelectronics.",
+        "code": "6.2530",
+        "codeText": null,
+        "label": "Introduction to Nanoelectronics.",
+        "slug": "6-2530"
+       },
+       {
+        "number": "49",
+        "text": "6.2540 — Nanotechnology: From Atoms to Systems.",
+        "code": "6.2540",
+        "codeText": null,
+        "label": "Nanotechnology: From Atoms to Systems.",
+        "slug": "6-2540"
+       },
+       {
+        "number": "50",
+        "text": "6.6300 — Electromagnetics.",
+        "code": "6.6300",
+        "codeText": null,
+        "label": "Electromagnetics.",
+        "slug": "6-6300"
+       },
+       {
+        "number": "51",
+        "text": "6.6320 — Silicon Photonics.",
+        "code": "6.6320",
+        "codeText": null,
+        "label": "Silicon Photonics.",
+        "slug": "6-6320"
+       },
+       {
+        "number": "52",
+        "text": "6.6500 — Integrated Microelectronic Devices.",
+        "code": "6.6500",
+        "codeText": null,
+        "label": "Integrated Microelectronic Devices.",
+        "slug": "6-6500"
+       },
+       {
+        "number": "53",
+        "text": "6.6530 — Physics of Solids.",
+        "code": "6.6530",
+        "codeText": null,
+        "label": "Physics of Solids.",
+        "slug": "6-6530"
+       },
+       {
+        "number": "54",
+        "text": "6.5840 — Distributed Computer Systems Engineering.",
+        "code": "6.5840",
+        "codeText": null,
+        "label": "Distributed Computer Systems Engineering.",
+        "slug": "6-5840"
+       },
+       {
+        "number": "55",
+        "text": "6.5250 — Distributed Algorithms.",
+        "code": "6.5250",
+        "codeText": null,
+        "label": "Distributed Algorithms.",
+        "slug": "6-5250"
+       }
+      ]
+     }
+    ],
+    "outro": [
+     {
+      "type": "labeled",
+      "label": "Important",
+      "text": "The tier lists are priorities, not additional degree requirements. Some subjects appear more than once in the extended roadmap because they serve several specializations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "course-18",
+   "label": "Course 18",
+   "shortLabel": "18",
+   "name": "Mathematics",
+   "tagline": "Probability, statistics, analysis, optimization, stochastic modelling and mathematical finance.",
+   "accent": "blue",
+   "title": "MIT COURSE 18: MATHEMATICS",
+   "subtitle": "Comprehensive Quantitative Research Curriculum",
+   "front": [
+    {
+     "type": "labeled",
+     "label": "Academic objective",
+     "text": "Develop the mathematical knowledge required for advanced quantitative research, algorithmic trading, statistical arbitrage, mathematical finance, stochastic modelling and quantitative investment research."
+    },
+    {
+     "type": "labeled",
+     "label": "Curriculum philosophy",
+     "text": "MIT Course 18, expanded with carefully selected advanced undergraduate and graduate-level mathematics subjects."
+    },
+    {
+     "type": "labeled-list",
+     "label": "How to interpret the classifications",
+     "items": [
+      "[E] Essential — I strongly recommend mastering this.",
+      "[C] Core — Important mathematical preparation.",
+      "[A] Advanced — Develops research-level mathematical depth.",
+      "[S] Specialization — Important for particular quantitative research fields.",
+      "[O] Optional — Valuable enrichment, but not a priority for your primary objective."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The order below is a recommended learning sequence. It is not an assertion that every preceding subject is a formal prerequisite for every subsequent one."
+    }
+   ],
+   "legend": [
+    {
+     "tag": "E",
+     "name": "Essential",
+     "text": "I strongly recommend mastering this."
+    },
+    {
+     "tag": "C",
+     "name": "Core",
+     "text": "Important mathematical preparation."
+    },
+    {
+     "tag": "A",
+     "name": "Advanced",
+     "text": "Develops research-level mathematical depth."
+    },
+    {
+     "tag": "S",
+     "name": "Specialization",
+     "text": "Important for particular quantitative research fields."
+    },
+    {
+     "tag": "O",
+     "name": "Optional",
+     "text": "Valuable enrichment, but not a priority for your primary objective."
+    }
+   ],
+   "stages": [
+    {
+     "id": 0,
+     "label": "STAGE 0",
+     "title": "Mathematical preparation",
+     "prose": [
+      {
+       "type": "p",
+       "text": "Before beginning MIT's university-level mathematics, make sure you have a strong understanding of the following."
+      },
+      {
+       "type": "p",
+       "text": "These are preparation topics rather than MIT Course 18 degree subjects."
+      }
+     ],
+     "entries": [
+      {
+       "number": "1",
+       "code": null,
+       "codeText": null,
+       "title": "Algebra",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "ul",
+         "items": [
+          "Equations and inequalities.",
+          "Polynomials.",
+          "Functions.",
+          "Exponents and logarithms.",
+          "Sequences and series.",
+          "Complex numbers."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides the algebraic foundation needed for calculus, probability, optimization and mathematical modelling."
+        }
+       ],
+       "group": "0.1 Algebra and mathematical foundations"
+      },
+      {
+       "number": "2",
+       "code": null,
+       "codeText": null,
+       "title": "Trigonometry",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "ul",
+         "items": [
+          "Trigonometric functions.",
+          "Identities.",
+          "Inverse trigonometric functions.",
+          "Trigonometric equations."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Supports calculus, Fourier analysis, oscillatory models and periodic time-series modelling."
+        }
+       ],
+       "group": "0.1 Algebra and mathematical foundations"
+      },
+      {
+       "number": "3",
+       "code": null,
+       "codeText": null,
+       "title": "Precalculus",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "ul",
+         "items": [
+          "Function transformations.",
+          "Exponential and logarithmic functions.",
+          "Limits.",
+          "Coordinate geometry.",
+          "Mathematical functions and their properties."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Ensures you can progress through MIT calculus without foundational gaps."
+        }
+       ],
+       "group": "0.1 Algebra and mathematical foundations"
+      },
+      {
+       "number": "4",
+       "code": null,
+       "codeText": null,
+       "title": "Mathematical induction and elementary proof techniques",
+       "level": "C",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "ul",
+         "items": [
+          "Direct proof.",
+          "Proof by contradiction.",
+          "Mathematical induction.",
+          "Set theory.",
+          "Relations and functions."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops the rigorous reasoning required for advanced mathematics and theoretical research."
+        }
+       ],
+       "group": "0.1 Algebra and mathematical foundations"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "label": "STAGE 1",
+     "title": "Calculus and fundamental mathematics",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is where your formal Course 18 mathematical education begins."
+      }
+     ],
+     "entries": [
+      {
+       "number": "1",
+       "code": "18.01",
+       "codeText": null,
+       "title": "Single Variable Calculus",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-01",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Precalculus."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Limits.",
+          "Continuity.",
+          "Differentiation.",
+          "Integration.",
+          "Applications of derivatives.",
+          "Applications of integrals.",
+          "Infinite series."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides the foundation for optimization, continuous probability distributions, mathematical modelling and financial calculations."
+        }
+       ]
+      },
+      {
+       "number": "2",
+       "code": "18.02",
+       "codeText": null,
+       "title": "Multivariable Calculus",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-02",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.01."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Functions of several variables.",
+          "Partial derivatives.",
+          "Multiple integration.",
+          "Vector calculus.",
+          "Gradient and directional derivatives.",
+          "Line and surface integrals.",
+          "Theorems of Green, Stokes and Gauss."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Financial models frequently involve multiple variables, including asset prices, volatility, interest rates and other market factors. Multivariable calculus is indispensable for understanding these models."
+        }
+       ]
+      },
+      {
+       "number": "3",
+       "code": "18.03",
+       "codeText": null,
+       "title": "Differential Equations",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-03",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite/corequisite",
+         "text": "18.01 and 18.02 as appropriate to MIT's subject registration rules. MIT lists 18.02 as a corequisite, not a prerequisite."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Ordinary differential equations.",
+          "Linear systems.",
+          "Eigenvalues and eigenvectors.",
+          "Oscillations.",
+          "Stability.",
+          "Fourier series.",
+          "Numerical solutions.",
+          "Modelling dynamic systems."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides mathematical foundations for dynamic financial systems, interest-rate models, stochastic differential equations and continuous-time modelling."
+        }
+       ]
+      },
+      {
+       "number": "4",
+       "code": "18.031",
+       "codeText": null,
+       "title": "System Functions and the Laplace Transform",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-031",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.03 corequisite."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Laplace transforms.",
+          "Transfer functions.",
+          "System responses.",
+          "Continuous-time systems."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for understanding mathematical systems, signal processing and certain time-series and filtering applications."
+        }
+       ]
+      },
+      {
+       "number": "5",
+       "code": "18.05",
+       "codeText": null,
+       "title": "Introduction to Probability and Statistics",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-05",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Calculus II."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Probability.",
+          "Random variables.",
+          "Probability distributions.",
+          "Conditional probability.",
+          "Bayesian inference.",
+          "Statistical inference.",
+          "Regression.",
+          "Hypothesis testing."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides an introduction to statistical reasoning and inference."
+        },
+        {
+         "type": "note",
+         "label": "My recommendation",
+         "text": "For your particular path, take 18.600 instead of treating 18.05 as your principal probability course. You can still study 18.05 material independently if you need an introductory bridge."
+        }
+       ]
+      },
+      {
+       "number": "6",
+       "code": "18.06",
+       "codeText": null,
+       "title": "Linear Algebra",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-06",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Matrices.",
+          "Vector spaces.",
+          "Linear transformations.",
+          "Eigenvalues and eigenvectors.",
+          "Orthogonality.",
+          "Matrix factorization.",
+          "Least squares.",
+          "Singular value decomposition."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "One of the most important subjects in quantitative finance. Portfolio optimization, factor models, covariance estimation, regression, dimensionality reduction and machine learning all rely heavily on linear algebra."
+        },
+        {
+         "type": "note",
+         "label": "Recommendation",
+         "text": "Master this subject thoroughly. Do not treat it as just another mathematics requirement."
+        }
+       ]
+      },
+      {
+       "number": "7",
+       "code": "18.C06",
+       "codeText": null,
+       "title": "Linear Algebra and Optimization",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-c06",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current subject listing; this is an alternative to 18.06 in the Course 18 linear algebra requirement."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "The optimization perspective is especially valuable for portfolio construction, constrained optimization and computational quantitative research."
+        },
+        {
+         "type": "note",
+         "label": "Important",
+         "text": "18.C06 and 18.06 are alternatives for degree credit. You do not need to take both to satisfy the linear algebra requirement. Choose based on the depth and emphasis you want."
+        }
+       ]
+      },
+      {
+       "number": "8",
+       "code": "18.065",
+       "codeText": null,
+       "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-065",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Strong linear algebra preparation."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Matrix methods.",
+          "Singular value decomposition.",
+          "Data analysis.",
+          "Signal processing.",
+          "Principal component analysis.",
+          "Machine learning applications."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Extremely relevant to statistical arbitrage, factor discovery, dimensionality reduction, portfolio modelling and extracting information from large financial datasets."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "label": "STAGE 2",
+     "title": "Discrete mathematics, mathematical reasoning and numerical foundations",
+     "prose": [
+      {
+       "type": "p",
+       "text": "At this stage, you begin developing the mathematical maturity necessary for serious research."
+      }
+     ],
+     "entries": [
+      {
+       "number": "9",
+       "code": "18.090",
+       "codeText": null,
+       "title": "Introduction to Mathematical Reasoning",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-090",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02 corequisite."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Mathematical logic.",
+          "Proof construction.",
+          "Mathematical reasoning.",
+          "Formal mathematical arguments."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops the ability to reason rigorously, establish mathematical properties and understand theoretical research."
+        }
+       ]
+      },
+      {
+       "number": "10",
+       "code": "18.200",
+       "codeText": null,
+       "title": "Principles of Discrete Applied Mathematics",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-200",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Discrete mathematical structures.",
+          "Combinatorial reasoning.",
+          "Discrete probability.",
+          "Graph-related mathematical ideas.",
+          "Mathematical modelling."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for combinatorial optimization, discrete stochastic models, graph-based financial networks and algorithmic research."
+        }
+       ]
+      },
+      {
+       "number": "11",
+       "code": "18.062",
+       "codeText": null,
+       "title": "Mathematics for Computer Science",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-062",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog for the applicable version."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Discrete mathematics.",
+          "Logic.",
+          "Graph theory.",
+          "Counting.",
+          "Probability.",
+          "Proof techniques."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Supports algorithmic thinking, probabilistic reasoning and mathematical modelling."
+        }
+       ]
+      },
+      {
+       "number": "12",
+       "code": "18.211",
+       "codeText": null,
+       "title": "Combinatorial Analysis",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-211",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.02 and linear algebra."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Combinatorial enumeration.",
+          "Generating functions.",
+          "Counting structures.",
+          "Combinatorial identities."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for discrete probability, algorithm analysis, combinatorial optimization and modelling complex systems."
+        }
+       ]
+      },
+      {
+       "number": "13",
+       "code": "18.212",
+       "codeText": null,
+       "title": "Algebraic Combinatorics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-212",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Linear algebra and advanced algebra preparation, as specified in the catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Algebraic structures.",
+          "Combinatorial objects.",
+          "Algebraic methods in enumeration."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for specialized work involving combinatorial probability, discrete structures and advanced mathematical modelling."
+        }
+       ]
+      },
+      {
+       "number": "14",
+       "code": "18.300",
+       "codeText": null,
+       "title": "Principles of Continuum Applied Mathematics",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-300",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.02 and 18.03."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Continuous mathematical models.",
+          "Partial differential equations.",
+          "Fourier methods.",
+          "Calculus of variations.",
+          "Mathematical physics.",
+          "Continuum modelling."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides additional mathematical tools for continuous-time financial models, diffusion processes and mathematical finance."
+        }
+       ]
+      },
+      {
+       "number": "15",
+       "code": "18.330",
+       "codeText": null,
+       "title": "Introduction to Numerical Analysis",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-330",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.02 and 18.03."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Numerical integration.",
+          "Root finding.",
+          "Interpolation.",
+          "Approximation.",
+          "Numerical solutions of differential equations.",
+          "Numerical linear algebra.",
+          "Iterative methods."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Financial models often require numerical solutions rather than closed-form mathematical solutions. This course is important for pricing, optimization, simulation and computational research."
+        }
+       ]
+      },
+      {
+       "number": "16",
+       "code": "18.C21",
+       "codeText": null,
+       "title": "Interdisciplinary Numerical Methods",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-c21",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.03 and 18.06."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Numerical differential equations.",
+          "Curve fitting.",
+          "Root finding.",
+          "Floating-point arithmetic."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Helps you understand numerical errors, approximation and computational stability in quantitative models."
+        }
+       ]
+      },
+      {
+       "number": "17",
+       "code": "18.04",
+       "codeText": null,
+       "title": "Complex Variables with Applications",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-04",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Complex numbers and functions.",
+          "Analytic functions.",
+          "Contour integration.",
+          "Residues.",
+          "Complex integration."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Complex analysis has applications in transform methods, Fourier analysis, mathematical finance and solving certain differential equations."
+        }
+       ]
+      },
+      {
+       "number": "18",
+       "code": null,
+       "codeText": "18.300/18.303",
+       "title": "preparation: Fourier analysis",
+       "level": "C",
+       "kind": "note",
+       "slug": null,
+       "body": [
+        {
+         "type": "p",
+         "text": "This is a mathematical topic to master alongside the relevant applied mathematics subjects."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Fourier series.",
+          "Fourier transforms.",
+          "Frequency-domain analysis.",
+          "Signal decomposition."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Financial time-series analysis, signal processing and statistical filtering often benefit from Fourier methods."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "label": "STAGE 3",
+     "title": "Probability and statistical foundations",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is arguably the most important stage of your entire Course 18 education."
+      },
+      {
+       "type": "p",
+       "text": "If I were prioritizing mathematics for a future quantitative researcher, I would place this stage above almost everything else after calculus and linear algebra."
+      }
+     ],
+     "entries": [
+      {
+       "number": "19",
+       "code": "18.600",
+       "codeText": null,
+       "title": "Probability and Random Variables",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-600",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Probability spaces.",
+          "Random variables.",
+          "Probability distributions.",
+          "Conditional probability.",
+          "Joint distributions.",
+          "Expectation and variance.",
+          "Law of large numbers.",
+          "Central limit theorem.",
+          "Common probability distributions."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "This is one of the most fundamental subjects for quantitative research. It establishes the mathematical language used to describe uncertainty, market returns, random processes and statistical models."
+        },
+        {
+         "type": "note",
+         "label": "Recommendation",
+         "text": "Take this rather than relying exclusively on 18.05."
+        }
+       ]
+      },
+      {
+       "number": "20",
+       "code": "18.650",
+       "codeText": null,
+       "title": "Fundamentals of Statistics",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-650",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.600 or 6.3700."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Statistical estimation.",
+          "Confidence intervals.",
+          "Hypothesis testing.",
+          "Bayesian inference.",
+          "Linear regression.",
+          "Logistic regression.",
+          "Causal inference.",
+          "Nonparametric estimation."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Enables you to test trading hypotheses, evaluate model performance, investigate relationships between variables and avoid misleading statistical conclusions."
+        }
+       ]
+      },
+      {
+       "number": "21",
+       "code": "18.615",
+       "codeText": null,
+       "title": "Introduction to Stochastic Processes",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-615",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.600 or 6.3700."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Markov chains.",
+          "Poisson processes.",
+          "Random walks.",
+          "Birth and death processes.",
+          "Brownian motion.",
+          "Stochastic processes."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Essential preparation for modelling the evolution of asset prices, volatility, order arrivals and other random financial phenomena."
+        }
+       ]
+      },
+      {
+       "number": "22",
+       "code": "18.619",
+       "codeText": null,
+       "title": "Discrete Probability and Stochastic Processes",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-619",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Follow the current graduate-level catalog."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Discrete probability.",
+          "Stochastic processes.",
+          "Probabilistic methods."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops deeper understanding of discrete random systems, probabilistic modelling and stochastic processes."
+        }
+       ]
+      },
+      {
+       "number": "23",
+       "code": "18.604",
+       "codeText": null,
+       "title": "Seminar in Probability Theory",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-604",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.05 or 18.600."
+        },
+        {
+         "type": "p",
+         "text": "Topics vary, with examples including:"
+        },
+        {
+         "type": "ul",
+         "items": [
+          "Random walks.",
+          "Brownian motion.",
+          "Benford's law.",
+          "Probability theory research."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Helps develop the ability to communicate mathematical ideas, investigate probability problems and explore research questions."
+        }
+       ]
+      },
+      {
+       "number": "24",
+       "code": "18.642",
+       "codeText": null,
+       "title": "Topics in Statistics and Probability",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-642",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog and subject-specific offering."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "A potential advanced statistical/probabilistic elective. Check the actual syllabus before committing to it."
+        }
+       ]
+      },
+      {
+       "number": "25",
+       "code": "18.675",
+       "codeText": null,
+       "title": "Theory of Probability",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-675",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "One of 18.100A, 18.100B, 18.100P or 18.100Q. Previous probability study, such as 18.600, is recommended."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Sums of independent random variables.",
+          "Central limit phenomena.",
+          "Lévy processes.",
+          "Brownian motion.",
+          "Conditional expectations.",
+          "Martingales.",
+          "Advanced probability theory."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "One of the most important advanced subjects for someone targeting mathematical quantitative research. It provides the rigorous foundations for stochastic modelling and modern probability theory."
+        }
+       ]
+      },
+      {
+       "number": "26",
+       "code": "18.676",
+       "codeText": null,
+       "title": "Stochastic Calculus",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-676",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.675."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Brownian motion.",
+          "Continuous-time martingales.",
+          "Itô calculus.",
+          "Stochastic differential equations.",
+          "Markov processes.",
+          "Connections between stochastic processes and partial differential equations."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Fundamental for continuous-time mathematical finance, stochastic volatility models, derivatives pricing and advanced financial modelling."
+        }
+       ]
+      },
+      {
+       "number": "27",
+       "code": "18.677",
+       "codeText": null,
+       "title": "Topics in Stochastic Processes",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-677",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.675."
+        },
+        {
+         "type": "p",
+         "text": "Topics vary."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides opportunities to explore advanced stochastic-process theory relevant to quantitative finance and statistical modelling."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "label": "STAGE 4",
+     "title": "Real analysis and advanced mathematical foundations",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This is where I would expect you to start thinking like a mathematician rather than simply someone who knows how to apply formulas."
+      }
+     ],
+     "entries": [
+      {
+       "number": "28",
+       "code": "18.100A",
+       "codeText": null,
+       "title": "Real Analysis",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-100a",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.02."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Real numbers.",
+          "Sequences and limits.",
+          "Continuity.",
+          "Differentiability.",
+          "Convergence.",
+          "Rigorous mathematical proofs."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops the rigorous mathematical foundation required for advanced probability, statistical theory and optimization."
+        }
+       ]
+      },
+      {
+       "number": "29",
+       "code": "18.100B",
+       "codeText": null,
+       "title": "Real Analysis",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-100b",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog and departmental progression."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "More advanced real analysis.",
+          "Convergence.",
+          "Continuity.",
+          "Differentiation and integration.",
+          "Rigorous mathematical arguments."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Deepens the mathematical maturity needed for graduate probability and statistical theory."
+        }
+       ]
+      },
+      {
+       "number": "30",
+       "code": "18.100P",
+       "codeText": null,
+       "title": "Real Analysis",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-100p",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "An alternative real-analysis route. Choose the appropriate version rather than automatically taking every variant."
+        }
+       ]
+      },
+      {
+       "number": "31",
+       "code": "18.100Q",
+       "codeText": null,
+       "title": "Real Analysis",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-100q",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Another real-analysis pathway. Its relevance is in providing the rigorous foundation needed for advanced probability and mathematical research."
+        }
+       ]
+      },
+      {
+       "number": "32",
+       "code": "18.101",
+       "codeText": null,
+       "title": "Analysis and Manifolds",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-101",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Real analysis preparation."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Advanced analysis.",
+          "Multivariable analysis.",
+          "Manifolds.",
+          "Differentiation and integration."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides advanced mathematical maturity, particularly for research involving continuous optimization and geometric models."
+        }
+       ]
+      },
+      {
+       "number": "33",
+       "code": "18.102",
+       "codeText": null,
+       "title": "Introduction to Functional Analysis",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-102",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced analysis."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Normed spaces.",
+          "Banach spaces.",
+          "Hilbert spaces.",
+          "Linear operators.",
+          "Functional analysis."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for advanced stochastic analysis, optimization, infinite-dimensional models and theoretical mathematical research."
+        }
+       ]
+      },
+      {
+       "number": "34",
+       "code": "18.103",
+       "codeText": null,
+       "title": "Fourier Analysis: Theory and Applications",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-103",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced analysis preparation."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Fourier analysis.",
+          "Function spaces.",
+          "Transform methods.",
+          "Convergence."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for signal processing, time-series research, spectral analysis and advanced stochastic modelling."
+        }
+       ]
+      },
+      {
+       "number": "35",
+       "code": "18.104",
+       "codeText": null,
+       "title": "Seminar in Analysis",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-104",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced analysis."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides experience communicating and exploring advanced mathematical research."
+        }
+       ]
+      },
+      {
+       "number": "36",
+       "code": "18.112",
+       "codeText": null,
+       "title": "Functions of a Complex Variable",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-112",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops advanced complex analysis, which is useful for certain transform-based mathematical and financial models."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "label": "STAGE 5",
+     "title": "Statistical theory and advanced inference",
+     "prose": [
+      {
+       "type": "p",
+       "text": "This stage is particularly important if your goal is quantitative research rather than simply quantitative software development."
+      }
+     ],
+     "entries": [
+      {
+       "number": "37",
+       "code": "18.655",
+       "codeText": null,
+       "title": "Mathematical Statistics",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-655",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.650 and an approved real-analysis subject, or instructor permission."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Statistical decision theory.",
+          "Estimation.",
+          "Confidence intervals.",
+          "Hypothesis testing.",
+          "Asymptotic theory.",
+          "Statistical efficiency.",
+          "Exponential families.",
+          "Sequential analysis."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops the theoretical understanding needed to evaluate statistical models, estimate parameters and determine whether apparent trading patterns are genuine."
+        }
+       ]
+      },
+      {
+       "number": "38",
+       "code": "18.656",
+       "codeText": null,
+       "title": "Mathematical Statistics: A Non-Asymptotic Approach",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-656",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "See the current catalog; the course has additional graduate-level prerequisites."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "High-dimensional statistics.",
+          "Nonparametric regression.",
+          "Covariance estimation.",
+          "Principal component analysis.",
+          "Prediction.",
+          "Concentration inequalities.",
+          "Empirical processes."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Particularly valuable for high-dimensional financial datasets, factor modelling, covariance estimation and machine-learning-based quantitative research."
+        }
+       ]
+      },
+      {
+       "number": "39",
+       "code": "18.657",
+       "codeText": null,
+       "title": "Topics in Statistics",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-657",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Instructor permission."
+        },
+        {
+         "type": "p",
+         "text": "Topics vary."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Allows you to explore specialized statistical research subjects as they become available."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "label": "STAGE 6",
+     "title": "Optimization, applied mathematics and computational research",
+     "prose": [
+      {
+       "type": "p",
+       "text": "A quantitative researcher needs to know how to formulate and solve mathematical problems efficiently."
+      }
+     ],
+     "entries": [
+      {
+       "number": "40",
+       "code": "18.204",
+       "codeText": null,
+       "title": "Undergraduate Seminar in Discrete Mathematics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-204",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.200 or 18.062 and linear algebra."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops mathematical problem-solving skills useful in discrete optimization and algorithmic research."
+        }
+       ]
+      },
+      {
+       "number": "41",
+       "code": "18.410J",
+       "codeText": null,
+       "title": "Design and Analysis of Algorithms",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-410j",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "6.1210."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Algorithm design.",
+          "Algorithmic complexity.",
+          "Efficient computational methods.",
+          "Graph algorithms.",
+          "Optimization-related algorithms."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for implementing efficient quantitative models and handling large financial datasets."
+        }
+       ]
+      },
+      {
+       "number": "42",
+       "code": "18.400J",
+       "codeText": null,
+       "title": "Computability and Complexity Theory",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-400j",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.062 or an approved alternative."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops an understanding of computational complexity and the limits of efficient computation."
+        }
+       ]
+      },
+      {
+       "number": "43",
+       "code": "18.404J",
+       "codeText": null,
+       "title": "Theory of Computation",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-404j",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.062 or an approved alternative."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Strengthens theoretical understanding of computation, algorithms and complexity."
+        }
+       ]
+      },
+      {
+       "number": "44",
+       "code": "18.453",
+       "codeText": null,
+       "title": "Combinatorial Optimization",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-453",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for portfolio selection, allocation problems, constrained optimization and discrete financial decision-making."
+        }
+       ]
+      },
+      {
+       "number": "45",
+       "code": "18.335",
+       "codeText": null,
+       "title": "Introduction to Numerical Methods",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-335",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog for the current subject version."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Numerical computation.",
+          "Approximation.",
+          "Numerical methods.",
+          "Computational mathematical modelling."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Valuable for implementing mathematical models and computational financial algorithms."
+        }
+       ]
+      },
+      {
+       "number": "46",
+       "code": "18.337",
+       "codeText": null,
+       "title": "Parallel Computing",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-337",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced mathematical and computational preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for accelerating large-scale simulations, backtesting and computational quantitative research."
+        }
+       ]
+      },
+      {
+       "number": "47",
+       "code": "18.338",
+       "codeText": null,
+       "title": "Advanced Numerical or Computational Mathematics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-338",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current subject offering and catalog description."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "A potential extension of numerical and computational mathematical techniques."
+        }
+       ]
+      },
+      {
+       "number": "48",
+       "code": "18.416",
+       "codeText": null,
+       "title": "Topics in Computational Mathematics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-416",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Potentially useful for research involving computational probability, mathematical modelling and numerical techniques."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "label": "STAGE 7",
+     "title": "Information theory, advanced probability and mathematical research",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects are valuable because quantitative research is fundamentally concerned with information, uncertainty, estimation and prediction."
+      }
+     ],
+     "entries": [
+      {
+       "number": "49",
+       "code": "18.424",
+       "codeText": null,
+       "title": "Seminar in Information Theory",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-424",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Probability and linear algebra."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Information theory.",
+          "Shannon's theorems.",
+          "Data compression.",
+          "Error-correcting codes."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Information theory provides useful concepts for understanding information content, uncertainty, statistical dependence and signal extraction."
+        }
+       ]
+      },
+      {
+       "number": "50",
+       "code": "18.200",
+       "codeText": null,
+       "title": "Principles of Discrete Applied Mathematics",
+       "level": "C",
+       "kind": "course",
+       "slug": "18-200",
+       "body": [
+        {
+         "type": "p",
+         "text": "This is already included in Stage 2, but I would specifically revisit its probability and combinatorics material before advanced information-theoretic work."
+        }
+       ]
+      },
+      {
+       "number": "51",
+       "code": "18.781",
+       "codeText": null,
+       "title": "Theory of Numbers",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-781",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Not a priority for conventional quantitative finance, but valuable for mathematical maturity and specialized cryptographic research."
+        }
+       ]
+      },
+      {
+       "number": "52",
+       "code": "18.901",
+       "codeText": null,
+       "title": "Introduction to Topology",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-901",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced mathematical preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops abstract mathematical thinking. Its direct applications to conventional quantitative research are limited."
+        }
+       ]
+      },
+      {
+       "number": "53",
+       "code": "18.950",
+       "codeText": null,
+       "title": "Differential Geometry",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-950",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for specialized mathematical research involving geometric structures and continuous optimization."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "label": "STAGE 8",
+     "title": "Advanced mathematical finance and stochastic research",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These are the subjects I would consider particularly valuable once you have completed the probability, statistics, analysis and differential-equation foundations."
+      }
+     ],
+     "entries": [
+      {
+       "number": "54",
+       "code": "18.152",
+       "codeText": null,
+       "title": "Introduction to Partial Differential Equations",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-152",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Check the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Partial differential equations appear in mathematical finance, including option pricing and continuous-time stochastic models."
+        }
+       ]
+      },
+      {
+       "number": "55",
+       "code": "18.303",
+       "codeText": null,
+       "title": "Linear Partial Differential Equations: Analysis and Numerics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-303",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.06 or 18.700."
+        },
+        {
+         "type": "topics",
+         "label": "Topics",
+         "items": [
+          "Heat equation.",
+          "Diffusion.",
+          "Wave equation.",
+          "Poisson equation.",
+          "Analytical and numerical methods."
+         ]
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Particularly useful for understanding the mathematical structure of diffusion-based financial models and PDE-based derivatives pricing."
+        }
+       ]
+      },
+      {
+       "number": "56",
+       "code": "18.352",
+       "codeText": null,
+       "title": "Nonlinear Dynamics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-352",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides mathematical tools for studying nonlinear systems and dynamic behaviour."
+        }
+       ]
+      },
+      {
+       "number": "57",
+       "code": "18.353J",
+       "codeText": null,
+       "title": "Nonlinear Dynamics: Chaos",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-353j",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "18.03 and 8.02."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for investigating nonlinear systems, complex dynamics and mathematical modelling. Its direct importance to standard quantitative finance is secondary."
+        }
+       ]
+      },
+      {
+       "number": "58",
+       "code": "18.354J",
+       "codeText": null,
+       "title": "Nonlinear Dynamics: Continuum Systems",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-354j",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisites",
+         "text": "Consult the current catalog."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for advanced applied mathematical modelling."
+        }
+       ]
+      },
+      {
+       "number": "59",
+       "code": "18.384",
+       "codeText": null,
+       "title": "Undergraduate Seminar in Physical Mathematics",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-384",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Appropriate applied mathematics preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops mathematical modelling and research communication."
+        }
+       ]
+      },
+      {
+       "number": "60",
+       "code": "18.821",
+       "codeText": null,
+       "title": "Project Lab in Mathematics",
+       "level": "E",
+       "kind": "course",
+       "slug": "18-821",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced undergraduate mathematical preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Particularly important for learning how to conduct mathematical research, work collaboratively, investigate open-ended problems and communicate results."
+        },
+        {
+         "type": "p",
+         "text": "I would strongly encourage you to take a research-oriented project course if you have the opportunity."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "label": "STAGE 9",
+     "title": "Graduate-level mathematical specialization",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These are not subjects I would recommend rushing into."
+      },
+      {
+       "type": "p",
+       "text": "They become relevant after you have established a strong undergraduate foundation."
+      }
+     ],
+     "entries": [
+      {
+       "number": "61",
+       "code": "18.125",
+       "codeText": null,
+       "title": "Measure and Integration",
+       "level": "A",
+       "kind": "course",
+       "slug": "18-125",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced real analysis."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Measure theory is fundamental to rigorous probability theory, stochastic processes and modern mathematical statistics."
+        }
+       ]
+      },
+      {
+       "number": "62",
+       "code": "18.155",
+       "codeText": null,
+       "title": "Differential Analysis",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-155",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced analysis."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops advanced analytical techniques, useful for specialized mathematical research."
+        }
+       ]
+      },
+      {
+       "number": "63",
+       "code": "18.156",
+       "codeText": null,
+       "title": "Introduction to Differential Analysis",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-156",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced mathematical preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Extends analytical foundations for advanced mathematical applications."
+        }
+       ]
+      },
+      {
+       "number": "64",
+       "code": "18.965",
+       "codeText": null,
+       "title": "Geometry and Topology",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-965",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced geometry and topology."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for specialized theoretical research, but not a core quantitative-finance requirement."
+        }
+       ]
+      },
+      {
+       "number": "65",
+       "code": "18.966",
+       "codeText": null,
+       "title": "Geometry and Topology",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-966",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced mathematical preparation."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides further theoretical depth."
+        }
+       ]
+      },
+      {
+       "number": "66",
+       "code": "18.952",
+       "codeText": null,
+       "title": "Advanced Differential Geometry",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-952",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced analysis and geometry."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Specialized mathematical enrichment."
+        }
+       ]
+      },
+      {
+       "number": "67",
+       "code": "18.994",
+       "codeText": null,
+       "title": "Seminar in Geometry",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-994",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Appropriate advanced mathematical background."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Research exposure and mathematical communication."
+        }
+       ]
+      },
+      {
+       "number": "68",
+       "code": "18.704",
+       "codeText": null,
+       "title": "Seminar in Algebra",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-704",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced algebra."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Mathematical enrichment, with limited direct relevance to conventional quantitative research."
+        }
+       ]
+      },
+      {
+       "number": "69",
+       "code": "18.710",
+       "codeText": null,
+       "title": "Advanced Linear Algebra",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-710",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Advanced linear algebra."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Deepens understanding of linear operators and mathematical structures. Particularly useful if your work moves toward advanced statistical and numerical theory."
+        }
+       ]
+      },
+      {
+       "number": "70",
+       "code": "18.702",
+       "codeText": null,
+       "title": "Algebra II",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-702",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "18.701 or equivalent."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for abstract mathematical development, but not a priority for your primary quantitative research direction."
+        }
+       ]
+      },
+      {
+       "number": "71",
+       "code": "18.703",
+       "codeText": null,
+       "title": "Modern Algebra",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-703",
+       "body": [
+        {
+         "type": "prereq",
+         "label": "Prerequisite",
+         "text": "Appropriate introductory algebra."
+        },
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops abstract algebraic reasoning and mathematical maturity."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "label": "STAGE 10",
+     "title": "Additional advanced subjects worth investigating",
+     "prose": [
+      {
+       "type": "p",
+       "text": "These subjects are not all necessary for your target specialization. I am including them because a comprehensive mathematical education should leave room for exploration."
+      }
+     ],
+     "entries": [
+      {
+       "number": "72",
+       "code": "18.217",
+       "codeText": null,
+       "title": "Graph Theory and Additive Combinatorics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-217",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Graph-based modelling, discrete structures and network analysis."
+        }
+       ]
+      },
+      {
+       "number": "73",
+       "code": "18.218",
+       "codeText": null,
+       "title": "Topics in Combinatorics",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-218",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced combinatorial methods."
+        }
+       ]
+      },
+      {
+       "number": "74",
+       "code": "18.225",
+       "codeText": null,
+       "title": "Graph Theory",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-225",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Network structures and graph-based mathematical modelling."
+        }
+       ]
+      },
+      {
+       "number": "75",
+       "code": "18.226",
+       "codeText": null,
+       "title": "Combinatorial Analysis",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-226",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced discrete mathematical reasoning."
+        }
+       ]
+      },
+      {
+       "number": "76",
+       "code": "18.338",
+       "codeText": null,
+       "title": "Advanced Computational Mathematics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-338",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Investigate the current course offering for applications in numerical modelling and large-scale computation."
+        }
+       ]
+      },
+      {
+       "number": "77",
+       "code": "18.367",
+       "codeText": null,
+       "title": "Topics in Applied Mathematics",
+       "level": "S",
+       "kind": "course",
+       "slug": "18-367",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Potential advanced mathematical modelling applications."
+        }
+       ]
+      },
+      {
+       "number": "78",
+       "code": "18.384",
+       "codeText": null,
+       "title": "Undergraduate Seminar in Physical Mathematics",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-384",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Applied mathematical research and communication."
+        }
+       ]
+      },
+      {
+       "number": "79",
+       "code": "18.455",
+       "codeText": null,
+       "title": "Advanced Topics in Combinatorics",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-455",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced discrete mathematical methods."
+        }
+       ]
+      },
+      {
+       "number": "80",
+       "code": "18.510",
+       "codeText": null,
+       "title": "Introduction to Mathematical Logic",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-510",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Develops formal mathematical reasoning."
+        }
+       ]
+      },
+      {
+       "number": "81",
+       "code": "18.515",
+       "codeText": null,
+       "title": "Advanced Logic",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-515",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced theoretical mathematical foundations."
+        }
+       ]
+      },
+      {
+       "number": "82",
+       "code": "18.721",
+       "codeText": null,
+       "title": "Algebraic Geometry",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-721",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Specialized mathematical research."
+        }
+       ]
+      },
+      {
+       "number": "83",
+       "code": "18.782",
+       "codeText": null,
+       "title": "Introduction to Arithmetic Geometry",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-782",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced mathematical enrichment."
+        }
+       ]
+      },
+      {
+       "number": "84",
+       "code": "18.783",
+       "codeText": null,
+       "title": "Elliptic Curves",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-783",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Interesting for specialized number theory and cryptography, but not a standard quantitative finance requirement."
+        }
+       ]
+      },
+      {
+       "number": "85",
+       "code": "18.784",
+       "codeText": null,
+       "title": "Seminar in Number Theory",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-784",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Mathematical research experience."
+        }
+       ]
+      },
+      {
+       "number": "86",
+       "code": "18.785",
+       "codeText": null,
+       "title": "Number Theory",
+       "level": "O",
+       "kind": "course",
+       "slug": "18-785",
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Advanced mathematical development."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "label": "STAGE 11",
+     "title": "The additional mathematics I would want you to learn outside the standard Course 18 sequence",
+     "prose": [
+      {
+       "type": "p",
+       "text": "I would not limit your quantitative education to subjects bearing the MIT Course 18 designation."
+      },
+      {
+       "type": "p",
+       "text": "There are several mathematical areas that deserve dedicated study."
+      },
+      {
+       "type": "p",
+       "text": "These are subject areas rather than claims about specific MIT degree requirements."
+      }
+     ],
+     "entries": [
+      {
+       "number": "87",
+       "code": null,
+       "codeText": null,
+       "title": "Stochastic Differential Equations",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Models the evolution of financial variables under uncertainty."
+        }
+       ]
+      },
+      {
+       "number": "88",
+       "code": null,
+       "codeText": null,
+       "title": "Martingale Theory",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Fundamental for modern probability, asset pricing and stochastic finance."
+        }
+       ]
+      },
+      {
+       "number": "89",
+       "code": null,
+       "codeText": null,
+       "title": "Measure-Theoretic Probability",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides the rigorous foundation for modern probability and stochastic analysis."
+        }
+       ]
+      },
+      {
+       "number": "90",
+       "code": null,
+       "codeText": null,
+       "title": "Time-Series Analysis",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Central to modelling financial returns, dependence, volatility and temporal patterns."
+        }
+       ]
+      },
+      {
+       "number": "91",
+       "code": null,
+       "codeText": null,
+       "title": "Econometrics",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides statistical methods for investigating economic and financial relationships."
+        }
+       ]
+      },
+      {
+       "number": "92",
+       "code": null,
+       "codeText": null,
+       "title": "Bayesian Statistics",
+       "level": "C",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Supports probabilistic inference, uncertainty estimation and adaptive statistical modelling."
+        }
+       ]
+      },
+      {
+       "number": "93",
+       "code": null,
+       "codeText": null,
+       "title": "Nonparametric Statistics",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Allows you to investigate complex relationships without assuming a restrictive parametric model."
+        }
+       ]
+      },
+      {
+       "number": "94",
+       "code": null,
+       "codeText": null,
+       "title": "High-Dimensional Statistics",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for research involving large numbers of assets, factors and explanatory variables."
+        }
+       ]
+      },
+      {
+       "number": "95",
+       "code": null,
+       "codeText": null,
+       "title": "Statistical Learning Theory",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides theoretical foundations for machine learning and generalization."
+        }
+       ]
+      },
+      {
+       "number": "96",
+       "code": null,
+       "codeText": null,
+       "title": "Convex Optimization",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Essential for portfolio optimization, risk management and constrained mathematical problems."
+        }
+       ]
+      },
+      {
+       "number": "97",
+       "code": null,
+       "codeText": null,
+       "title": "Numerical Optimization",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for solving large-scale computational financial problems."
+        }
+       ]
+      },
+      {
+       "number": "98",
+       "code": null,
+       "codeText": null,
+       "title": "Optimal Control Theory",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for dynamic portfolio decisions, execution strategies and resource allocation."
+        }
+       ]
+      },
+      {
+       "number": "99",
+       "code": null,
+       "codeText": null,
+       "title": "Game Theory",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Helps model strategic interactions between market participants."
+        }
+       ]
+      },
+      {
+       "number": "100",
+       "code": null,
+       "codeText": null,
+       "title": "Information Theory",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for understanding information, uncertainty, statistical dependence and information extraction."
+        }
+       ]
+      },
+      {
+       "number": "101",
+       "code": null,
+       "codeText": null,
+       "title": "Extreme Value Theory",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for modelling extreme financial events and tail risk."
+        }
+       ]
+      },
+      {
+       "number": "102",
+       "code": null,
+       "codeText": null,
+       "title": "Copula Theory",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Helps model dependence between financial variables and assets."
+        }
+       ]
+      },
+      {
+       "number": "103",
+       "code": null,
+       "codeText": null,
+       "title": "Concentration Inequalities",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for understanding statistical deviations, estimation error and the reliability of empirical results."
+        }
+       ]
+      },
+      {
+       "number": "104",
+       "code": null,
+       "codeText": null,
+       "title": "Empirical Process Theory",
+       "level": "A",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Provides advanced foundations for statistical learning, nonparametric estimation and high-dimensional inference."
+        }
+       ]
+      },
+      {
+       "number": "105",
+       "code": null,
+       "codeText": null,
+       "title": "Random Matrix Theory",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Particularly valuable for covariance estimation, portfolio construction, eigenvalue analysis and large financial datasets."
+        }
+       ]
+      },
+      {
+       "number": "106",
+       "code": null,
+       "codeText": null,
+       "title": "Spectral Analysis",
+       "level": "C",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for identifying periodic structures, frequency components and relationships in financial time series."
+        }
+       ]
+      },
+      {
+       "number": "107",
+       "code": null,
+       "codeText": null,
+       "title": "Survival Analysis",
+       "level": "O",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Useful for specialized time-to-event and duration modelling."
+        }
+       ]
+      },
+      {
+       "number": "108",
+       "code": null,
+       "codeText": null,
+       "title": "Numerical Linear Algebra",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Important for efficient large-scale matrix computation, covariance estimation and optimization."
+        }
+       ]
+      },
+      {
+       "number": "109",
+       "code": null,
+       "codeText": null,
+       "title": "Perturbation Theory",
+       "level": "S",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Helps investigate how mathematical solutions change when model parameters or inputs change."
+        }
+       ]
+      },
+      {
+       "number": "110",
+       "code": null,
+       "codeText": null,
+       "title": "Asymptotic Analysis",
+       "level": "E",
+       "kind": "area",
+       "slug": null,
+       "body": [
+        {
+         "type": "why",
+         "label": "Quant importance",
+         "text": "Essential for understanding limiting behaviour, approximation and large-sample statistical theory."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "final": {
+    "title": "FINAL PRIORITY CLASSIFICATION",
+    "intro": [
+     {
+      "type": "p",
+      "text": "If I were building your mathematical education specifically for quantitative research, I would organize your priorities as follows."
+     }
+    ],
+    "tiers": [
+     {
+      "heading": "Tier 1 — Mathematics you must master",
+      "number": 1,
+      "items": [
+       {
+        "number": "1",
+        "text": "18.01 — Single Variable Calculus.",
+        "code": "18.01",
+        "codeText": null,
+        "label": "Single Variable Calculus.",
+        "slug": "18-01"
+       },
+       {
+        "number": "2",
+        "text": "18.02 — Multivariable Calculus.",
+        "code": "18.02",
+        "codeText": null,
+        "label": "Multivariable Calculus.",
+        "slug": "18-02"
+       },
+       {
+        "number": "3",
+        "text": "18.03 — Differential Equations.",
+        "code": "18.03",
+        "codeText": null,
+        "label": "Differential Equations.",
+        "slug": "18-03"
+       },
+       {
+        "number": "4",
+        "text": "18.06 — Linear Algebra.",
+        "code": "18.06",
+        "codeText": null,
+        "label": "Linear Algebra.",
+        "slug": "18-06"
+       },
+       {
+        "number": "5",
+        "text": "18.065 — Matrix Methods in Data Analysis.",
+        "code": "18.065",
+        "codeText": null,
+        "label": "Matrix Methods in Data Analysis.",
+        "slug": "18-065"
+       },
+       {
+        "number": "6",
+        "text": "18.100A — Real Analysis.",
+        "code": "18.100A",
+        "codeText": null,
+        "label": "Real Analysis.",
+        "slug": "18-100a"
+       },
+       {
+        "number": "7",
+        "text": "18.600 — Probability and Random Variables.",
+        "code": "18.600",
+        "codeText": null,
+        "label": "Probability and Random Variables.",
+        "slug": "18-600"
+       },
+       {
+        "number": "8",
+        "text": "18.650 — Fundamentals of Statistics.",
+        "code": "18.650",
+        "codeText": null,
+        "label": "Fundamentals of Statistics.",
+        "slug": "18-650"
+       },
+       {
+        "number": "9",
+        "text": "18.615 — Introduction to Stochastic Processes.",
+        "code": "18.615",
+        "codeText": null,
+        "label": "Introduction to Stochastic Processes.",
+        "slug": "18-615"
+       },
+       {
+        "number": "10",
+        "text": "18.675 — Theory of Probability.",
+        "code": "18.675",
+        "codeText": null,
+        "label": "Theory of Probability.",
+        "slug": "18-675"
+       },
+       {
+        "number": "11",
+        "text": "18.676 — Stochastic Calculus.",
+        "code": "18.676",
+        "codeText": null,
+        "label": "Stochastic Calculus.",
+        "slug": "18-676"
+       },
+       {
+        "number": "12",
+        "text": "18.330 — Numerical Analysis.",
+        "code": "18.330",
+        "codeText": null,
+        "label": "Numerical Analysis.",
+        "slug": "18-330"
+       },
+       {
+        "number": "13",
+        "text": "18.655 — Mathematical Statistics.",
+        "code": "18.655",
+        "codeText": null,
+        "label": "Mathematical Statistics.",
+        "slug": "18-655"
+       },
+       {
+        "number": "14",
+        "text": "18.656 — Non-Asymptotic Mathematical Statistics.",
+        "code": "18.656",
+        "codeText": null,
+        "label": "Non-Asymptotic Mathematical Statistics.",
+        "slug": "18-656"
+       },
+       {
+        "number": "15",
+        "text": "18.125 — Measure and Integration.",
+        "code": "18.125",
+        "codeText": null,
+        "label": "Measure and Integration.",
+        "slug": "18-125"
+       }
+      ]
+     },
+     {
+      "heading": "Tier 2 — Mathematics I strongly recommend",
+      "number": 2,
+      "items": [
+       {
+        "number": "16",
+        "text": "18.200 — Discrete Applied Mathematics.",
+        "code": "18.200",
+        "codeText": null,
+        "label": "Discrete Applied Mathematics.",
+        "slug": "18-200"
+       },
+       {
+        "number": "17",
+        "text": "18.211 — Combinatorial Analysis.",
+        "code": "18.211",
+        "codeText": null,
+        "label": "Combinatorial Analysis.",
+        "slug": "18-211"
+       },
+       {
+        "number": "18",
+        "text": "18.300 — Continuum Applied Mathematics.",
+        "code": "18.300",
+        "codeText": null,
+        "label": "Continuum Applied Mathematics.",
+        "slug": "18-300"
+       },
+       {
+        "number": "19",
+        "text": "18.303 — Linear Partial Differential Equations.",
+        "code": "18.303",
+        "codeText": null,
+        "label": "Linear Partial Differential Equations.",
+        "slug": "18-303"
+       },
+       {
+        "number": "20",
+        "text": "18.04 — Complex Variables.",
+        "code": "18.04",
+        "codeText": null,
+        "label": "Complex Variables.",
+        "slug": "18-04"
+       },
+       {
+        "number": "21",
+        "text": "18.065 — Matrix Methods.",
+        "code": "18.065",
+        "codeText": null,
+        "label": "Matrix Methods.",
+        "slug": "18-065"
+       },
+       {
+        "number": "22",
+        "text": "18.103 — Fourier Analysis.",
+        "code": "18.103",
+        "codeText": null,
+        "label": "Fourier Analysis.",
+        "slug": "18-103"
+       },
+       {
+        "number": "23",
+        "text": "18.337 — Parallel Computing.",
+        "code": "18.337",
+        "codeText": null,
+        "label": "Parallel Computing.",
+        "slug": "18-337"
+       },
+       {
+        "number": "24",
+        "text": "18.424 — Information Theory.",
+        "code": "18.424",
+        "codeText": null,
+        "label": "Information Theory.",
+        "slug": "18-424"
+       },
+       {
+        "number": "25",
+        "text": "18.821 — Project Lab in Mathematics.",
+        "code": "18.821",
+        "codeText": null,
+        "label": "Project Lab in Mathematics.",
+        "slug": "18-821"
+       },
+       {
+        "number": "26",
+        "text": "18.642 — Advanced statistical/probabilistic study, subject to the current offering.",
+        "code": "18.642",
+        "codeText": null,
+        "label": "Advanced statistical/probabilistic study, subject to the current offering.",
+        "slug": "18-642"
+       },
+       {
+        "number": "27",
+        "text": "18.100B — Advanced Real Analysis.",
+        "code": "18.100B",
+        "codeText": null,
+        "label": "Advanced Real Analysis.",
+        "slug": "18-100b"
+       }
+      ]
+     },
+     {
+      "heading": "Tier 3 — Advanced specialization",
+      "number": 3,
+      "items": [
+       {
+        "number": "28",
+        "text": "18.102 — Functional Analysis.",
+        "code": "18.102",
+        "codeText": null,
+        "label": "Functional Analysis.",
+        "slug": "18-102"
+       },
+       {
+        "number": "29",
+        "text": "18.101 — Analysis and Manifolds.",
+        "code": "18.101",
+        "codeText": null,
+        "label": "Analysis and Manifolds.",
+        "slug": "18-101"
+       },
+       {
+        "number": "30",
+        "text": "18.152 — Partial Differential Equations.",
+        "code": "18.152",
+        "codeText": null,
+        "label": "Partial Differential Equations.",
+        "slug": "18-152"
+       },
+       {
+        "number": "31",
+        "text": "18.619 — Discrete Probability and Stochastic Processes.",
+        "code": "18.619",
+        "codeText": null,
+        "label": "Discrete Probability and Stochastic Processes.",
+        "slug": "18-619"
+       },
+       {
+        "number": "32",
+        "text": "18.677 — Topics in Stochastic Processes.",
+        "code": "18.677",
+        "codeText": null,
+        "label": "Topics in Stochastic Processes.",
+        "slug": "18-677"
+       },
+       {
+        "number": "33",
+        "text": "18.710 — Advanced Linear Algebra.",
+        "code": "18.710",
+        "codeText": null,
+        "label": "Advanced Linear Algebra.",
+        "slug": "18-710"
+       },
+       {
+        "number": "34",
+        "text": "18.453 — Combinatorial Optimization.",
+        "code": "18.453",
+        "codeText": null,
+        "label": "Combinatorial Optimization.",
+        "slug": "18-453"
+       },
+       {
+        "number": "35",
+        "text": "18.335 — Numerical Methods.",
+        "code": "18.335",
+        "codeText": null,
+        "label": "Numerical Methods.",
+        "slug": "18-335"
+       },
+       {
+        "number": "36",
+        "text": "18.416 — Computational Mathematics.",
+        "code": "18.416",
+        "codeText": null,
+        "label": "Computational Mathematics.",
+        "slug": "18-416"
+       },
+       {
+        "number": "37",
+        "text": "18.338 — Advanced Computational Mathematics.",
+        "code": "18.338",
+        "codeText": null,
+        "label": "Advanced Computational Mathematics.",
+        "slug": "18-338"
+       },
+       {
+        "number": "38",
+        "text": "18.103 — Fourier Analysis.",
+        "code": "18.103",
+        "codeText": null,
+        "label": "Fourier Analysis.",
+        "slug": "18-103"
+       }
+      ]
+     }
+    ],
+    "outro": [
+     {
+      "type": "labeled",
+      "label": "Note",
+      "text": "Some subjects appear in more than one tier because they have multiple applications. They should only be taken once for the relevant learning objective."
+     }
+    ]
+   }
+  }
+ ]
+}

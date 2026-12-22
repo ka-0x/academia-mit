@@ -1,0 +1,160 @@
+---
+import { inline, type RoadmapBlock } from '../lib/roadmaps';
+
+interface Props {
+  blocks: RoadmapBlock[];
+  variant?: 'front' | 'stage' | 'entry';
+}
+
+interface LegendItem {
+  tag: string;
+  name: string;
+  text: string;
+}
+
+interface RenderBlock extends RoadmapBlock {
+  legend?: LegendItem[];
+}
+
+const { blocks, variant = 'stage' } = Astro.props;
+const LEGEND_RE = /^\[([ECASO])\]\s+(.+?)\s+—\s+(.+)$/;
+
+function toLegend(text: string): LegendItem | null {
+  const match = LEGEND_RE.exec(text);
+  return match ? { tag: match[1], name: match[2], text: match[3] } : null;
+}
+
+function allLegend(items: string[]): LegendItem[] | null {
+  const parsed = items.map(toLegend);
+  return parsed.length > 0 && parsed.every(Boolean) ? (parsed as LegendItem[]) : null;
+}
+
+// Group consecutive legend lines into one grid, so the E/C/A/S/O key renders as a key.
+const renderBlocks: RenderBlock[] = [];
+for (const block of blocks) {
+  if (block.type === 'p') {
+    const item = toLegend(block.text ?? '');
+    if (item) {
+      const last = renderBlocks[renderBlocks.length - 1];
+      if (last && last.type === 'legend-grid') last.legend?.push(item);
+      else renderBlocks.push({ type: 'legend-grid', legend: [item] });
+      continue;
+    }
+  }
+  if (block.type === 'ul') {
+    const legend = allLegend(block.items ?? []);
+    if (legend) {
+      renderBlocks.push({ type: 'legend-grid', legend });
+      continue;
+    }
+  }
+  renderBlocks.push(block);
+}
+---
+
+<div class:list={['rm-blocks', `rm-blocks-${variant}`]}>
+  {
+    renderBlocks.map((block) => {
+      switch (block.type) {
+        case 'legend-grid':
+          return (
+            <ul class="rm-legend-grid">
+              {(block.legend ?? []).map((item) => (
+                <li class="rm-legend-item">
+                  <span class="level-badge" data-level={item.tag} aria-hidden="true">
+                    {item.tag}
+                  </span>
+                  <span>
+                    <strong>{item.name}</strong> — <span set:html={inline(item.text)} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          );
+        case 'h2':
+          return <h3 class="rm-subhead" set:html={inline(block.text ?? '')} />;
+        case 'h3':
+          return <h4 class="rm-subhead rm-subhead-sm" set:html={inline(block.text ?? '')} />;
+        case 'labeled':
+          return (
+            <p class="rm-labeled">
+              <strong class="rm-label">{block.label}</strong>
+              <span set:html={inline(block.text ?? '')} />
+            </p>
+          );
+        case 'labeled-list': {
+          const legend = allLegend(block.items ?? []);
+          return (
+            <div class="rm-labeled-list">
+              <p class="rm-labeled">
+                <strong class="rm-label">{block.label}</strong>
+              </p>
+              {legend ? (
+                <ul class="rm-legend-grid">
+                  {legend.map((item) => (
+                    <li class="rm-legend-item">
+                      <span class="level-badge" data-level={item.tag} aria-hidden="true">
+                        {item.tag}
+                      </span>
+                      <span>
+                        <strong>{item.name}</strong> — <span set:html={inline(item.text)} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul class="rm-bullets">
+                  {(block.items ?? []).map((item) => (
+                    <li set:html={inline(item)} />
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        }
+        case 'ul':
+          return (
+            <ul class="rm-bullets">
+              {(block.items ?? []).map((item) => (
+                <li set:html={inline(item)} />
+              ))}
+            </ul>
+          );
+        case 'topics':
+          return (
+            <div class="rm-topic-block">
+              <p class="rm-label">{block.label ?? 'Topics'}</p>
+              <ul class="rm-chips">
+                {(block.items ?? []).map((item) => (
+                  <li class="rm-chip" set:html={inline(item)} />
+                ))}
+              </ul>
+            </div>
+          );
+        case 'prereq':
+          return (
+            <p class="rm-prereq">
+              <span class="rm-label">{block.label}</span>{' '}
+              <span class="rm-prereq-text" set:html={inline(block.text ?? '')} />
+            </p>
+          );
+        case 'why':
+          return (
+            <div class="rm-why">
+              <p class="rm-why-label">{block.label}</p>
+              <p class="rm-why-text" set:html={inline(block.text ?? '')} />
+            </div>
+          );
+        case 'note':
+          return (
+            <p class="rm-note">
+              <strong class="rm-label">{block.label}</strong>{' '}
+              <span set:html={inline(block.text ?? '')} />
+            </p>
+          );
+        default:
+          return <p class="rm-prose-text" set:html={inline(block.text ?? '')} />;
+      }
+    })
+  }
+</div>

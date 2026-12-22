@@ -1,0 +1,621 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import RoadmapBlocks from '../../components/RoadmapBlocks.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import {
+  entrySummary,
+  firstBlock,
+  getRoadmap,
+  getRoadmapSubjects,
+  LEVEL_NAMES,
+  roadmapEntries,
+  stageAnchor,
+  type RoadmapSubject,
+} from '../../lib/roadmaps';
+import { getMitSnapshot } from '../../lib/mit-snapshot';
+import {
+  catalogUrl,
+  fireRoadFor,
+  fireRoadLookupUrl,
+  formatHours,
+  formatRating,
+  formatSnapshotDate,
+  hydrantFor,
+  instructorNames,
+  levelName,
+  parseMeetings,
+  prettifyPrereqs,
+  termLabel,
+  termsList,
+  unitString,
+} from '../../lib/mit-subjects';
+import { getSite } from '../../lib/site';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const subjects = getRoadmapSubjects();
+  return [...subjects.values()].map((subject) => ({
+    params: { subject: subject.slug },
+    props: { subject },
+  }));
+};
+
+interface Props {
+  subject: RoadmapSubject;
+}
+
+const { subject } = Astro.props;
+const snapshot = getMitSnapshot();
+const site = getSite();
+const fr = fireRoadFor(snapshot, subject.code);
+const hy = hydrantFor(snapshot, subject.code);
+const roadmap = getRoadmap(subject.roadmapId);
+if (!roadmap) throw new Error(`Roadmap ${subject.roadmapId} was not found.`);
+
+const entry = subject.primary.entry;
+const stage = roadmap.stages.find((item) => item.id === subject.primary.stageId);
+const extraAppearances = subject.appearances.slice(1);
+const totalEntries = roadmapEntries(roadmap).length;
+const dataDate = formatSnapshotDate(snapshot.fireroad.fetchedAt ?? snapshot.generatedAt);
+const hydrantTerm = termLabel(snapshot.hydrant.term?.urlName);
+
+const instructors = instructorNames(fr?.instructors ?? hy?.inCharge);
+const terms = termsList(fr);
+const meetings = [
+  ...parseMeetings(hy?.lectureRawSections, 'Lecture'),
+  ...parseMeetings(hy?.recitationRawSections, 'Recitation'),
+  ...parseMeetings(hy?.labRawSections, 'Lab'),
+];
+const lectureMeetings = meetings.filter((meeting) => meeting.kind === 'Lecture');
+const otherMeetings = meetings.filter((meeting) => meeting.kind !== 'Lecture');
+const termNames: Record<string, string> = { FA: 'Fall', SP: 'Spring', SU: 'Summer', IA: 'IAP', IAP: 'IAP' };
+const hydrantTerms = (hy?.terms ?? []).map((code) => termNames[code] ?? code).join(', ');
+const equivalent = [...new Set([...(fr?.equivalent_subjects ?? []), ...(fr?.old_id ? [fr.old_id] : []), ...(hy?.oldNumber ? [hy.oldNumber] : [])])];
+
+const stageHref = `${withBase('/roadmap')}#${stageAnchor(roadmap.id, subject.primary.stageId)}`;
+const roadmapHref = `${withBase('/roadmap')}#${roadmap.id}`;
+const officialTitle = fr?.title ?? entry.title;
+const officialDescription = fr?.description ?? '';
+
+const jsonLd = {
+  '@type': 'Course',
+  name: `${subject.code} — ${officialTitle}`,
+  description: officialDescription || entrySummary(entry, 400),
+  provider: { '@type': 'Organization', name: 'Massachusetts Institute of Technology' },
+  isPartOf: `${subject.roadmapLabel} career roadmap`,
+  url: catalogUrl(subject.code, fr?.url),
+};
+
+const title = `${subject.code} — ${entry.title}`;
+const description = `${subject.code} ${entry.title} on the ${subject.roadmapLabel} career roadmap, with current MIT subject data: description, instructors, units, terms, rating and class times.`;
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <header class="page-hero rm-subject-hero" data-accent={roadmap.accent}>
+    <div class="container-page">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Career roadmap', href: '/roadmap' },
+          { label: `${subject.roadmapLabel} · ${subject.code}` },
+        ]}
+      />
+      <div class="rm-subject-hero-inner">
+        <div>
+          <p class="eyebrow" style="margin-top: 1.5rem;">
+            Career roadmap · {roadmap.label} · Stage {subject.primary.stageId} · Entry {subject.primary.number} of {totalEntries}
+          </p>
+          <h1>{entry.title}</h1>
+          <div class="meta-row" style="margin-top: 1.2rem;">
+            <span class="gold mono" style="font-size: 0.95rem;">{subject.code}</span>
+            {subject.level && (
+              <span class="rm-level">
+                <LevelBadge level={subject.level} />
+                <span class="rm-level-name">{LEVEL_NAMES[subject.level]}</span>
+              </span>
+            )}
+            <span class="dot">{subject.roadmapLabel}</span>
+            <span class="dot">{subject.roadmapLabel === 'Course 6' ? 'Roadmap is combined 6-3 / 6-5' : 'Quantitative research sequence'}</span>
+          </div>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Live MIT data</strong>
+          The roadmap notes below are mine. The MIT subject data comes from public MIT listings and refreshes when this page opens.
+          <div class="chip-row" style="margin-top: 0.85rem;">
+            <a class="btn btn-primary btn-sm" href="#current-mit-data">
+              Current MIT data <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn-secondary btn-sm" href={stageHref}>
+              Back to Stage {subject.primary.stageId}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight" data-accent={roadmap.accent}>
+    <div class="detail-layout">
+      <div class="stack" style="--stack-gap: 2.5rem;">
+        <section
+          class="rm-live panel"
+          id="current-mit-data"
+          data-mit-live
+          data-code={subject.code}
+          data-state={fr ? 'snapshot' : 'missing'}
+          aria-labelledby="live-title"
+        >
+          <div class="rm-live-top">
+            <p class="eyebrow eyebrow-plain">Current MIT data</p>
+            <div class="rm-live-tools">
+              <span class="rm-live-status" data-live="status" data-state="snapshot" role="status" aria-live="polite">
+                <span class="rm-live-status-dot" aria-hidden="true" />
+                <span data-live-status-text>{fr ? `Snapshot · ${dataDate}` : 'No current MIT listing'}</span>
+              </span>
+              <button class="btn btn-secondary btn-sm rm-live-refresh" type="button" data-live="refresh">
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          {
+            fr ? (
+              <>
+                <h2 class="rm-live-title" id="live-title" data-live="title">
+                  {officialTitle}
+                </h2>
+                <p class="rm-live-sub">
+                  <span class="rm-code">{subject.code}</span>
+                  <span class="rm-live-official" data-live="catalog-id" hidden />
+                </p>
+                <p class="rm-live-desc" data-live="description">
+                  {officialDescription}
+                </p>
+
+                <dl class="rm-metrics">
+                  <div class="rm-metric">
+                    <dt>Instructor{instructors.length === 1 ? '' : 's'}</dt>
+                    <dd data-live="instructors">{instructors.length ? instructors.join(', ') : 'Not listed'}</dd>
+                  </div>
+                  <div class="rm-metric">
+                    <dt>Units · lecture–lab–preparation</dt>
+                    <dd>
+                      <span class="rm-metric-big" data-live="units">
+                        {fr.total_units ?? '—'}
+                      </span>
+                      <span class="rm-metric-sub">
+                        units · <span data-live="units-breakdown">{unitString(fr.lecture_units, fr.lab_units, fr.preparation_units)}</span>{' '}
+                        lec–lab–prep
+                      </span>
+                    </dd>
+                  </div>
+                  <div class="rm-metric">
+                    <dt>Terms offered</dt>
+                    <dd>
+                      <span class="rm-terms" data-live="terms">
+                        {terms.length > 0 ? terms.map((term) => <span class="rm-term">{term}</span>) : 'Not listed'}
+                      </span>
+                    </dd>
+                  </div>
+                  <div class="rm-metric">
+                    <dt>Student rating · 0–7</dt>
+                    <dd data-live="rating">{formatRating(fr.rating) || 'Not published'}</dd>
+                  </div>
+                  <div class="rm-metric">
+                    <dt>Work outside class</dt>
+                    <dd data-live="hours">{formatHours(fr.out_of_class_hours) || 'Not published'}</dd>
+                  </div>
+                  <div class="rm-metric">
+                    <dt>Level</dt>
+                    <dd data-live="level">{levelName(fr.level) || 'Not listed'}</dd>
+                  </div>
+                </dl>
+              </>
+            ) : (
+              <EmptyState
+                title="No saved MIT listing for this code"
+                text="This code is not in the saved snapshot. Press Refresh to fetch the current catalog data from FireRoad, or open the MIT catalog."
+              >
+                <h2 class="sr-only" id="live-title">
+                  Current MIT data for {subject.code}
+                </h2>
+                <p class="rm-live-desc" data-live="description" hidden />
+                <span data-live="title" hidden />
+                <span data-live="instructors" hidden />
+                <span data-live="units" hidden />
+                <span data-live="units-breakdown" hidden />
+                <span data-live="terms" hidden />
+                <span data-live="rating" hidden />
+                <span data-live="hours" hidden />
+                <span data-live="level" hidden />
+              </EmptyState>
+            )
+          }
+
+          <div class="rm-term-block">
+            <div class="rm-term-head">
+              <p class="eyebrow eyebrow-plain">Current-term listing · {hydrantTerm}</p>
+              <span class="badge">Hydrant</span>
+            </div>
+            {
+              hy ? (
+                <>
+                  <dl class="rm-term-grid">
+                    <div>
+                      <dt>Instructor in charge</dt>
+                      <dd>{instructorNames(hy.inCharge).join(', ') || 'Not listed'}</dd>
+                    </div>
+                    <div>
+                      <dt>Prerequisites</dt>
+                      <dd>{prettifyPrereqs(hy.prereqs)}</dd>
+                    </div>
+                    <div>
+                      <dt>Units · lec–lab–prep</dt>
+                      <dd>{unitString(hy.lectureUnits, hy.labUnits, hy.preparationUnits)}</dd>
+                    </div>
+                    <div>
+                      <dt>Offered</dt>
+                      <dd>{hydrantTerms || 'Not listed'}</dd>
+                    </div>
+                  </dl>
+                  {lectureMeetings.length > 0 && (
+                    <ul class="rm-meetings" aria-label="Lecture meetings">
+                      {lectureMeetings.map((meeting) => (
+                        <li>
+                          <span class="rm-meeting-kind">{meeting.kind}</span>
+                          <span class="rm-meeting-time">
+                            {meeting.days} {meeting.time}
+                          </span>
+                          <span class="rm-meeting-room">{meeting.location}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {otherMeetings.length > 0 &&
+                    (otherMeetings.length > 5 ? (
+                      <details class="rm-more">
+                        <summary>All {otherMeetings.length} recitation and lab sections</summary>
+                        <ul class="rm-meetings" aria-label="Recitation and lab meetings">
+                          {otherMeetings.map((meeting) => (
+                            <li>
+                              <span class="rm-meeting-kind">{meeting.kind}</span>
+                              <span class="rm-meeting-time">
+                                {meeting.days} {meeting.time}
+                              </span>
+                              <span class="rm-meeting-room">{meeting.location}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <ul class="rm-meetings" aria-label="Recitation and lab meetings">
+                        {otherMeetings.map((meeting) => (
+                          <li>
+                            <span class="rm-meeting-kind">{meeting.kind}</span>
+                            <span class="rm-meeting-time">
+                              {meeting.days} {meeting.time}
+                            </span>
+                            <span class="rm-meeting-room">{meeting.location}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ))}
+                  {lectureMeetings.length === 0 && otherMeetings.length === 0 && (
+                    <p class="tiny" style="margin-top: 0.75rem;">
+                      No class times are listed for this subject in the {hydrantTerm} schedule yet.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p class="rm-term-empty">
+                  This subject is not in Hydrant's {hydrantTerm} listing. Hydrant lists subjects offered in the current term, so
+                  this subject is probably offered in another term. The catalog data above is the latest available.
+                </p>
+              )
+            }
+          </div>
+
+          <div class="rm-live-foot">
+            <span>
+              Sources:{' '}
+              <a href={fireRoadLookupUrl(subject.code)} target="_blank" rel="noopener noreferrer">
+                FireRoad
+              </a>{' '}
+              ·{' '}
+              <a href="https://hydrant.mit.edu/" target="_blank" rel="noopener noreferrer">
+                Hydrant
+              </a>{' '}
+              · Saved {dataDate}
+            </span>
+            <a data-live="catalog" href={catalogUrl(subject.code, fr?.url)} target="_blank" rel="noopener noreferrer">
+              MIT catalog entry <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="roadmap-notes" aria-labelledby="roadmap-notes-title">
+          <p class="eyebrow">From the career roadmap</p>
+          <h2 id="roadmap-notes-title" class="rm-section-title">
+            {entry.code} <span class="muted">in my roadmap</span>
+          </h2>
+          <p class="rm-notes-intro">
+            Entry {subject.primary.number} of {subject.roadmapLabel}, Stage {subject.primary.stageId}
+            {stage ? `: ${stage.title}` : ''}. My notes are shown as written; they are not official MIT descriptions.
+          </p>
+          <RoadmapBlocks blocks={entry.body} variant="entry" />
+        </section>
+
+        {
+          extraAppearances.length > 0 && (
+            <section id="also-listed" aria-labelledby="also-listed-title">
+              <p class="eyebrow">Also listed in the roadmap</p>
+              <h2 id="also-listed-title" class="rm-section-title">
+                More than one stage
+              </h2>
+              <p class="rm-notes-intro">
+                {subject.code} appears {subject.appearances.length} times in the {roadmap.label} document because it serves more than one
+                specialization. Every listing is kept, in order.
+              </p>
+              <div class="rm-also-list">
+                {extraAppearances.map((appearance) => (
+                  <article class="rm-also">
+                    <header class="rm-also-head">
+                      <span class="rm-entry-num" aria-hidden="true">
+                        {appearance.number.padStart(2, '0')}
+                      </span>
+                      <div>
+                        <p class="eyebrow eyebrow-plain">
+                          {appearance.roadmapLabel} · Stage {appearance.stageId}
+                        </p>
+                        <h3>{appearance.stageTitle}</h3>
+                      </div>
+                      <a class="rm-entry-cta" href={`${withBase('/roadmap')}#entry-${appearance.roadmapId}-${appearance.number}`}>
+                        In the roadmap <span aria-hidden="true">→</span>
+                      </a>
+                    </header>
+                    <RoadmapBlocks blocks={appearance.entry.body} variant="entry" />
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <nav class="pagination-row" id="position" aria-label="Roadmap order">
+          {
+            subject.prev ? (
+              <a class="pagination-card" href={withBase(`/roadmap/${subject.prev.slug}`)}>
+                <span class="pagination-label">← Previous subject</span>
+                <span class="pagination-title">
+                  {subject.prev.code} — {subject.prev.title}
+                </span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            subject.next ? (
+              <a class="pagination-card next" href={withBase(`/roadmap/${subject.next.slug}`)}>
+                <span class="pagination-label">Next subject →</span>
+                <span class="pagination-title">
+                  {subject.next.code} — {subject.next.title}
+                </span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+        </nav>
+      </div>
+
+      <aside class="detail-aside" aria-label="Subject details">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <div class="toc-list">
+            <a class="toc-link" href="#current-mit-data">
+              Current MIT data
+            </a>
+            <a class="toc-link" href="#roadmap-notes">
+              From the career roadmap
+            </a>
+            {extraAppearances.length > 0 && (
+              <a class="toc-link" href="#also-listed">
+                Also listed
+              </a>
+            )}
+            <a class="toc-link" href="#position">
+              Roadmap order
+            </a>
+          </div>
+        </nav>
+
+        <div class="toc">
+          <p class="toc-title">At a glance</p>
+          <dl class="detail-list" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            <div>
+              <dt>Roadmap</dt>
+              <dd>
+                <a class="text-link" href={roadmapHref}>
+                  {roadmap.label} · {roadmap.name}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Stage</dt>
+              <dd>
+                <a class="text-link" href={stageHref}>
+                  Stage {subject.primary.stageId}
+                  {stage ? ` — ${stage.title}` : ''}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Entry</dt>
+              <dd>
+                {subject.primary.number} of {totalEntries}
+              </dd>
+            </div>
+            {equivalent.length > 0 && (
+              <div>
+                <dt>Old or equivalent numbers</dt>
+                <dd>{equivalent.slice(0, 8).join(', ')}</dd>
+              </div>
+            )}
+            {firstBlock(entry, 'prereq')?.text && (
+              <div>
+                <dt>Roadmap prerequisite note</dt>
+                <dd>{firstBlock(entry, 'prereq')?.text}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <div class="toc">
+          <p class="toc-title">MIT sources</p>
+          <div class="aside-links">
+            <a href={fireRoadLookupUrl(subject.code)} target="_blank" rel="noopener noreferrer">
+              FireRoad lookup <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://hydrant.mit.edu/" target="_blank" rel="noopener noreferrer">
+              Hydrant <span aria-hidden="true">↗</span>
+            </a>
+            <a href={catalogUrl(subject.code, fr?.url)} target="_blank" rel="noopener noreferrer">
+              MIT course catalog <span aria-hidden="true">↗</span>
+            </a>
+            <a href={`https://ocw.mit.edu/search/?q=${encodeURIComponent(subject.code)}`} target="_blank" rel="noopener noreferrer">
+              MIT OpenCourseWare <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <h3>Independence notice</h3>
+          <p class="tiny">{site.notices.mit}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    candidateCodes,
+    catalogUrl,
+    fireRoadLookupUrl,
+    formatHours,
+    formatRating,
+    instructorNames,
+    levelName,
+    termsList,
+    unitString,
+    type FireRoadSubject,
+  } from '../../lib/mit-subjects';
+
+  const panel = document.querySelector<HTMLElement>('[data-mit-live]');
+  if (panel) {
+    const code = panel.dataset.code ?? '';
+    const status = panel.querySelector<HTMLElement>('[data-live="status"]');
+    const refresh = panel.querySelector<HTMLButtonElement>('[data-live="refresh"]');
+
+    const setText = (name: string, value: string) => {
+      const element = panel.querySelector<HTMLElement>(`[data-live="${name}"]`);
+      if (!element) return;
+      element.textContent = value;
+      element.hidden = false;
+    };
+
+    const setStatus = (state: string, text: string) => {
+      if (status) {
+        status.dataset.state = state;
+        const label = status.querySelector<HTMLElement>('[data-live-status-text]');
+        if (label) label.textContent = text;
+      }
+      panel.dataset.state = state;
+    };
+
+    const renderTerms = (terms: string[]) => {
+      const host = panel.querySelector<HTMLElement>('[data-live="terms"]');
+      if (!host) return;
+      host.replaceChildren();
+      host.hidden = false;
+      if (terms.length === 0) {
+        host.textContent = 'Not listed';
+        return;
+      }
+      for (const term of terms) {
+        const chip = document.createElement('span');
+        chip.className = 'rm-term';
+        chip.textContent = term;
+        host.append(chip);
+      }
+    };
+
+    const apply = (data: FireRoadSubject) => {
+      if (typeof data.title === 'string') setText('title', data.title);
+      if (typeof data.description === 'string') setText('description', data.description);
+      const names = instructorNames(data.instructors);
+      setText('instructors', names.length ? names.join(', ') : 'Not listed');
+      if (data.total_units !== undefined) setText('units', String(data.total_units));
+      setText('units-breakdown', unitString(data.lecture_units, data.lab_units, data.preparation_units));
+      renderTerms(termsList(data));
+      setText('rating', formatRating(data.rating) || 'Not published');
+      setText('hours', formatHours(data.out_of_class_hours) || 'Not published');
+      setText('level', levelName(data.level) || 'Not listed');
+      const catalogLink = panel.querySelector<HTMLAnchorElement>('[data-live="catalog"]');
+      if (catalogLink) catalogLink.href = catalogUrl(code, data.url);
+      const catalogId = panel.querySelector<HTMLElement>('[data-live="catalog-id"]');
+      if (catalogId) {
+        if (data.subject_id && data.subject_id !== code) {
+          catalogId.textContent = `Catalog ID: ${data.subject_id}`;
+          catalogId.hidden = false;
+        } else {
+          catalogId.hidden = true;
+        }
+      }
+    };
+
+    const fetchLive = async (): Promise<FireRoadSubject | null> => {
+      let lastError: unknown = null;
+      for (const candidateKey of candidateCodes(code)) {
+        try {
+          const response = await fetch(fireRoadLookupUrl(candidateKey), { headers: { accept: 'application/json' } });
+          if (response.status === 404) continue;
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return (await response.json()) as FireRoadSubject;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (lastError) throw lastError;
+      return null;
+    };
+
+    const load = async () => {
+      setStatus('loading', 'Fetching live data…');
+      if (refresh) refresh.disabled = true;
+      try {
+        const data = await fetchLive();
+        if (data) {
+          apply(data);
+          const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+          setStatus('live', `Live from FireRoad · ${time}`);
+        } else {
+          setStatus('missing', 'No current listing for this code · showing snapshot');
+        }
+      } catch {
+        setStatus('snapshot', 'Live check failed · showing snapshot');
+      } finally {
+        if (refresh) refresh.disabled = false;
+      }
+    };
+
+    refresh?.addEventListener('click', () => {
+      void load();
+    });
+    void load();
+  }
+</script>

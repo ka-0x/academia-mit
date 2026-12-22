@@ -1,0 +1,462 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RoadmapBlocks from '../../components/RoadmapBlocks.astro';
+import RoadmapEntry from '../../components/RoadmapEntry.astro';
+import { getRoadmaps, getRoadmapSubjects, roadmapStats, stageAnchor, type RoadmapStage } from '../../lib/roadmaps';
+import { getMitSnapshot } from '../../lib/mit-snapshot';
+import { fireRoadFor, formatSnapshotDate, termLabel } from '../../lib/mit-subjects';
+import { getSite } from '../../lib/site';
+import { withBase } from '../../lib/url';
+
+const roadmaps = getRoadmaps();
+const subjects = getRoadmapSubjects();
+const snapshot = getMitSnapshot();
+const site = getSite();
+const dataDate = formatSnapshotDate(snapshot.fireroad.fetchedAt ?? snapshot.generatedAt);
+const hydrantTerm = termLabel(snapshot.hydrant.term?.urlName);
+const liveCount = [...subjects.values()].filter((subject) => fireRoadFor(snapshot, subject.code)).length;
+
+const info = roadmaps.map((roadmap) => ({
+  roadmap,
+  stats: roadmapStats(roadmap),
+  accent: roadmap.accent === 'blue' ? 'blue' : 'gold',
+}));
+const totalStages = info.reduce((sum, item) => sum + item.stats.stages, 0);
+const totalSubjects = subjects.size;
+const totalEntries = info.reduce((sum, item) => sum + item.stats.entries, 0);
+
+/* --------------------------------------------------------------------------
+   Hero trajectory diagram: two rising paths across the 12 stages.
+   Course 6 is a stepped digital trace; Course 18 is a smooth curve. The height
+   follows the cumulative number of roadmap entries, so the graphic reflects
+   the real shape of each roadmap.
+   -------------------------------------------------------------------------- */
+const W = 560;
+const H = 430;
+const X0 = 58;
+const X1 = 520;
+const Y0 = 352;
+const Y1 = 76;
+const stageX = (index: number) => X0 + (index * (X1 - X0)) / 11;
+
+function cumulative(stages: RoadmapStage[]): number[] {
+  let total = 0;
+  return stages.map((stage) => {
+    total += Math.max(1, stage.entries.length);
+    return total;
+  });
+}
+const cum6 = cumulative(roadmaps[0].stages);
+const cum18 = cumulative(roadmaps[1].stages);
+const yFor = (cum: number[], index: number, total: number) => Y0 - (cum[index] / total) * (Y0 - Y1);
+
+const c6Points = cum6.map((_, index) => ({ x: stageX(index), y: yFor(cum6, index, cum6[cum6.length - 1]) }));
+let c6Path = `M ${c6Points[0].x} ${Y0} V ${c6Points[0].y.toFixed(1)}`;
+for (let i = 1; i < c6Points.length; i += 1) {
+  c6Path += ` H ${c6Points[i].x.toFixed(1)} V ${c6Points[i].y.toFixed(1)}`;
+}
+
+const c18Points = cum18.map((_, index) => ({ x: stageX(index), y: yFor(cum18, index, cum18[cum18.length - 1]) }));
+let c18Path = `M ${c18Points[0].x} ${c18Points[0].y.toFixed(1)}`;
+for (let i = 0; i < c18Points.length - 1; i += 1) {
+  const a = c18Points[i];
+  const b = c18Points[i + 1];
+  const mid = (a.x + b.x) / 2;
+  c18Path += ` C ${mid.toFixed(1)} ${a.y.toFixed(1)}, ${mid.toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+}
+
+const gridV = Array.from({ length: 12 }, (_, index) => stageX(index));
+const gridH = Array.from({ length: 7 }, (_, index) => Y1 + (index * (Y0 - Y1)) / 6);
+
+const title = 'Career Roadmap';
+const description =
+  'My two MIT study roadmaps, Course 6 (EECS, hardware and security) and Course 18 (mathematics and quantitative research), in order, with current MIT subject data for every subject.';
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="rm-hero">
+    <div class="rm-hero-grid" aria-hidden="true"></div>
+    <div class="container-page rm-hero-inner">
+      <div class="rm-hero-copy">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Career roadmap' }]} />
+        <p class="eyebrow eyebrow-hero" style="margin-top: 1.5rem;">Career roadmap · MIT Course 6 &amp; Course 18</p>
+        <h1>Two roadmaps. <span class="rm-hero-dim">One route to mastery.</span></h1>
+        <p class="rm-hero-lede">
+          Every stage and every subject from my Course 6 (EECS) and Course 18 (mathematics) roadmaps, in the exact order I will
+          take them. The roadmap notes are mine. The MIT details for each subject are current: open any subject to see its latest
+          description, instructors, units, terms and class times.
+        </p>
+
+        <div class="rm-routes">
+          {
+            info.map(({ roadmap, stats, accent }) => (
+              <a class="rm-route" href={`#${roadmap.id}`} data-accent={accent}>
+                <span class="rm-route-num" aria-hidden="true">
+                  {roadmap.shortLabel}
+                </span>
+                <span class="rm-route-body">
+                  <span class="rm-route-kicker">
+                    {roadmap.label} · {roadmap.name}
+                  </span>
+                  <span class="rm-route-name">{roadmap.tagline}</span>
+                  <span class="rm-route-meta">
+                    {stats.stages} stages · {stats.subjects} subjects · {stats.entries} entries
+                  </span>
+                </span>
+                <span class="rm-route-go" aria-hidden="true">
+                  ↓
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <figure class="rm-hero-figure">
+        <svg class="rm-trace-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rm-trace-title rm-trace-desc">
+          <title id="rm-trace-title">Roadmap trajectory: two rising paths over twelve stages</title>
+          <desc id="rm-trace-desc">
+            Course 6 is a stepped signal that rises from stage 0 to stage 11; Course 18 is a smooth curve that rises over the
+            same twelve stages. The height shows the cumulative number of entries in each roadmap.
+          </desc>
+          <g class="rm-svg-grid" aria-hidden="true">
+            {gridV.map((x) => <line x1={x} y1={Y1 - 10} x2={x} y2={Y0 + 10} />)}
+            {gridH.map((y) => <line x1={X0 - 10} y1={y} x2={X1 + 10} y2={y} />)}
+          </g>
+          <g class="rm-svg-axis" aria-hidden="true">
+            {gridV.map((x, index) => <text x={x} y={Y0 + 34} text-anchor="middle">{index}</text>)}
+            <text x={X0} y={H - 12} text-anchor="start">STAGES 0 → 11</text>
+            <text x={X1} y={H - 12} text-anchor="end">12 STAGES EACH · CUMULATIVE ENTRIES</text>
+          </g>
+          <g class="rm-svg-key" aria-hidden="true">
+            <circle class="rm-svg-dot rm-svg-gold" cx={X0 + 4} cy={24} r="4" />
+            <text x={X0 + 16} y={28}>COURSE 6 · EECS, HARDWARE, SECURITY</text>
+            <circle class="rm-svg-dot rm-svg-blue" cx={X0 + 4} cy={46} r="4" />
+            <text x={X0 + 16} y={50}>COURSE 18 · MATHEMATICS, QUANT</text>
+          </g>
+          <path class="rm-trace rm-trace-gold" d={c6Path} pathLength="1" fill="none" />
+          <path class="rm-trace rm-trace-blue" d={c18Path} pathLength="1" fill="none" />
+          <g class="rm-svg-nodes" aria-hidden="true">
+            {c6Points.map((point) => <circle class="rm-svg-node rm-svg-gold" cx={point.x.toFixed(1)} cy={point.y.toFixed(1)} r="3.4" />)}
+            {c18Points.map((point) => <circle class="rm-svg-node rm-svg-blue" cx={point.x.toFixed(1)} cy={point.y.toFixed(1)} r="3.4" />)}
+          </g>
+          <g class="rm-svg-packets" aria-hidden="true">
+            <circle class="rm-packet rm-svg-fill-gold" r="5">
+              <animateMotion dur="7s" repeatCount="indefinite" path={c6Path} />
+            </circle>
+            <circle class="rm-packet rm-svg-fill-blue" r="5">
+              <animateMotion dur="9.5s" begin="1.2s" repeatCount="indefinite" path={c18Path} />
+            </circle>
+          </g>
+        </svg>
+        <figcaption class="rm-hero-caption">
+          <span>Signal path</span>
+          Each dot is a stage. Height is the cumulative count of roadmap entries.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container-page">
+      <dl class="rm-hero-stats">
+        <div>
+          <dt>Roadmaps</dt>
+          <dd>{roadmaps.length}</dd>
+        </div>
+        <div>
+          <dt>Stages</dt>
+          <dd>{totalStages}</dd>
+        </div>
+        <div>
+          <dt>Subjects</dt>
+          <dd>{totalSubjects}</dd>
+        </div>
+        <div>
+          <dt>Entries, in order</dt>
+          <dd>{totalEntries}</dd>
+        </div>
+        <div>
+          <dt>With current MIT data</dt>
+          <dd>
+            {liveCount}
+            <span>of {totalSubjects}</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <nav class="rm-roadmap-jump" aria-label="Roadmaps">
+    <div class="container-page rm-roadmap-jump-inner">
+      <span class="eyebrow eyebrow-plain">Jump to</span>
+      {
+        info.map(({ roadmap, stats, accent }) => (
+          <a class="rm-jump-link" href={`#${roadmap.id}`} data-accent={accent}>
+            <span class="rm-jump-num">{roadmap.shortLabel}</span>
+            <span>{roadmap.name}</span>
+            <span class="rm-jump-count">{stats.entries}</span>
+          </a>
+        ))
+      }
+      <a class="rm-jump-link rm-jump-alt" href={withBase('/curriculum')}>
+        <span>Curriculum tracker</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </nav>
+
+  {
+    info.map(({ roadmap, stats, accent }) => (
+      <section class="rm-roadmap" id={roadmap.id} data-accent={accent} aria-labelledby={`${roadmap.id}-title`}>
+        <header class="rm-roadmap-head">
+          <div class="container-page">
+            <div class="rm-watermark" aria-hidden="true">
+              {roadmap.shortLabel}
+            </div>
+            <p class="eyebrow">
+              {roadmap.label} · {roadmap.name}
+            </p>
+            <h2 id={`${roadmap.id}-title`} class="rm-roadmap-title">
+              {roadmap.title}
+              <span class="sr-only"> — {roadmap.label} roadmap</span>
+            </h2>
+            <p class="rm-roadmap-sub">{roadmap.subtitle}</p>
+            <div class="rm-front">
+              <RoadmapBlocks blocks={roadmap.front} variant="front" />
+            </div>
+            <dl class="rm-stats">
+              <div>
+                <dt>Stages</dt>
+                <dd>{stats.stages}</dd>
+              </div>
+              <div>
+                <dt>Subjects with an MIT code</dt>
+                <dd>{stats.subjects}</dd>
+              </div>
+              <div>
+                <dt>Roadmap entries</dt>
+                <dd>{stats.entries}</dd>
+              </div>
+              <div>
+                <dt>Priority items</dt>
+                <dd>{stats.tierItems}</dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+
+        <nav class="rm-minimap" aria-label={`${roadmap.label} stages`}>
+          <div class="container-page rm-minimap-inner">
+            <span class="rm-minimap-label" aria-hidden="true">
+              {roadmap.shortLabel}
+            </span>
+            <ol>
+              {roadmap.stages.map((stage) => (
+                <li>
+                  <a href={`#${stageAnchor(roadmap.id, stage.id)}`} title={`Stage ${stage.id}: ${stage.title}`}>
+                    <span class="rm-mini-num">{stage.id}</span>
+                    <span class="rm-mini-name">{stage.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+
+        <div class="container-page rm-stages rm-cv">
+          {roadmap.stages.map((stage) => (
+            <section class="rm-stage" id={stageAnchor(roadmap.id, stage.id)} data-stage={stage.id} aria-labelledby={`${roadmap.id}-stage-${stage.id}-title`}>
+              <header class="rm-stage-head">
+                <span class="rm-stage-num" aria-hidden="true">
+                  {String(stage.id).padStart(2, '0')}
+                </span>
+                <div class="rm-stage-heading">
+                  <p class="eyebrow eyebrow-plain">{stage.label}</p>
+                  <h3 id={`${roadmap.id}-stage-${stage.id}-title`}>{stage.title}</h3>
+                  <p class="rm-stage-count">
+                    {stage.entries.length} {stage.entries.length === 1 ? 'entry' : 'entries'}
+                  </p>
+                </div>
+              </header>
+              {stage.prose.length > 0 && <RoadmapBlocks blocks={stage.prose} variant="stage" />}
+              <div class="rm-entries">
+                {stage.entries.map((entry, index) => (
+                  <>
+                    {entry.group && (index === 0 || stage.entries[index - 1].group !== entry.group) && <h4 class="rm-group">{entry.group}</h4>}
+                    <RoadmapEntry entry={entry} roadmapId={roadmap.id} />
+                  </>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <section class="rm-final" id={`${roadmap.id}-priorities`} aria-labelledby={`${roadmap.id}-priorities-title`}>
+            <p class="eyebrow">Priority classification</p>
+            <h3 id={`${roadmap.id}-priorities-title`} class="rm-final-title">
+              <span class="sr-only">{roadmap.label}: </span>
+              {roadmap.final.title}
+            </h3>
+            <RoadmapBlocks blocks={roadmap.final.intro} variant="stage" />
+            <div class="rm-tiers">
+              {roadmap.final.tiers.map((tier) => (
+                <div class="rm-tier" data-tier={tier.number}>
+                  <h4>
+                    <span class="rm-tier-num" aria-hidden="true">
+                      0{tier.number}
+                    </span>
+                    {tier.heading}
+                  </h4>
+                  <ol>
+                    {tier.items.map((item) => (
+                      <li>
+                        <span class="rm-tier-index" aria-hidden="true">
+                          {item.number}
+                        </span>
+                        {item.slug && subjects.has(item.slug) ? (
+                          <a href={withBase(`/roadmap/${item.slug}`)}>{item.text}</a>
+                        ) : (
+                          <span>{item.text}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <RoadmapBlocks blocks={roadmap.final.outro} variant="stage" />
+          </section>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="rm-source" aria-labelledby="rm-source-title">
+    <div class="container-page rm-source-grid">
+      <div>
+        <p class="eyebrow">Live MIT data</p>
+        <h2 id="rm-source-title" class="section-title">
+          Current, <span class="muted">not copied.</span>
+        </h2>
+        <p class="rm-source-text">
+          The roadmap text on this page is my own study plan: the stages, the order, the prerequisites and the notes are from my
+          documents and are shown as written. The current MIT details for each subject come from public MIT course listings.
+        </p>
+        <ul class="rm-source-list">
+          <li>
+            <strong>FireRoad</strong> (MIT SIPB) holds the current subject catalog: description, instructors, units, offered terms,
+            student rating and workload. Each subject page fetches the latest entry from FireRoad when it opens.
+          </li>
+          <li>
+            <strong>Hydrant</strong> (MIT SIPB) holds the current-term listing: instructor in charge, prerequisites, and the
+            lecture, recitation and lab times and rooms. Its data is saved to this site on each build.
+          </li>
+        </ul>
+        <p class="tiny">
+          Saved snapshot: {dataDate}. Current-term listing: {hydrantTerm}. The snapshot is refreshed on every deploy and by a daily
+          scheduled build.
+        </p>
+        <div class="chip-row" style="margin-top: 1.1rem;">
+          <a class="chip" href="https://fireroad.mit.edu/" target="_blank" rel="noopener noreferrer">
+            FireRoad <span aria-hidden="true">↗</span>
+          </a>
+          <a class="chip" href="https://hydrant.mit.edu/" target="_blank" rel="noopener noreferrer">
+            Hydrant <span aria-hidden="true">↗</span>
+          </a>
+          <a class="chip" href="https://catalog.mit.edu/subjects/" target="_blank" rel="noopener noreferrer">
+            MIT course catalog <span aria-hidden="true">↗</span>
+          </a>
+          <a class="chip" href={withBase('/curriculum')}>
+            Curriculum tracker <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="notice-box">
+        <h3>Independence notice</h3>
+        <p>{site.notices.mit}</p>
+        <p class="tiny" style="margin-top: 0.8rem;">
+          The E/C/A/S/O labels and tier lists are recommendations from my documents, not MIT classifications or degree requirements.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  /* In-page jumps into a long roadmap. Off-screen stages use
+     content-visibility: auto, so the browser only knows their estimated
+     height. A native anchor jump would then land far from the target.
+
+     The first time the reader jumps, we lay the stages out once, record the
+     real height of each as its contain-intrinsic-size, switch the skipping
+     back on (now with exact heights) and scroll straight to the target.
+     Later jumps reuse the recorded heights. A resize clears them. */
+  const stagesRoots = [...document.querySelectorAll<HTMLElement>('.rm-stages.rm-cv')];
+  if (stagesRoots.length) {
+    const idFromHash = (hash: string) => (hash.length > 1 ? decodeURIComponent(hash.slice(1)) : '');
+    const sections = () =>
+      stagesRoots.flatMap((root) => [...root.querySelectorAll<HTMLElement>('.rm-stage, .rm-final')]);
+
+    // Height of the content box, which is what contain-intrinsic-size covers.
+    const contentHeight = (el: HTMLElement) => {
+      const cs = getComputedStyle(el);
+      return (
+        el.getBoundingClientRect().height -
+        parseFloat(cs.paddingTop) -
+        parseFloat(cs.paddingBottom) -
+        parseFloat(cs.borderTopWidth) -
+        parseFloat(cs.borderBottomWidth)
+      );
+    };
+
+    let pinned = false;
+    const pinHeights = () => {
+      if (pinned) return;
+      const all = sections();
+      stagesRoots.forEach((root) => root.classList.remove('rm-cv'));
+      void document.body.offsetHeight; // force one full layout
+      const heights = all.map(contentHeight);
+      all.forEach((el, i) => el.style.setProperty('contain-intrinsic-size', `auto ${heights[i]}px`));
+      stagesRoots.forEach((root) => root.classList.add('rm-cv'));
+      void document.body.offsetHeight;
+      pinned = true;
+    };
+
+    const jumpTo = (id: string): boolean => {
+      const target = document.getElementById(id);
+      if (!target) return false;
+      pinHeights();
+      // 'instant' matters: 'auto' follows the site's smooth scroll-behavior,
+      // and a long animated scroll re-renders every stage on the way.
+      target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+      return true;
+    };
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.('a[href^="#"]');
+      const hash = link?.getAttribute('href') ?? '';
+      const id = idFromHash(hash);
+      if (!id || !document.getElementById(id)) return;
+      event.preventDefault();
+      history.pushState(null, '', hash);
+      jumpTo(id);
+    });
+
+    const fixFromHash = () => {
+      const id = idFromHash(window.location.hash);
+      if (id) requestAnimationFrame(() => jumpTo(id));
+    };
+    fixFromHash();
+    window.addEventListener('hashchange', fixFromHash);
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!pinned) return;
+        sections().forEach((el) => el.style.removeProperty('contain-intrinsic-size'));
+        pinned = false;
+      }, 250);
+    });
+  }
+</script>

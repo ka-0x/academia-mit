@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily refresh of the MIT subject snapshot (FireRoad + Hydrant).
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +36,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Refresh MIT subject data
+        run: npm run data:mit
 
       - name: Build
         run: npm run build
