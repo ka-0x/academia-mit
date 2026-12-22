@@ -1830,11 +1830,51 @@ a.card:hover {
   align-items: center;
 }
 
+.hero-lattice {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  transform-origin: 50% 50%;
+  animation: lattice-spin 48s linear infinite, lattice-breathe 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-lattice line {
+  stroke: #f2c230;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes lattice-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lattice-breathe {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.24;
+  }
+}
+
 .hero-mark {
   width: min(39vw, 470px);
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 0 36px rgba(242, 194, 48, 0.12));
+  position: relative;
+  z-index: 1;
 }
 
 /* Hero mark: the traced Khaos Group outline draws itself, then the gold fill fades in. */

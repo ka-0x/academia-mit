@@ -85,6 +85,14 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
       </div>
 
       <div class="hero-mark-wrap" aria-hidden="true">
+        <svg class="hero-lattice" viewBox="0 0 512 512" focusable="false" aria-hidden="true">
+          {Array.from({ length: 11 }).map((_, i) => (
+            <line x1={i * 51.2} y1="0" x2={i * 51.2} y2="512" />
+          ))}
+          {Array.from({ length: 11 }).map((_, i) => (
+            <line x1="0" y1={i * 51.2} x2="512" y2={i * 51.2} />
+          ))}
+        </svg>
         <svg class="hero-mark" viewBox={khaosMark.viewBox} focusable="false">
           <path class="k-fill" d={khaosMark.d} fill-rule="evenodd"></path>
           <g class="k-outlines">
