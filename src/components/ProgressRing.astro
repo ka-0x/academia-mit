@@ -1,0 +1,26 @@
+---
+interface Props {
+  percent: number;
+  size?: number;
+  label?: string;
+  ariaLabel?: string;
+}
+
+const { percent, size = 88, label, ariaLabel } = Astro.props;
+const safePercent = Math.max(0, Math.min(100, Math.round(percent)));
+---
+
+<div
+  class="ring"
+  style={`--ring-size:${size}px`}
+  role="img"
+  aria-label={ariaLabel ?? `${safePercent}% complete${label ? `: ${label}` : ''}`}
+>
+  <svg viewBox="0 0 36 36" aria-hidden="true">
+    <circle class="ring-track" cx="18" cy="18" r="15.9155"></circle>
+    <circle class="ring-value" cx="18" cy="18" r="15.9155" data-progress style={`--value:${safePercent}`}></circle>
+  </svg>
+  <span class="ring-label" aria-hidden="true">
+    {safePercent}%{label && <small>{label}</small>}
+  </span>
+</div>

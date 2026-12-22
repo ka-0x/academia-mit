@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurriculumExplorer from '../../components/CurriculumExplorer';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildViewData, flattenCourses, getTracks, type TrackData } from '../../lib/curriculum';
+import { getStudyLog } from '../../lib/site';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const tracks = await getTracks();
+  return tracks.map((track) => ({
+    params: { track: track.track },
+    props: { trackData: track, tracks },
+  }));
+};
+
+interface Props {
+  trackData: TrackData;
+  tracks: TrackData[];
+}
+
+const { trackData, tracks } = Astro.props;
+const view = buildViewData(tracks, trackData.track);
+const studyLog = getStudyLog();
+const tabCounts: Record<string, number> = {
+  all: buildViewData(tracks, 'all').courses.length,
+  ...Object.fromEntries(tracks.map((track) => [track.track, flattenCourses(track).length])),
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const heroAside: Record<string, string> = {
+  '6-3': 'Computer Science and Engineering: programming, algorithms, architecture, systems, security and quantitative software.',
+  '6-5': 'Electrical Engineering with Computing: circuits, signals, semiconductors, computer architecture and secure hardware.',
+  '17': 'Political Science: power, institutions, political economy, public policy, international relations, methods and leadership.',
+  '18': 'Mathematics: probability, statistics, analysis, optimization, stochastic modelling and mathematical finance.',
+};
+---
+
+<BaseLayout
+  title={`Course ${trackData.track} — ${trackData.title}`}
+  description={`${trackData.shortTitle} curriculum tracker: ${trackData.summary}`}
+>
+  <header class="page-hero">
+    <div class="container-page">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Curriculum', href: '/curriculum' }, { label: trackData.shortTitle }]} />
+      <div class="page-hero-inner" style="margin-top: 1.5rem;">
+        <div>
+          <p class="eyebrow">MIT Course {trackData.track} · {trackData.department}</p>
+          <h1>{trackData.title}</h1>
+          <p class="lede">{trackData.mission || trackData.summary}</p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Roadmap focus</strong>
+          {heroAside[trackData.track] ?? trackData.summary}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <CurriculumExplorer client:load view={view} base={base} studyLog={studyLog} tabCounts={tabCounts} />
+  </div>
+</BaseLayout>

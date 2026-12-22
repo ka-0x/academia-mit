@@ -1,0 +1,117 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, isoDateTime } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+};
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const { Content, headings } = await render(entry);
+const all = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const index = all.findIndex((item) => item.id === entry.id);
+const newer = index > 0 ? all[index - 1] : null;
+const older = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
+const coverSrc = data.cover ? (/^https?:\/\//i.test(data.cover) ? data.cover : withBase(data.cover)) : null;
+
+const jsonLd = {
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: data.summary,
+  dateCreated: isoDateTime(data.date),
+  creator: { '@type': 'Person', name: 'Francis Nyoro' },
+  keywords: data.tags.join(', '),
+  codeRepository: data.repo ?? undefined,
+};
+---
+
+<BaseLayout title={data.title} description={data.summary} type="article" jsonLd={jsonLd}>
+  <div class="container-page section-tight">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }, { label: 'Case study' }]} />
+
+    <div class="detail-layout" style="margin-top: 2rem;">
+      <article>
+        <div class="meta-row">
+          <span class="badge badge-gold">{data.status}</span>
+          <span>{formatDate(data.date)}</span>
+          {data.sample && <SampleFlag />}
+        </div>
+        <h1 style="margin-top: 1.2rem; font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 22ch;">{data.title}</h1>
+        <p class="lede" style="margin-top: 1.25rem;">{data.summary}</p>
+
+        {data.tags.length > 0 && (
+          <div class="tag-list" style="margin-top: 1.1rem;">
+            {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        )}
+
+        {(data.repo || data.demo) && (
+          <div class="chip-row" style="margin-top: 1.35rem;">
+            {data.repo && (
+              <a class="btn btn-primary btn-sm" href={data.repo} target="_blank" rel="noopener noreferrer">Repository <Icon name="external" size={14} /></a>
+            )}
+            {data.demo && (
+              <a class="btn btn-secondary btn-sm" href={data.demo} target="_blank" rel="noopener noreferrer">Live demo <Icon name="external" size={14} /></a>
+            )}
+          </div>
+        )}
+
+        {coverSrc && (
+          <img
+            src={coverSrc}
+            alt={`Cover image for ${data.title}`}
+            loading="lazy"
+            decoding="async"
+            style="width:100%;margin-top:2rem;border:1px solid var(--line);border-radius:var(--radius-lg);"
+          />
+        )}
+
+        <div class="prose" style="margin-top: 2.25rem;">
+          <Content />
+        </div>
+
+        <nav class="pagination-row" aria-label="Projects">
+          {newer ? (
+            <a class="pagination-card" href={withBase(`/projects/${newer.id}`)}>
+              <span class="pagination-label">← Newer</span>
+              <span class="pagination-title">{newer.data.title}</span>
+            </a>
+          ) : <span />}
+          {older ? (
+            <a class="pagination-card next" href={withBase(`/projects/${older.id}`)}>
+              <span class="pagination-label">Older →</span>
+              <span class="pagination-title">{older.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      </article>
+
+      <aside class="detail-aside" aria-label="Case study details">
+        <TableOfContents headings={headings} label="Case study sections" />
+        <div class="panel-flat" style="padding: 1.1rem;">
+          <p class="card-kicker" style="margin-bottom: 0.7rem;">Project</p>
+          <dl class="detail-list" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            <div><dt>Status</dt><dd>{data.status}</dd></div>
+            <div><dt>Date</dt><dd>{formatDate(data.date)}</dd></div>
+            <div><dt>Stack</dt><dd>{data.tech.length > 0 ? data.tech.join(', ') : 'Not listed'}</dd></div>
+            <div><dt>Tags</dt><dd>{data.tags.join(', ')}</dd></div>
+          </dl>
+          {!data.repo && !data.demo && <p class="tiny faint" style="margin-top: 0.75rem;">No repository or demo link is attached yet.</p>}
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

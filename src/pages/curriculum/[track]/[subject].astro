@@ -1,0 +1,426 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import LevelBadge from '../../../components/LevelBadge.astro';
+import SampleFlag from '../../../components/SampleFlag.astro';
+import EmptyState from '../../../components/EmptyState.astro';
+import Icon from '../../../components/Icon.astro';
+import {
+  buildViewData,
+  flattenCourses,
+  getTracks,
+  relationsFor,
+  type Course,
+  type ExplorerCourse,
+  type TrackData,
+} from '../../../lib/curriculum';
+import { formatDate } from '../../../lib/format';
+import { withBase } from '../../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const tracks = await getTracks();
+  return tracks.flatMap((track) =>
+    flattenCourses(track).map((course) => ({
+      params: { track: track.track, subject: course.id },
+      props: { trackData: track, courseId: course.id, tracks },
+    })),
+  );
+};
+
+interface Props {
+  trackData: TrackData;
+  courseId: string;
+  tracks: TrackData[];
+}
+
+const { trackData, courseId, tracks } = Astro.props;
+const view = buildViewData(tracks, trackData.track);
+const courses = view.courses;
+const course = courses.find((item) => item.id === courseId);
+
+if (!course) {
+  throw new Error(`Subject ${courseId} was not found in track ${trackData.track}.`);
+}
+
+const track = trackData.track;
+const [notes, allLectures] = await Promise.all([getCollection('notes'), getCollection('lectures')]);
+
+const baseCode = (value: string) => value.replace('[J]', '').trim().toUpperCase();
+const courseCodes = new Set([baseCode(course.code), ...course.aliases.map((alias) => baseCode(alias.code))]);
+const matchingNotes = notes
+  .filter((note) => courseCodes.has(baseCode(note.data.course)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const renderedNotes = [];
+for (const note of matchingNotes) {
+  const { Content } = await render(note);
+  renderedNotes.push({ note, Content });
+}
+const matchingLectures = allLectures
+  .filter((lecture) => courseCodes.has(baseCode(lecture.data.course)))
+  .sort((a, b) => Number(a.data.lecture) - Number(b.data.lecture));
+
+const relations = relationsFor(course.id, courses);
+const stage = trackData.stages.find((item) => item.id === course.stageId);
+const subjectHref = (item: Course | ExplorerCourse) => withBase(`/curriculum/${track}/${item.id}`);
+const notePath = `content/notes/${course.code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.mdx`;
+const problemSets = course.problemSets ?? [];
+const reflections = course.reflections ?? [];
+
+const jsonLd = {
+  '@type': 'Course',
+  name: `${course.code} — ${course.title}`,
+  description: course.why || course.title,
+  provider: { '@type': 'Organization', name: 'Independent self-study of the MIT curriculum' },
+  isPartOf: `Self-study curriculum, MIT Course ${track}`,
+};
+---
+
+<BaseLayout
+  title={`${course.code} — ${course.title}`}
+  description={`${course.code} ${course.title} in the Course ${track} tracker. Status, prerequisites, topics, notes, resources and reflections.`}
+  jsonLd={jsonLd}
+>
+  <header class="page-hero">
+    <div class="container-page">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Curriculum', href: '/curriculum' },
+          { label: trackData.shortTitle, href: `/curriculum/${track}` },
+          { label: course.code },
+        ]}
+      />
+      <div class="page-hero-inner" style="margin-top: 1.5rem;">
+        <div>
+          <p class="eyebrow">
+            Course {track} · Stage {course.stageId} · {course.kind === 'area' ? 'Knowledge area' : 'Subject'}
+          </p>
+          <h1 style="max-width: 22ch; font-size: clamp(2.2rem, 5.4vw, 4.4rem);">{course.title}</h1>
+          <div class="meta-row" style="margin-top: 1.2rem;">
+            <span class="gold mono" style="font-size: 0.92rem;">{course.code}</span>
+            <span class="dot">{trackData.shortTitle}</span>
+            {
+              course.aliases.map((alias) => (
+                <span class="dot">
+                  also {alias.code}
+                </span>
+              ))
+            }
+            {stage && <span class="dot">Stage {stage.id}: {stage.title}</span>}
+          </div>
+          <div class="chip-row" style="margin-top: 1.15rem;">
+            <StatusBadge status={course.status} />
+            <span class="badge">
+              Level {course.level} · {({ E: 'Essential', C: 'Core', A: 'Advanced', S: 'Specialization', O: 'Optional' } as const)[course.level]}
+            </span>
+            {course.tier !== null && <span class="badge badge-gold">Tier {course.tier}</span>}
+            {course.hoursLogged > 0 && <span class="badge">{course.hoursLogged} h logged</span>}
+          </div>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Source</strong>
+          This subject comes from the supplied Course {track} roadmap. Status, hours, notes and logs are added by hand as the work happens.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <div class="detail-layout">
+      <div class="stack" style="--stack-gap: 2.25rem;">
+        {
+          course.why && (
+            <section aria-labelledby="why-title">
+              <p class="eyebrow">Why it matters</p>
+              <h2 id="why-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Why this subject is in the roadmap</h2>
+              <div class="callout" style="margin-top: 1rem;">{course.why}</div>
+              {course.notes && <p class="small muted" style="margin-top: 0.85rem;">{course.notes}</p>}
+            </section>
+          )
+        }
+
+        <section aria-labelledby="topics-title">
+          <p class="eyebrow">Scope</p>
+          <h2 id="topics-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Topics in the source roadmap</h2>
+          {
+            course.topics.length > 0 ? (
+              <ul class="topic-list" style="margin-top: 1rem;">
+                {course.topics.map((topic) => (
+                  <li>
+                    <span class="topic-mark" aria-hidden="true" />
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="muted" style="margin-top: 0.9rem;">
+                The source roadmap does not list separate topics for this {course.kind === 'area' ? 'knowledge area' : 'subject'}.
+              </p>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="prereq-title">
+          <p class="eyebrow">Dependencies</p>
+          <h2 id="prereq-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Prerequisites and what it unlocks</h2>
+          <div class="two-col-content" style="margin-top: 1.1rem;">
+            <div>
+              <h3 class="card-kicker" style="margin-bottom: 0.6rem;">Requires</h3>
+              {
+                relations.prerequisites.length > 0 ? (
+                  <div class="chip-row">
+                    {relations.prerequisites.map((item) => (
+                      <a class="chip" href={subjectHref(item)}>
+                        <span class="mono">{item.code}</span> {item.title}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p class="small muted">No linked prerequisite subject.</p>
+                )
+              }
+              {course.prerequisiteText && course.prerequisiteText.toLowerCase() !== 'none.' && (
+                <p class="review-note" style="margin-top: 0.85rem;">
+                  Source text: “{course.prerequisiteText}”{relations.unresolved.length > 0 && ` (${relations.unresolved.join(', ')})`}
+                </p>
+              )}
+              {course.corequisiteText && (
+                <p class="review-note" style="margin-top: 0.6rem;">Corequisite: “{course.corequisiteText}”</p>
+              )}
+            </div>
+            <div>
+              <h3 class="card-kicker" style="margin-bottom: 0.6rem;">Unlocks in this track</h3>
+              {
+                relations.unlocks.length > 0 ? (
+                  <div class="chip-row">
+                    {relations.unlocks.map((item) => (
+                      <a class="chip" href={subjectHref(item)}>
+                        <span class="mono">{item.code}</span> {item.title}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p class="small muted">No later subject in this track lists this one as a prerequisite.</p>
+                )
+              }
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="lectures-title">
+          <p class="eyebrow">Lecture checklist</p>
+          <h2 id="lectures-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Lectures logged</h2>
+          {
+            matchingLectures.length > 0 ? (
+              <div class="list-rows" style="margin-top: 1rem;">
+                {matchingLectures.map((lecture) => (
+                  <div class="list-row">
+                    <div class="list-row-main" style="display: flex; gap: 0.7rem; align-items: flex-start;">
+                      <span class="tier-check" style="margin-top: 1px;" aria-hidden="true">✓</span>
+                      <div>
+                        <p class="list-row-title">
+                          {course.code} · Lecture {lecture.data.lecture}: {lecture.data.title}
+                        </p>
+                        <p class="list-row-text">
+                          {formatDate(lecture.data.date, 'Date to add')}
+                          {lecture.data.provider ? ` · ${lecture.data.provider}` : ''}
+                          {lecture.data.notes ? ` · Notes: ${lecture.data.notes}` : ''}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="list-row-side">
+                      {lecture.data.sample && <SampleFlag />}
+                      {lecture.data.link && (
+                        <a class="btn btn-secondary btn-sm" href={lecture.data.link} target="_blank" rel="noopener noreferrer">
+                          Open <Icon name="external" size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style="margin-top: 1rem;">
+                <EmptyState
+                  title="No lectures logged yet"
+                  text={`Add a YAML file to <code>content/lectures/</code> with <code>course: "${course.code}"</code> when you complete a lecture. It will appear here as a checked item.`}
+                />
+              </div>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="notes-title">
+          <p class="eyebrow">Notes</p>
+          <h2 id="notes-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Study notes</h2>
+          {
+            renderedNotes.length > 0 ? (
+              <div class="stack" style="--stack-gap: 2rem; margin-top: 1.1rem;">
+                {renderedNotes.map(({ note, Content }) => (
+                  <article class="panel" style="padding: clamp(1.2rem, 3vw, 2rem);">
+                    <div class="card-kicker" style="margin-bottom: 1rem;">
+                      <span>{note.data.title}</span>
+                      <span>{formatDate(note.data.date)} {note.data.sample && <SampleFlag />}</span>
+                    </div>
+                    <div class="prose">
+                      <Content />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div style="margin-top: 1rem;">
+                <EmptyState
+                  title="No notes yet"
+                  text={`Create <code>${notePath}</code> with <code>course: "${course.code}"</code> in the frontmatter. MDX, KaTeX math and code blocks work there.`}
+                />
+              </div>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="psets-title">
+          <p class="eyebrow">Problem-set log</p>
+          <h2 id="psets-title" style="margin-top: 0.7rem; font-size: 1.55rem;">Problem sets</h2>
+          {
+            problemSets.length > 0 ? (
+              <div class="list-rows" style="margin-top: 1rem;">
+                {problemSets.map((item) => (
+                  <div class="list-row">
+                    <div class="list-row-main">
+                      <p class="list-row-title">{item.label}</p>
+                      {item.date && <p class="list-row-text">{formatDate(item.date)}</p>}
+                    </div>
+                    <div class="list-row-side" style="display: flex; align-items: center; gap: 0.5rem;">
+                      <StatusBadge status={item.status} />
+                      {item.link && (
+                        <a class="btn btn-secondary btn-sm" href={item.link} target="_blank" rel="noopener noreferrer">
+                          Open <Icon name="external" size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style="margin-top: 1rem;">
+                <EmptyState
+                  title="No problem sets logged yet"
+                  text="When you start a problem set, add it to this subject's <code>problemSets</code> list in the YAML file with a label and status."
+                />
+              </div>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="reflections-title">
+          <p class="eyebrow">Reflections</p>
+          <h2 id="reflections-title" style="margin-top: 0.7rem; font-size: 1.55rem;">What I learned</h2>
+          {
+            reflections.length > 0 ? (
+              <div class="stack" style="--stack-gap: 1rem; margin-top: 1rem;">
+                {reflections.map((item) => (
+                  <div class="panel-flat" style="padding: 1.1rem 1.25rem;">
+                    <p class="timeline-date">{formatDate(item.date)}</p>
+                    <p class="muted" style="margin-top: 0.4rem;">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style="margin-top: 1rem;">
+                <EmptyState
+                  title="No reflections yet"
+                  text="Add a dated reflection to this subject's <code>reflections</code> list after a difficult problem set, a lecture or a project."
+                />
+              </div>
+            )
+          }
+        </section>
+      </div>
+
+      <aside class="detail-aside" aria-label="Subject details">
+        <div class="panel-flat" style="padding: 1.15rem;">
+          <p class="card-kicker" style="margin-bottom: 0.8rem;">Tracker</p>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <LevelBadge level={course.level} />
+            <StatusBadge status={course.status} />
+          </div>
+          <dl class="detail-list">
+            <div>
+              <dt>Started</dt>
+              <dd>{course.startedOn ? formatDate(course.startedOn) : 'Not started'}</dd>
+            </div>
+            <div>
+              <dt>Completed</dt>
+              <dd>{course.completedOn ? formatDate(course.completedOn) : '—'}</dd>
+            </div>
+            <div>
+              <dt>Hours logged</dt>
+              <dd>{course.hoursLogged}</dd>
+            </div>
+            <div>
+              <dt>Track</dt>
+              <dd>
+                <a class="text-link" href={withBase(`/curriculum/${track}`)}>{trackData.title}</a>
+              </dd>
+            </div>
+            {stage && (
+              <div>
+                <dt>Stage</dt>
+                <dd>
+                  <a class="text-link" href={withBase(`/curriculum/${track}#stage-${track}-${stage.id}`)}>
+                    {stage.id} · {stage.title}
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <a class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1rem;" href={withBase(`/curriculum/${track}?q=${encodeURIComponent(course.code)}`)}>
+            Open in the tracker
+          </a>
+        </div>
+
+        <div class="panel-flat" style="padding: 1.15rem;">
+          <p class="card-kicker" style="margin-bottom: 0.8rem;">Resources</p>
+          {
+            (course.resources?.length ?? 0) > 0 ? (
+              <ul class="aside-links">
+                {(course.resources ?? []).map((resource) => (
+                  <li>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                      {resource.label ?? resource.type} <Icon name="external" size={13} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tiny faint">No resource links yet. Add them to the subject's <code>resources</code> list in the YAML file.</p>
+            )
+          }
+          <p class="tiny faint" style="margin-top: 0.75rem;">
+            MIT OpenCourseWare and other sources are linked, not re-hosted. Their own licenses apply.
+          </p>
+        </div>
+
+        {
+          course.aliases.length > 0 && (
+            <div class="panel-flat" style="padding: 1.15rem;">
+              <p class="card-kicker" style="margin-bottom: 0.8rem;">Cross-listed or alternative</p>
+              {course.aliases.map((alias) => (
+                <div style="margin-top: 0.5rem;">
+                  <p class="mono gold" style="font-size: 0.8rem;">{alias.code}</p>
+                  <p class="small" style="font-weight: 560;">{alias.title}</p>
+                  {alias.note && <p class="tiny faint" style="margin-top: 0.25rem;">{alias.note}</p>}
+                </div>
+              ))}
+              <p class="tiny faint" style="margin-top: 0.7rem;">Shown once in this tracker. The alias keeps the other subject number searchable.</p>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import ProjectFilter, { type ProjectCardData } from '../../components/ProjectFilter';
+import { formatDate } from '../../lib/format';
+
+const projects = await getCollection('projects');
+const sorted = [...projects].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const realCount = sorted.filter((item) => !item.data.sample).length;
+const sampleCount = sorted.length - realCount;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const cards: ProjectCardData[] = sorted.map((project) => ({
+  slug: project.id,
+  title: project.data.title,
+  summary: project.data.summary,
+  tags: project.data.tags,
+  status: project.data.status,
+  date: formatDate(project.data.date),
+  tech: project.data.tech,
+  sample: project.data.sample,
+  cover: project.data.cover,
+  repo: project.data.repo,
+  demo: project.data.demo,
+}));
+---
+
+<BaseLayout
+  title="Projects"
+  description="Projects by Francis Nyoro across quantitative finance, security, hardware, systems and mathematics, with case studies."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Projects · Case studies</p>
+        <h1>Built to test <span class="muted">an idea.</span></h1>
+        <p class="lede">
+          Work across quant, security, hardware, systems and mathematics. Each case study states the problem, the approach and the result, including the limits.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{realCount} real {realCount === 1 ? 'project' : 'projects'}</strong>
+        {sampleCount > 0 ? `${sampleCount} sample ${sampleCount === 1 ? 'entry is' : 'entries are'} clearly marked and excluded from the Home counter.` : 'No sample entries are present.'}
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    {
+      cards.length === 0 ? (
+        <EmptyState
+          title="Nothing here yet"
+          text="Add an MDX file to <code>content/projects/</code> with a title, summary, tags, date and status. The body becomes the case study. See <code>CONTENT_GUIDE.md</code> for a template."
+        />
+      ) : (
+        <>
+          <div data-reveal>
+            <ProjectFilter client:load projects={cards} base={base} />
+          </div>
+          {sampleCount > 0 && (
+            <p class="tiny faint" style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <SampleFlag /> Cards marked “Sample · delete me” are placeholders that show the layout. They are not real projects.
+            </p>
+          )}
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

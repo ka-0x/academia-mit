@@ -1,0 +1,11 @@
+# Security contact for this site. See https://securitytxt.org/ for the format.
+Contact: mailto:frankie.ka0x@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+# Uncomment the two lines below after the final site URL is set (replace example.com).
+# Canonical: https://example.com/.well-known/security.txt
+# Policy: https://example.com/about#responsible-disclosure
+#
+# Policy summary: This site describes authorized security work only. Report a
+# concern through the contact above. Do not test this site or any system
+# without written permission.

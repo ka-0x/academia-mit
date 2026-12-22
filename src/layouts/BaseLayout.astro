@@ -1,0 +1,400 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { getLinks, getSite } from '../lib/site';
+import { absoluteUrl, withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  fullTitle?: boolean;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og/default.png', imageAlt, fullTitle = false, type = 'website', publishedTime, jsonLd, noindex = false } = Astro.props;
+
+const site = getSite();
+const links = getLinks();
+const metaDescription = description ?? site.description;
+const pageTitle = fullTitle ? title : `${title} | ${site.name}`;
+const siteOrigin = (Astro.site ?? new URL(site.url)).origin;
+const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImage = absoluteUrl(image, siteOrigin);
+const ogAlt = imageAlt ?? `${site.name} — Career Journey`;
+
+const personLd = {
+  '@type': 'Person',
+  '@id': `${siteOrigin}/#person`,
+  name: site.name,
+  url: absoluteUrl('/', siteOrigin),
+  jobTitle: site.role,
+  description: site.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Nairobi',
+    addressCountry: 'KE',
+  },
+  knowsAbout: ['Computer Science', 'Electrical Engineering', 'Political Science', 'Mathematics', 'Quantitative Research', 'Security Research'],
+  sameAs: links.socials.filter((social) => social.url && !social.url.startsWith('mailto:')).map((social) => social.url),
+};
+
+const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': [personLd, ...extraLd] }).replace(/</g, '\\u003c');
+
+const paletteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const paletteSocials = links.socials.filter((social) => social.url).map((social) => ({ label: social.label, url: social.url as string, icon: social.icon }));
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+
+    <meta name="theme-color" content="#0D0D0D" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/icon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog & vlog`} href={withBase('/rss.xml')} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={`${site.name} — Career Journey`} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content="en_KE" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.add('js');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <script type="application/ld+json" set:html={structuredData} />
+
+    {
+      site.analytics.enabled && site.analytics.domain && (
+        site.analytics.provider === 'umami' ? (
+          <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.analytics.domain} />
+        ) : (
+          <script is:inline defer src="https://plausible.io/js/script.js" data-domain={site.analytics.domain} />
+        )
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="toast-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <Header />
+    <main id="main-content" class="page-main page-enter" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette base={paletteBase} socials={paletteSocials} />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        /* Theme ---------------------------------------------------------- */
+        function syncThemeControls() {
+          var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+          var buttons = document.querySelectorAll('[data-theme-toggle]');
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+            buttons[i].setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F2EA' : '#0D0D0D');
+        }
+
+        function setTheme(theme) {
+          root.dataset.theme = theme;
+          try {
+            localStorage.setItem('theme', theme);
+          } catch (error) {}
+          syncThemeControls();
+        }
+
+        function toggleTheme() {
+          setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+        }
+
+        syncThemeControls();
+        document.addEventListener('toggle-theme', toggleTheme);
+
+        /* Mobile menu ---------------------------------------------------- */
+        var mobileToggle = document.querySelector('[data-mobile-toggle]');
+        var mobileNav = document.getElementById('mobile-nav');
+
+        function setMobileMenu(open) {
+          if (!mobileToggle || !mobileNav) return;
+          mobileNav.hidden = !open;
+          mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          mobileToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          root.classList.toggle('no-scroll', open);
+        }
+
+        /* Header dropdown ------------------------------------------------ */
+        var more = document.querySelector('.nav-more');
+
+        /* Global click handling ------------------------------------------ */
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+
+          if (target.closest('[data-theme-toggle]')) {
+            toggleTheme();
+            return;
+          }
+
+          if (target.closest('[data-mobile-toggle]')) {
+            setMobileMenu(!(mobileNav && !mobileNav.hidden));
+            return;
+          }
+
+          if (mobileNav && target.closest('#mobile-nav a')) {
+            setMobileMenu(false);
+          }
+
+          if (more && more.open && !target.closest('.nav-more')) {
+            more.open = false;
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            if (mobileNav && !mobileNav.hidden) {
+              setMobileMenu(false);
+              if (mobileToggle) mobileToggle.focus();
+            }
+            if (more && more.open) {
+              more.open = false;
+              var summary = more.querySelector('summary');
+              if (summary) summary.focus();
+            }
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 960 && mobileNav && !mobileNav.hidden) setMobileMenu(false);
+        });
+
+        /* Reveal, progress bars and counters ----------------------------- */
+        function animateCounter(element) {
+          var target = Number(element.getAttribute('data-counter') || '0');
+          if (!Number.isFinite(target) || target <= 0 || reduceMotion.matches) {
+            element.textContent = String(Number.isFinite(target) ? target : 0);
+            return;
+          }
+          var start = null;
+          var duration = 1000;
+          function step(timestamp) {
+            if (start === null) start = timestamp;
+            var progress = Math.min(1, (timestamp - start) / duration);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = String(Math.round(target * eased));
+            if (progress < 1) window.requestAnimationFrame(step);
+          }
+          window.requestAnimationFrame(step);
+        }
+
+        var revealTargets = document.querySelectorAll('[data-reveal], [data-progress], [data-counter]');
+        if ('IntersectionObserver' in window && revealTargets.length > 0) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                el.classList.add('is-revealed');
+                if (el.hasAttribute('data-progress')) el.classList.add('is-filled');
+                if (el.hasAttribute('data-counter')) animateCounter(el);
+                observer.unobserve(el);
+              });
+            },
+            { threshold: 0.18, rootMargin: '0px 0px -40px 0px' },
+          );
+          revealTargets.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add('is-revealed', 'is-filled');
+          });
+        }
+
+        /* Magnetic buttons ----------------------------------------------- */
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+          var magnets = document.querySelectorAll('.magnetic');
+          magnets.forEach(function (el) {
+            el.addEventListener('mousemove', function (event) {
+              var rect = el.getBoundingClientRect();
+              var x = event.clientX - rect.left - rect.width / 2;
+              var y = event.clientY - rect.top - rect.height / 2;
+              el.style.setProperty('--magnet-x', Math.max(-5, Math.min(5, x * 0.14)).toFixed(1) + 'px');
+              el.style.setProperty('--magnet-y', Math.max(-4, Math.min(4, y * 0.18)).toFixed(1) + 'px');
+            });
+            el.addEventListener('mouseleave', function () {
+              el.style.setProperty('--magnet-x', '0px');
+              el.style.setProperty('--magnet-y', '0px');
+            });
+          });
+        }
+
+        /* Copy helpers ---------------------------------------------------- */
+        var toastRegion = document.getElementById('toast-region');
+        function announce(message) {
+          if (!toastRegion) return;
+          toastRegion.textContent = '';
+          window.setTimeout(function () {
+            toastRegion.textContent = message;
+          }, 40);
+        }
+
+        /* Show the text and select all of it, so the visitor can press Ctrl+C / Cmd+C. */
+        function selectAllIn(element) {
+          if (element.hasAttribute('hidden')) element.removeAttribute('hidden');
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(element);
+            var selection = window.getSelection();
+            if (selection) {
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            element.scrollIntoView({ block: 'nearest' });
+          } catch (error) {}
+        }
+
+        /* ExecCommand copy through a temporary textarea. Returns true when the copy worked. */
+        function legacyCopy(text) {
+          try {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '0';
+            area.style.left = '0';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(area);
+            return ok;
+          } catch (error) {
+            return false;
+          }
+        }
+
+        /* Copy text with a graceful fallback: Clipboard API -> execCommand -> select-all. */
+        function copyText(text, source, done) {
+          var fallback = function () {
+            if (legacyCopy(text)) {
+              done(true);
+              return;
+            }
+            if (source) selectAllIn(source);
+            done(false);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, fallback);
+            return;
+          }
+          fallback();
+        }
+
+        /* BibTeX copy buttons -------------------------------------------- */
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var button = target.closest('[data-copy-bibtex]');
+          if (!button) return;
+          var scope = button.closest('article, section, .card') || document;
+          var source = scope.querySelector('[data-bibtex-source]');
+          if (!source) return;
+          var original = button.textContent;
+          function done(ok) {
+            button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+            button.setAttribute('data-copy-state', ok ? 'copied' : 'fallback');
+            announce(
+              ok
+                ? 'BibTeX copied to the clipboard.'
+                : 'Copy was blocked. The BibTeX text is selected. Press Control C or Command C to copy it.',
+            );
+            window.setTimeout(function () {
+              button.textContent = original;
+              button.removeAttribute('data-copy-state');
+              announce('');
+            }, 2400);
+          }
+          copyText(source.textContent || '', source, done);
+        });
+
+        /* Code block copy buttons ---------------------------------------- */
+        var copyButtons = document.querySelectorAll('.prose pre');
+        copyButtons.forEach(function (pre) {
+          if (pre.querySelector('.copy-btn')) return;
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy-btn';
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code to clipboard');
+          button.addEventListener('click', function () {
+            var code = pre.querySelector('code');
+            var text = code ? code.innerText : pre.innerText;
+            function done(ok) {
+              button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+              announce(ok ? 'Code copied to the clipboard.' : 'Copy was blocked. Select the code and press Control C or Command C.');
+              window.setTimeout(function () {
+                button.textContent = 'Copy';
+                announce('');
+              }, 2400);
+            }
+            copyText(text, code || pre, done);
+          });
+          pre.appendChild(button);
+        });
+      })();
+    </script>
+  </body>
+</html>

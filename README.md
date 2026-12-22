@@ -1,0 +1,172 @@
+# Francis Nyoro | Career Journey
+
+The public learning log, portfolio and build-in-public journal of Francis Nyoro: self-study of the MIT undergraduate curricula for Course 6-3, 6-5, 17 and 18, research notes, project case studies and a public-safe overview of Khaos Group.
+
+This is a **static, front-end-only** Astro site. Every page is pre-rendered at build time and deploys to GitHub Pages with no server. All content lives in `content/` and `public/`. Components do not hard-code facts, numbers or dates.
+
+- **Live content** lives in `content/` as Markdown/MDX and YAML/JSON.
+- **No fabricated data**: empty counts are real zeros, missing values say `[TO ADD]`, and placeholder entries are marked `[SAMPLE: delete me]` and excluded from counters.
+- **Dark by default**, with a tuned light theme that follows `prefers-color-scheme` until the visitor chooses a theme.
+
+## Stack
+
+Astro 5 · TypeScript · React 19 islands · MDX · Tailwind CSS 4 (base layer) plus a token-driven design system in `src/styles/global.css` · D3 (prerequisite graph, lazy-loaded) · Fuse.js (command palette) · KaTeX · Fontsource (self-hosted Inter and JetBrains Mono) · Sharp (brand and OG assets).
+
+No UI animation library, no backend, no database, no cookies, no analytics by default.
+
+## Quick start
+
+Requirements: Node.js 20.3+ (developed on Node 24) and npm. Python 3 with PyYAML is needed only for regenerating the curriculum YAML.
+
+```bash
+npm install
+npm run dev       # http://127.0.0.1:4321
+npm run build     # astro check + static build into dist/
+npm run preview   # serve dist/ at http://127.0.0.1:4321
+```
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the local dev server on 127.0.0.1. |
+| `npm run build` | Type-check with `astro check`, then build the static site to `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run check` | Run `astro check` only. |
+| `npm run lint` | Run ESLint over `.astro`, `.ts`, `.tsx` and `.js`. |
+| `npm run format` / `format:check` | Prettier write / check. |
+| `npm run generate:curriculum` | Re-parse the roadmap sources in `scripts/sources/` into `content/curriculum/*.yaml`. **This overwrites hand edits in those YAML files.** |
+| `npm run brand:build` | Rebuild `public/brand/*`, `public/og/*`, favicons and PWA icons from the deterministic SVG sources. |
+
+## Project structure
+
+```text
+content/
+  curriculum/        6-3.yaml, 6-5.yaml, 17.yaml, 18.yaml (stages, subjects, tiers)
+  notes/             MDX study notes, shown on the matching subject page
+  lectures/          YAML lecture log
+  research/          MDX papers, preprints and reading notes
+  projects/          MDX project case studies
+  events/            MDX hackathon / CTF / conference write-ups
+  blog/              MDX posts and vlog entries
+  log/study-log.json Minutes studied per day and subject (drives analytics)
+  site.yaml          Name, role, SEO description, notices, GitHub, analytics flag
+  links.yaml         Social handles and URLs (null hides a link)
+  now.yaml           "Now" strip and /now page
+  semester.yaml      Current term plan
+  journey.yaml       Career timeline milestones
+  khaos.yaml         Public-safe Khaos Group architecture, phases and principles
+public/
+  brand/ og/ favicon.svg icons   Brand assets
+  data/github-fallback.json      Static fallback shown when the GitHub API is not configured or fails
+  .well-known/security.txt       Placeholder disclosure contact (replace before publishing)
+  robots.txt site.webmanifest
+scripts/
+  generate-curriculum.py         Roadmap parser and generator
+  build-brand-assets.mjs         SVG/PNG brand asset builder
+  sources/                       The supplied roadmap text files
+src/
+  components/        Astro components and React islands
+  content.config.ts  Zod schemas for every collection
+  layouts/           BaseLayout: SEO, Open Graph, JSON-LD, theme script, header/footer
+  lib/               Curriculum merging, progress, graph, formatting, URL and content loaders
+  pages/             Routes (see below)
+  styles/global.css  Design tokens and component styles
+```
+
+### Routes
+
+`/` · `/journey` · `/curriculum` · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
+
+## Editing content
+
+Read [`CONTENT_GUIDE.md`](./CONTENT_GUIDE.md) for field-by-field schemas, copy-paste templates, the sample files to delete and the rules for honest placeholders. In short:
+
+- **Blog, research, projects, events, notes** are MDX files. The body renders through Prose with KaTeX math (`$...$`, `$$...$$`), syntax-highlighted code, heading anchors and a table of contents.
+- **Lectures, study log, links, now, semester, journey, Khaos Group** are YAML/JSON.
+- **Curriculum**: edit subjects, statuses, hours, problem sets and reflections in `content/curriculum/<track>.yaml`. If a YAML file fails validation, the build stops with a message naming the file and field.
+
+### Placeholders and honesty rules
+
+- Never invent completions, scores, hours, papers, events, rankings or traction.
+- `status: not-started`, `date: null`, empty arrays and zero counts are valid and expected.
+- Write `[TO ADD]` where a real fact is not available yet.
+- Mark placeholder content with `sample: true` (and `[SAMPLE: delete me]` in titles). Sample entries are excluded from Home, Events and journey counters.
+- Khaos Group is public-safe only. Do not publish investor terms, valuations, tranches or capital amounts.
+- Security write-ups: authorized or retired challenges only, or issues after vendor remediation.
+
+## Configuration
+
+Copy `.env.example` to `.env` and set values as needed. Both files are optional; the build also reads variables from the shell or CI environment, which take priority.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SITE_URL` | `https://example.com` | Public origin used for canonical URLs, Open Graph images, RSS, sitemap and JSON-LD. Set this to your real origin before going live. |
+| `BASE_PATH` | `/` | Sub-path the site is served from. Use `/` for local dev, a custom domain or a `<user>.github.io` repository. Use `/<repo-name>` for a GitHub Pages project site. |
+
+The visible site URL and contact details are in `content/site.yaml` and `content/links.yaml`; keep `SITE_URL` and `site.yaml: url` in agreement.
+
+Optional integrations:
+
+- **Analytics**: `content/site.yaml` → `analytics.enabled: true`, `provider: plausible | umami`, `domain: <site-id or domain>`. Cookieless scripts are injected only when enabled. Off by default.
+- **GitHub activity**: set `githubUsername` and `githubRepo` in `content/site.yaml`. The Home page then fetches public repo data in the browser with `sessionStorage` caching and falls back to `public/data/github-fallback.json`.
+- **Search / command palette**: `Ctrl/Cmd+K` or the header search button. Items come from `/search-index.json` (pages, all subjects, posts, papers, projects, events) plus theme and social actions.
+- **Social links**: fill `url` (and optionally `handle`) in `content/links.yaml`. Links with `null` URLs are hidden in the header and footer but listed on `/links` as inactive rows.
+
+## Deploy to GitHub Pages
+
+The workflow is at `.github/workflows/deploy.yml`. It runs on every push to `main` and can be started manually.
+
+1. Push this folder to a GitHub repository. If your default branch is not `main`, change the branch name in the workflow.
+2. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. Push to `main`. The workflow installs with `npm ci`, builds with `SITE_URL` and `BASE_PATH` taken from `actions/configure-pages`, writes `dist/.nojekyll`, uploads `dist/` and deploys it.
+
+`actions/configure-pages` supplies the right base path automatically: empty for a `<user>.github.io` repository or a custom domain, and `/<repo-name>` for a project site. Nothing in the code needs to change because links go through `withBase()` in `src/lib/url.ts` and islands read `import.meta.env.BASE_URL`.
+
+### Custom domain
+
+1. Add the domain under **Settings → Pages → Custom domain** and configure DNS as GitHub instructs. Enable **Enforce HTTPS** once DNS has propagated.
+2. Re-run the workflow. `configure-pages` then reports an empty base path and the custom origin, which become `BASE_PATH` and `SITE_URL` for the build.
+3. If you build outside Actions, set `BASE_PATH=/` and `SITE_URL=https://your.domain` explicitly.
+
+### Local check of a project-site build
+
+```bash
+SITE_URL=https://yourname.github.io BASE_PATH=/francis-nyoro-career npm run build
+npm run preview   # open http://127.0.0.1:4321/francis-nyoro-career/
+```
+
+## Features at a glance
+
+- **Curriculum tracker** (`/curriculum` and `/curriculum/[track]`): track switcher including **All**; the combined view de-duplicates cross-listed subjects and shows their aliases. Views: stage roadmap (metro-line with stage nodes and subject cards), interactive prerequisite graph, priority tier view, and analytics. Filters for search, status, level tag, stage and tier are written to the URL so links are shareable.
+- **Prerequisite graph**: D3 SVG with zoom, pan, hover details, node click to open the subject, focus on selected matches, fit / zoom controls, a text filter, and a table alternative listing the same nodes and edges.
+- **Subject pages**: status, level, stage, prerequisites, topics, why it matters, resources, notes, lecture checklist, problem-set log, reflections and logged hours. Shared codes link to the cross-listed subject.
+- **Analytics**: a 20-week activity heatmap, weekly bar chart, streak, totals and milestones computed only from `content/log/study-log.json`. Hours in the study log are never added to `hoursLogged` in curriculum YAML.
+- **Tier view**: priorities per track with “not started” flags. Course 17 has no tier list in the source, so none is shown or invented.
+- **Research**: status badges, abstract, PDF preview dialog (only if `pdf` is set), arXiv / Scholar / DOI links, BibTeX block with copy button, and prev/next navigation.
+- **Projects**: tag and text filters as a React island, URL state (`?tag=` / `?q=`), case-study pages with optional cover, repository and demo links.
+- **Events**: timeline plus cards, and write-up pages with format, team, result and disclosure notice.
+- **Blog & vlog**: list and detail pages, reading time, table of contents, tags, prev/next links, RSS at `/rss.xml`, and click-to-load `youtube-nocookie.com` video embeds.
+- **Command palette**: `Ctrl/Cmd+K`, fuzzy search over the whole site, keyboard navigation, theme toggle and social actions.
+- **Accessibility and performance**: skip link, semantic landmarks, visible focus styles, `aria-current`, labelled controls, dialog semantics for the PDF preview, table alternative for the graph, short island hydration, lazy D3 import, and full `prefers-reduced-motion` support. Fonts are self-hosted; no third-party requests occur until a visitor plays a video, opens GitHub activity or analytics is enabled.
+
+## Design and brand assets
+
+Tokens live at the top of `src/styles/global.css`: charcoal `#0D0D0D` (dark background), deep navy `#0F2A4A`, gold `#F2C230`, antique gold `#B8892B` and bronze `#B07A3A`. Dark is the default; light uses a warm off-white and a darker gold ink for small text. See `/style-guide` for live specimens.
+
+**Brand:** the K mark is traced from page 1 of the supplied `KHAOS_GROUP.pdf` (the embedded 600×600 JPEG) by `scripts/trace-khaos-logo.py` into `public/brand/khaos-k-mark.svg`. Variants (gold-on-dark, navy-on-light, monochrome, rounded) are generated by `scripts/build-brand-assets.mjs`. No MIT logo is used anywhere. To re-trace, run `npm run brand:trace`; to rebuild assets, run `npm run brand:build`.
+
+## Notices
+
+- **Independence from MIT.** Francis Nyoro is a self-directed learner following publicly available MIT OpenCourseWare materials and curriculum structures. This site and Khaos Group are independent and are not affiliated with, endorsed by or sponsored by MIT. No degree, enrollment or credential from MIT is claimed or implied.
+- **Khaos Group.** An independent venture in formation. Goals, timelines and business lines are plans, not results. Nothing here is an offer or solicitation of securities or fund interests. No fund is accepting capital and no regulated financial services are provided. Investor terms, valuations, tranches and capital amounts are not published.
+- **Responsible disclosure.** Security work described is authorized only. Write-ups cover retired or permitted challenges, or issues after vendor remediation. No live exploit code against real systems is published and no exploits are sold or promoted.
+- **Credits and licences.** Third-party course names, curricula and materials belong to their owners. MIT OpenCourseWare and other sources are linked with attribution and remain under their own licences (for example CC BY-NC-SA 4.0); course materials are not re-hosted. Fonts: Inter and JetBrains Mono under the SIL Open Font License. KaTeX (MIT), D3 (ISC), Fuse.js (Apache 2.0).
+
+The same notices appear in the footer, on `/about` and on `/khaos`.
+
+## Before you publish
+
+- [ ] Set `SITE_URL`, `site.yaml: url`, the repository branch in `.github/workflows/deploy.yml`, and enable Pages with GitHub Actions as the source.
+- [ ] Replace or delete the marked sample files: `content/notes/6-100a.mdx`, `content/lectures/6-100a-lecture-01.yaml`, `content/blog/sample-building-in-public.mdx`, `content/research/sample-research-note.mdx` (with `public/papers/sample-research-note.pdf`), `content/projects/sample-backtest-skeleton.mdx`, `content/events/sample-ctf-writeup.mdx`. See `CONTENT_GUIDE.md`.
+- [ ] Fill in social handles and email in `content/links.yaml`; replace the placeholder in `public/.well-known/security.txt` or delete the file.
+- [ ] Fill in `content/now.yaml`, `content/semester.yaml`, `content/journey.yaml` and the `[TO ADD]` Khaos Group phases.
+- [ ] Confirm the brand mark is the official Khaos Group logo, or keep the documented original mark.

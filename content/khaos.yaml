@@ -1,0 +1,125 @@
+# Public-safe Khaos Group overview, taken from the high-level structure of the
+# roadmap. Do not add investor terms, valuations, tranches, capital amounts,
+# instruments, hiring plans or any other investor-deck content here.
+# Timeframes are planning targets, not results.
+name: "Khaos Group"
+status: "In formation"
+tagline: "A research-led holding company."
+summary: >-
+  Khaos Group is being built as a research-led holding company across quantitative trading, systematic
+  investment, security, software, research and long-term ownership. This page gives a high-level,
+  public-safe view only, taken from the roadmap.
+timeframeNote: "Timeframes are planning targets, not results. Each business starts only when its gates are met."
+layers:
+  - id: "operating-engines"
+    title: "Operating Engines"
+    subtitle: "Research and systems that do the work."
+    businesses:
+      - name: "Research"
+        description: "Mathematical and computational research."
+        timing: "Operating from Phase 0"
+      - name: "Technologies"
+        description: "Advanced software and intelligence systems."
+        timing: "Operating from Phase 0"
+      - name: "Security"
+        description: "Offensive security and vulnerability research."
+        timing: "Operating from Phase 0"
+  - id: "capital-markets"
+    title: "Capital & Markets"
+    subtitle: "Where capital meets systematic process."
+    businesses:
+      - name: "Markets"
+        description: "Quantitative trading and market making, on the firm's own capital only."
+        timing: "Simulation and paper trading in Phase 0; live in Phase 1"
+      - name: "Capital"
+        description: "Systematic investment management."
+        timing: "Research in Phase 0; fund structure in Phase 2"
+      - name: "Asset Management"
+        description: "Institutional and public-market investments."
+        timing: "Operations in Phase 3"
+  - id: "ownership-company-building"
+    title: "Ownership & Company Building"
+    subtitle: "Long-term ownership and new ventures."
+    businesses:
+      - name: "Private Equity"
+        description: "Private equity and business acquisitions."
+        timing: "Preparation in Phase 1; investing in Phase 2"
+      - name: "Ventures"
+        description: "Venture capital and company building."
+        timing: "Preparation in Phase 1; investing in Phase 2"
+phases:
+  - id: 0
+    name: "Phase 0"
+    title: "Foundation"
+    timeframe: "Months 0–12"
+    status: "in-progress"
+    outline: "solid"
+    summary: >-
+      The first twelve months. Research, Technologies and Security begin operating, subject to gates.
+      Markets builds its simulation and paper-trading capability. Capital stays in research.
+    gates:
+      - "Research, Technologies and Security operate, subject to gates."
+      - "Markets completes simulation and paper trading before any live trading."
+      - "[TO ADD] — define the public-safe exit gates for this phase."
+    activities:
+      - "Study the four MIT curricula in public."
+      - "Markets builds a limit-order-book simulator, a historical data pipeline and a backtester (months 0–6)."
+      - "Markets paper-trades one market with logged fills and profit and loss (months 6–12)."
+  - id: 1
+    name: "Phase 1"
+    title: "Own-capital validation"
+    timeframe: "Months 12–36"
+    status: "not-started"
+    outline: "dashed"
+    summary: >-
+      Markets moves from paper trading to live trading with the firm's own capital, once paper results,
+      a written risk policy and market access are in place. Capital continues research. Private Equity
+      and Ventures prepare, but do not invest.
+    gates:
+      - "Markets: paper results, a written risk policy and market access before live trading."
+      - "Private Equity and Ventures: preparation only; investing starts in Phase 2."
+      - "[TO ADD] — define the remaining public-safe gates for this phase."
+    activities:
+      - "Markets trades live, with the firm's own capital, under the written risk policy."
+      - "Capital builds a dated paper track record."
+      - "Private Equity and Ventures prepare their processes."
+  - id: 2
+    name: "Phase 2"
+    title: "Institutionalization"
+    timeframe: "Years 3–7"
+    status: "not-started"
+    outline: "dashed"
+    summary: >-
+      Capital moves to fund structure. Private Equity and Ventures begin investing once capital and
+      a legal structure exist. Asset Management prepares, but does not operate.
+    gates:
+      - "Capital: track record and legal structure before any fund structure."
+      - "Private Equity and Ventures: capital and legal structure in place before investing."
+      - "Asset Management: preparation only; operations start in Phase 3."
+      - "[TO ADD] — define the remaining public-safe gates for this phase."
+    activities:
+      - "Capital builds its fund structure."
+      - "Private Equity and Ventures begin investing."
+      - "Asset Management prepares its processes and licensing pathway."
+  - id: 3
+    name: "Phase 3"
+    title: "Scaled ownership"
+    timeframe: "Year 7 onward"
+    status: "not-started"
+    outline: "dashed"
+    summary: >-
+      Asset Management operations begin once licensing and a Capital track record exist. The group
+      continues scaled, long-term ownership.
+    gates:
+      - "Asset Management: licensing and a Capital track record before operations."
+      - "[TO ADD] — define the remaining public-safe gates for this phase."
+    activities:
+      - "Asset Management begins operations."
+      - "Long-term ownership continues across the group."
+principles:
+  - "Risk first: study the downside before the return."
+  - "Evidence over narrative."
+  - "Build in public, within clear limits."
+  - "Authorized security work only."
+  - "Long-term ownership, not quick exits."
+updatesTag: "khaos"

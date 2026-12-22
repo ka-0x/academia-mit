@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<div class="empty-state">
+  <p class="empty-state-title">{title}</p>
+  {text && <p set:html={text} />}
+  <slot />
+</div>

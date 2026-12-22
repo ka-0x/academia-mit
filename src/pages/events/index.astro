@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+const events = await getCollection('events');
+const sorted = [...events].sort((a, b) => {
+  if (a.data.date && b.data.date) return b.data.date.getTime() - a.data.date.getTime();
+  if (a.data.date) return -1;
+  if (b.data.date) return 1;
+  return 0;
+});
+const realCount = sorted.filter((item) => !item.data.sample).length;
+const sampleCount = sorted.length - realCount;
+const labels: Record<string, string> = { hackathon: 'Hackathon', ctf: 'CTF', conference: 'Conference', other: 'Event' };
+
+function excerptOf(body: string | undefined): string {
+  const line = (body ?? '')
+    .split('\n')
+    .map((item) => item.trim())
+    .find((item) => item && !item.startsWith('>') && !item.startsWith('#'));
+  return (line ?? 'Open the write-up for details.').replace(/[*_`#]/g, '');
+}
+---
+
+<BaseLayout
+  title="Events"
+  description="Hackathons, online CTFs, conferences and other events in Francis Nyoro's career journey, with results and authorized write-ups."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Events · Hackathons, CTFs, conferences</p>
+        <h1>Test the work <span class="muted">against others.</span></h1>
+        <p class="lede">
+          Hackathons, online CTFs and conferences. Each entry records the format, team and result. Results are stated plainly, and write-ups follow the responsible-disclosure rules.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{realCount} recorded {realCount === 1 ? 'event' : 'events'}</strong>
+        {sampleCount > 0 ? `${sampleCount} sample ${sampleCount === 1 ? 'entry is' : 'entries are'} marked and excluded from the Home CTF counter.` : 'No sample entries are present.'}
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    {
+      sorted.length === 0 ? (
+        <EmptyState
+          title="Nothing here yet"
+          text="Add an MDX file to <code>content/events/</code> with a title, date, category, format, team and result. The body is the write-up. See <code>CONTENT_GUIDE.md</code>."
+        />
+      ) : (
+        <>
+          <div class="timeline" style="max-width: 960px;">
+            {sorted.map((event) => {
+              const data = event.data;
+              return (
+                <article class="timeline-item" data-reveal>
+                  <div class="timeline-card">
+                    <div class="card-kicker">
+                      <span class="timeline-date">{formatDate(data.date, 'Date to add')}</span>
+                      <span class="badge badge-gold">{labels[data.category] ?? data.category}</span>
+                    </div>
+                    <h2 style="margin-top: 0.55rem; font-size: clamp(1.3rem, 2.4vw, 1.65rem); font-weight: 640;">
+                      <a href={withBase(`/events/${event.id}`)} style="color: inherit; text-decoration: none;">{data.title}</a>
+                    </h2>
+                    <p>{excerptOf(event.body)}</p>
+                    <div class="meta-row" style="margin-top: 0.9rem;">
+                      <span>{data.format}</span>
+                      <span class="dot">Team: {data.team ?? 'Not listed'}</span>
+                      <span class="dot">Result: {data.result ?? 'Not recorded'}</span>
+                    </div>
+                    {data.tags.length > 0 && (
+                      <div class="tag-list" style="margin-top: 0.8rem;">
+                        {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+                      </div>
+                    )}
+                    <div class="chip-row" style="margin-top: 1.1rem;">
+                      <a class="btn btn-secondary btn-sm" href={withBase(`/events/${event.id}`)}>
+                        Read write-up <Icon name="arrow-right" size={14} />
+                      </a>
+                      {data.externalUrl && (
+                        <a class="btn btn-secondary btn-sm" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
+                          Event page <Icon name="external" size={14} />
+                        </a>
+                      )}
+                      {data.sample && <SampleFlag />}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div class="callout" style="margin-top: 2.5rem;">
+            <p>
+              <strong>Responsible disclosure.</strong> Write-ups cover retired or permitted challenges only, or issues after vendor remediation. This site does not publish live exploit code against real systems and does not sell or promote exploits.
+            </p>
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

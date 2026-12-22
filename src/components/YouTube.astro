@@ -1,0 +1,57 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const valid = /^[A-Za-z0-9_-]{6,20}$/.test(id);
+---
+
+{
+  valid ? (
+    <div class="video-embed">
+      <button
+        class="yt-facade"
+        type="button"
+        data-yt-id={id}
+        data-yt-title={title}
+        aria-label={`Play video: ${title}. This loads the YouTube privacy-enhanced player.`}
+      >
+        <span class="yt-play" aria-hidden="true">▶</span>
+        <span class="yt-label">Play video · youtube-nocookie.com</span>
+      </button>
+      <script is:inline>
+        (function () {
+          if (window.__ytFacadeReady) return;
+          window.__ytFacadeReady = true;
+          document.addEventListener('click', function (event) {
+            var target = event.target;
+            if (!(target instanceof Element)) return;
+            var button = target.closest('[data-yt-id]');
+            if (!button) return;
+            var id = button.getAttribute('data-yt-id') || '';
+            var title = button.getAttribute('data-yt-title') || 'YouTube video';
+            if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+            var iframe = document.createElement('iframe');
+            iframe.className = 'yt-iframe';
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+            iframe.title = title;
+            iframe.loading = 'lazy';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.setAttribute('allowfullscreen', '');
+            button.replaceWith(iframe);
+            iframe.focus();
+          });
+        })();
+      </script>
+    </div>
+  ) : (
+    <div class="callout video-embed">
+      <p>
+        <strong>Video ID needed.</strong> Add a valid YouTube video ID to render the privacy-friendly player. The video loads from <code>youtube-nocookie.com</code> only after a visitor chooses to play it.
+      </p>
+    </div>
+  )
+}

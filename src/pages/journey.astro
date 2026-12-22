@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { getJourney } from '../lib/site';
+import { formatDate } from '../lib/format';
+import { withBase } from '../lib/url';
+
+const journey = getJourney();
+const categories = [
+  { id: 'all', label: 'All' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'venture', label: 'Khaos Group' },
+  { id: 'research', label: 'Research' },
+  { id: 'event', label: 'Events' },
+];
+const milestones = [...journey.milestones].sort((a, b) => {
+  if (a.date && b.date) return a.date.getTime() - b.date.getTime();
+  if (a.date) return -1;
+  if (b.date) return 1;
+  return journey.milestones.indexOf(a) - journey.milestones.indexOf(b);
+});
+const counts = Object.fromEntries(
+  categories.map((category) => [
+    category.id,
+    category.id === 'all' ? milestones.length : milestones.filter((item) => item.category === category.id).length,
+  ]),
+);
+---
+
+<BaseLayout
+  title="Journey"
+  description="The career timeline of Francis Nyoro: self-directed study, quantitative and security research, and building Khaos Group."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Journey · From the beginning to today</p>
+        <h1>Still at the <span class="muted">beginning.</span></h1>
+        <p class="lede">
+          A public timeline of the decisions, milestones and work behind this site. Entries appear only when they are true. Dates and details are added as they are known.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>No invented history</strong>
+        The first entries use facts from the site brief. Dates are still marked “Date to add”. Edit <code>content/journey.yaml</code> to add milestones.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <div class="chip-row" role="group" aria-label="Filter timeline by category">
+      {
+        categories.map((category) => (
+          <button class="chip" type="button" data-journey-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>
+            {category.label} <span class="faint">{counts[category.id]}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      milestones.length === 0 ? (
+        <div style="margin-top: 2rem;">
+          <EmptyState title="Nothing here yet" text="Add milestones to <code>content/journey.yaml</code>. Each entry needs a title, a category and a summary. A date is optional." />
+        </div>
+      ) : (
+        <>
+          <div class="timeline" data-timeline>
+            <div class="timeline-progress" aria-hidden="true" data-timeline-progress></div>
+            {milestones.map((item) => (
+              <article class="timeline-item" data-category={item.category} data-reveal>
+                <div class="timeline-card">
+                  <div class="card-kicker">
+                    <span class="timeline-date">{formatDate(item.date, 'Date to add')}</span>
+                    <span class="badge">{categories.find((category) => category.id === item.category)?.label ?? item.category}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  {item.details.length > 0 && (
+                    <details class="timeline-details">
+                      <summary>Details</summary>
+                      <ul>
+                        {item.details.map((detail) => <li>{detail}</li>)}
+                      </ul>
+                    </details>
+                  )}
+                  {item.link && (
+                    <div style="margin-top: 1rem;">
+                      <a class="arrow-link" href={withBase(item.link)}>Open the related page</a>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="empty-state" data-journey-empty hidden style="margin-top: 2rem;">
+            <p class="empty-state-title">No milestones in this category yet</p>
+            <p>Choose “All” to see the full timeline. Add a milestone to <code>content/journey.yaml</code> to fill this category.</p>
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var timeline = document.querySelector('[data-timeline]');
+    var progress = document.querySelector('[data-timeline-progress]');
+    var empty = document.querySelector('[data-journey-empty]');
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-journey-filter]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('.timeline-item[data-category]'));
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var category = button.getAttribute('data-journey-filter');
+        buttons.forEach(function (other) {
+          other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+        });
+        var visible = 0;
+        items.forEach(function (item) {
+          var show = category === 'all' || item.getAttribute('data-category') === category;
+          item.hidden = !show;
+          if (show) {
+            visible += 1;
+            item.classList.add('is-revealed');
+          }
+        });
+        if (empty) empty.hidden = visible !== 0;
+        if (progress && !timeline) return;
+        if (timeline) timeline.dataset.filtered = category === 'all' ? 'false' : 'true';
+      });
+    });
+
+    if (!timeline || !progress) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timeline.style.setProperty('--timeline-progress', '0px');
+        return;
+      }
+      var rect = timeline.getBoundingClientRect();
+      var viewport = window.innerHeight || document.documentElement.clientHeight;
+      var total = rect.height + viewport * 0.35;
+      var passed = viewport * 0.72 - rect.top;
+      var value = Math.max(0, Math.min(1, passed / total));
+      timeline.style.setProperty('--timeline-progress', (value * rect.height).toFixed(0) + 'px');
+    }
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+</script>

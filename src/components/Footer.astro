@@ -1,0 +1,114 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { getLinks, getSite } from '../lib/site';
+import { withBase } from '../lib/url';
+
+const site = getSite();
+const links = getLinks();
+const socials = links.socials.filter((social) => social.url);
+const year = new Date().getFullYear();
+
+const explore = [
+  { label: 'Home', href: '/' },
+  { label: 'Curriculum', href: '/curriculum' },
+  { label: 'Journey', href: '/journey' },
+  { label: 'This semester', href: '/semester' },
+  { label: 'Lectures', href: '/lectures' },
+  { label: 'Now', href: '/now' },
+];
+
+const work = [
+  { label: 'Research', href: '/research' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Events', href: '/events' },
+  { label: 'Blog & vlog', href: '/blog' },
+  { label: 'Khaos Group', href: '/khaos' },
+];
+
+const more = [
+  { label: 'Links', href: '/links' },
+  { label: 'About', href: '/about' },
+  { label: 'Credits & licenses', href: '/about#credits' },
+  { label: 'Style guide', href: '/style-guide' },
+  { label: 'RSS feed', href: '/rss.xml' },
+];
+---
+
+<footer class="site-footer" id="site-footer">
+  <div class="container-page">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p>{site.description}</p>
+        {
+          socials.length > 0 ? (
+            <div class="social-row" aria-label="Social links">
+              {socials.map((social) => (
+                <a
+                  class="social-link"
+                  href={social.url ?? undefined}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <Icon name={social.icon} size={17} />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="tiny" style="margin-top: 1rem;">Social links are added in <code>content/links.yaml</code>. Empty links stay hidden.</p>
+          )
+        }
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Explore</h2>
+        <div class="footer-links">
+          {explore.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Work</h2>
+        <div class="footer-links">
+          {work.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">More</h2>
+        <div class="footer-links">
+          {more.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-notices">
+      <div class="footer-notice" id="independence">
+        <h3>Independence from MIT</h3>
+        <p>{site.notices.mit}</p>
+      </div>
+      <div class="footer-notice" id="khaos-notice">
+        <h3>Khaos Group</h3>
+        <p>{site.notices.khaos}</p>
+      </div>
+      <div class="footer-notice" id="responsible-disclosure">
+        <h3>Responsible disclosure</h3>
+        <p>{site.notices.security}</p>
+      </div>
+      <div class="footer-notice" id="credits-footer">
+        <h3>Credits and licenses</h3>
+        <p>{site.notices.credits}</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {site.name}. Built in public.</span>
+      <span>
+        <a href={withBase('/style-guide')}>Style guide</a> · <a href={withBase('/rss.xml')}>RSS</a> · No tracking by default
+      </span>
+    </div>
+  </div>
+</footer>

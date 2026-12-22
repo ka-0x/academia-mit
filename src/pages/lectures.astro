@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import SampleFlag from '../components/SampleFlag.astro';
+import Icon from '../components/Icon.astro';
+import { flattenCourses, getTracks } from '../lib/curriculum';
+import { formatDate } from '../lib/format';
+import { withBase } from '../lib/url';
+
+const lectures = await getCollection('lectures');
+const tracks = await getTracks();
+const baseCode = (value: string) => value.replace('[J]', '').trim().toUpperCase();
+
+const subjectLookup = new Map<string, { track: string; id: string; title: string }>();
+for (const track of tracks) {
+  for (const course of flattenCourses(track)) {
+    const entry = { track: track.track, id: course.id, title: course.title };
+    subjectLookup.set(baseCode(course.code), entry);
+    for (const alias of course.aliases) {
+      if (!subjectLookup.has(baseCode(alias.code))) subjectLookup.set(baseCode(alias.code), entry);
+    }
+  }
+}
+
+const sorted = [...lectures].sort((a, b) => {
+  const courseCompare = a.data.course.localeCompare(b.data.course, undefined, { numeric: true });
+  if (courseCompare !== 0) return courseCompare;
+  return Number(a.data.lecture) - Number(b.data.lecture);
+});
+const realCount = sorted.filter((lecture) => !lecture.data.sample).length;
+const sampleCount = sorted.length - realCount;
+---
+
+<BaseLayout
+  title="Lectures"
+  description="A library of completed lectures and courses with notes and links, part of Francis Nyoro's public learning log."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Lectures · Learning log</p>
+        <h1>Lectures, <span class="muted">watched and noted.</span></h1>
+        <p class="lede">
+          A record of completed lectures and courses from MIT OpenCourseWare and other open sources. Each entry can link to the source and to notes that render on the matching subject page.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{realCount} recorded {realCount === 1 ? 'lecture' : 'lectures'}</strong>
+        {sampleCount > 0 ? `${sampleCount} sample ${sampleCount === 1 ? 'entry is' : 'entries are'} marked and excluded from the Home counter.` : 'No sample entries are present.'}
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    {
+      sorted.length === 0 ? (
+        <EmptyState
+          title="Nothing here yet"
+          text="Add a YAML file to <code>content/lectures/</code> with <code>course</code>, <code>lecture</code>, <code>title</code>, <code>date</code>, <code>link</code> and <code>notes</code>. See <code>CONTENT_GUIDE.md</code> for a template."
+        />
+      ) : (
+        <>
+          <div class="list-rows" data-reveal>
+            {sorted.map((lecture) => {
+              const subject = subjectLookup.get(baseCode(lecture.data.course));
+              const notesPath = lecture.data.notes;
+              return (
+                <article class="list-row">
+                  <div class="list-row-main">
+                    <div class="card-kicker" style="margin-bottom: 0.4rem;">
+                      <span class="mono gold">MIT {lecture.data.course} · Lecture {lecture.data.lecture}</span>
+                      <span>{formatDate(lecture.data.date, 'Date to add')}</span>
+                    </div>
+                    <h2 class="list-row-title">
+                      {subject ? (
+                        <a class="text-link" href={withBase(`/curriculum/${subject.track}/${subject.id}`)}>{lecture.data.title}</a>
+                      ) : (
+                        lecture.data.title
+                      )}
+                    </h2>
+                    <p class="list-row-text">
+                      {lecture.data.provider ?? 'Open course'}
+                      {notesPath && (
+                        <>
+                          {' · '}Notes: <span class="mono">{notesPath}</span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <div class="list-row-side" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+                    {lecture.data.sample && <SampleFlag />}
+                    {lecture.data.link ? (
+                      <a class="btn btn-secondary btn-sm" href={lecture.data.link} target="_blank" rel="noopener noreferrer">
+                        Open source <Icon name="external" size={14} />
+                      </a>
+                    ) : (
+                      <span class="badge">No link yet</span>
+                    )}
+                    {lecture.data.notes && subject && (
+                      <a class="tiny faint" href={withBase(`/curriculum/${subject.track}/${subject.id}#notes-title`)}>Read notes →</a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div class="callout" style="margin-top: 2rem;">
+            <p>
+              <strong>Lecture checklist.</strong> A lecture entry with the same <code>course</code> code appears as a checked item on that subject's page. Notes render in MDX with KaTeX and code highlighting.
+            </p>
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,125 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  slug: string;
+  title: string;
+  pdf: string;
+  label?: string;
+}
+
+const { slug, title, pdf, label = 'Preview PDF' } = Astro.props;
+const dialogId = `pdf-dialog-${slug.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+const src = /^https?:\/\//i.test(pdf) ? pdf : withBase(pdf);
+---
+
+<button class="btn btn-secondary btn-sm" type="button" data-pdf-open={dialogId} aria-haspopup="dialog">
+  <Icon name="file" size={15} /> {label}
+</button>
+
+<dialog class="pdf-dialog" id={dialogId} aria-label={`PDF preview: ${title}`}>
+  <div class="pdf-dialog-inner">
+    <div class="pdf-dialog-head">
+      <span class="pdf-dialog-title">{title}</span>
+      <div class="pdf-dialog-actions">
+        <a class="btn btn-secondary btn-sm" href={src} target="_blank" rel="noopener noreferrer">
+          Open in new tab <Icon name="external" size={14} />
+        </a>
+        <a class="btn btn-secondary btn-sm" href={src} download>
+          Download <Icon name="download" size={14} />
+        </a>
+        <button class="btn btn-secondary btn-sm" type="button" data-pdf-close>Close</button>
+      </div>
+    </div>
+    <iframe data-pdf-frame data-src={src} title={`PDF preview: ${title}`} loading="lazy" tabindex="-1"></iframe>
+    <p class="pdf-dialog-fallback tiny">
+      If the preview stays blank, your browser cannot show PDFs inline. Use <strong>Open in new tab</strong> or <strong>Download</strong> above.
+    </p>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    if (window.__pdfPreviewReady) return;
+    window.__pdfPreviewReady = true;
+
+    function closeDialog(dialog) {
+      if (!dialog) return;
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var openButton = target.closest('[data-pdf-open]');
+      if (openButton) {
+        var dialog = document.getElementById(openButton.getAttribute('data-pdf-open') || '');
+        if (!dialog) return;
+        dialog.__pdfTrigger = openButton;
+        var frame = dialog.querySelector('[data-pdf-frame]');
+        if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src') || '');
+        if (typeof dialog.showModal === 'function') {
+          if (!dialog.open) dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+        var closeButton = dialog.querySelector('[data-pdf-close]');
+        if (closeButton) closeButton.focus();
+        return;
+      }
+      var close = target.closest('[data-pdf-close]');
+      if (close) {
+        closeDialog(close.closest('dialog'));
+        return;
+      }
+      // A click on the backdrop (the dialog element itself) closes it.
+      if (target instanceof HTMLDialogElement && target.classList.contains('pdf-dialog')) closeDialog(target);
+    });
+
+    // Escape closes the dialog and focus returns to the button that opened it.
+    // Tab and Shift+Tab cycle inside the open dialog.
+    document.addEventListener('keydown', function (event) {
+      var open = document.querySelector('dialog.pdf-dialog[open]');
+      if (!open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDialog(open);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      // The PDF iframe is left out of the Tab order (tabindex="-1"), so keyboard focus stays on the dialog buttons.
+      var focusables = Array.prototype.slice
+        .call(open.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) {
+          return el.getClientRects().length > 0 && !el.hasAttribute('hidden');
+        });
+      if (focusables.length === 0) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      var active = document.activeElement;
+      if (!open.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    document.addEventListener(
+      'close',
+      function (event) {
+        var dialog = event.target;
+        if (!(dialog instanceof HTMLDialogElement) || !dialog.classList.contains('pdf-dialog')) return;
+        var trigger = dialog.__pdfTrigger;
+        if (trigger && typeof trigger.focus === 'function') trigger.focus();
+      },
+      true,
+    );
+  })();
+</script>

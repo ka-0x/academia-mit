@@ -1,0 +1,239 @@
+---
+import { getSite } from '../lib/site';
+import { withBase } from '../lib/url';
+
+const site = getSite();
+const username = site.githubUsername;
+const repo = site.githubRepo;
+---
+
+<section class="section rule-top container-page" id="github" aria-labelledby="github-title">
+  <div class="section-head">
+    <div style="max-width: 760px;">
+      <p class="eyebrow">Code</p>
+      <h2 class="section-title" id="github-title">Recent repositories</h2>
+      <span class="title-bar" aria-hidden="true"></span>
+      <p class="lede" style="margin-top: 1.2rem;">
+        Public GitHub activity, loaded in the browser. The request is cached locally for 30 minutes and falls back to a static file when the API is unavailable.
+      </p>
+    </div>
+    {username && (
+      <a class="arrow-link" href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer">GitHub profile</a>
+    )}
+  </div>
+
+  {
+    !username ? (
+      <div class="empty-state">
+        <p class="empty-state-title">GitHub handle not set yet</p>
+        <p>
+          Set <code>githubUsername</code> in <code>content/site.yaml</code>, then rebuild. The section will show public repositories and recent activity. Until then it stays empty and makes no API request.
+        </p>
+      </div>
+    ) : (
+      <div data-github data-username={username} data-repo={repo ?? ''} data-fallback={withBase('/data/github-fallback.json')}>
+        <p class="tiny faint" data-github-status aria-live="polite">Loading public GitHub activity…</p>
+        <div class="grid grid-3" data-github-repos style="margin-top: 1rem;"></div>
+        <div data-github-events style="margin-top: 2rem;"></div>
+      </div>
+    )
+  }
+</section>
+
+{
+  username && (
+    <script is:inline>
+      (function () {
+        var root = document.querySelector('[data-github]');
+        if (!root) return;
+        var username = root.getAttribute('data-username');
+        var repo = root.getAttribute('data-repo');
+        var fallbackUrl = root.getAttribute('data-fallback');
+        var statusEl = root.querySelector('[data-github-status]');
+        var reposEl = root.querySelector('[data-github-repos]');
+        var eventsEl = root.querySelector('[data-github-events]');
+        var CACHE_KEY = 'github-cache-v1:' + username;
+        var MAX_AGE = 30 * 60 * 1000;
+
+        function safeUrl(value) {
+          return typeof value === 'string' && /^https:\/\/github\.com\//i.test(value) ? value : null;
+        }
+
+        function setStatus(text) {
+          if (statusEl) statusEl.textContent = text;
+        }
+
+        function readCache() {
+          try {
+            var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (cached && cached.savedAt && Date.now() - cached.savedAt < MAX_AGE && cached.data) return cached.data;
+          } catch (error) {}
+          return null;
+        }
+
+        function writeCache(data) {
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: data }));
+          } catch (error) {}
+        }
+
+        function renderRepos(repos) {
+          reposEl.textContent = '';
+          if (!repos || repos.length === 0) {
+            var empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.style.gridColumn = '1 / -1';
+            var title = document.createElement('p');
+            title.className = 'empty-state-title';
+            title.textContent = 'No public repositories to show';
+            var text = document.createElement('p');
+            text.textContent = 'Push a public repository, or add entries to public/data/github-fallback.json.';
+            empty.appendChild(title);
+            empty.appendChild(text);
+            reposEl.appendChild(empty);
+            return;
+          }
+          repos.slice(0, 6).forEach(function (repoItem) {
+            var url = safeUrl(repoItem.html_url);
+            var card = document.createElement(url ? 'a' : 'div');
+            card.className = 'repo-card';
+            if (url) {
+              card.href = url;
+              card.target = '_blank';
+              card.rel = 'noopener noreferrer';
+            }
+            var name = document.createElement('h3');
+            name.textContent = repoItem.name || 'repository';
+            card.appendChild(name);
+            if (repoItem.description) {
+              var desc = document.createElement('p');
+              desc.textContent = repoItem.description;
+              card.appendChild(desc);
+            }
+            var meta = document.createElement('div');
+            meta.className = 'repo-meta';
+            if (repoItem.language) {
+              var lang = document.createElement('span');
+              lang.textContent = repoItem.language;
+              meta.appendChild(lang);
+            }
+            if (typeof repoItem.stargazers_count === 'number') {
+              var stars = document.createElement('span');
+              stars.textContent = repoItem.stargazers_count + ' stars';
+              meta.appendChild(stars);
+            }
+            if (repoItem.updated_at) {
+              var updated = document.createElement('span');
+              var date = new Date(repoItem.updated_at);
+              updated.textContent = isNaN(date.getTime()) ? '' : 'Updated ' + date.toISOString().slice(0, 10);
+              meta.appendChild(updated);
+            }
+            card.appendChild(meta);
+            reposEl.appendChild(card);
+          });
+        }
+
+        function renderEvents(events) {
+          eventsEl.textContent = '';
+          if (!events || events.length === 0) return;
+          var heading = document.createElement('p');
+          heading.className = 'footer-heading';
+          heading.textContent = 'Recent public activity';
+          eventsEl.appendChild(heading);
+          var list = document.createElement('div');
+          list.className = 'list-rows';
+          events.slice(0, 5).forEach(function (event) {
+            var row = document.createElement('div');
+            row.className = 'list-row';
+            var main = document.createElement('div');
+            main.className = 'list-row-main';
+            var title = document.createElement('p');
+            title.className = 'list-row-title';
+            title.style.fontSize = '0.92rem';
+            title.textContent = (event.type || 'Activity').replace(/Event$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+            var text = document.createElement('p');
+            text.className = 'list-row-text';
+            text.textContent = event.repo && event.repo.name ? event.repo.name : '';
+            main.appendChild(title);
+            main.appendChild(text);
+            row.appendChild(main);
+            if (event.created_at) {
+              var side = document.createElement('span');
+              side.className = 'reading-date';
+              side.textContent = String(event.created_at).slice(0, 10);
+              row.appendChild(side);
+            }
+            list.appendChild(row);
+          });
+          eventsEl.appendChild(list);
+        }
+
+        function render(data, statusText) {
+          renderRepos(data.repos || []);
+          renderEvents(data.events || []);
+          setStatus(statusText);
+        }
+
+        function loadFallback(statusText) {
+          fetch(fallbackUrl)
+            .then(function (response) {
+              return response.ok ? response.json() : { repos: [], events: [] };
+            })
+            .then(function (data) {
+              render(data, statusText);
+            })
+            .catch(function () {
+              render({ repos: [], events: [] }, 'GitHub activity is unavailable right now. The static fallback could not load either.');
+            });
+        }
+
+        var cached = readCache();
+        if (cached) {
+          render(cached, 'Public GitHub data from this browser cache. It refreshes every 30 minutes.');
+          return;
+        }
+
+        var headers = { Accept: 'application/vnd.github+json' };
+        var reposRequest = repo
+          ? fetch('https://api.github.com/repos/' + encodeURIComponent(username) + '/' + encodeURIComponent(repo), { headers: headers }).then(function (response) {
+              if (!response.ok) throw new Error('GitHub returned ' + response.status);
+              return response.json().then(function (item) { return [item]; });
+            })
+          : fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/repos?sort=pushed&per_page=12&type=owner', { headers: headers }).then(function (response) {
+              if (!response.ok) throw new Error('GitHub returned ' + response.status);
+              return response.json();
+            });
+        var eventsRequest = fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/events/public?per_page=8', { headers: headers }).then(function (response) {
+          if (!response.ok) throw new Error('GitHub returned ' + response.status);
+          return response.json();
+        });
+
+        Promise.allSettled([reposRequest, eventsRequest]).then(function (results) {
+          var reposResult = results[0];
+          if (reposResult.status !== 'fulfilled') {
+            loadFallback('Live GitHub data is unavailable (rate limit or network). Showing the static fallback.');
+            return;
+          }
+          var items = Array.isArray(reposResult.value) ? reposResult.value : [];
+          var repos = items
+            .filter(function (item) { return !item.fork; })
+            .sort(function (a, b) { return new Date(b.pushed_at || b.updated_at || 0) - new Date(a.pushed_at || a.updated_at || 0); })
+            .map(function (item) {
+              return {
+                name: item.name,
+                html_url: item.html_url,
+                description: item.description,
+                language: item.language,
+                stargazers_count: item.stargazers_count,
+                updated_at: item.pushed_at || item.updated_at,
+              };
+            });
+          var events = results[1].status === 'fulfilled' && Array.isArray(results[1].value) ? results[1].value.slice(0, 5) : [];
+          var data = { repos: repos, events: events };
+          writeCache(data);
+          render(data, 'Live from the public GitHub API. Cached in this browser for 30 minutes.');
+        });
+      })();
+    </script>
+  )
+}

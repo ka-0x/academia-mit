@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+.output/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# local tooling
+.DS_Store
+*.log
+playwright-report/
+test-results/
+.vscode/
+.idea/

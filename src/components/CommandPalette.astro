@@ -1,0 +1,302 @@
+---
+interface Props {
+  base: string;
+  socials: { label: string; url: string; icon: string }[];
+}
+const { base, socials } = Astro.props;
+const socialActions = socials.map((social) => ({
+  title: social.label,
+  description: 'Open this social profile in a new tab.',
+  url: social.url,
+  type: 'action' as const,
+  meta: 'Social',
+  badge: '↗',
+}));
+const fallback = [
+  {
+    title: 'Toggle light / dark theme',
+    description: 'Switch the colour theme and save the choice in this browser.',
+    url: '#theme',
+    type: 'action' as const,
+    meta: 'Appearance',
+    badge: 'A',
+  },
+  ...socialActions,
+];
+---
+
+<div id="cmdk-root" data-base={base} data-fallback={JSON.stringify(fallback)}>
+  <div class="cmdk-overlay" data-cmdk-overlay style="display: none;">
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search and commands">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          class="cmdk-input"
+          data-cmdk-input
+          type="text"
+          role="combobox"
+          aria-label="Search subjects, posts, papers, projects and pages"
+          aria-expanded="true"
+          aria-controls="cmdk-results"
+          aria-autocomplete="list"
+          placeholder="Search subjects, posts, papers, projects, pages…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="cmdk-esc">Esc</span>
+      </div>
+      <div class="cmdk-results" id="cmdk-results" role="listbox" aria-label="Search results"></div>
+      <div class="cmdk-footer" aria-hidden="true">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+        <span><kbd>Ctrl</kbd> <kbd>K</kbd> toggle</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-nocheck
+  (function () {
+    const root = document.getElementById('cmdk-root');
+    if (!root) return;
+    const base = root.getAttribute('data-base') || '';
+    const fallback = JSON.parse(root.getAttribute('data-fallback') || '[]');
+    const overlay = root.querySelector('[data-cmdk-overlay]');
+    const input = root.querySelector('[data-cmdk-input]');
+    const resultsEl = document.getElementById('cmdk-results');
+    if (!overlay || !input || !resultsEl) return;
+
+    const GROUP_LABELS = { page: 'Pages', action: 'Actions', subject: 'Subjects', post: 'Blog & vlog', paper: 'Research', project: 'Projects', event: 'Events' };
+    const TYPE_ORDER = ['page', 'action', 'subject', 'post', 'paper', 'project', 'event'];
+
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function isExternal(url) { return /^https?:\/\//i.test(url) || /^mailto:/i.test(url); }
+
+    let open = false;
+    let query = '';
+    let items = [];
+    let loaded = false;
+    let loading = false;
+    let error = false;
+    let fuse = null;
+    let selected = 0;
+    let previousFocus = null;
+
+    function allItems() { return [...items, ...fallback]; }
+
+    async function ensureFuse() {
+      if (fuse) return fuse;
+      const mod = await import('fuse.js');
+      const Fuse = mod.default || mod;
+      fuse = new Fuse(allItems(), {
+        keys: [{ name: 'title', weight: 0.55 }, { name: 'meta', weight: 0.25 }, { name: 'description', weight: 0.15 }, { name: 'type', weight: 0.05 }],
+        threshold: 0.36, ignoreLocation: true, minMatchCharLength: 2,
+      });
+      return fuse;
+    }
+
+    function computeResults() {
+      const trimmed = query.trim();
+      if (!trimmed) return allItems().slice(0, 18);
+      if (!fuse) return [];
+      return fuse.search(trimmed, { limit: 24 }).map((r) => r.item);
+    }
+
+    function groupResults(results) {
+      const grouped = new Map();
+      let idx = 0;
+      for (const item of results) {
+        if (!grouped.has(item.type)) grouped.set(item.type, []);
+        grouped.get(item.type).push({ item, index: idx });
+        idx += 1;
+      }
+      return TYPE_ORDER.filter((t) => grouped.has(t)).map((t) => ({ type: t, label: GROUP_LABELS[t] || t, entries: grouped.get(t) }));
+    }
+
+    function render() {
+      const results = computeResults();
+      const groups = groupResults(results);
+      const flat = groups.flatMap((g) => g.entries.map((e) => e.item));
+      if (selected >= flat.length) selected = Math.max(0, flat.length - 1);
+
+      let html = '';
+      if (loading && results.length === 0) {
+        html = '<div class="cmdk-empty">Loading the index…</div>';
+      } else if (error && results.length === 0) {
+        html = '<div class="cmdk-empty">The search index could not load. Open a page from the menu instead.</div>';
+      } else if (results.length === 0) {
+        html = '<div class="cmdk-empty">No matches. Try a course code such as “6.100A”, a tag, or a page name.</div>';
+      } else {
+        let flatIndex = 0;
+        for (const group of groups) {
+          html += `<div role="group" aria-label="${esc(group.label)}"><div class="cmdk-group-label">${esc(group.label)}</div>`;
+          for (const entry of group.entries) {
+            const item = entry.item;
+            const i = flatIndex++;
+            html += `<button id="cmdk-option-${i}" class="cmdk-item" type="button" role="option" aria-selected="${selected === i}" data-flat="${i}">
+              <span class="cmdk-item-icon" aria-hidden="true">${esc(item.badge)}</span>
+              <span class="cmdk-item-main">
+                <span class="cmdk-item-title">${esc(item.title)}</span>
+                <span class="cmdk-item-sub">${esc(item.meta)}${item.description ? ' — ' + esc(item.description) : ''}</span>
+              </span>
+              <span class="cmdk-item-arrow" aria-hidden="true">${isExternal(item.url) ? '↗' : '↵'}</span>
+            </button>`;
+          }
+          html += '</div>';
+        }
+      }
+      resultsEl.innerHTML = html;
+
+      // store flat list for activation
+      resultsEl.__flat = flat;
+
+      // attach mousemove
+      resultsEl.querySelectorAll('.cmdk-item').forEach((btn) => {
+        btn.addEventListener('mousemove', () => {
+          const i = Number(btn.getAttribute('data-flat'));
+          if (!Number.isNaN(i)) { selected = i; updateSelection(); }
+        });
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-flat'));
+          const item = (resultsEl.__flat || [])[i];
+          if (item) activate(item);
+        });
+      });
+
+      // scroll selected into view
+      const active = document.getElementById(`cmdk-option-${selected}`);
+      active?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function updateSelection() {
+      resultsEl.querySelectorAll('.cmdk-item').forEach((btn) => {
+        const i = Number(btn.getAttribute('data-flat'));
+        btn.setAttribute('aria-selected', String(i === selected));
+      });
+      const active = document.getElementById(`cmdk-option-${selected}`);
+      active?.scrollIntoView({ block: 'nearest' });
+    }
+
+    async function loadIndex() {
+      if (loaded) return;
+      loaded = true;
+      loading = true;
+      render();
+      try {
+        const res = await fetch(`${base}/search-index.json`);
+        if (!res.ok) throw new Error('bad');
+        const data = await res.json();
+        items = Array.isArray(data.items) ? data.items : [];
+        error = false;
+        await ensureFuse();
+      } catch (e) {
+        items = [];
+        error = true;
+        loaded = false;
+      } finally {
+        loading = false;
+        render();
+      }
+    }
+
+    function openPalette() {
+      previousFocus = document.activeElement;
+      open = true;
+      overlay.style.display = 'flex';
+      document.documentElement.classList.add('no-scroll');
+      query = '';
+      input.value = '';
+      selected = 0;
+      window.setTimeout(() => input.focus(), 30);
+      loadIndex();
+      render();
+    }
+
+    function closePalette() {
+      open = false;
+      overlay.style.display = 'none';
+      query = '';
+      input.value = '';
+      document.documentElement.classList.remove('no-scroll');
+      const prev = previousFocus;
+      if (prev instanceof HTMLElement && prev.isConnected && prev !== document.body) {
+        prev.focus();
+        return;
+      }
+      const trigger = document.querySelector('[data-cmdk-open]');
+      if (trigger instanceof HTMLElement) trigger.focus();
+    }
+
+    function activate(item) {
+      if (item.url === '#theme') {
+        document.dispatchEvent(new Event('toggle-theme'));
+        closePalette();
+        return;
+      }
+      closePalette();
+      if (isExternal(item.url)) {
+        if (/^mailto:/i.test(item.url)) window.location.href = item.url;
+        else window.open(item.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      window.location.assign(`${base}${item.url}`);
+    }
+
+    input.addEventListener('input', (e) => {
+      query = (e.target && e.target.value) || '';
+      selected = 0;
+      if (query.trim() && !fuse) ensureFuse().then(() => render());
+      render();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      const flat = (resultsEl.__flat || []);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selected = flat.length === 0 ? 0 : (selected + 1) % flat.length;
+        updateSelection();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selected = flat.length === 0 ? 0 : (selected - 1 + flat.length) % flat.length;
+        updateSelection();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const item = flat[selected];
+        if (item) activate(item);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+      }
+    });
+
+    overlay.addEventListener('mousedown', (e) => {
+      if (e.target === overlay) closePalette();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (open) closePalette(); else openPalette();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t instanceof Element && t.closest('[data-cmdk-open]')) {
+        e.preventDefault();
+        openPalette();
+      }
+    });
+    document.addEventListener('open-cmdk', () => openPalette());
+
+    // initial hidden
+    overlay.style.display = 'none';
+  })();
+</script>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getLinks, getSite } from '../lib/site';
+
+const links = getLinks();
+const site = getSite();
+const email = links.contact.email ?? site.contactEmail;
+const website = links.socials.find((social) => social.id === 'website')?.url ?? null;
+const active = links.socials.filter((social) => social.url).length;
+const total = links.socials.length;
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+---
+
+<BaseLayout
+  title="Links"
+  description="All social handles and contact links for Francis Nyoro: LinkedIn, GitHub, X, Google Scholar, YouTube, CTF profiles and email."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Links · Contact</p>
+        <h1>Find me <span class="muted">elsewhere.</span></h1>
+        <p class="lede">
+          Social profiles, research handles and CTF accounts in one place. Only links with a URL are shown in the header and footer. Empty rows stay here as a checklist.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{active} of {total} links active</strong>
+        Handles and contact email live in <code>content/links.yaml</code>. Only rows with a URL are shown in the header and footer.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <div class="two-col-content">
+      <section class="contact-card" aria-labelledby="vcard-title">
+        <p class="eyebrow">Contact card</p>
+        <h2 id="vcard-title">{site.name}</h2>
+        <p class="contact-card-role">{site.role}</p>
+        <dl class="contact-card-grid">
+          <div>
+            <dt>Location</dt>
+            <dd>{links.contact.location}</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Quantitative and security research</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              {email ? <a href={`mailto:${email}`}>{email}</a> : <span class="faint">[TO ADD]</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>Website</dt>
+            <dd>
+              {website ? <a href={website} target="_blank" rel="noopener noreferrer">{hostOf(website)}</a> : <span class="faint">[TO ADD]</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>Venture</dt>
+            <dd>Khaos Group (independent, in formation)</dd>
+          </div>
+          <div>
+            <dt>Study</dt>
+            <dd>Self-study of the MIT curriculum</dd>
+          </div>
+        </dl>
+        <p class="tiny" style="margin-top: 1.5rem; color: #b9b5aa;">
+          For research or work conversations, email is best. For security reports, see the responsible disclosure note on the About page.
+        </p>
+      </section>
+
+      <section aria-labelledby="profiles-title">
+        <p class="eyebrow">Profiles</p>
+        <h2 id="profiles-title" style="margin-top: 0.7rem; font-size: 1.7rem;">Handles and accounts</h2>
+        <div class="list-rows" style="margin-top: 1rem;">
+          {links.socials.map((social) => {
+            const content = (
+              <>
+                <span class="link-row-left">
+                  <span class="link-icon" aria-hidden="true"><Icon name={social.icon} size={17} /></span>
+                  <span>
+                    <span class="link-label">{social.label}</span>
+                    <span class="link-handle">{social.handle ?? (social.url ? hostOf(social.url) : '[TO ADD]')}</span>
+                  </span>
+                </span>
+                <span class="chip" style={social.url ? 'pointer-events:none;' : 'pointer-events:none; border-style:dashed;'}>
+                  {social.url ? 'Open ↗' : 'Not set'}
+                </span>
+              </>
+            );
+            return social.url ? (
+              <a class="link-row" href={social.url} target="_blank" rel="me noopener noreferrer" style="text-decoration: none;">
+                {content}
+              </a>
+            ) : (
+              <div class="link-row">{content}</div>
+            );
+          })}
+        </div>
+        <p class="tiny faint" style="margin-top: 1rem;">Empty rows make no link. Fill a <code>url</code> in <code>content/links.yaml</code> to activate one.</p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

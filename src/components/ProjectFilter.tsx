@@ -1,0 +1,151 @@
+import { useEffect, useMemo, useState } from 'react';
+
+export interface ProjectCardData {
+  slug: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  status: string;
+  date: string;
+  tech: string[];
+  sample: boolean;
+  cover: string | null;
+  repo: string | null;
+  demo: string | null;
+}
+
+interface Props {
+  projects: ProjectCardData[];
+  base: string;
+}
+
+export default function ProjectFilter({ projects, base }: Props) {
+  const [activeTag, setActiveTag] = useState('all');
+  const [query, setQuery] = useState('');
+  const [ready, setReady] = useState(false);
+
+  const tags = useMemo(() => {
+    const set = new Set<string>();
+    for (const project of projects) for (const tag of project.tags) set.add(tag);
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [projects]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tag = params.get('tag');
+    if (tag && tags.includes(tag)) setActiveTag(tag);
+    setQuery(params.get('q') ?? '');
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const params = new URLSearchParams();
+    if (activeTag !== 'all') params.set('tag', activeTag);
+    if (query.trim()) params.set('q', query.trim());
+    const qs = params.toString();
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  }, [ready, activeTag, query]);
+
+  const filtered = useMemo(() => {
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return projects.filter((project) => {
+      if (activeTag !== 'all' && !project.tags.includes(activeTag)) return false;
+      if (terms.length === 0) return true;
+      const haystack = `${project.title} ${project.summary} ${project.tags.join(' ')} ${project.tech.join(' ')} ${project.status}`.toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+  }, [projects, activeTag, query]);
+
+  return (
+    <div>
+      <div className="toolbar" style={{ justifyContent: 'space-between' }}>
+        <div className="chip-row" role="group" aria-label="Filter projects by tag">
+          <button className="chip" type="button" aria-pressed={activeTag === 'all'} onClick={() => setActiveTag('all')}>
+            All <span className="faint">{projects.length}</span>
+          </button>
+          {tags.map((tag) => (
+            <button className="chip" type="button" key={tag} aria-pressed={activeTag === tag} onClick={() => setActiveTag(tag)}>
+              {tag} <span className="faint">{projects.filter((project) => project.tags.includes(tag)).length}</span>
+            </button>
+          ))}
+        </div>
+        <div className="search-field" style={{ maxWidth: '300px' }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <label className="sr-only" htmlFor="project-search">
+            Search projects
+          </label>
+          <input
+            id="project-search"
+            className="input"
+            type="search"
+            placeholder="Search projects…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            autoComplete="off"
+          />
+        </div>
+      </div>
+
+      <p className="tiny faint" style={{ marginTop: '0.9rem' }} aria-live="polite">
+        Showing {filtered.length} of {projects.length} project{projects.length === 1 ? '' : 's'}
+        {activeTag !== 'all' ? ` tagged “${activeTag}”` : ''}.
+      </p>
+
+      {filtered.length === 0 ? (
+        <div className="empty-state" style={{ marginTop: '1rem' }}>
+          <p className="empty-state-title">No projects match these filters</p>
+          <p>Try another tag or a shorter search term.</p>
+          <button
+            className="btn btn-secondary btn-sm"
+            type="button"
+            onClick={() => {
+              setActiveTag('all');
+              setQuery('');
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="project-grid">
+          {filtered.map((project) => (
+            <a className="card" href={`${base}/projects/${project.slug}`} key={project.slug}>
+              {project.cover && (
+                <img
+                  src={/^https?:\/\//i.test(project.cover) ? project.cover : `${base}${project.cover}`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 'var(--radius-md)', border: '1px solid var(--line)' }}
+                />
+              )}
+              <div className="card-kicker">
+                <span>{project.status}</span>
+                <span>{project.date}</span>
+              </div>
+              <h2 className="card-title">{project.title}</h2>
+              <p className="card-text">{project.summary}</p>
+              <div className="tag-list">
+                {project.tags.map((tag) => (
+                  <span className="tag" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="card-footer">
+                <span>
+                  {project.sample ? 'Sample · delete me' : project.tech.join(' · ') || 'Project'}
+                </span>
+                <span aria-hidden="true">Case study →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

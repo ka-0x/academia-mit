@@ -1,0 +1,3253 @@
+track: '18'
+title: Mathematics
+shortTitle: Course 18
+department: Mathematics
+summary: 'A quantitative research curriculum: calculus, probability, statistics, analysis, optimization, stochastic modelling and advanced mathematics.'
+mission: Develop the mathematical knowledge required for advanced quantitative research, algorithmic trading, statistical arbitrage, mathematical finance, stochastic modelling and quantitative investment research.
+sourceNote: Built from the supplied MIT Course 18 quantitative research roadmap. Stages 10 and 11 are exploration and additional mathematics, not claims about degree requirements.
+stages:
+- id: 0
+  title: Mathematical preparation
+  summary: Before beginning MIT's university-level mathematics, make sure you have a strong understanding of the following. These are preparation topics rather than MIT Course 18 degree subjects.
+  reviewCourses: []
+  courses:
+  - id: area-001-algebra
+    code: AREA-0-001
+    title: Algebra
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides the algebraic foundation needed for calculus, probability, optimization and mathematical modelling.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-002-trigonometry
+    code: AREA-0-002
+    title: Trigonometry
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Supports calculus, Fourier analysis, oscillatory models and periodic time-series modelling.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-003-precalculus
+    code: AREA-0-003
+    title: Precalculus
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Ensures you can progress through MIT calculus without foundational gaps.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-004-mathematical-induction-and-elementary-proof-techniques
+    code: AREA-0-004
+    title: Mathematical induction and elementary proof techniques
+    kind: area
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops the rigorous reasoning required for advanced mathematics and theoretical research.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+- id: 1
+  title: Calculus and fundamental mathematics
+  summary: This is where your formal Course 18 mathematical education begins.
+  reviewCourses: []
+  courses:
+  - id: 18-01
+    code: '18.01'
+    title: Single Variable Calculus
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites: []
+    prerequisiteText: Precalculus.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Limits
+    - Continuity
+    - Differentiation
+    - Integration
+    - Applications of derivatives
+    - Applications of integrals
+    - Infinite series
+    why: Provides the foundation for optimization, continuous probability distributions, mathematical modelling and financial calculations.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.01
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-02
+    code: '18.02'
+    title: Multivariable Calculus
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.01'
+    prerequisiteText: 18.01.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Functions of several variables
+    - Partial derivatives
+    - Multiple integration
+    - Vector calculus
+    - Gradient and directional derivatives
+    - Line and surface integrals
+    - Theorems of Green, Stokes and Gauss
+    why: Financial models frequently involve multiple variables, including asset prices, volatility, interest rates and other market factors. Multivariable calculus is indispensable for understanding these models.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.02
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-03
+    code: '18.03'
+    title: Differential Equations
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: 18.01 and 18.02 as appropriate to MIT's subject registration rules. MIT lists 18.02 as a corequisite, not a prerequisite.
+    aliases: []
+    topics:
+    - Ordinary differential equations
+    - Linear systems
+    - Eigenvalues and eigenvectors
+    - Oscillations
+    - Stability
+    - Fourier series
+    - Numerical solutions
+    - Modelling dynamic systems
+    why: Provides mathematical foundations for dynamic financial systems, interest-rate models, stochastic differential equations and continuous-time modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.03
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-031
+    code: '18.031'
+    title: System Functions and the Laplace Transform
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.03'
+    prerequisiteText: 18.03 corequisite.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Laplace transforms
+    - Transfer functions
+    - System responses
+    - Continuous-time systems
+    why: Useful for understanding mathematical systems, signal processing and certain time-series and filtering applications.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.031
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-05
+    code: '18.05'
+    title: Introduction to Probability and Statistics
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.01'
+    - '18.02'
+    prerequisiteText: Calculus II.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Probability
+    - Random variables
+    - Probability distributions
+    - Conditional probability
+    - Bayesian inference
+    - Statistical inference
+    - Regression
+    - Hypothesis testing
+    why: Provides an introduction to statistical reasoning and inference.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.05
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-06
+    code: '18.06'
+    title: Linear Algebra
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02.
+    corequisiteText: ''
+    aliases:
+    - code: 18.C06
+      title: Linear Algebra and Optimization
+      note: Alternative foundation subject. Take one, not both.
+    topics:
+    - Matrices
+    - Vector spaces
+    - Linear transformations
+    - Eigenvalues and eigenvectors
+    - Orthogonality
+    - Matrix factorization
+    - Least squares
+    - Singular value decomposition
+    why: One of the most important subjects in quantitative finance. Portfolio optimization, factor models, covariance estimation, regression, dimensionality reduction and machine learning all rely heavily on linear algebra.
+    notes: Master this subject thoroughly. Do not treat it as just another mathematics requirement. 18.C06 and 18.06 are alternatives for degree credit. You do not need to take both to satisfy the linear algebra requirement. Choose based on the depth and emphasis you want.
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.06
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-065
+    code: '18.065'
+    title: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.06'
+    prerequisiteText: Strong linear algebra preparation.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Matrix methods
+    - Singular value decomposition
+    - Data analysis
+    - Signal processing
+    - Principal component analysis
+    - Machine learning applications
+    why: Extremely relevant to statistical arbitrage, factor discovery, dimensionality reduction, portfolio modelling and extracting information from large financial datasets.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.065
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 2
+  title: Discrete mathematics, mathematical reasoning and numerical foundations
+  summary: At this stage, you begin developing the mathematical maturity necessary for serious research.
+  reviewCourses: []
+  courses:
+  - id: 18-090
+    code: '18.090'
+    title: Introduction to Mathematical Reasoning
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02 corequisite.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Mathematical logic
+    - Proof construction
+    - Mathematical reasoning
+    - Formal mathematical arguments
+    why: Develops the ability to reason rigorously, establish mathematical properties and understand theoretical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.090
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-200
+    code: '18.200'
+    title: Principles of Discrete Applied Mathematics
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    - 7
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Discrete mathematical structures
+    - Combinatorial reasoning
+    - Discrete probability
+    - Graph-related mathematical ideas
+    - Mathematical modelling
+    why: Useful for combinatorial optimization, discrete stochastic models, graph-based financial networks and algorithmic research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.200
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-062
+    code: '18.062'
+    title: Mathematics for Computer Science
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 2
+    stages:
+    - 2
+    prerequisites: []
+    prerequisiteText: Check the current catalog for the applicable version.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Discrete mathematics
+    - Logic
+    - Graph theory
+    - Counting
+    - Probability
+    - Proof techniques
+    why: Supports algorithmic thinking, probabilistic reasoning and mathematical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.062
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-211
+    code: '18.211'
+    title: Combinatorial Analysis
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.02'
+    - '18.06'
+    prerequisiteText: 18.02 and linear algebra.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Combinatorial enumeration
+    - Generating functions
+    - Counting structures
+    - Combinatorial identities
+    why: Useful for discrete probability, algorithm analysis, combinatorial optimization and modelling complex systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.211
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-212
+    code: '18.212'
+    title: Algebraic Combinatorics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.06'
+    prerequisiteText: Linear algebra and advanced algebra preparation, as specified in the catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Algebraic structures
+    - Combinatorial objects
+    - Algebraic methods in enumeration
+    why: Useful for specialized work involving combinatorial probability, discrete structures and advanced mathematical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.212
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-300
+    code: '18.300'
+    title: Principles of Continuum Applied Mathematics
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.02'
+    - '18.03'
+    prerequisiteText: 18.02 and 18.03.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Continuous mathematical models
+    - Partial differential equations
+    - Fourier methods
+    - Calculus of variations
+    - Mathematical physics
+    - Continuum modelling
+    why: Provides additional mathematical tools for continuous-time financial models, diffusion processes and mathematical finance.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.300
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-330
+    code: '18.330'
+    title: Introduction to Numerical Analysis
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.02'
+    - '18.03'
+    prerequisiteText: 18.02 and 18.03.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Numerical integration
+    - Root finding
+    - Interpolation
+    - Approximation
+    - Numerical solutions of differential equations
+    - Numerical linear algebra
+    - Iterative methods
+    why: Financial models often require numerical solutions rather than closed-form mathematical solutions. This course is important for pricing, optimization, simulation and computational research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.330
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-c21
+    code: 18.C21
+    title: Interdisciplinary Numerical Methods
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '18.03'
+    - '18.06'
+    prerequisiteText: 18.03 and 18.06.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Numerical differential equations
+    - Curve fitting
+    - Root finding
+    - Floating-point arithmetic
+    why: Helps you understand numerical errors, approximation and computational stability in quantitative models.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.C21
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-04
+    code: '18.04'
+    title: Complex Variables with Applications
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Complex numbers and functions
+    - Analytic functions
+    - Contour integration
+    - Residues
+    - Complex integration
+    why: Complex analysis has applications in transform methods, Fourier analysis, mathematical finance and solving certain differential equations.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.04
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: area-018-18-300-18-303-preparation-fourier-analysis
+    code: AREA-2-018
+    title: '18.300/18.303 preparation: Fourier analysis'
+    kind: area
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 2
+    stages:
+    - 2
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Fourier series
+    - Fourier transforms
+    - Frequency-domain analysis
+    - Signal decomposition
+    why: Financial time-series analysis, signal processing and statistical filtering often benefit from Fourier methods.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+- id: 3
+  title: Probability and statistical foundations
+  summary: This is arguably the most important stage of your entire Course 18 education. If I were prioritizing mathematics for a future quantitative researcher, I would place this stage above almost everything else after calculus and linear algebra.
+  reviewCourses: []
+  courses:
+  - id: 18-600
+    code: '18.600'
+    title: Probability and Random Variables
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Probability spaces
+    - Random variables
+    - Probability distributions
+    - Conditional probability
+    - Joint distributions
+    - Expectation and variance
+    - Law of large numbers
+    - Central limit theorem
+    - Common probability distributions
+    why: This is one of the most fundamental subjects for quantitative research. It establishes the mathematical language used to describe uncertainty, market returns, random processes and statistical models.
+    notes: Take this rather than relying exclusively on 18.05.
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.600
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-650
+    code: '18.650'
+    title: Fundamentals of Statistics
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.600'
+    - '6.3700'
+    prerequisiteText: 18.600 or 6.3700.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Statistical estimation
+    - Confidence intervals
+    - Hypothesis testing
+    - Bayesian inference
+    - Linear regression
+    - Logistic regression
+    - Causal inference
+    - Nonparametric estimation
+    why: Enables you to test trading hypotheses, evaluate model performance, investigate relationships between variables and avoid misleading statistical conclusions.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.650
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-615
+    code: '18.615'
+    title: Introduction to Stochastic Processes
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.600'
+    - '6.3700'
+    prerequisiteText: 18.600 or 6.3700.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Markov chains
+    - Poisson processes
+    - Random walks
+    - Birth and death processes
+    - Brownian motion
+    - Stochastic processes
+    why: Essential preparation for modelling the evolution of asset prices, volatility, order arrivals and other random financial phenomena.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.615
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-619
+    code: '18.619'
+    title: Discrete Probability and Stochastic Processes
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 3
+    stages:
+    - 3
+    prerequisites: []
+    prerequisiteText: Follow the current graduate-level catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Discrete probability
+    - Stochastic processes
+    - Probabilistic methods
+    why: Develops deeper understanding of discrete random systems, probabilistic modelling and stochastic processes.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.619
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-604
+    code: '18.604'
+    title: Seminar in Probability Theory
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.05'
+    - '18.600'
+    prerequisiteText: 18.05 or 18.600.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Helps develop the ability to communicate mathematical ideas, investigate probability problems and explore research questions.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.604
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-642
+    code: '18.642'
+    title: Topics in Statistics and Probability
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 3
+    stages:
+    - 3
+    prerequisites: []
+    prerequisiteText: Consult the current catalog and subject-specific offering.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: A potential advanced statistical/probabilistic elective. Check the actual syllabus before committing to it.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.642
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-675
+    code: '18.675'
+    title: Theory of Probability
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - 18.100A
+    - 18.100B
+    - 18.100P
+    - 18.100Q
+    - '18.600'
+    prerequisiteText: One of 18.100A, 18.100B, 18.100P or 18.100Q. Previous probability study, such as 18.600, is recommended.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Sums of independent random variables
+    - Central limit phenomena
+    - Lévy processes
+    - Brownian motion
+    - Conditional expectations
+    - Martingales
+    - Advanced probability theory
+    why: One of the most important advanced subjects for someone targeting mathematical quantitative research. It provides the rigorous foundations for stochastic modelling and modern probability theory.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.675
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-676
+    code: '18.676'
+    title: Stochastic Calculus
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.675'
+    prerequisiteText: 18.675.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Brownian motion
+    - Continuous-time martingales
+    - Itô calculus
+    - Stochastic differential equations
+    - Markov processes
+    - Connections between stochastic processes and partial differential equations
+    why: Fundamental for continuous-time mathematical finance, stochastic volatility models, derivatives pricing and advanced financial modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.676
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-677
+    code: '18.677'
+    title: Topics in Stochastic Processes
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '18.675'
+    prerequisiteText: 18.675.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides opportunities to explore advanced stochastic-process theory relevant to quantitative finance and statistical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.677
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 4
+  title: Real analysis and advanced mathematical foundations
+  summary: This is where I would expect you to start thinking like a mathematician rather than simply someone who knows how to apply formulas.
+  reviewCourses: []
+  courses:
+  - id: 18-100a
+    code: 18.100A
+    title: Real Analysis
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Real numbers
+    - Sequences and limits
+    - Continuity
+    - Differentiability
+    - Convergence
+    - Rigorous mathematical proofs
+    why: Develops the rigorous mathematical foundation required for advanced probability, statistical theory and optimization.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.100A
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-100b
+    code: 18.100B
+    title: Real Analysis
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Consult the current catalog and departmental progression.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - More advanced real analysis
+    - Convergence
+    - Continuity
+    - Differentiation and integration
+    - Rigorous mathematical arguments
+    why: Deepens the mathematical maturity needed for graduate probability and statistical theory.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.100B
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-100p
+    code: 18.100P
+    title: Real Analysis
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: An alternative real-analysis route. Choose the appropriate version rather than automatically taking every variant.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.100P
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-100q
+    code: 18.100Q
+    title: Real Analysis
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Another real-analysis pathway. Its relevance is in providing the rigorous foundation needed for advanced probability and mathematical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.100Q
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-101
+    code: '18.101'
+    title: Analysis and Manifolds
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Real analysis preparation.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Advanced analysis
+    - Multivariable analysis
+    - Manifolds
+    - Differentiation and integration
+    why: Provides advanced mathematical maturity, particularly for research involving continuous optimization and geometric models.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.101
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-102
+    code: '18.102'
+    title: Introduction to Functional Analysis
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Advanced analysis.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Normed spaces
+    - Banach spaces
+    - Hilbert spaces
+    - Linear operators
+    - Functional analysis
+    why: Useful for advanced stochastic analysis, optimization, infinite-dimensional models and theoretical mathematical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.102
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-103
+    code: '18.103'
+    title: 'Fourier Analysis: Theory and Applications'
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Advanced analysis preparation.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Fourier analysis
+    - Function spaces
+    - Transform methods
+    - Convergence
+    why: Useful for signal processing, time-series research, spectral analysis and advanced stochastic modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.103
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-104
+    code: '18.104'
+    title: Seminar in Analysis
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Advanced analysis.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides experience communicating and exploring advanced mathematical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.104
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-112
+    code: '18.112'
+    title: Functions of a Complex Variable
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops advanced complex analysis, which is useful for certain transform-based mathematical and financial models.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.112
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 5
+  title: Statistical theory and advanced inference
+  summary: This stage is particularly important if your goal is quantitative research rather than simply quantitative software development.
+  reviewCourses: []
+  courses:
+  - id: 18-655
+    code: '18.655'
+    title: Mathematical Statistics
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 5
+    stages:
+    - 5
+    prerequisites:
+    - '18.650'
+    prerequisiteText: 18.650 and an approved real-analysis subject, or instructor permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Statistical decision theory
+    - Estimation
+    - Confidence intervals
+    - Hypothesis testing
+    - Asymptotic theory
+    - Statistical efficiency
+    - Exponential families
+    - Sequential analysis
+    why: Develops the theoretical understanding needed to evaluate statistical models, estimate parameters and determine whether apparent trading patterns are genuine.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.655
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-656
+    code: '18.656'
+    title: 'Mathematical Statistics: A Non-Asymptotic Approach'
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 5
+    stages:
+    - 5
+    prerequisites: []
+    prerequisiteText: See the current catalog; the course has additional graduate-level prerequisites.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - High-dimensional statistics
+    - Nonparametric regression
+    - Covariance estimation
+    - Principal component analysis
+    - Prediction
+    - Concentration inequalities
+    - Empirical processes
+    why: Particularly valuable for high-dimensional financial datasets, factor modelling, covariance estimation and machine-learning-based quantitative research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.656
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-657
+    code: '18.657'
+    title: Topics in Statistics
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 5
+    stages:
+    - 5
+    prerequisites: []
+    prerequisiteText: Instructor permission.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Allows you to explore specialized statistical research subjects as they become available.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.657
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 6
+  title: Optimization, applied mathematics and computational research
+  summary: A quantitative researcher needs to know how to formulate and solve mathematical problems efficiently.
+  reviewCourses: []
+  courses:
+  - id: 18-204
+    code: '18.204'
+    title: Undergraduate Seminar in Discrete Mathematics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '18.200'
+    - '18.062'
+    - '18.06'
+    prerequisiteText: 18.200 or 18.062 and linear algebra.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops mathematical problem-solving skills useful in discrete optimization and algorithmic research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.204
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-410j
+    code: 18.410J
+    title: Design and Analysis of Algorithms
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '6.1210'
+    prerequisiteText: 6.1210.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Algorithm design
+    - Algorithmic complexity
+    - Efficient computational methods
+    - Graph algorithms
+    - Optimization-related algorithms
+    why: Important for implementing efficient quantitative models and handling large financial datasets.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.410J
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-400j
+    code: 18.400J
+    title: Computability and Complexity Theory
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '18.062'
+    prerequisiteText: 18.062 or an approved alternative.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops an understanding of computational complexity and the limits of efficient computation.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.400J
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-404j
+    code: 18.404J
+    title: Theory of Computation
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '18.062'
+    prerequisiteText: 18.062 or an approved alternative.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Strengthens theoretical understanding of computation, algorithms and complexity.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.404J
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-453
+    code: '18.453'
+    title: Combinatorial Optimization
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for portfolio selection, allocation problems, constrained optimization and discrete financial decision-making.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.453
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-335
+    code: '18.335'
+    title: Introduction to Numerical Methods
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: Consult the current catalog for the current subject version.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Numerical computation
+    - Approximation
+    - Numerical methods
+    - Computational mathematical modelling
+    why: Valuable for implementing mathematical models and computational financial algorithms.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.335
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-337
+    code: '18.337'
+    title: Parallel Computing
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: Advanced mathematical and computational preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for accelerating large-scale simulations, backtesting and computational quantitative research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.337
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-338
+    code: '18.338'
+    title: Advanced Numerical or Computational Mathematics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    - 10
+    prerequisites: []
+    prerequisiteText: Consult the current subject offering and catalog description.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: A potential extension of numerical and computational mathematical techniques.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.338
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-416
+    code: '18.416'
+    title: Topics in Computational Mathematics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Potentially useful for research involving computational probability, mathematical modelling and numerical techniques.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.416
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 7
+  title: Information theory, advanced probability and mathematical research
+  summary: These subjects are valuable because quantitative research is fundamentally concerned with information, uncertainty, estimation and prediction.
+  reviewCourses:
+  - 18-200
+  courses:
+  - id: 18-424
+    code: '18.424'
+    title: Seminar in Information Theory
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 7
+    stages:
+    - 7
+    prerequisites:
+    - '18.06'
+    prerequisiteText: Probability and linear algebra.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Information theory
+    - Shannon's theorems
+    - Data compression
+    - Error-correcting codes
+    why: Information theory provides useful concepts for understanding information content, uncertainty, statistical dependence and signal extraction.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.424
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-781
+    code: '18.781'
+    title: Theory of Numbers
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 7
+    stages:
+    - 7
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Not a priority for conventional quantitative finance, but valuable for mathematical maturity and specialized cryptographic research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.781
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-901
+    code: '18.901'
+    title: Introduction to Topology
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 7
+    stages:
+    - 7
+    prerequisites: []
+    prerequisiteText: Advanced mathematical preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops abstract mathematical thinking. Its direct applications to conventional quantitative research are limited.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.901
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-950
+    code: '18.950'
+    title: Differential Geometry
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 7
+    stages:
+    - 7
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for specialized mathematical research involving geometric structures and continuous optimization.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.950
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 8
+  title: Advanced mathematical finance and stochastic research
+  summary: These are the subjects I would consider particularly valuable once you have completed the probability, statistics, analysis and differential-equation foundations.
+  reviewCourses: []
+  courses:
+  - id: 18-152
+    code: '18.152'
+    title: Introduction to Partial Differential Equations
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Partial differential equations appear in mathematical finance, including option pricing and continuous-time stochastic models.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.152
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-303
+    code: '18.303'
+    title: 'Linear Partial Differential Equations: Analysis and Numerics'
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 8
+    stages:
+    - 8
+    prerequisites:
+    - '18.06'
+    - '18.700'
+    prerequisiteText: 18.06 or 18.700.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Heat equation
+    - Diffusion
+    - Wave equation
+    - Poisson equation
+    - Analytical and numerical methods
+    why: Particularly useful for understanding the mathematical structure of diffusion-based financial models and PDE-based derivatives pricing.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.303
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-352
+    code: '18.352'
+    title: Nonlinear Dynamics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides mathematical tools for studying nonlinear systems and dynamic behaviour.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.352
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-353j
+    code: 18.353J
+    title: 'Nonlinear Dynamics: Chaos'
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 8
+    stages:
+    - 8
+    prerequisites:
+    - '18.03'
+    - '8.02'
+    prerequisiteText: 18.03 and 8.02.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for investigating nonlinear systems, complex dynamics and mathematical modelling. Its direct importance to standard quantitative finance is secondary.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.353J
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-354j
+    code: 18.354J
+    title: 'Nonlinear Dynamics: Continuum Systems'
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for advanced applied mathematical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.354J
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-384
+    code: '18.384'
+    title: Undergraduate Seminar in Physical Mathematics
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 8
+    stages:
+    - 8
+    - 10
+    prerequisites: []
+    prerequisiteText: Appropriate applied mathematics preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops mathematical modelling and research communication.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.384
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-821
+    code: '18.821'
+    title: Project Lab in Mathematics
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Advanced undergraduate mathematical preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Particularly important for learning how to conduct mathematical research, work collaboratively, investigate open-ended problems and communicate results. I would strongly encourage you to take a research-oriented project course if you have the opportunity.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.821
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 9
+  title: Graduate-level mathematical specialization
+  summary: These are not subjects I would recommend rushing into. They become relevant after you have established a strong undergraduate foundation.
+  reviewCourses: []
+  courses:
+  - id: 18-125
+    code: '18.125'
+    title: Measure and Integration
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced real analysis.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Measure theory is fundamental to rigorous probability theory, stochastic processes and modern mathematical statistics.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.125
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-155
+    code: '18.155'
+    title: Differential Analysis
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced analysis.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops advanced analytical techniques, useful for specialized mathematical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.155
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-156
+    code: '18.156'
+    title: Introduction to Differential Analysis
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced mathematical preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Extends analytical foundations for advanced mathematical applications.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.156
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-965
+    code: '18.965'
+    title: Geometry and Topology
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced geometry and topology.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for specialized theoretical research, but not a core quantitative-finance requirement.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.965
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-966
+    code: '18.966'
+    title: Geometry and Topology
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced mathematical preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides further theoretical depth.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.966
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-952
+    code: '18.952'
+    title: Advanced Differential Geometry
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced analysis and geometry.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Specialized mathematical enrichment.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.952
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-994
+    code: '18.994'
+    title: Seminar in Geometry
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Appropriate advanced mathematical background.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Research exposure and mathematical communication.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.994
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-704
+    code: '18.704'
+    title: Seminar in Algebra
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Advanced algebra.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Mathematical enrichment, with limited direct relevance to conventional quantitative research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.704
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-710
+    code: '18.710'
+    title: Advanced Linear Algebra
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 9
+    stages:
+    - 9
+    prerequisites:
+    - '18.06'
+    prerequisiteText: Advanced linear algebra.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Deepens understanding of linear operators and mathematical structures. Particularly useful if your work moves toward advanced statistical and numerical theory.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.710
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-702
+    code: '18.702'
+    title: Algebra II
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites:
+    - '18.701'
+    prerequisiteText: 18.701 or equivalent.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for abstract mathematical development, but not a priority for your primary quantitative research direction.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.702
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-703
+    code: '18.703'
+    title: Modern Algebra
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Appropriate introductory algebra.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops abstract algebraic reasoning and mathematical maturity.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.703
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 10
+  title: Additional advanced subjects worth investigating
+  summary: These subjects are not all necessary for your target specialization. I am including them because a comprehensive mathematical education should leave room for exploration.
+  reviewCourses:
+  - 18-338
+  - 18-384
+  courses:
+  - id: 18-217
+    code: '18.217'
+    title: Graph Theory and Additive Combinatorics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Graph-based modelling, discrete structures and network analysis.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.217
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-218
+    code: '18.218'
+    title: Topics in Combinatorics
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced combinatorial methods.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.218
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-225
+    code: '18.225'
+    title: Graph Theory
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Network structures and graph-based mathematical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.225
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-226
+    code: '18.226'
+    title: Combinatorial Analysis
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced discrete mathematical reasoning.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.226
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-367
+    code: '18.367'
+    title: Topics in Applied Mathematics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Potential advanced mathematical modelling applications.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.367
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-455
+    code: '18.455'
+    title: Advanced Topics in Combinatorics
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced discrete mathematical methods.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.455
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-510
+    code: '18.510'
+    title: Introduction to Mathematical Logic
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops formal mathematical reasoning.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.510
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-515
+    code: '18.515'
+    title: Advanced Logic
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced theoretical mathematical foundations.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.515
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-721
+    code: '18.721'
+    title: Algebraic Geometry
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Specialized mathematical research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.721
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-782
+    code: '18.782'
+    title: Introduction to Arithmetic Geometry
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced mathematical enrichment.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.782
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-783
+    code: '18.783'
+    title: Elliptic Curves
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Interesting for specialized number theory and cryptography, but not a standard quantitative finance requirement.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.783
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-784
+    code: '18.784'
+    title: Seminar in Number Theory
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Mathematical research experience.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.784
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-785
+    code: '18.785'
+    title: Number Theory
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 10
+    stages:
+    - 10
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Advanced mathematical development.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.785
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 11
+  title: The additional mathematics I would want you to learn outside the standard Course 18 sequence
+  summary: I would not limit your quantitative education to subjects bearing the MIT Course 18 designation. There are several mathematical areas that deserve dedicated study.
+  reviewCourses: []
+  courses:
+  - id: area-087-stochastic-differential-equations
+    code: AREA-11-087
+    title: Stochastic Differential Equations
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Models the evolution of financial variables under uncertainty.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-088-martingale-theory
+    code: AREA-11-088
+    title: Martingale Theory
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Fundamental for modern probability, asset pricing and stochastic finance.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-089-measure-theoretic-probability
+    code: AREA-11-089
+    title: Measure-Theoretic Probability
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides the rigorous foundation for modern probability and stochastic analysis.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-090-time-series-analysis
+    code: AREA-11-090
+    title: Time-Series Analysis
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Central to modelling financial returns, dependence, volatility and temporal patterns.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-091-econometrics
+    code: AREA-11-091
+    title: Econometrics
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides statistical methods for investigating economic and financial relationships.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-092-bayesian-statistics
+    code: AREA-11-092
+    title: Bayesian Statistics
+    kind: area
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Supports probabilistic inference, uncertainty estimation and adaptive statistical modelling.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-093-nonparametric-statistics
+    code: AREA-11-093
+    title: Nonparametric Statistics
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Allows you to investigate complex relationships without assuming a restrictive parametric model.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-094-high-dimensional-statistics
+    code: AREA-11-094
+    title: High-Dimensional Statistics
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for research involving large numbers of assets, factors and explanatory variables.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-095-statistical-learning-theory
+    code: AREA-11-095
+    title: Statistical Learning Theory
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides theoretical foundations for machine learning and generalization.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-096-convex-optimization
+    code: AREA-11-096
+    title: Convex Optimization
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for portfolio optimization, risk management and constrained mathematical problems.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-097-numerical-optimization
+    code: AREA-11-097
+    title: Numerical Optimization
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for solving large-scale computational financial problems.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-098-optimal-control-theory
+    code: AREA-11-098
+    title: Optimal Control Theory
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for dynamic portfolio decisions, execution strategies and resource allocation.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-099-game-theory
+    code: AREA-11-099
+    title: Game Theory
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Helps model strategic interactions between market participants.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-100-information-theory
+    code: AREA-11-100
+    title: Information Theory
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for understanding information, uncertainty, statistical dependence and information extraction.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-101-extreme-value-theory
+    code: AREA-11-101
+    title: Extreme Value Theory
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for modelling extreme financial events and tail risk.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-102-copula-theory
+    code: AREA-11-102
+    title: Copula Theory
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Helps model dependence between financial variables and assets.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-103-concentration-inequalities
+    code: AREA-11-103
+    title: Concentration Inequalities
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for understanding statistical deviations, estimation error and the reliability of empirical results.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-104-empirical-process-theory
+    code: AREA-11-104
+    title: Empirical Process Theory
+    kind: area
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides advanced foundations for statistical learning, nonparametric estimation and high-dimensional inference.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-105-random-matrix-theory
+    code: AREA-11-105
+    title: Random Matrix Theory
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Particularly valuable for covariance estimation, portfolio construction, eigenvalue analysis and large financial datasets.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-106-spectral-analysis
+    code: AREA-11-106
+    title: Spectral Analysis
+    kind: area
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for identifying periodic structures, frequency components and relationships in financial time series.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-107-survival-analysis
+    code: AREA-11-107
+    title: Survival Analysis
+    kind: area
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for specialized time-to-event and duration modelling.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-108-numerical-linear-algebra
+    code: AREA-11-108
+    title: Numerical Linear Algebra
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for efficient large-scale matrix computation, covariance estimation and optimization.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-109-perturbation-theory
+    code: AREA-11-109
+    title: Perturbation Theory
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Helps investigate how mathematical solutions change when model parameters or inputs change.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-110-asymptotic-analysis
+    code: AREA-11-110
+    title: Asymptotic Analysis
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for understanding limiting behaviour, approximation and large-sample statistical theory.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+tiers:
+  '1':
+    id: 1
+    title: Must master
+    items:
+    - code: '18.01'
+      label: Single Variable Calculus
+      course: 18-01
+      external: false
+    - code: '18.02'
+      label: Multivariable Calculus
+      course: 18-02
+      external: false
+    - code: '18.03'
+      label: Differential Equations
+      course: 18-03
+      external: false
+    - code: '18.06'
+      label: Linear Algebra
+      course: 18-06
+      external: false
+    - code: '18.065'
+      label: Matrix Methods in Data Analysis
+      course: 18-065
+      external: false
+    - code: 18.100A
+      label: Real Analysis
+      course: 18-100a
+      external: false
+    - code: '18.600'
+      label: Probability and Random Variables
+      course: 18-600
+      external: false
+    - code: '18.650'
+      label: Fundamentals of Statistics
+      course: 18-650
+      external: false
+    - code: '18.615'
+      label: Introduction to Stochastic Processes
+      course: 18-615
+      external: false
+    - code: '18.675'
+      label: Theory of Probability
+      course: 18-675
+      external: false
+    - code: '18.676'
+      label: Stochastic Calculus
+      course: 18-676
+      external: false
+    - code: '18.330'
+      label: Numerical Analysis
+      course: 18-330
+      external: false
+    - code: '18.655'
+      label: Mathematical Statistics
+      course: 18-655
+      external: false
+    - code: '18.656'
+      label: Non-Asymptotic Mathematical Statistics
+      course: 18-656
+      external: false
+    - code: '18.125'
+      label: Measure and Integration
+      course: 18-125
+      external: false
+  '2':
+    id: 2
+    title: Strongly recommended
+    items:
+    - code: '18.200'
+      label: Discrete Applied Mathematics
+      course: 18-200
+      external: false
+    - code: '18.211'
+      label: Combinatorial Analysis
+      course: 18-211
+      external: false
+    - code: '18.300'
+      label: Continuum Applied Mathematics
+      course: 18-300
+      external: false
+    - code: '18.303'
+      label: Linear Partial Differential Equations
+      course: 18-303
+      external: false
+    - code: '18.04'
+      label: Complex Variables
+      course: 18-04
+      external: false
+    - code: '18.065'
+      label: Matrix Methods
+      course: 18-065
+      external: false
+    - code: '18.103'
+      label: Fourier Analysis
+      course: 18-103
+      external: false
+    - code: '18.337'
+      label: Parallel Computing
+      course: 18-337
+      external: false
+    - code: '18.424'
+      label: Information Theory
+      course: 18-424
+      external: false
+    - code: '18.821'
+      label: Project Lab in Mathematics
+      course: 18-821
+      external: false
+    - code: '18.642'
+      label: Advanced statistical/probabilistic study, subject to the current offering
+      course: 18-642
+      external: false
+    - code: 18.100B
+      label: Advanced Real Analysis
+      course: 18-100b
+      external: false
+  '3':
+    id: 3
+    title: Advanced specialization
+    items:
+    - code: '18.102'
+      label: Functional Analysis
+      course: 18-102
+      external: false
+    - code: '18.101'
+      label: Analysis and Manifolds
+      course: 18-101
+      external: false
+    - code: '18.152'
+      label: Partial Differential Equations
+      course: 18-152
+      external: false
+    - code: '18.619'
+      label: Discrete Probability and Stochastic Processes
+      course: 18-619
+      external: false
+    - code: '18.677'
+      label: Topics in Stochastic Processes
+      course: 18-677
+      external: false
+    - code: '18.710'
+      label: Advanced Linear Algebra
+      course: 18-710
+      external: false
+    - code: '18.453'
+      label: Combinatorial Optimization
+      course: 18-453
+      external: false
+    - code: '18.335'
+      label: Numerical Methods
+      course: 18-335
+      external: false
+    - code: '18.416'
+      label: Computational Mathematics
+      course: 18-416
+      external: false
+    - code: '18.338'
+      label: Advanced Computational Mathematics
+      course: 18-338
+      external: false
+    - code: '18.103'
+      label: Fourier Analysis
+      course: 18-103
+      external: false

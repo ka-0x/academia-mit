@@ -1,0 +1,51 @@
+# Fill in a URL to show a link. Leave null to hide it from the header/footer.
+# Format: https://...
+socials:
+  - id: linkedin
+    label: "LinkedIn"
+    icon: "linkedin"
+    handle: null
+    url: null
+  - id: github
+    label: "GitHub"
+    icon: "github"
+    handle: "ka-0x"
+    url: "https://github.com/ka-0x"
+  - id: x
+    label: "X (Twitter)"
+    icon: "x"
+    handle: null
+    url: null
+  - id: scholar
+    label: "Google Scholar / arXiv"
+    icon: "scholar"
+    handle: null
+    url: null
+  - id: youtube
+    label: "YouTube"
+    icon: "youtube"
+    handle: null
+    url: null
+  - id: website
+    label: "Personal website"
+    icon: "globe"
+    handle: null
+    url: null
+  - id: hackthebox
+    label: "Hack The Box"
+    icon: "terminal"
+    handle: null
+    url: null
+  - id: tryhackme
+    label: "TryHackMe"
+    icon: "terminal"
+    handle: null
+    url: null
+  - id: ctftime
+    label: "CTFtime"
+    icon: "flag"
+    handle: null
+    url: null
+contact:
+  email: "frankie.ka0x@gmail.com"
+  location: "Nairobi, Kenya"

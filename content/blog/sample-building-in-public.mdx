@@ -1,0 +1,45 @@
+---
+title: "[SAMPLE: delete me] What this learning log will hold"
+description: "A sample post that shows the blog layout: headings, math, code and a table of contents. Replace it with a real entry."
+date: 2026-12-21
+tags: ["meta", "sample"]
+format: "text"
+featured: false
+sample: true
+---
+
+> **Sample post.** This is placeholder content. Delete it when you publish your first real entry.
+
+## Why keep a public log
+
+This site records four curricula, a research direction and the early work on Khaos Group. A log is useful when it is specific. It should show what was studied, what was built and what remains uncertain.
+
+## How entries are written
+
+Posts live as MDX files in `content/blog/`. Each one has a title, a date, a description and tags. Headings below level two appear in the table of contents.
+
+### Mathematics
+
+Inline math such as $f(x) = x^2$ and display math both work through KaTeX:
+
+$$
+\mathbb{E}[R] = \sum_{i=1}^{n} p_i R_i
+$$
+
+### Code
+
+```typescript
+type Status = 'not-started' | 'in-progress' | 'completed' | 'paused';
+
+function isDone(status: Status): boolean {
+  return status === 'completed';
+}
+```
+
+## Video posts
+
+A vlog entry uses the same collection. Set `format: "vlog"` and add a YouTube URL. The video is loaded only after a visitor chooses to play it, from `youtube-nocookie.com`.
+
+## Replace this post
+
+Add your own experience, decisions and questions. Do not publish claims, results or statistics without a source.

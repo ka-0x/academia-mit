@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/url';
+
+const links = [
+  { label: 'Curriculum tracker', href: '/curriculum', note: 'All four MIT roadmaps' },
+  { label: 'Research', href: '/research', note: 'Papers, preprints and notes' },
+  { label: 'Blog & vlog', href: '/blog', note: 'The public log' },
+  { label: 'Home', href: '/', note: 'Start again' },
+];
+---
+
+<BaseLayout title="Page not found" description="This page does not exist. Search the site or open the curriculum tracker." noindex>
+  <section class="container-narrow" style="padding-block: clamp(4rem, 10vw, 8rem);">
+    <p class="eyebrow">Error 404</p>
+    <p class="display gold" style="margin-top: 1.2rem; font-family: var(--type-mono); font-size: clamp(4.5rem, 18vw, 10rem); line-height: 0.85;">404</p>
+    <h1 style="margin-top: 1.5rem; font-size: clamp(2rem, 4.5vw, 3.4rem);">This page is not in the lattice.</h1>
+    <span class="title-bar" aria-hidden="true"></span>
+    <p class="lede" style="margin-top: 1.2rem;">
+      The address may be misspelled, or the page may have moved. Search every subject, post, paper, project and event, or use one of the links below.
+    </p>
+    <div class="chip-row" style="margin-top: 1.8rem;">
+      <button class="btn btn-primary magnetic" type="button" data-cmdk-open>
+        <Icon name="search" size={17} /> Search the site
+      </button>
+      <a class="btn btn-secondary magnetic" href={withBase('/')}>Back to home</a>
+    </div>
+    <div class="list-rows" style="margin-top: 3rem;">
+      {links.map((item) => (
+        <a class="list-row" href={withBase(item.href)} style="text-decoration: none; color: inherit;">
+          <span class="list-row-main">
+            <span class="list-row-title">{item.label}</span>
+            <span class="list-row-text" style="display: block;">{item.note}</span>
+          </span>
+          <span class="reading-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

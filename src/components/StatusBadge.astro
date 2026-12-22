@@ -1,0 +1,12 @@
+---
+import { STATUS_LABELS, type CourseStatus } from '../lib/curriculum';
+
+interface Props {
+  status: CourseStatus;
+  label?: string;
+}
+
+const { status, label } = Astro.props;
+---
+
+<span class="status-badge" data-status={status}>{label ?? STATUS_LABELS[status]}</span>

@@ -1,0 +1,25 @@
+---
+import { withBase } from '../lib/url';
+import { khaosMark } from '../lib/brand';
+
+interface Props {
+  href?: string;
+  showText?: boolean;
+}
+
+const { href = '/', showText = true } = Astro.props;
+---
+
+<a class="brand" href={withBase(href)}>
+  <svg class="brand-mark" viewBox={khaosMark.viewBox} aria-hidden="true" focusable="false">
+    <path d={khaosMark.d} fill-rule="evenodd" fill="var(--brand-mark)"></path>
+  </svg>
+  {
+    showText && (
+      <span class="brand-text">
+        <span class="brand-name">FRANCIS NYORO</span>
+        <span class="brand-sub">Career Journey</span>
+      </span>
+    )
+  }
+</a>

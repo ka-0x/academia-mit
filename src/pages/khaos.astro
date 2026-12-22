@@ -1,0 +1,244 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import EmptyState from '../components/EmptyState.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { getKhaos, getSite } from '../lib/site';
+import { formatDate } from '../lib/format';
+import { absoluteUrl, withBase } from '../lib/url';
+
+const khaos = getKhaos();
+const site = getSite();
+const posts = await getCollection('blog');
+const updates = posts
+  .filter((post) => !post.data.draft && post.data.tags.includes(khaos.updatesTag))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const businessCount = khaos.layers.reduce((sum, layer) => sum + layer.businesses.length, 0);
+const statusLabels: Record<string, string> = { 'in-progress': 'In progress', 'not-started': 'Not started', complete: 'Complete' };
+const origin = (Astro.site ?? new URL(site.url)).origin;
+const jsonLd = {
+  '@type': 'Organization',
+  '@id': `${origin}/#khaos-group`,
+  name: khaos.name,
+  description: khaos.summary,
+  url: absoluteUrl('/khaos', origin),
+  founder: { '@type': 'Person', name: site.name },
+};
+---
+
+<BaseLayout
+  title="Khaos Group"
+  description="Khaos Group: a research-led holding company in formation. Public-safe overview of its three-layer architecture, phased roadmap and principles. Timeframes are planning targets, not results."
+  jsonLd={jsonLd}
+  imageAlt="Khaos Group — a research-led holding company. Public-safe overview."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Khaos Group · {khaos.status}</p>
+        <h1>{khaos.tagline}</h1>
+        <span class="title-bar" aria-hidden="true"></span>
+        <p class="lede">{khaos.summary}</p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>Public-safe overview only</strong>
+        Goals, timelines and business lines are plans, not results. No investor deck, financial terms, valuations, tranches or capital amounts are published here.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight stack" style="--stack-gap: 4rem;">
+    <section aria-labelledby="architecture-title">
+      <SectionHeader
+        eyebrow="01 · Architecture"
+        title="Three layers. Eight businesses."
+        id="architecture-title"
+        lede={`${businessCount} businesses across operating engines, capital and markets, and long-term ownership. Each business shows its public-safe timing. ${khaos.timeframeNote}`}
+      />
+      <div class="khaos-architecture" data-reveal>
+        {khaos.layers.map((layer, index) => (
+          <article class="khaos-layer">
+            <div>
+              <p class="khaos-layer-index">Layer 0{index + 1} · {layer.businesses.length} businesses</p>
+              <h3>{layer.title}</h3>
+              <p class="khaos-layer-sub">{layer.subtitle}</p>
+            </div>
+            <div class="khaos-businesses">
+              {layer.businesses.map((business, businessIndex) => (
+                <div class="khaos-business">
+                  <span class="card-kicker" style="margin-bottom: 0.45rem;">B0{businessIndex + 1}</span>
+                  <span class="khaos-business-name">{business.name}</span>
+                  <p class="khaos-business-desc">{business.description ?? 'Public description to be added.'}</p>
+                  <p class="khaos-business-timing">
+                    <span class="sr-only">Timing: </span>
+                    {business.timing ?? '[TO ADD]'}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="phases-title">
+      <SectionHeader
+        eyebrow="02 · Phased roadmap"
+        title="Gates before scale."
+        id="phases-title"
+        lede={`${khaos.timeframeNote} Phase 0 is the current work. Later phases stay dashed until their gates are met. Select a phase to see its timeframe, summary, gates and activities.`}
+      />
+      <div class="phase-legend" aria-hidden="true">
+        <span><i class="legend-line"></i> Solid outline: work beginning in Phase 0</span>
+        <span><i class="legend-line dashed"></i> Dashed outline: later phase, not started</span>
+      </div>
+      <div class="phase-track" role="tablist" aria-label="Khaos Group phases">
+        {khaos.phases.map((phase, index) => (
+          <button
+            class={`phase-node outline-${phase.outline}`}
+            type="button"
+            role="tab"
+            id={`phase-tab-${phase.id}`}
+            data-phase-tab={phase.id}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`phase-panel-${phase.id}`}
+            tabindex={index === 0 ? 0 : -1}
+            data-status={phase.status}
+          >
+            <span class="phase-node-name">{phase.name}</span>
+            <span class="phase-node-title">{phase.title}</span>
+            <span class="phase-node-time">{phase.timeframe}</span>
+            <span class="phase-node-state">{statusLabels[phase.status] ?? phase.status}</span>
+          </button>
+        ))}
+      </div>
+      {khaos.phases.map((phase, index) => (
+        <div
+          class="phase-panel"
+          id={`phase-panel-${phase.id}`}
+          role="tabpanel"
+          aria-labelledby={`phase-tab-${phase.id}`}
+          data-phase-panel={phase.id}
+          hidden={index !== 0}
+          tabindex="0"
+        >
+          <div class="phase-panel-head">
+            <h3>{phase.name} · {phase.title}</h3>
+            <span class={phase.status === 'in-progress' ? 'badge badge-gold' : 'badge'}>{statusLabels[phase.status] ?? phase.status}</span>
+          </div>
+          <p class="phase-panel-time">Planning target: {phase.timeframe}. Not a result.</p>
+          <p class="phase-panel-summary">{phase.summary}</p>
+          <div class="phase-panel-grid">
+            <div>
+              <h4>Gates</h4>
+              <ul>
+                {phase.gates.map((gate) => <li>{gate}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h4>Activities</h4>
+              <ul>
+                {phase.activities.map((activity) => <li>{activity}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+      <p class="tiny faint" style="margin-top: 1rem;">{khaos.timeframeNote} No financial terms, valuations, tranches, capital amounts, instruments or hiring plans are published. [TO ADD] marks a detail that has not been written yet.</p>
+    </section>
+
+    <section aria-labelledby="principles-title">
+      <SectionHeader eyebrow="03 · Principles" title="How the work is judged." id="principles-title" />
+      <div class="grid grid-2" data-reveal>
+        {khaos.principles.map((principle, index) => (
+          <div class="panel-flat" style="padding: 1.2rem 1.35rem; display: flex; gap: 0.9rem; align-items: flex-start;">
+            <span class="card-index">{String(index + 1).padStart(2, '0')}</span>
+            <p style="font-size: 1rem; font-weight: 560; color: var(--heading); line-height: 1.5;">{principle}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="updates-title">
+      <SectionHeader eyebrow="04 · Public updates" title="What has changed." id="updates-title" lede="Updates tagged with “khaos” in the blog. Plans are not results, so updates state only what has actually happened.">
+        <ArrowLink href="/blog">All posts</ArrowLink>
+      </SectionHeader>
+      {updates.length === 0 ? (
+        <EmptyState
+          title="No public Khaos Group updates yet"
+          text="Add a blog post with the tag <code>khaos</code> in <code>content/blog/</code>. It will appear here. Do not publish financial terms, valuations, tranches or capital amounts."
+        />
+      ) : (
+        <div class="reading-list" data-reveal>
+          {updates.map((post) => (
+            <a class="reading-item" href={withBase(`/blog/${post.id}`)}>
+              <span class="reading-date">{formatDate(post.data.date)}</span>
+              <span>
+                <span class="reading-title">{post.data.title}</span>
+                <span class="reading-desc">{post.data.description}</span>
+              </span>
+              <span class="reading-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section aria-labelledby="notices-title">
+      <SectionHeader eyebrow="05 · Notices" title="Limits and disclosures." id="notices-title" />
+      <div class="grid grid-2">
+        <div class="notice-box" id="khaos-notice">
+          <h3>Khaos Group</h3>
+          <p>{site.notices.khaos}</p>
+        </div>
+        <div class="notice-box" id="independence-page">
+          <h3>Independence from MIT</h3>
+          <p>{site.notices.mit}</p>
+        </div>
+        <div class="notice-box" id="responsible-disclosure-page">
+          <h3>Responsible disclosure</h3>
+          <p>{site.notices.security}</p>
+        </div>
+        <div class="notice-box">
+          <h3>Credits and licenses</h3>
+          <p>{site.notices.credits} <a class="text-link" href={withBase('/about#credits')}>Read the full credits</a>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-phase-tab]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-phase-panel]'));
+    if (tabs.length === 0) return;
+    function activate(id, focus) {
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute('data-phase-tab') === id;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-phase-panel') !== id;
+      });
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activate(tab.getAttribute('data-phase-tab'), false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        activate(tabs[next].getAttribute('data-phase-tab'), true);
+      });
+    });
+  })();
+</script>

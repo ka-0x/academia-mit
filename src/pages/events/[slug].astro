@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, isoDate } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const events = await getCollection('events');
+  return events.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+};
+
+interface Props {
+  entry: CollectionEntry<'events'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const { Content, headings } = await render(entry);
+const all = (await getCollection('events')).sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+const index = all.findIndex((item) => item.id === entry.id);
+const newer = index > 0 ? all[index - 1] : null;
+const older = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
+const labels: Record<string, string> = { hackathon: 'Hackathon', ctf: 'CTF', conference: 'Conference', other: 'Event' };
+
+const jsonLd = {
+  '@type': 'Event',
+  name: data.title,
+  startDate: isoDate(data.date) ?? undefined,
+  eventAttendanceMode: data.format === 'online' ? 'https://schema.org/OnlineEventAttendanceMode' : data.format === 'in-person' ? 'https://schema.org/OfflineEventAttendanceMode' : 'https://schema.org/MixedEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  description: entry.body?.slice(0, 240) ?? data.title,
+};
+---
+
+<BaseLayout title={data.title} description={`${labels[data.category] ?? 'Event'}: ${data.title}. ${data.result ? `Result: ${data.result}.` : 'Write-up and details.'}`} type="article" jsonLd={jsonLd}>
+  <div class="container-page section-tight">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Events', href: '/events' }, { label: labels[data.category] ?? 'Event' }]} />
+
+    <div class="detail-layout" style="margin-top: 2rem;">
+      <article>
+        <div class="meta-row">
+          <span class="badge badge-gold">{labels[data.category] ?? data.category}</span>
+          <span>{formatDate(data.date, 'Date to add')}</span>
+          <span class="dot">{data.format}</span>
+          {data.sample && <SampleFlag />}
+        </div>
+        <h1 style="margin-top: 1.2rem; font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 22ch;">{data.title}</h1>
+
+        <dl class="event-facts" style="margin-top: 1.5rem;">
+          <div><dt>Format</dt><dd>{data.format}</dd></div>
+          <div><dt>Team</dt><dd>{data.team ?? 'Not listed'}</dd></div>
+          <div><dt>Result</dt><dd>{data.result ?? 'Not recorded'}</dd></div>
+          <div><dt>Date</dt><dd>{formatDate(data.date, 'Date to add')}</dd></div>
+        </dl>
+
+        {data.externalUrl && (
+          <div class="chip-row" style="margin-top: 1.25rem;">
+            <a class="btn btn-secondary btn-sm" href={data.externalUrl} target="_blank" rel="noopener noreferrer">Event page <Icon name="external" size={14} /></a>
+          </div>
+        )}
+
+        <div class="callout" style="margin-top: 1.75rem;">
+          <p>
+            <strong>Responsible disclosure.</strong> Security write-ups cover retired or permitted challenges only, or issues after vendor remediation. No live exploit code against real systems is published here.
+          </p>
+        </div>
+
+        <div class="prose" style="margin-top: 2rem;">
+          <Content />
+        </div>
+
+        <nav class="pagination-row" aria-label="Events">
+          {newer ? (
+            <a class="pagination-card" href={withBase(`/events/${newer.id}`)}>
+              <span class="pagination-label">← Newer</span>
+              <span class="pagination-title">{newer.data.title}</span>
+            </a>
+          ) : <span />}
+          {older ? (
+            <a class="pagination-card next" href={withBase(`/events/${older.id}`)}>
+              <span class="pagination-label">Older →</span>
+              <span class="pagination-title">{older.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      </article>
+
+      <aside class="detail-aside" aria-label="Event details">
+        <TableOfContents headings={headings} label="Write-up sections" />
+        {data.tags.length > 0 && (
+          <div class="panel-flat" style="padding: 1.1rem;">
+            <p class="card-kicker" style="margin-bottom: 0.7rem;">Tags</p>
+            <div class="tag-list">
+              {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

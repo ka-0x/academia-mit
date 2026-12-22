@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, readingTime } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+const posts = await getCollection('blog');
+const sorted = posts.filter((post) => !post.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const realCount = sorted.filter((post) => !post.data.sample).length;
+const sampleCount = sorted.length - realCount;
+---
+
+<BaseLayout
+  title="Blog & Vlog"
+  description="Blog and vlog posts by Francis Nyoro: notes from self-study, quantitative and security research, projects and Khaos Group."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Blog & vlog · Build in public</p>
+        <h1>The log, <span class="muted">in the open.</span></h1>
+        <p class="lede">
+          Short notes and videos from the work: what changed, what failed, what was learned and what comes next. Written in MDX with math, code and privacy-friendly video embeds.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{realCount} published {realCount === 1 ? 'post' : 'posts'}</strong>
+        {sampleCount > 0 ? `${sampleCount} sample ${sampleCount === 1 ? 'entry is' : 'entries are'} marked and excluded from the Home counters.` : 'No sample entries are present.'}
+        <div style="margin-top: 0.8rem;">
+          <a class="arrow-link" href={withBase('/rss.xml')}>Subscribe by RSS</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    {
+      sorted.length === 0 ? (
+        <EmptyState
+          title="Nothing here yet"
+          text="Add an MDX file to <code>content/blog/</code> with a title, description, date and tags. Set <code>format: vlog</code> for a video post. See <code>CONTENT_GUIDE.md</code> for a template."
+        />
+      ) : (
+        <>
+          <div class="grid grid-2" data-reveal>
+            {sorted.map((post) => (
+              <article class="card">
+                <div class="card-kicker">
+                  <span class="card-index">{post.data.format === 'vlog' ? 'Vlog' : 'Post'} · {formatDate(post.data.date)}</span>
+                  <span>{readingTime(post.body)}</span>
+                </div>
+                <h2 class="card-title" style="font-size: clamp(1.35rem, 2.4vw, 1.75rem);">
+                  <a href={withBase(`/blog/${post.id}`)} style="color: inherit; text-decoration: none;">{post.data.title}</a>
+                </h2>
+                <p class="card-text">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <div class="tag-list">
+                    {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  </div>
+                )}
+                <div class="card-footer">
+                  <span style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    {post.data.sample ? <SampleFlag /> : 'Essay'}
+                    {post.data.video && <Icon name="youtube" size={15} />}
+                  </span>
+                  <a class="arrow-link" href={withBase(`/blog/${post.id}`)}>Read</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

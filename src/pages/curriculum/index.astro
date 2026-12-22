@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurriculumExplorer from '../../components/CurriculumExplorer';
+import { buildViewData, flattenCourses, getTracks } from '../../lib/curriculum';
+import { getStudyLog } from '../../lib/site';
+
+const tracks = await getTracks();
+const view = buildViewData(tracks, 'all');
+const studyLog = getStudyLog();
+const tabCounts: Record<string, number> = {
+  all: view.courses.length,
+  ...Object.fromEntries(tracks.map((track) => [track.track, flattenCourses(track).length])),
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Curriculum Tracker"
+  description="Interactive tracker for MIT Course 6-3, 6-5, 17 and 18: progress, prerequisite graph, stages, tier lists and study analytics."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Curriculum · Master tracker</p>
+        <h1>The curriculum, <span class="muted">made visible.</span></h1>
+        <p class="lede">
+          Four roadmaps. Every subject, stage, prerequisite and tier list from the source documents. Switch tracks, open the graph, or filter by status and level. Each control has a shareable URL.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>Self-study of the MIT curriculum</strong>
+        This tracker follows publicly available MIT OpenCourseWare materials and curriculum structures. It is independent and does not claim MIT enrollment, a degree or a credential.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <CurriculumExplorer client:load view={view} base={base} studyLog={studyLog} tabCounts={tabCounts} />
+  </div>
+</BaseLayout>

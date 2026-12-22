@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import PdfPreview from '../../components/PdfPreview.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+const research = await getCollection('research');
+const sorted = [...research].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const realCount = sorted.filter((item) => !item.data.sample).length;
+const sampleCount = sorted.length - realCount;
+const statusOrder = ['published', 'preprint', 'draft'];
+---
+
+<BaseLayout
+  title="Research"
+  description="Papers, preprints and technical reports by Francis Nyoro on quantitative research, markets, systems and security."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Research · Papers and notes</p>
+        <h1>Questions, <span class="muted">pursued carefully.</span></h1>
+        <p class="lede">
+          Papers, preprints and technical reports. Each entry states its status. A draft is a draft. Nothing is called published until it is.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>{realCount} research {realCount === 1 ? 'entry' : 'entries'}</strong>
+        {sampleCount > 0 ? `${sampleCount} sample ${sampleCount === 1 ? 'entry is' : 'entries are'} marked and excluded from the Home counter.` : 'No sample entries are present.'}
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    {
+      sorted.length === 0 ? (
+        <EmptyState
+          title="Nothing here yet"
+          text="Add an MDX file to <code>content/research/</code> with a title, abstract, status, date and tags. A PDF is optional. See <code>CONTENT_GUIDE.md</code> for a template."
+        />
+      ) : (
+        <div class="grid grid-2" data-reveal>
+          {sorted.map((item, index) => {
+            const data = item.data;
+            const doiUrl = data.doi ? (/^https?:\/\//i.test(data.doi) ? data.doi : `https://doi.org/${data.doi}`) : null;
+            return (
+              <article class="card" style="gap: 1rem;">
+                <div class="card-kicker">
+                  <span class="card-index">{String(index + 1).padStart(2, '0')} · {data.status}</span>
+                  <span>{formatDate(data.date)}</span>
+                </div>
+                <h2 class="card-title" style="font-size: clamp(1.3rem, 2.2vw, 1.6rem);">
+                  <a href={withBase(`/research/${item.id}`)} style="color: inherit; text-decoration: none;">{data.title}</a>
+                </h2>
+                <p class="card-text">{data.abstract}</p>
+                {data.tags.length > 0 && (
+                  <div class="tag-list">
+                    {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  </div>
+                )}
+                <div class="chip-row" style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line);">
+                  <a class="btn btn-primary btn-sm" href={withBase(`/research/${item.id}`)}>
+                    Read entry <Icon name="arrow-right" size={14} />
+                  </a>
+                  {data.pdf && <PdfPreview slug={item.id} title={data.title} pdf={data.pdf} />}
+                  {data.arxiv && (
+                    <a class="btn btn-secondary btn-sm" href={data.arxiv} target="_blank" rel="noopener noreferrer">
+                      arXiv <Icon name="external" size={14} />
+                    </a>
+                  )}
+                  {data.scholar && (
+                    <a class="btn btn-secondary btn-sm" href={data.scholar} target="_blank" rel="noopener noreferrer">
+                      Google Scholar <Icon name="external" size={14} />
+                    </a>
+                  )}
+                  {doiUrl && (
+                    <a class="btn btn-secondary btn-sm" href={doiUrl} target="_blank" rel="noopener noreferrer">
+                      DOI <Icon name="external" size={14} />
+                    </a>
+                  )}
+                  {data.bibtex && (
+                    <>
+                      <button class="btn btn-ghost btn-sm" type="button" data-copy-bibtex>Copy BibTeX</button>
+                      <pre data-bibtex-source hidden>{data.bibtex}</pre>
+                    </>
+                  )}
+                </div>
+                {data.sample && (
+                  <p class="tiny faint" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    <SampleFlag /> Placeholder entry. Not a paper or a result.
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+
+    <div class="callout" style="margin-top: 2.5rem;">
+      <p>
+        <strong>Status labels.</strong> <span class="mono">draft</span> is private work in progress, <span class="mono">preprint</span> is shared publicly without peer review, and <span class="mono">published</span> means a venue has accepted it. Statuses are {statusOrder.join(', ')}. Links to arXiv, Google Scholar or a DOI appear only when supplied.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

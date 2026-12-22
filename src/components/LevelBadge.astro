@@ -1,0 +1,13 @@
+---
+import { LEVEL_NAMES, type LevelTag } from '../lib/curriculum';
+
+interface Props {
+  level: LevelTag;
+}
+
+const { level } = Astro.props;
+---
+
+<span class="level-badge" data-level={level} title={`${LEVEL_NAMES[level]} (${level})`} aria-label={`Level ${level}: ${LEVEL_NAMES[level]}`}>
+  {level}
+</span>

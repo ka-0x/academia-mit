@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { getKhaos, getSite } from '../lib/site';
+import { flattenCourses, getTracks } from '../lib/curriculum';
+import { withBase } from '../lib/url';
+
+const site = getSite();
+const khaos = getKhaos();
+const tracks = await getTracks();
+const origin = (Astro.site ?? new URL(site.url)).origin;
+const jsonLd = {
+  '@type': 'ProfilePage',
+  mainEntity: { '@id': `${origin}/#person` },
+  name: `About ${site.name}`,
+  description: site.description,
+};
+---
+
+<BaseLayout
+  title="About"
+  description="About Francis Nyoro: a Nairobi-based self-directed learner studying the MIT curriculum in public and building Khaos Group. Notices, independence and credits."
+  jsonLd={jsonLd}
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">About · Francis Nyoro</p>
+        <h1>A serious path, <span class="muted">built in public.</span></h1>
+        <p class="lede">
+          I am Francis Nyoro, based in Nairobi, Kenya. I am self-learning the full MIT undergraduate curricula for Computer Science and Engineering (6-3), Electrical Engineering with Computing (6-5), Political Science (17) and Mathematics (18).
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>Self-study of the MIT curriculum</strong>
+        I follow publicly available MIT OpenCourseWare materials and curriculum structures. This site is independent and is not affiliated with, endorsed by or sponsored by MIT.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight stack" style="--stack-gap: 4rem;">
+    <section class="two-col-content" aria-labelledby="story-title">
+      <div>
+        <p class="eyebrow">01 · Story</p>
+        <h2 id="story-title" style="margin-top: 0.7rem; font-size: clamp(1.8rem, 3.4vw, 2.6rem);">Why this site exists.</h2>
+        <span class="title-bar" aria-hidden="true"></span>
+      </div>
+      <div class="prose" style="max-width: none;">
+        <p>
+          I use MIT OpenCourseWare and other open resources to study the same subject sequences, requirements and rules that shape MIT's on-campus programmes. I keep the roadmaps, stages, level tags and tier lists in the open so that the work can be checked.
+        </p>
+        <p>
+          My goal is <strong>quantitative and security research</strong>. That needs mathematics, computing, hardware and a clear understanding of institutions and power. So the study plan covers all four curricula instead of one narrow track.
+        </p>
+        <p>
+          I am also building <strong>Khaos Group</strong>, a research-led holding company for quantitative trading, systematic investment, security, software, research and long-term ownership. It is an independent venture and is in formation. This site is my public learning log, portfolio and build-in-public journal.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="study-title">
+      <SectionHeader eyebrow="02 · Study" title="What I am learning." id="study-title" lede="Every subject, stage and level tag comes from the source roadmaps. Progress in the tracker is computed from the course files.">
+        <ArrowLink href="/curriculum">Open the tracker</ArrowLink>
+      </SectionHeader>
+      <div class="grid grid-2" data-reveal>
+        {tracks.map((track) => (
+          <a class="card" href={withBase(`/curriculum/${track.track}`)}>
+            <div class="card-kicker">
+              <span>MIT Course {track.track}</span>
+              <span>{flattenCourses(track).length} subjects</span>
+            </div>
+            <h3 class="card-title">{track.title}</h3>
+            <p class="card-text">{track.summary}</p>
+            <div class="card-footer">
+              <span>{track.department}</span>
+              <span aria-hidden="true">Open track →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="principles-title">
+      <SectionHeader eyebrow="03 · Principles" title="How I try to work." id="principles-title" />
+      <div class="grid grid-2" data-reveal>
+        {khaos.principles.map((principle, index) => (
+          <div class="panel-flat" style="padding: 1.2rem 1.35rem; display: flex; gap: 0.9rem; align-items: flex-start;">
+            <span class="card-index">{String(index + 1).padStart(2, '0')}</span>
+            <p style="font-size: 1rem; font-weight: 560; color: var(--heading); line-height: 1.5;">{principle}</p>
+          </div>
+        ))}
+      </div>
+      <p class="lede" style="margin-top: 1.5rem;">
+        In practice: cite sources, mark placeholders, show empty states instead of invented numbers, and state limits before results.
+      </p>
+    </section>
+
+    <section aria-labelledby="notices-title">
+      <SectionHeader eyebrow="04 · Notices" title="Disclaimers and credits." id="notices-title" lede="These notices apply to the whole site. They also appear in the footer and on the Khaos Group page." />
+      <div class="stack" style="--stack-gap: 1rem;">
+        <div class="notice-box" id="independence">
+          <h3>Independence from MIT</h3>
+          <p>{site.notices.mit}</p>
+          <p>Throughout this site the path is described as “self-study of the MIT curriculum”. No MIT logo is used.</p>
+        </div>
+        <div class="notice-box" id="khaos-notice">
+          <h3>Khaos Group</h3>
+          <p>{site.notices.khaos}</p>
+          <p>The public Khaos Group page is a high-level overview. It does not include the investor deck, financial terms, valuations, tranches or capital amounts.</p>
+        </div>
+        <div class="notice-box" id="responsible-disclosure">
+          <h3>Responsible disclosure</h3>
+          <p>{site.notices.security}</p>
+          <p>
+            Security write-ups cover retired or permitted challenges only, or issues after vendor remediation. A placeholder disclosure contact is kept in <code>public/.well-known/security.txt</code>. Do not test this site or any system without written permission.
+          </p>
+        </div>
+        <div class="notice-box" id="credits">
+          <h3>Credits and licenses</h3>
+          <p>{site.notices.credits}</p>
+          <p>
+            MIT OpenCourseWare materials are linked from <a class="text-link" href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">ocw.mit.edu</a> with attribution and are not copied into this repository. OCW content is generally published under a Creative Commons license such as CC BY-NC-SA 4.0; the terms shown on each source page apply. Course codes, titles and curriculum structures belong to MIT and their respective departments. The roadmaps on this site are my own restatement for self-study.
+          </p>
+          <p>
+            Fonts: Inter and JetBrains Mono, self-hosted through Fontsource under the SIL Open Font License. Math rendering: KaTeX (MIT License). Charts and graphs: D3 (ISC License). Search: Fuse.js (Apache 2.0). Video embeds: YouTube privacy-enhanced mode (<code>youtube-nocookie.com</code>) and only after a visitor chooses to play.
+          </p>
+        </div>
+        <div class="callout">
+          <p>
+            <strong>Privacy.</strong> This site sets no advertising cookies and loads no analytics by default, so there is no cookie banner. If privacy-friendly analytics (Plausible or Umami, both cookieless) are enabled later, they are controlled by a config flag in <code>content/site.yaml</code>. The optional GitHub section reads public data in your browser; no data is sent to me.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <div class="split-panel">
+        <div class="split-dark">
+          <p class="eyebrow" style="color: #f2c230;">Contact</p>
+          <h2 id="contact-title" style="margin-top: 0.8rem; font-size: clamp(1.8rem, 3.5vw, 2.6rem);">Talk about research, study or Khaos Group.</h2>
+          <p class="lede" style="margin-top: 1rem;">Handles are being added. Once a channel is listed, it will appear here and on the Links page.</p>
+        </div>
+        <div class="split-light" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+          <a class="btn btn-primary magnetic" href={withBase('/links')}>All links and contact card <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary magnetic" href={withBase('/now')}>What I am doing now</a>
+          <p class="tiny faint">Khaos Group is in formation. Please do not send investment enquiries; no fund is accepting capital.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

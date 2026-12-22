@@ -1,0 +1,3191 @@
+track: 6-5
+title: Electrical Engineering with Computing
+shortTitle: Course 6-5
+department: Electrical Engineering and Computer Science
+summary: 'A combined electrical engineering and computing roadmap: circuits, signals, semiconductors, computer architecture, systems and security.'
+mission: Develop the theoretical and practical expertise required to design high-performance computers, processors, integrated circuits, secure hardware, advanced software systems and world-class cybersecurity solutions.
+sourceNote: The supplied Course 6 roadmap is one combined document for 6-3 and 6-5. Both tracks keep Stages 0–1 foundations and security; 6-5 keeps the electrical engineering, circuits, signals, semiconductors and hardware sequence, plus shared computing fundamentals. Some pairs (18.06 / 18.C06) are alternatives and are shown once.
+stages:
+- id: 0
+  title: PHYSICS, MATHEMATICS AND COMPUTATIONAL PREPARATION
+  summary: These subjects establish the foundations for both computer science and electrical engineering.
+  reviewCourses: []
+  courses:
+  - id: 18-01
+    code: '18.01'
+    title: Single Variable Calculus
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: Precalculus.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides the calculus foundation for electrical engineering, optimization, signal processing, circuit analysis and mathematical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.01
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 8-01
+    code: '8.01'
+    title: Classical Mechanics
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: Calculus preparation as required by the selected version.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops physical modelling and mathematical reasoning. It also provides part of the physics foundation needed for electrical engineering.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=8.01
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-02
+    code: '18.02'
+    title: Multivariable Calculus
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites:
+    - '18.01'
+    prerequisiteText: 18.01.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for electromagnetic fields, circuit modelling, optimization, control systems and advanced engineering mathematics.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.02
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 8-02
+    code: '8.02'
+    title: Electricity and Magnetism
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites:
+    - '8.01'
+    prerequisiteText: 8.01 or an approved alternative, depending on the MIT version.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for understanding electromagnetic fields, electrical circuits, electronic devices, semiconductor systems and electromagnetic interference.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=8.02
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-03
+    code: '18.03'
+    title: Differential Equations
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites:
+    - '18.02'
+    prerequisiteText: 18.02 is recommended; check the applicable MIT registration rules.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides the mathematical foundation for circuit dynamics, control systems, signal processing, electromagnetic systems and physical modelling.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.03
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-06
+    code: '18.06'
+    title: Linear Algebra
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites:
+    - '18.02'
+    - '18.01'
+    prerequisiteText: 18.02.
+    corequisiteText: ''
+    aliases:
+    - code: 18.C06
+      title: Linear Algebra and Optimization
+      note: Alternative foundation subject. Take one, not both.
+    topics: []
+    why: Important for computer graphics, signal processing, machine learning, numerical computation, optimization and engineering simulation.
+    notes: 18.06 and 18.C06 are alternative foundational courses in the relevant degree requirements. You do not need both for the same requirement.
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.06
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 8-03
+    code: '8.03'
+    title: 'Physics III: Vibrations and Waves'
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: Appropriate introductory physics and calculus.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops understanding of waves, oscillations, resonance and frequency-domain phenomena. These concepts are relevant to electrical engineering, signal processing and electromagnetic systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=8.03
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-04
+    code: '18.04'
+    title: Complex Variables with Applications
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites: []
+    prerequisiteText: Calculus and appropriate mathematical preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for circuit analysis, frequency-domain mathematics, electromagnetics, signal processing and advanced engineering applications.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.04
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 18-330
+    code: '18.330'
+    title: Introduction to Numerical Analysis
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 0
+    stages:
+    - 0
+    prerequisites:
+    - '18.06'
+    prerequisiteText: Calculus, linear algebra and programming preparation.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for numerical simulation, engineering computation, numerical optimization and computational financial systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=18.330
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 1
+  title: PROGRAMMING AND FUNDAMENTAL COMPUTER SCIENCE
+  summary: Your objective is to become proficient in programming before moving into low-level computing and hardware architecture.
+  reviewCourses: []
+  courses:
+  - id: 6-100a
+    code: 6.100A
+    title: Introduction to Computer Science Programming in Python
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites: []
+    prerequisiteText: None.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Establishes programming fundamentals, computational problem-solving, algorithms and data structures.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.100A
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-100b
+    code: 6.100B
+    title: Introduction to Computational Thinking and Data Science
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - 6.100A
+    prerequisiteText: 6.100A.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops computational modelling, data analysis and scientific programming skills.
+    notes: The current Course 6-3 requirements also provide the 6.1000 pathway for students with sufficient prior programming experience. Check which route applies to your entry year.
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.100B
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1200
+    code: '6.1200'
+    title: Mathematics for Computer Science
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '18.01'
+    prerequisiteText: Calculus I.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Discrete mathematics
+    - Mathematical proofs
+    - Logic
+    - Graph theory
+    - Number theory
+    - Combinatorics
+    - Discrete probability
+    - Algorithm analysis
+    why: Fundamental for cryptography, algorithm design, computational complexity, cybersecurity and theoretical computer science.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1200
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1903
+    code: '6.1903'
+    title: Introduction to Low-Level Programming in C and Assembly
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - 6.100A
+    prerequisiteText: 6.100A.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - C programming
+    - Pointers
+    - Memory representation
+    - Stack and heap
+    - Assembly language
+    - Machine-level instructions
+    - Translation from high-level languages
+    why: One of the most important subjects for your ambitions. It introduces the relationship between software and hardware and establishes the foundation for systems programming, exploitation research, operating systems and computer architecture.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1903
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1010
+    code: '6.1010'
+    title: Fundamentals of Programming
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '6.1000'
+    - 6.100A
+    prerequisiteText: 6.1000 or 6.100A plus the applicable follow-on programming preparation.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Programming abstractions
+    - Data structures
+    - Recursion
+    - Software design
+    - Computational problem-solving
+    - Programming techniques
+    why: Develops the programming maturity needed for complex software engineering and algorithmic implementation.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1010
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1210
+    code: '6.1210'
+    title: Introduction to Algorithms
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - 6.100A
+    prerequisiteText: 6.100A and the applicable discrete mathematics/probability preparation.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Algorithms
+    - Data structures
+    - Algorithmic complexity
+    - Sorting and searching
+    - Graph algorithms
+    - Dynamic programming
+    - Computational problem-solving
+    why: Essential for low-latency software, quantitative development, efficient trading systems and performance-critical applications.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1210
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1020
+    code: '6.1020'
+    title: Software Construction
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '6.1010'
+    prerequisiteText: 6.1010.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Software correctness
+    - Specifications
+    - Testing
+    - Software architecture
+    - Concurrency
+    - Data abstraction
+    - Software maintainability
+    why: You want to build software that operates reliably at scale. This subject teaches the engineering principles required to create dependable software rather than merely working programs.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1020
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1220
+    code: '6.1220'
+    title: Design and Analysis of Algorithms
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '6.1200'
+    - '6.1210'
+    prerequisiteText: 6.1200 and 6.1210.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Advanced algorithm design
+    - Dynamic programming
+    - Graph algorithms
+    - Greedy algorithms
+    - Amortized analysis
+    - Computational optimization
+    - Advanced data structures
+    why: Extremely valuable for algorithmic trading, high-performance computing, data processing and computationally demanding software.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1220
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1400
+    code: '6.1400'
+    title: Computability and Complexity Theory
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 1
+    stages:
+    - 1
+    prerequisites:
+    - '6.1200'
+    - '6.1210'
+    prerequisiteText: 6.1200 and 6.1210, or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Computability
+    - Computational complexity
+    - Turing machines
+    - P versus NP
+    - Randomized computation
+    - Complexity classes
+    why: Develops an understanding of the fundamental limitations of computation, which is important for algorithm engineering, cryptography and theoretical computer science.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1400
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 2
+  title: COMPUTER ARCHITECTURE AND DIGITAL SYSTEMS
+  summary: This is where you begin understanding how computers actually work internally.
+  reviewCourses: []
+  courses:
+  - id: 6-1910
+    code: '6.1910'
+    title: Computation Structures
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - 6.100A
+    - '6.1903'
+    - '6.1904'
+    prerequisiteText: 6.100A, 6.1903 or 6.1904, and Physics II (GIR), or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Digital logic
+    - Combinational circuits
+    - Sequential circuits
+    - Hardware description languages
+    - Instruction sets
+    - Processor design
+    - Pipelining
+    - Memory hierarchies
+    - Virtual memory
+    - Input/output
+    - Parallel systems
+    why: This is one of the most important courses for your hardware ambitions. It introduces the actual design of digital computers and processors.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1910
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1920
+    code: '6.1920'
+    title: Constructive Computer Architecture
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Arithmetic logic units
+    - Pipelined processors
+    - Processor microarchitecture
+    - Branch prediction
+    - Cache architecture
+    - Cache coherence
+    - Multicore architectures
+    - Virtual memory implementation
+    why: Particularly important for designing fast processors and understanding the architectural decisions that affect execution speed.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1920
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2050
+    code: '6.2050'
+    title: Digital Systems Laboratory
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910 or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - FPGA development
+    - Digital logic
+    - Verilog/SystemVerilog
+    - Finite-state machines
+    - Timing
+    - Synchronization
+    - Digital signal processing
+    - Hardware implementation and verification
+    why: Gives you practical experience designing and implementing digital hardware. This is an essential step towards custom processor and accelerator development.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2050
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2060
+    code: '6.2060'
+    title: Microcomputer Project Laboratory
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '6.1910'
+    - '6.2000'
+    - '6.3000'
+    prerequisiteText: 6.1910, 6.2000 or 6.3000, as specified in the catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Embedded systems
+    - Microcontrollers
+    - Sensors
+    - Analog-to-digital conversion
+    - Digital control
+    - Hardware/software integration
+    - Programmable systems-on-chip
+    why: Teaches you how complete computing systems are assembled from hardware, software and electronic components.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2060
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5900
+    code: '6.5900'
+    title: Computer System Architecture
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Modern processor architectures
+    - Out-of-order execution
+    - Speculative execution
+    - Superscalar processors
+    - Vector processing
+    - Multithreading
+    - Cache coherence
+    - Memory consistency
+    - On-chip networks
+    why: One of your highest-priority advanced courses. Modern trading systems depend heavily on understanding processor architecture, cache behaviour, memory latency and instruction execution.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5900
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5910
+    code: '6.5910'
+    title: Complex Digital Systems Design
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 2
+    stages:
+    - 2
+    - 10
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Large-scale digital systems
+    - Hardware description languages
+    - High-level synthesis
+    - Electronic design automation
+    - Digital hardware implementation
+    why: Helps you progress from designing small digital circuits to designing complex digital systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5910
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5920
+    code: '6.5920'
+    title: Parallel Computing
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 2
+    stages:
+    - 2
+    - 10
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Parallel architectures
+    - Parallel algorithms
+    - Multicore systems
+    - Performance evaluation
+    - Parallel computation
+    why: Important for building high-throughput quantitative research systems, large-scale backtesting infrastructure and computational accelerators.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5920
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5081
+    code: '6.5081'
+    title: Multicore Programming
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    prerequisites:
+    - '6.1210'
+    prerequisiteText: 6.1210.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Concurrent programming
+    - Synchronization
+    - Locking
+    - Concurrent data structures
+    - Load balancing
+    - Multicore scalability
+    why: Essential for high-performance software and systems that must process large amounts of information concurrently.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5081
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5931
+    code: '6.5931'
+    title: Hardware Architecture for Deep Learning
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 2
+    stages:
+    - 2
+    - 9
+    prerequisites:
+    - '6.1910'
+    - '6.3000'
+    - '6.3900'
+    prerequisiteText: 6.1910 and 6.3000 or 6.3900.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Hardware accelerators
+    - Tensor processing
+    - Hardware/software co-design
+    - Energy-efficient computation
+    - Parallel hardware architectures
+    why: Although primarily AI-oriented, it teaches hardware acceleration principles that can be useful when designing specialized computational hardware.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5931
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 3
+  title: OPERATING SYSTEMS AND COMPUTER SYSTEMS ENGINEERING
+  summary: You cannot become an exceptional systems engineer or security researcher without understanding operating systems.
+  reviewCourses: []
+  courses:
+  - id: 6-1810
+    code: '6.1810'
+    title: Operating System Engineering
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Operating systems
+    - Kernels
+    - Virtual memory
+    - File systems
+    - Threads
+    - Context switching
+    - Interrupts
+    - System calls
+    - Interprocess communication
+    - Synchronization
+    why: Essential for systems programming, vulnerability research, kernel security, performance optimization and understanding how software interacts with hardware.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1810
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1800
+    code: '6.1800'
+    title: Computer Systems Engineering
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Operating systems
+    - Computer networks
+    - Distributed systems
+    - Performance
+    - Security and privacy
+    - Fault tolerance
+    - Concurrency
+    - Coordination
+    - System reliability
+    why: Develops the ability to design complete, reliable computer systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1800
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5821
+    code: '6.5821'
+    title: Computer Networks
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1800, 6.1810 or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Network protocols
+    - Internet architecture
+    - Routing
+    - Transport protocols
+    - Congestion control
+    - Network security
+    - Wireless networking
+    why: Extremely important for cybersecurity, distributed computing and low-latency trading infrastructure.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5821
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5831
+    code: '6.5831'
+    title: Database Systems
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '6.1210'
+    - '6.1220'
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1210 or 6.1220 and 6.1800 or 6.1810.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Database architecture
+    - Query optimization
+    - Transactions
+    - Concurrency control
+    - Recovery
+    - Distributed databases
+    - Data consistency
+    why: Important for building reliable financial-data infrastructure and high-performance data-processing systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5831
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5840
+    code: '6.5840'
+    title: Distributed Computer Systems Engineering
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 3
+    stages:
+    - 3
+    - 10
+    prerequisites:
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1800, 6.1810 or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Distributed systems
+    - Remote procedure calls
+    - Synchronization
+    - Replication
+    - Fault tolerance
+    - Consistency
+    - Distributed storage
+    why: Important for building scalable quantitative infrastructure and large distributed computing platforms.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5840
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5850
+    code: '6.5850'
+    title: Principles of Computer Systems
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 3
+    stages:
+    - 3
+    - 10
+    prerequisites: []
+    prerequisiteText: Permission of instructor.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Formal system specification
+    - Concurrency
+    - Distributed systems
+    - Synchronization
+    - Networking
+    - Reliability
+    - Verification
+    why: Provides deeper theoretical foundations for building reliable and scalable computing systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5850
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-1060
+    code: '6.1060'
+    title: Software Performance Engineering
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 3
+    stages:
+    - 3
+    prerequisites:
+    - '6.1020'
+    - '6.1210'
+    - '6.1910'
+    prerequisiteText: 6.1020, 6.1210 and 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Performance measurement
+    - Profiling
+    - Cache optimization
+    - Memory hierarchy
+    - Vectorization
+    - Instruction-level optimization
+    - Parallel programming
+    - Scalable software
+    why: One of the most directly relevant courses for your quantitative development ambitions. It teaches how to make software genuinely fast rather than merely functionally correct.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1060
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 4
+  title: ELECTRICAL CIRCUITS AND ELECTRONICS
+  summary: This is the beginning of your serious electrical engineering education.
+  reviewCourses: []
+  courses:
+  - id: 6-2000
+    code: '6.2000'
+    title: 'Electrical Circuits: Modeling and Design of Physical Systems'
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Physics II (GIR).
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Resistors
+    - Capacitors
+    - Inductors
+    - Circuit analysis
+    - Linear systems
+    - Operational amplifiers
+    - Physical-system modelling
+    - Circuit dynamics
+    - Laboratory experimentation
+    why: Foundational for understanding electronic hardware, circuit design, power systems and semiconductor engineering.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2000
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2020
+    code: '6.2020'
+    title: Electronics Project Laboratory
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Check the current subject listing; the catalog lists no formal prerequisite.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Electronic components
+    - Oscilloscopes
+    - Multimeters
+    - Signal generators
+    - Operational amplifiers
+    - Transistors
+    - Diodes
+    - Practical electronics
+    why: Provides hands-on electronics experience, helping bridge theoretical circuit analysis and actual hardware construction.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2020
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2040
+    code: '6.2040'
+    title: Analog Electronics Laboratory
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Analog circuit design
+    - Electronic components
+    - Amplifiers
+    - Circuit measurement
+    - Experimental design
+    - Laboratory implementation
+    why: Important for developing practical electronics engineering skills.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2040
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2080
+    code: '6.2080'
+    title: Semiconductor Electronic Circuits
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '6.2000'
+    prerequisiteText: 6.2000.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Semiconductor devices
+    - Diodes
+    - Transistors
+    - Amplifier circuits
+    - Operational amplifiers
+    - Small-signal and large-signal models
+    - Electronic design automation
+    why: Essential for understanding transistor-based electronic circuits and designing integrated electronic systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2080
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2090
+    code: '6.2090'
+    title: Solid-State Circuits
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '6.2040'
+    - '6.2080'
+    prerequisiteText: 6.2040, 6.2080 or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Analog integrated circuits
+    - MOS technologies
+    - Bipolar transistors
+    - Amplifier design
+    - Noise
+    - Linearity
+    - Stability
+    - Circuit optimization
+    why: Develops the circuit-design expertise required for advanced integrated electronics.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2090
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6000
+    code: '6.6000'
+    title: CMOS Analog and Mixed-Signal Circuit Design
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '6.2090'
+    prerequisiteText: 6.2090.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - CMOS circuit design
+    - Analog electronics
+    - Mixed-signal systems
+    - Operational amplifiers
+    - Analog-to-digital conversion
+    - Digital-to-analog conversion
+    - Integrated filters
+    why: Important for understanding the design of complex integrated circuits and electronic subsystems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6000
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6010
+    code: '6.6010'
+    title: Analysis and Design of Digital Integrated Circuits
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '6.1910'
+    - '6.2080'
+    - '6.2500'
+    prerequisiteText: 6.1910 and either 6.2080 or 6.2500.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Digital circuit design
+    - Logic gates
+    - Arithmetic circuits
+    - Sequential circuits
+    - Timing optimization
+    - Clock distribution
+    - Memory circuits
+    - Energy optimization
+    - Digital VLSI
+    why: One of the most important subjects for your custom-chip ambitions. It teaches how to optimize the circuits that make up digital processors and integrated systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6010
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6020
+    code: '6.6020'
+    title: High-Frequency Integrated Circuits
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 4
+    stages:
+    - 4
+    prerequisites:
+    - '6.2080'
+    prerequisiteText: 6.2080.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - High-speed integrated circuits
+    - Transmission lines
+    - RF circuit design
+    - Signal integrity
+    - High-frequency transceivers
+    - Integrated circuit simulation
+    why: Useful for high-speed communication systems, signal integrity and advanced electronic interconnects.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6020
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2220
+    code: '6.2220'
+    title: Power Electronics Laboratory
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 4
+    stages:
+    - 4
+    prerequisites: []
+    prerequisiteText: Check the current catalog and laboratory eligibility.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Power electronics
+    - Energy conversion
+    - Power circuits
+    - Switching converters
+    - Electrical power control
+    why: Important for designing power systems for high-performance computing equipment and electronic hardware.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2220
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 5
+  title: SIGNAL PROCESSING, CONTROL SYSTEMS AND COMMUNICATIONS
+  summary: These subjects connect electrical engineering, computational mathematics and quantitative development.
+  reviewCourses: []
+  courses:
+  - id: 6-3000
+    code: '6.3000'
+    title: Signal Processing
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 5
+    stages:
+    - 5
+    prerequisites:
+    - 6.100A
+    prerequisiteText: 6.100A.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Fourier transforms
+    - Discrete Fourier transforms
+    - Sampling
+    - Convolution
+    - Filtering
+    - Noise reduction
+    - Signal analysis
+    why: Important for digital signal processing, quantitative time-series analysis, communication systems and extracting information from noisy data.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3000
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-3010
+    code: '6.3010'
+    title: Signals, Systems and Inference
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 5
+    stages:
+    - 5
+    prerequisites:
+    - '6.3000'
+    - '6.3700'
+    - '6.3800'
+    - '18.05'
+    prerequisiteText: 6.3000 and 6.3700, 6.3800 or 18.05.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Linear systems
+    - State-space models
+    - Stochastic processes
+    - Correlation functions
+    - Power spectra
+    - Wiener filtering
+    - Statistical estimation
+    - Hypothesis testing
+    why: Particularly valuable for quantitative development because it connects signal processing with probability, estimation and statistical inference.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3010
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-3100
+    code: '6.3100'
+    title: Dynamical System Modeling and Control Design
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 5
+    stages:
+    - 5
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Dynamic systems
+    - Mathematical modelling
+    - Feedback
+    - Stability
+    - Control design
+    why: Useful for understanding feedback systems, system optimization and dynamic control.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3100
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-3260
+    code: '6.3260'
+    title: Networks
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 5
+    stages:
+    - 5
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for network modelling, distributed systems and understanding interconnected systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3260
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6300
+    code: '6.6300'
+    title: Electromagnetics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 5
+    stages:
+    - 5
+    - 9
+    prerequisites:
+    - '6.3000'
+    prerequisiteText: Physics II and 6.3000.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Maxwell's equations
+    - Electromagnetic waves
+    - Radiation
+    - Diffraction
+    - Guided waves
+    - Antennas
+    - Electromagnetic energy
+    why: Important for advanced electrical engineering, communication systems, electronic interconnects and electromagnetic compatibility.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6300
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-7411
+    code: '6.7411'
+    title: Principles of Digital Communication
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 5
+    stages:
+    - 5
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Digital communication
+    - Information transmission
+    - Communication systems
+    - Signal detection
+    - Noise and channel behaviour
+    why: Develops the foundations needed for communication engineering and network systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.7411
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 6
+  title: SEMICONDUCTORS, NANOELECTRONICS AND CHIP FABRICATION
+  summary: This is one of the most important stages for your ambition to design and build your own chips. I would not skip these subjects.
+  reviewCourses: []
+  courses:
+  - id: 6-2500
+    code: '6.2500'
+    title: Nanoelectronics and Computing Systems
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '6.2000'
+    prerequisiteText: 6.2000.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Semiconductor physics
+    - Transistor operation
+    - Electronic devices
+    - Nanoelectronics
+    - Materials and computing systems
+    - Device and system co-design
+    why: Develops an understanding of the relationship between semiconductor devices and computing architecture.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2500
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2540
+    code: '6.2540'
+    title: 'Nanotechnology: From Atoms to Systems'
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: Physics II.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Applied quantum mechanics
+    - Materials science
+    - Nanodevices
+    - Fabrication
+    - Device characterization
+    why: Useful for understanding how nanoscale materials and fabrication techniques enable advanced electronic devices.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2540
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2600
+    code: '6.2600'
+    title: Micro/Nano Processing Technology
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '18.01'
+    - '18.02'
+    prerequisiteText: Calculus II, Chemistry and Physics II, or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Photolithography
+    - Wet etching
+    - Dry etching
+    - Thin-film deposition
+    - Thermal processing
+    - Cleanroom techniques
+    - Device fabrication
+    - Materials characterization
+    why: Particularly important for your ambition to manufacture hardware. This subject provides exposure to the physical processes involved in creating microelectronic devices.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2600
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6500
+    code: '6.6500'
+    title: Integrated Microelectronic Devices
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 6
+    stages:
+    - 6
+    - 9
+    prerequisites:
+    - '3.42'
+    - '6.2500'
+    prerequisiteText: 3.42 or 6.2500.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Semiconductor physics
+    - P-N junctions
+    - MOS structures
+    - MOSFETs
+    - Bipolar junction transistors
+    - Device scaling
+    - Semiconductor design
+    why: Deepens your understanding of the physical devices underlying integrated circuits.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6500
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2530
+    code: '6.2530'
+    title: Introduction to Nanoelectronics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '6.3000'
+    prerequisiteText: 6.3000.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Nanoscale transistors
+    - Quantum effects
+    - Semiconductor materials
+    - Electronic transport
+    - Fundamental computational limits
+    why: Useful for understanding the physical limits of transistor scaling and future computing technologies.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2530
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6510
+    code: '6.6510'
+    title: Physics for Solid-State Applications
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites:
+    - '6.2300'
+    - '6.6400'
+    prerequisiteText: 6.2300 and 6.6400, according to the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Electrons in solids
+    - Lattice vibrations
+    - Electronic transport
+    - Solid-state physics
+    - Physical semiconductor behaviour
+    why: Develops the physics knowledge needed for advanced semiconductor and device research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6510
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: area-058-6-2540-6-2600-fabrication-laboratory-progression
+    code: AREA-6-058
+    title: 6.2540/6.2600 fabrication laboratory progression
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 6
+    stages:
+    - 6
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: A chip designer needs to understand not only what the circuit should do but also whether the proposed design can be physically fabricated.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+- id: 7
+  title: CYBERSECURITY AND SECURITY RESEARCH
+  summary: I would build your security specialization around systems, architecture, cryptography and hardware rather than limiting yourself to application-level penetration testing.
+  reviewCourses: []
+  courses:
+  - id: 6-1600
+    code: '6.1600'
+    title: Foundations of Computer Security
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 7
+    stages:
+    - 7
+    prerequisites:
+    - '6.1210'
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1210 and either 6.1800 or 6.1810, or permission.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Security principles
+    - Cryptographic foundations
+    - Authentication
+    - Access control
+    - Isolation
+    - Non-interference
+    - Fuzzing
+    - Symbolic execution
+    - Runtime defenses
+    - Side-channel attacks
+    why: This is an excellent foundation for serious computer security research. It connects theoretical security principles to real-world implementations and attacks.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.1600
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5610
+    code: '6.5610'
+    title: Applied Cryptography
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 7
+    stages:
+    - 7
+    prerequisites:
+    - '6.1220'
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1220 and either 6.1800 or 6.1810.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Cryptographic implementations
+    - Cryptanalysis
+    - Zero-knowledge proofs
+    - Secret sharing
+    - Secure multiparty computation
+    - Public-key cryptography
+    - Elliptic-curve cryptography
+    - Lattice-based cryptography
+    why: Important for advanced cryptographic engineering and security research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5610
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5620
+    code: '6.5620'
+    title: Foundations of Cryptography
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 7
+    stages:
+    - 7
+    prerequisites:
+    - '6.1220'
+    - '6.1400'
+    prerequisiteText: 6.1220, 6.1400 or an approved theoretical alternative.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Cryptographic primitives
+    - Public-key encryption
+    - Digital signatures
+    - Pseudorandomness
+    - Zero-knowledge proofs
+    - Homomorphic encryption
+    - Secure computation
+    why: Provides a rigorous theoretical understanding of cryptography.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5620
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5630
+    code: '6.5630'
+    title: Advanced Topics in Cryptography
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 7
+    stages:
+    - 7
+    - 10
+    prerequisites:
+    - '6.5620'
+    prerequisiteText: 6.5620.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important if you eventually want to conduct original cryptographic research.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5630
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5660
+    code: '6.5660'
+    title: Computer Systems Security
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 7
+    stages:
+    - 7
+    - 10
+    prerequisites:
+    - '6.1020'
+    - '6.1800'
+    - '6.1810'
+    prerequisiteText: 6.1020 and either 6.1800 or 6.1810.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Operating system security
+    - Privilege separation
+    - Capabilities
+    - Language-based security
+    - Cryptographic network protocols
+    - Trusted hardware
+    - Systems vulnerabilities
+    - Security engineering
+    why: One of the most important advanced security courses for your ambitions. It combines practical attacks with the design and implementation of secure computing systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5660
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5951
+    code: '6.5951'
+    title: Secure Hardware Design
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 1
+    stageId: 7
+    stages:
+    - 7
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Hardware security
+    - Microarchitectural side channels
+    - Speculative execution attacks
+    - RowHammer
+    - Trusted execution environments
+    - Physical attacks
+    - Hardware support for software security
+    - Digital system verification
+    why: This is exceptionally relevant to your combined ambitions. It connects processor architecture, digital circuit design and security research. I would consider it one of your highest-priority specialization subjects.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5951
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-5950
+    code: '6.5950'
+    title: Secure Hardware Design
+    kind: course
+    level: A
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 7
+    stages:
+    - 7
+    - 10
+    prerequisites:
+    - '6.1910'
+    prerequisiteText: 6.1910.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides a more advanced route into hardware security research. Choose the appropriate version rather than treating 6.5950 and 6.5951 as two independent courses.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5950
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 8
+  title: ADVANCED SOFTWARE, PERFORMANCE AND QUANTITATIVE DEVELOPMENT
+  summary: These subjects are particularly important for building a high-performance quantitative development company.
+  reviewCourses: []
+  courses:
+  - id: 6-3900
+    code: '6.3900'
+    title: Introduction to Machine Learning
+    kind: course
+    level: C
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Supervised learning
+    - Classification
+    - Regression
+    - Statistical learning
+    - Model evaluation
+    - Machine learning algorithms
+    why: Useful for developing computational models and data-driven software.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3900
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-3720
+    code: '6.3720'
+    title: Introduction to Statistical Data Analysis
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Statistical analysis
+    - Data modelling
+    - Statistical inference
+    - Experimental analysis
+    why: Particularly valuable for quantitative development and financial data analysis.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3720
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-3730
+    code: '6.3730'
+    title: Statistics, Computation and Applications
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Computational statistics
+    - Statistical modelling
+    - Data analysis
+    - Applied statistical methods
+    why: Useful for developing computational statistical tools and research infrastructure.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.3730
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-c571
+    code: 6.C571
+    title: Optimization Methods
+    kind: course
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 2
+    stageId: 8
+    stages:
+    - 8
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics:
+    - Optimization algorithms
+    - Mathematical optimization
+    - Computational optimization
+    - Applied optimization methods
+    why: Useful for portfolio optimization, computational resource allocation, numerical algorithms and engineering design.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.C571
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 9
+  title: ADVANCED HARDWARE AND SPECIALIZED COMPUTING
+  summary: This stage takes you beyond ordinary computer architecture into advanced system design.
+  reviewCourses:
+  - 6-5931
+  - 6-6300
+  - 6-6500
+  courses:
+  - id: 6-5940
+    code: '6.5940'
+    title: TinyML and Efficient Deep Learning Computing
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites:
+    - '6.1910'
+    - '6.3900'
+    prerequisiteText: 6.1910 and 6.3900.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Teaches hardware and algorithm optimization for resource-constrained computing systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.5940
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6320
+    code: '6.6320'
+    title: Silicon Photonics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: 3
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Check the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Silicon photonics offers alternative approaches to high-bandwidth communication and integrated optical systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6320
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-6330
+    code: '6.6330'
+    title: Fundamentals of Photonics
+    kind: course
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites: []
+    prerequisiteText: Consult the current catalog.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides the foundations for optical technologies and photonic systems.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.6330
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2400
+    code: '6.2400'
+    title: Introduction to Quantum Systems Engineering
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites:
+    - '18.06'
+    - 18.C06
+    prerequisiteText: 18.06 or 18.C06.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for understanding quantum computing hardware and the engineering of quantum systems. It is not a priority for conventional HFT infrastructure.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2400
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+  - id: 6-2410
+    code: '6.2410'
+    title: Quantum Engineering Platforms
+    kind: course
+    level: O
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 9
+    stages:
+    - 9
+    prerequisites:
+    - '6.2400'
+    - '6.6400'
+    - '18.435'
+    prerequisiteText: 6.2400, 6.6400, 18.435 or the specified physics alternative.
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Provides practical exposure to quantum hardware platforms.
+    notes: ''
+    resources:
+    - type: ocw-search
+      url: https://ocw.mit.edu/search/?q=6.2410
+      label: Search MIT OpenCourseWare
+    problemSets: []
+    reflections: []
+- id: 10
+  title: ADVANCED SECURITY, SYSTEMS AND RESEARCH
+  summary: These subjects should follow the relevant undergraduate foundations.
+  reviewCourses:
+  - 6-5910
+  - 6-5920
+  - 6-5840
+  - 6-5850
+  - 6-5630
+  - 6-5660
+  - 6-5950
+  courses: []
+- id: 11
+  title: ADDITIONAL SUBJECTS AND KNOWLEDGE AREAS TO EXPLORE
+  summary: These are additional learning areas that I would not omit from a long-term engineering education. Some are taught through other MIT departments, while others are research topics rather than independent Course 6 subjects.
+  reviewCourses: []
+  courses:
+  - id: area-091-computer-microarchitecture
+    code: AREA-11-091
+    title: Computer Microarchitecture
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Deep understanding of pipelines, caches, execution units, branch prediction and processor behaviour.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-092-hardware-description-languages
+    code: AREA-11-092
+    title: Hardware Description Languages
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: SystemVerilog and Verilog are essential for implementing digital hardware and processors.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-093-formal-hardware-verification
+    code: AREA-11-093
+    title: Formal Hardware Verification
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Ensures that complex hardware behaves according to its specifications.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-094-vlsi-design
+    code: AREA-11-094
+    title: VLSI Design
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for designing integrated circuits containing millions or billions of transistors.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-095-physical-design-and-electronic-design-automation
+    code: AREA-11-095
+    title: Physical Design and Electronic Design Automation
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Covers synthesis, placement, routing, timing closure and other steps needed to turn logical circuit designs into physical chips.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-096-semiconductor-process-engineering
+    code: AREA-11-096
+    title: Semiconductor Process Engineering
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Necessary for understanding fabrication, manufacturing constraints, process variation and yield.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-097-computer-aided-design-of-integrated-circuits
+    code: AREA-11-097
+    title: Computer-Aided Design of Integrated Circuits
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for professional chip design and implementation.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-098-computer-architecture-performance-modelling
+    code: AREA-11-098
+    title: Computer Architecture Performance Modelling
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Helps predict and evaluate processor performance before building hardware.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-099-memory-systems-and-cache-optimization
+    code: AREA-11-099
+    title: Memory Systems and Cache Optimization
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Memory latency and cache behaviour can significantly influence high-performance computing and trading applications.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-100-fpga-architecture-and-design
+    code: AREA-11-100
+    title: FPGA Architecture and Design
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: FPGAs allow you to prototype specialized hardware and explore acceleration and low-latency computation.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-101-hardware-software-co-design
+    code: AREA-11-101
+    title: Hardware/Software Co-design
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Allows you to optimize hardware and software together instead of treating them as independent systems.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-102-side-channel-analysis
+    code: AREA-11-102
+    title: Side-Channel Analysis
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for investigating information leakage through timing, power consumption and other physical effects.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-103-microarchitectural-security
+    code: AREA-11-103
+    title: Microarchitectural Security
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops the ability to investigate vulnerabilities arising from processor implementation details.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-104-reverse-engineering
+    code: AREA-11-104
+    title: Reverse Engineering
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for understanding undocumented software, binary programs, firmware and hardware implementations.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-105-binary-exploitation
+    code: AREA-11-105
+    title: Binary Exploitation
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Develops practical understanding of memory corruption and low-level software vulnerabilities.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-106-firmware-security
+    code: AREA-11-106
+    title: Firmware Security
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Connects hardware, embedded software, boot processes and trusted execution.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-107-secure-boot-and-trusted-computing
+    code: AREA-11-107
+    title: Secure Boot and Trusted Computing
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for building secure hardware and protecting the integrity of computing platforms.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-111-cpu-performance-counters-and-profiling
+    code: AREA-11-111
+    title: CPU Performance Counters and Profiling
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Allows you to measure processor behaviour and identify performance bottlenecks.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-112-numa-and-memory-architecture
+    code: AREA-11-112
+    title: NUMA and Memory Architecture
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Important for optimizing memory access on large multiprocessor systems.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-113-cache-coherence-and-memory-consistency
+    code: AREA-11-113
+    title: Cache Coherence and Memory Consistency
+    kind: area
+    level: E
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for understanding multicore processors and concurrent software.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-114-real-time-systems
+    code: AREA-11-114
+    title: Real-Time Systems
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Relevant to deterministic timing and latency-sensitive computing.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-116-cuda-and-gpu-computing
+    code: AREA-11-116
+    title: CUDA and GPU Computing
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Useful for accelerating research workloads, simulation and large-scale numerical computation.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-119-cryptographic-hardware-acceleration
+    code: AREA-11-119
+    title: Cryptographic Hardware Acceleration
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Relevant to building specialized processors for cryptographic operations.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+  - id: area-120-semiconductor-reliability-and-testing
+    code: AREA-11-120
+    title: Semiconductor Reliability and Testing
+    kind: area
+    level: S
+    status: not-started
+    startedOn: null
+    completedOn: null
+    hoursLogged: 0
+    tier: null
+    stageId: 11
+    stages:
+    - 11
+    prerequisites: []
+    prerequisiteText: ''
+    corequisiteText: ''
+    aliases: []
+    topics: []
+    why: Essential for designing hardware that performs reliably under real operating conditions.
+    notes: ''
+    resources: []
+    problemSets: []
+    reflections: []
+tiers:
+  '1':
+    id: 1
+    title: Must master
+    items:
+    - code: 6.100A
+      label: Programming in Python
+      course: 6-100a
+      external: false
+    - code: '6.1200'
+      label: Mathematics for Computer Science
+      course: 6-1200
+      external: false
+    - code: '6.1903'
+      label: C and Assembly
+      course: 6-1903
+      external: false
+    - code: '6.1210'
+      label: Introduction to Algorithms
+      course: 6-1210
+      external: false
+    - code: '6.1020'
+      label: Software Construction
+      course: 6-1020
+      external: false
+    - code: '6.1910'
+      label: Computation Structures
+      course: 6-1910
+      external: false
+    - code: '6.1810'
+      label: Operating System Engineering
+      course: 6-1810
+      external: false
+    - code: '6.1800'
+      label: Computer Systems Engineering
+      course: 6-1800
+      external: false
+    - code: '6.2000'
+      label: Electrical Circuits
+      course: 6-2000
+      external: false
+    - code: '6.3000'
+      label: Signal Processing
+      course: 6-3000
+      external: false
+    - code: '6.3010'
+      label: Signals, Systems and Inference
+      course: 6-3010
+      external: false
+    - code: '6.2050'
+      label: Digital Systems Laboratory
+      course: 6-2050
+      external: false
+    - code: '6.2080'
+      label: Semiconductor Electronic Circuits
+      course: 6-2080
+      external: false
+    - code: '6.1600'
+      label: Foundations of Computer Security
+      course: 6-1600
+      external: false
+    - code: '6.5660'
+      label: Computer Systems Security
+      course: 6-5660
+      external: false
+    - code: '6.5951'
+      label: Secure Hardware Design
+      course: 6-5951
+      external: false
+    - code: '6.1060'
+      label: Software Performance Engineering
+      course: 6-1060
+      external: false
+    - code: '6.5900'
+      label: Computer System Architecture
+      course: 6-5900
+      external: false
+    - code: '6.1920'
+      label: Constructive Computer Architecture
+      course: 6-1920
+      external: false
+    - code: '6.2600'
+      label: Micro/Nano Processing Technology
+      course: 6-2600
+      external: false
+    - code: '6.6010'
+      label: Analysis and Design of Digital Integrated Circuits
+      course: 6-6010
+      external: false
+    - code: '6.2500'
+      label: Nanoelectronics and Computing Systems
+      course: 6-2500
+      external: false
+  '2':
+    id: 2
+    title: Strongly recommended
+    items:
+    - code: '6.2060'
+      label: Microcomputer Project Laboratory
+      course: 6-2060
+      external: false
+    - code: '6.1220'
+      label: Design and Analysis of Algorithms
+      course: 6-1220
+      external: false
+    - code: '6.1400'
+      label: Computability and Complexity Theory
+      course: 6-1400
+      external: false
+    - code: '6.5081'
+      label: Multicore Programming
+      course: 6-5081
+      external: false
+    - code: '6.5821'
+      label: Computer Networks
+      course: 6-5821
+      external: false
+    - code: '6.5831'
+      label: Database Systems
+      course: 6-5831
+      external: false
+    - code: '6.5840'
+      label: Distributed Computer Systems Engineering
+      course: 6-5840
+      external: false
+    - code: 6.3300/6.3010 progression
+      label: Signal and systems knowledge; use the actual current subject numbers
+      course: null
+      external: true
+    - code: '6.3900'
+      label: Introduction to Machine Learning
+      course: 6-3900
+      external: false
+    - code: '6.3720'
+      label: Introduction to Statistical Data Analysis
+      course: 6-3720
+      external: false
+    - code: 6.C571
+      label: Optimization Methods
+      course: 6-c571
+      external: false
+    - code: '6.2040'
+      label: Analog Electronics Laboratory
+      course: 6-2040
+      external: false
+    - code: '6.2090'
+      label: Solid-State Circuits
+      course: 6-2090
+      external: false
+    - code: '6.6000'
+      label: CMOS Analog and Mixed-Signal Circuit Design
+      course: 6-6000
+      external: false
+    - code: '6.6500'
+      label: Integrated Microelectronic Devices
+      course: 6-6500
+      external: false
+    - code: '6.5931'
+      label: Hardware Architecture for Deep Learning
+      course: 6-5931
+      external: false
+    - code: '6.5900'
+      label: Computer System Architecture
+      course: 6-5900
+      external: false
+    - code: '6.5220'
+      label: Randomized Algorithms
+      course: null
+      external: true
+  '3':
+    id: 3
+    title: Advanced specialization
+    items:
+    - code: '6.5610'
+      label: Applied Cryptography
+      course: 6-5610
+      external: false
+    - code: '6.5620'
+      label: Foundations of Cryptography
+      course: 6-5620
+      external: false
+    - code: '6.5630'
+      label: Advanced Topics in Cryptography
+      course: 6-5630
+      external: false
+    - code: '6.5950'
+      label: Secure Hardware Design
+      course: 6-5950
+      external: false
+    - code: '6.5910'
+      label: Complex Digital Systems Design
+      course: 6-5910
+      external: false
+    - code: '6.5920'
+      label: Parallel Computing
+      course: 6-5920
+      external: false
+    - code: '6.6020'
+      label: High-Frequency Integrated Circuits
+      course: 6-6020
+      external: false
+    - code: '6.2530'
+      label: Introduction to Nanoelectronics
+      course: 6-2530
+      external: false
+    - code: '6.2540'
+      label: 'Nanotechnology: From Atoms to Systems'
+      course: 6-2540
+      external: false
+    - code: '6.6300'
+      label: Electromagnetics
+      course: 6-6300
+      external: false
+    - code: '6.6320'
+      label: Silicon Photonics
+      course: 6-6320
+      external: false
+    - code: '6.6500'
+      label: Integrated Microelectronic Devices
+      course: 6-6500
+      external: false
+    - code: '6.6530'
+      label: Physics of Solids
+      course: null
+      external: true
+    - code: '6.5840'
+      label: Distributed Computer Systems Engineering
+      course: 6-5840
+      external: false
+    - code: '6.5250'
+      label: Distributed Algorithms
+      course: null
+      external: true

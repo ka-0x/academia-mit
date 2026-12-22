@@ -1,0 +1,121 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { getLinks } from '../lib/site';
+import { isActivePath, stripBase, withBase } from '../lib/url';
+
+const current = stripBase(Astro.url.pathname);
+const links = getLinks();
+const activeSocials = links.socials.filter((social) => social.url);
+
+const primary = [
+  { label: 'Home', href: '/' },
+  { label: 'Curriculum', href: '/curriculum' },
+  { label: 'Research', href: '/research' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
+];
+
+const more = [
+  { label: 'Journey', href: '/journey', index: '01' },
+  { label: 'This semester', href: '/semester', index: '02' },
+  { label: 'Lectures', href: '/lectures', index: '03' },
+  { label: 'Events', href: '/events', index: '04' },
+  { label: 'Khaos Group', href: '/khaos', index: '05' },
+  { label: 'Links', href: '/links', index: '06' },
+  { label: 'About', href: '/about', index: '07' },
+  { label: 'Now', href: '/now', index: '08' },
+];
+
+const allMobile = [...primary, ...more];
+const moreActive = more.some((item) => isActivePath(current, item.href));
+---
+
+<header class="site-header">
+  <div class="container-page header-inner">
+    <Logo />
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {
+        primary.map((item) => (
+          <a class="nav-link" href={withBase(item.href)} aria-current={isActivePath(current, item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <details class="nav-more">
+        <summary class:list={['nav-link', { 'is-active': moreActive }]} aria-current={moreActive ? 'true' : undefined}>
+          More
+        </summary>
+        <div class="nav-more-menu">
+          {
+            more.map((item) => (
+              <a class="nav-link" href={withBase(item.href)} aria-current={isActivePath(current, item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </details>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Search and open the command palette">
+        <Icon name="search" size={16} />
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+        <span class="sr-only">— open the command palette</span>
+      </button>
+
+      <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+        <span class="theme-icon theme-icon-sun"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon theme-icon-moon"><Icon name="moon" size={18} /></span>
+      </button>
+
+      <button
+        class="btn btn-icon mobile-menu-button"
+        type="button"
+        data-mobile-toggle
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <span class="mobile-icon-open"><Icon name="menu" size={19} /></span>
+        <span class="mobile-icon-close"><Icon name="close" size={19} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <div class="container-page">
+    <p class="eyebrow">Menu</p>
+    <nav aria-label="Mobile">
+      <div class="mobile-nav-grid">
+        {
+          allMobile.map((item) => (
+            <a
+              class="mobile-nav-link"
+              href={withBase(item.href)}
+              aria-current={isActivePath(current, item.href) ? 'page' : undefined}
+            >
+              {item.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+    {
+      activeSocials.length > 0 && (
+        <div class="social-row" aria-label="Social links">
+          {activeSocials.map((social) => (
+            <a class="social-link" href={social.url ?? undefined} rel="me noopener noreferrer" target="_blank" aria-label={social.label}>
+              <Icon name={social.icon} size={17} />
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>

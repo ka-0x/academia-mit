@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import ProgressRing from '../components/ProgressRing.astro';
+import ProgressBar from '../components/ProgressBar.astro';
+import SampleFlag from '../components/SampleFlag.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { withBase } from '../lib/url';
+
+const swatches = [
+  { name: 'Charcoal', token: '--bg', value: '#0B0B0C', dark: true },
+  { name: 'Surface', token: '--surface', value: '#151517', dark: true },
+  { name: 'Gold', token: '--gold', value: '#F2C230', dark: true },
+  { name: 'Antique gold', token: '--bronze', value: '#B8892B', dark: true },
+  { name: 'Bronze', token: '--bronze-deep', value: '#B07A3A', dark: true },
+  { name: 'Deep navy', token: '--navy', value: '#0F2A4A', dark: true },
+  { name: 'Warm off-white', token: '--bg (light)', value: '#F5F2EA', dark: false },
+  { name: 'Light heading', token: '--heading (light)', value: '#0F2A4A', dark: true },
+];
+const levels = [
+  { tag: 'E', name: 'Essential' },
+  { tag: 'C', name: 'Core' },
+  { tag: 'A', name: 'Advanced' },
+  { tag: 'S', name: 'Specialization' },
+  { tag: 'O', name: 'Optional' },
+];
+---
+
+<BaseLayout
+  title="Style Guide"
+  description="The design system for Francis Nyoro's Career Journey site: colour tokens, typography, spacing, components, states and motion."
+>
+  <header class="page-hero">
+    <div class="container-page page-hero-inner">
+      <div>
+        <p class="eyebrow">Design system · Style guide</p>
+        <h1>The rules behind <span class="muted">the pages.</span></h1>
+        <p class="lede">
+          One token file drives colour, type, spacing, radius, shadow and motion. Dark is the default; light is a tuned counterpart. Use the theme toggle in the header to compare them.
+        </p>
+      </div>
+      <div class="page-hero-aside">
+        <strong>Tokens live in one file</strong>
+        See <code>src/styles/global.css</code>. Components use the token names, never raw hex values, except for fixed dark panels such as the hero and the Khaos architecture.
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight stack" style="--stack-gap: 4rem;">
+    <section aria-labelledby="colour-title">
+      <SectionHeader eyebrow="01 · Colour" title="Gold is an accent." id="colour-title" lede="Gold marks rules, active states, key numbers and the logo. It is never a large flat fill. On light surfaces, small gold-coloured text uses the darker bronze ink token so contrast stays sufficient." />
+      <div class="grid grid-4" data-reveal>
+        {swatches.map((swatch) => (
+          <div class="panel" style="overflow: hidden;">
+            <div style={`height: 96px; background: ${swatch.value}; border-bottom: 1px solid var(--line);`}></div>
+            <div style="padding: 1rem;">
+              <p class="card-kicker" style="margin-bottom: 0.35rem;">{swatch.name}</p>
+              <p class="mono small">{swatch.value}</p>
+              <p class="tiny faint mono" style="margin-top: 0.25rem;">{swatch.token}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="callout" style="margin-top: 1.25rem;">
+        <p><strong>Contrast notes.</strong> <span class="mono">#F2C230</span> on <span class="mono">#0D0D0D</span> is about 11.6:1. Gold on white is too weak for text, so light-theme labels use <span class="mono">#74520F</span> on the warm off-white or white surface. Body text, buttons and badges were chosen against WCAG 2.2 AA.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="type-title">
+      <SectionHeader eyebrow="02 · Typography" title="Inter for reading. JetBrains Mono for labels." id="type-title" lede="Self-hosted through Fontsource. Headings are tight and calm. Uppercase tracked mono is reserved for eyebrows, codes, status and small metadata." />
+      <div class="panel" style="padding: clamp(1.5rem, 4vw, 2.5rem);" data-reveal>
+        <p class="eyebrow">STAGE 3 · PROBABILITY</p>
+        <p class="display" style="margin-top: 1rem;">Study in public.</p>
+        <h2 style="margin-top: 1.25rem; font-size: 2.2rem;">Heading two, 660 weight, tight tracking</h2>
+        <h3 style="margin-top: 1rem; font-size: 1.5rem;">Heading three, 640 weight</h3>
+        <p class="lede" style="margin-top: 1rem;">Lede text: a calm, precise sentence that sets up the section and stays under about 62 characters per line.</p>
+        <p style="margin-top: 1rem; max-width: 68ch;">Body text uses Inter at 1rem with 1.65 line height. It is built for long reading on a phone as well as a wide display. <a class="text-link" href={withBase('/about')}>This is a text link</a>.</p>
+        <p class="mono small" style="margin-top: 1rem;">6.100A · 18.06 · 17.045[J] · 24.04[J] · 0/73 completed</p>
+        <div class="tag-list" style="margin-top: 1rem;">
+          <span class="tag">quant</span><span class="tag">security</span><span class="tag">systems</span><span class="tag">hardware</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="buttons-title">
+      <SectionHeader eyebrow="03 · Actions and labels" title="Buttons, chips, badges." id="buttons-title" />
+      <div class="panel" style="padding: clamp(1.5rem, 4vw, 2.5rem);" data-reveal>
+        <div class="chip-row">
+          <button class="btn btn-primary magnetic" type="button">Primary action</button>
+          <button class="btn btn-secondary magnetic" type="button">Secondary action</button>
+          <button class="btn btn-ghost" type="button">Ghost action</button>
+          <button class="btn btn-secondary btn-sm" type="button">Small action</button>
+        </div>
+        <div class="chip-row" style="margin-top: 1.25rem;">
+          <button class="chip" type="button" aria-pressed="true">Selected chip</button>
+          <button class="chip" type="button" aria-pressed="false">Default chip</button>
+          <span class="badge">Badge</span>
+          <span class="badge badge-gold">Tier 1</span>
+          <SampleFlag />
+        </div>
+        <div class="chip-row" style="margin-top: 1.25rem;">
+          <StatusBadge status="completed" />
+          <StatusBadge status="in-progress" />
+          <StatusBadge status="paused" />
+          <StatusBadge status="not-started" />
+        </div>
+        <div class="chip-row" style="margin-top: 1.25rem; align-items: center;">
+          {levels.map((level) => <span class="level-badge" data-level={level.tag} title={level.name}>{level.tag}</span>)}
+          <span class="tiny faint">E Essential · C Core · A Advanced · S Specialization · O Optional</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="progress-title">
+      <SectionHeader eyebrow="04 · Progress and feedback" title="Rings, bars, cards, states." id="progress-title" />
+      <div class="grid grid-2" data-reveal>
+        <div class="panel" style="padding: clamp(1.5rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+            <ProgressRing percent={0} label="demo" />
+            <ProgressRing percent={38} label="demo" />
+            <ProgressRing percent={100} label="demo" />
+          </div>
+          <ProgressBar percent={38} label="Demo progress" showMeta metaLeft="Demo" metaRight="38%" />
+          <p class="tiny faint">Rings and bars animate on first scroll into view. With JavaScript off, they render at their final value.</p>
+        </div>
+        <div class="card card-accent">
+          <p class="card-index">01 · Sample card</p>
+          <h3 class="card-title">A card title that wraps cleanly</h3>
+          <p class="card-text">Cards use a hairline border, a soft surface and a short lift on hover. The gold top rule marks a featured item.</p>
+          <div class="card-footer"><span>Meta</span><span aria-hidden="true">Open →</span></div>
+        </div>
+        <div class="callout"><p><strong>Callout.</strong> Use for an important caveat, a source note or a single decisive sentence.</p></div>
+        <EmptyState title="An empty state" text="Empty states say what is missing and which file fills it. They never show fake data." />
+      </div>
+    </section>
+
+    <section aria-labelledby="form-title">
+      <SectionHeader eyebrow="05 · Form and layout" title="Inputs and spacing." id="form-title" />
+      <div class="panel" style="padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end;" data-reveal>
+        <div>
+          <label class="tiny faint mono" for="sg-search" style="display: block; margin-bottom: 0.35rem;">SEARCH</label>
+          <input class="input" id="sg-search" type="search" placeholder="Search code, title, topic…" />
+        </div>
+        <div>
+          <label class="tiny faint mono" for="sg-status" style="display: block; margin-bottom: 0.35rem;">STATUS</label>
+          <select class="select" id="sg-status">
+            <option>Status: all</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div class="search-field" style="max-width: 280px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="sg-search-2">Search</label>
+          <input class="input" id="sg-search-2" type="search" placeholder="Search field with icon" />
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="motion-title">
+      <SectionHeader eyebrow="06 · Motion and radius" title="Quiet by default." id="motion-title" />
+      <div class="grid grid-3" data-reveal>
+        <div class="panel" style="padding: 1.4rem;">
+          <p class="card-kicker">Radius</p>
+          <div style="display: flex; gap: 0.75rem; align-items: end; margin-top: 1rem;">
+            <span style="width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 4px;"></span>
+            <span style="width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 8px;"></span>
+            <span style="width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 14px;"></span>
+            <span style="width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 999px;"></span>
+          </div>
+          <p class="tiny faint" style="margin-top: 0.8rem;">4px controls · 8px small panels · 14px cards · pill badges</p>
+        </div>
+        <div class="panel" style="padding: 1.4rem;">
+          <p class="card-kicker">Easing</p>
+          <p class="mono small" style="margin-top: 1rem;">cubic-bezier(0.22, 1, 0.36, 1)</p>
+          <p class="tiny faint" style="margin-top: 0.6rem;">160ms fast · 280ms base · 640ms slow. Hover lift is at most 3px. Scroll reveals move 16px once.</p>
+        </div>
+        <div class="panel" style="padding: 1.4rem;">
+          <p class="card-kicker">Reduced motion</p>
+          <p class="tiny faint" style="margin-top: 1rem;">Every animation, transition, hero stroke draw, magnetic pull and smooth scroll is disabled under <span class="mono">prefers-reduced-motion: reduce</span>. Content is always visible.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

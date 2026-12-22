@@ -1,0 +1,124 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SampleFlag from '../../components/SampleFlag.astro';
+import PdfPreview from '../../components/PdfPreview.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, isoDate, isoDateTime } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const research = await getCollection('research');
+  return research.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+};
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const { Content, headings } = await render(entry);
+const all = (await getCollection('research')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const index = all.findIndex((item) => item.id === entry.id);
+const newer = index > 0 ? all[index - 1] : null;
+const older = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
+const doiUrl = data.doi ? (/^https?:\/\//i.test(data.doi) ? data.doi : `https://doi.org/${data.doi}`) : null;
+
+const jsonLd = {
+  '@type': 'ScholarlyArticle',
+  headline: data.title,
+  abstract: data.abstract,
+  datePublished: isoDate(data.date),
+  dateModified: isoDateTime(data.date),
+  author: { '@type': 'Person', name: 'Francis Nyoro' },
+  keywords: data.tags.join(', '),
+  sameAs: [data.arxiv, data.scholar, doiUrl].filter(Boolean),
+  isPartOf: 'Francis Nyoro — Career Journey',
+};
+---
+
+<BaseLayout title={data.title} description={data.abstract} type="article" publishedTime={isoDateTime(data.date)} jsonLd={jsonLd}>
+  <div class="container-page section-tight">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Research', href: '/research' }, { label: 'Entry' }]} />
+
+    <div class="detail-layout" style="margin-top: 2rem;">
+      <article>
+        <div class="meta-row">
+          <span class="badge badge-gold">{data.status}</span>
+          <span>{formatDate(data.date)}</span>
+          {data.sample && <SampleFlag />}
+        </div>
+        <h1 style="margin-top: 1.2rem; font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 24ch;">{data.title}</h1>
+        <div class="callout" style="margin-top: 1.5rem;">
+          <p><strong>Abstract.</strong> {data.abstract}</p>
+        </div>
+        {data.tags.length > 0 && (
+          <div class="tag-list" style="margin-top: 1.1rem;">
+            {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        )}
+        <div class="chip-row" style="margin-top: 1.35rem;">
+          {data.pdf && <PdfPreview slug={entry.id} title={data.title} pdf={data.pdf} />}
+          {data.arxiv && (
+            <a class="btn btn-secondary btn-sm" href={data.arxiv} target="_blank" rel="noopener noreferrer">arXiv <Icon name="external" size={14} /></a>
+          )}
+          {data.scholar && (
+            <a class="btn btn-secondary btn-sm" href={data.scholar} target="_blank" rel="noopener noreferrer">Google Scholar <Icon name="external" size={14} /></a>
+          )}
+          {doiUrl && (
+            <a class="btn btn-secondary btn-sm" href={doiUrl} target="_blank" rel="noopener noreferrer">DOI <Icon name="external" size={14} /></a>
+          )}
+        </div>
+
+        <div class="prose" style="margin-top: 2.25rem;">
+          <Content />
+        </div>
+
+        {data.bibtex && (
+          <section style="margin-top: 2.5rem;" aria-labelledby="bibtex-title">
+            <div class="card-kicker" style="margin-bottom: 0.6rem;">
+              <span id="bibtex-title">BibTeX</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-copy-bibtex>Copy BibTeX</button>
+            </div>
+            <pre data-bibtex-source style="padding: 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-size: 0.8rem; line-height: 1.6;">{data.bibtex}</pre>
+          </section>
+        )}
+
+        <nav class="pagination-row" aria-label="Research entries">
+          {newer ? (
+            <a class="pagination-card" href={withBase(`/research/${newer.id}`)}>
+              <span class="pagination-label">← Newer</span>
+              <span class="pagination-title">{newer.data.title}</span>
+            </a>
+          ) : <span />}
+          {older ? (
+            <a class="pagination-card next" href={withBase(`/research/${older.id}`)}>
+              <span class="pagination-label">Older →</span>
+              <span class="pagination-title">{older.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      </article>
+
+      <aside class="detail-aside" aria-label="Entry details">
+        <TableOfContents headings={headings} />
+        <div class="panel-flat" style="padding: 1.1rem;">
+          <p class="card-kicker" style="margin-bottom: 0.7rem;">Entry</p>
+          <dl class="detail-list" style="margin-top: 0; padding-top: 0; border-top: 0;">
+            <div><dt>Status</dt><dd>{data.status}</dd></div>
+            <div><dt>Date</dt><dd>{formatDate(data.date)}</dd></div>
+            <div><dt>Author</dt><dd>Francis Nyoro</dd></div>
+            {data.doi && <div><dt>DOI</dt><dd>{data.doi}</dd></div>}
+          </dl>
+          {!data.pdf && !data.arxiv && !data.scholar && (
+            <p class="tiny faint" style="margin-top: 0.75rem;">No PDF or external link is attached to this entry yet.</p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

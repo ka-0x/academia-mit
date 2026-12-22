@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  titleAccent?: string;
+  lede?: string;
+  id?: string;
+}
+
+const { eyebrow, title, titleAccent, lede, id } = Astro.props;
+---
+
+<div class="section-head">
+  <div style="max-width: 760px;">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="section-title" id={id}>
+      {title}{titleAccent && <span class="muted"> {titleAccent}</span>}
+    </h2>
+    <span class="title-bar" aria-hidden="true"></span>
+    {lede && <p class="lede" style="margin-top: 1.2rem;">{lede}</p>}
+  </div>
+  {Astro.slots.has('default') && <div><slot /></div>}
+</div>

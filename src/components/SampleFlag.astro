@@ -1,0 +1,9 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Sample · delete me' } = Astro.props;
+---
+
+<span class="sample-flag" title="This is placeholder content, not a real entry. Delete it or replace it in the content folder.">{label}</span>

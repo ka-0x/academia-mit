@@ -1,0 +1,43 @@
+---
+title: "[SAMPLE: delete me] 6.100A — Lecture 1 notes"
+course: "6.100A"
+date: 2026-12-21
+summary: "A sample note that shows MDX, KaTeX and highlighted code blocks."
+sample: true
+---
+
+> **Sample note.** This is placeholder content. Replace it with your own notes after you study the lecture. It is not a record of completed work.
+
+## Why this note exists
+
+A note in this collection renders on the matching subject page and in the lectures library. The course code links the note to the curriculum.
+
+## A little mathematics
+
+An algorithm that halves its input at each step has roughly this cost:
+
+$$
+T(n) = T(n/2) + O(1) = O(\log n)
+$$
+
+For a list of length $n$, a simple linear scan is $O(n)$. The difference matters when $n$ becomes large.
+
+## A code block
+
+```python
+def binary_search(values: list[int], target: int) -> int | None:
+    low, high = 0, len(values) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if values[mid] == target:
+            return mid
+        if values[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return None
+```
+
+## Next step
+
+Replace this sample with real definitions, questions and a short reflection. Keep the `course` field set to `6.100A`.

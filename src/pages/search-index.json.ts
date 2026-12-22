@@ -1,0 +1,116 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { buildViewData, getTracks, LEVEL_NAMES } from '../lib/curriculum';
+import { formatDate } from '../lib/format';
+
+interface SearchItem {
+  title: string;
+  description: string;
+  url: string;
+  type: 'page' | 'subject' | 'post' | 'paper' | 'project' | 'event';
+  meta: string;
+  badge: string;
+}
+
+function trim(value: string, max = 150): string {
+  const text = value.replace(/\s+/g, ' ').trim();
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+}
+
+export const GET: APIRoute = async () => {
+  const items: SearchItem[] = [];
+
+  const pages: { title: string; url: string; description: string; badge: string }[] = [
+    { title: 'Home', url: '/', description: 'Francis Nyoro: public learning log, portfolio and build-in-public journal.', badge: 'HM' },
+    { title: 'Curriculum tracker', url: '/curriculum', description: 'All four MIT curricula: progress, prerequisite graph, stages, tiers and analytics.', badge: 'CV' },
+    { title: 'Journey', url: '/journey', description: 'Career timeline: learning, research, Khaos Group and events.', badge: 'JR' },
+    { title: 'This semester', url: '/semester', description: 'Current subjects, weekly plan, hours logged and goals.', badge: 'SM' },
+    { title: 'Lectures', url: '/lectures', description: 'Completed lectures and courses with notes and links.', badge: 'LC' },
+    { title: 'Research', url: '/research', description: 'Papers, preprints and technical reports.', badge: 'RS' },
+    { title: 'Projects', url: '/projects', description: 'Project showcase and case studies across quant, security, hardware, systems and math.', badge: 'PR' },
+    { title: 'Events', url: '/events', description: 'Hackathons, online CTFs and conferences with results and write-ups.', badge: 'EV' },
+    { title: 'Blog & vlog', url: '/blog', description: 'Posts and videos from the work, in public.', badge: 'BL' },
+    { title: 'Khaos Group', url: '/khaos', description: 'Public-safe overview: architecture, phases and principles.', badge: 'KG' },
+    { title: 'Links', url: '/links', description: 'Social profiles, contact details and a vCard-style block.', badge: 'LK' },
+    { title: 'About', url: '/about', description: 'Story, motivation, principles, notices and credits.', badge: 'AB' },
+    { title: 'Now', url: '/now', description: 'What I am doing this month.', badge: 'NW' },
+    { title: 'Style guide', url: '/style-guide', description: 'Design tokens, type, colour, components and motion.', badge: 'SG' },
+  ];
+  for (const page of pages) {
+    items.push({ title: page.title, description: page.description, url: page.url, type: 'page', meta: 'Page', badge: page.badge });
+  }
+
+  const tracks = await getTracks();
+  const allView = buildViewData(tracks, 'all');
+  for (const course of allView.courses) {
+    if (course.kind === 'area') continue;
+    items.push({
+      title: `${course.code} — ${course.title}`,
+      description: trim(course.why || course.topics.slice(0, 4).join(', ') || 'Knowledge area'),
+      url: `/curriculum/${course.tracks[0] ?? '6-3'}/${course.id}`,
+      type: 'subject',
+      meta: `Subject · Course ${course.tracks.join(', ')} · Stage ${course.stageId} · ${course.level} ${LEVEL_NAMES[course.level]}`,
+      badge: course.level,
+    });
+  }
+
+  const [posts, papers, projects, events] = await Promise.all([
+    getCollection('blog'),
+    getCollection('research'),
+    getCollection('projects'),
+    getCollection('events'),
+  ]);
+
+  for (const post of posts.filter((item) => !item.data.draft)) {
+    items.push({
+      title: post.data.title,
+      description: trim(post.data.description),
+      url: `/blog/${post.id}`,
+      type: 'post',
+      meta: `${post.data.format === 'vlog' ? 'Vlog' : 'Blog'} · ${formatDate(post.data.date)}`,
+      badge: 'BL',
+    });
+  }
+
+  for (const paper of papers) {
+    items.push({
+      title: paper.data.title,
+      description: trim(paper.data.abstract),
+      url: `/research/${paper.id}`,
+      type: 'paper',
+      meta: `Research · ${paper.data.status} · ${formatDate(paper.data.date)}`,
+      badge: 'RS',
+    });
+  }
+
+  for (const project of projects) {
+    items.push({
+      title: project.data.title,
+      description: trim(project.data.summary),
+      url: `/projects/${project.id}`,
+      type: 'project',
+      meta: `Project · ${project.data.tags.slice(0, 4).join(', ')}`,
+      badge: 'PR',
+    });
+  }
+
+  for (const event of events) {
+    const excerpt = (event.body ?? '')
+      .split('\n')
+      .filter((line) => line.trim() && !line.trim().startsWith('>') && !line.trim().startsWith('#'))
+      .slice(0, 1)
+      .join(' ');
+    items.push({
+      title: event.data.title,
+      description: trim(event.data.result ? `${event.data.result}. ${excerpt}` : excerpt || 'Event write-up.'),
+      url: `/events/${event.id}`,
+      type: 'event',
+      meta: `Event · ${event.data.category} · ${formatDate(event.data.date, 'Date to add')}`,
+      badge: 'EV',
+    });
+  }
+
+  return new Response(JSON.stringify({ items }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+};
