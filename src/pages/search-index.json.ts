@@ -27,7 +27,7 @@ export const GET: APIRoute = async () => {
     { title: '3D roadmap graph', url: '/roadmap#mindmap', description: 'Interactive 3D mindmap of every subject in the Course 6 and Course 18 roadmaps: hover for prerequisites and unlocks.', badge: '3D' },
     { title: 'This semester timetable', url: '/curriculum#schedule', description: 'This term on my custom academic calendar: subjects, school and units, editable in the browser.', badge: 'SC' },
     { title: 'Academic calendar', url: '/curriculum#calendar', description: 'Month calendar fed by .ics files: MIT Registrar academic calendar, Hydrant and Google Calendar imports.', badge: 'CD' },
-    { title: 'Career roadmap', url: '/roadmap', description: 'Course 6 EECS and Course 18 mathematics roadmaps in order, with current MIT subject data for every subject.', badge: 'RM' },
+    { title: 'Career roadmap', url: '/roadmap', description: 'Course 6 EECS, Course 18 mathematics and Course 15-3 finance roadmaps in order, with current MIT subject data for every subject.', badge: 'RM' },
     { title: 'Journey', url: '/journey', description: 'Career timeline: learning, research, Khaos Group and events.', badge: 'JR' },
     { title: 'This semester', url: '/semester', description: 'Current subjects, weekly plan, hours logged and goals.', badge: 'SM' },
     { title: 'Lectures', url: '/lectures', description: 'Completed lectures and courses with notes and links.', badge: 'LC' },
