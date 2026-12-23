@@ -213,6 +213,40 @@ const jsonLd = {
       </section>
     )}
 
+    {data.problemSets.length > 0 && (
+      <section aria-labelledby="practice-psets-title">
+        <SectionHeader eyebrow="Problem sets" title="Practice problem sets" id="practice-psets-title" />
+        <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
+          The official 6.100 problem sets are not freely published. These problem sets come from related MIT OpenCourseWare classes and are provided for extra practice.
+        </p>
+        <div class="stack" style="--stack-gap: 1.25rem; margin-top: 1rem;">
+          {data.problemSets.map((group) => (
+            <div class="panel" style="padding: 1.25rem 1.5rem;">
+              <p class="card-kicker" style="margin-bottom: 0.5rem;">
+                {group.url ? (
+                  <a class="text-link" href={group.url} target="_blank" rel="noopener noreferrer">{group.source} <Icon name="external" size={12} /></a>
+                ) : group.source}
+              </p>
+              <ul class="aside-links">
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {item.label} <Icon name="external" size={13} />
+                    </a>
+                    {item.codeUrl && (
+                      <a class="btn btn-secondary btn-sm" style="margin-left: 0.5rem;" href={item.codeUrl} target="_blank" rel="noopener noreferrer">
+                        Code <Icon name="external" size={12} />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     {data.policies && (
       <section aria-labelledby="policies-title">
         <SectionHeader eyebrow="Policies" title="Course policies" id="policies-title" />

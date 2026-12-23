@@ -40,6 +40,8 @@ export interface ClassSchedule { lectures: string; recitations: string; officeHo
 export interface ClassAssignments { grading: string; fingerExercises: string; problemSets: string; exams: string; }
 export interface ClassPolicies { screens: string; collaboration: string; extensions: string; }
 export interface ClassExamPractice { label: string; url: string; }
+export interface ClassProblemSetItem { label: string; url: string; codeUrl: string | null; }
+export interface ClassProblemSetGroup { source: string; url: string | null; items: ClassProblemSetItem[]; }
 export interface ClassData {
   slug: string;
   code: string;
@@ -60,6 +62,7 @@ export interface ClassData {
   assignments: ClassAssignments | null;
   policies: ClassPolicies | null;
   examPractice: ClassExamPractice[];
+  problemSets: ClassProblemSetGroup[];
   weeks: ClassWeek[];
   resources: ClassResource[];
 }
@@ -110,6 +113,15 @@ function parseFile(raw: string, file: string): ClassData {
       extensions: String(parsed.policies.extensions ?? ''),
     } : null,
     examPractice: (parsed.examPractice ?? []).map((e: any) => ({ label: String(e.label ?? ''), url: String(e.url ?? '') })),
+    problemSets: (parsed.problemSets ?? []).map((g: any) => ({
+      source: String(g.source ?? ''),
+      url: g.url ? String(g.url) : null,
+      items: (g.items ?? []).map((i: any) => ({
+        label: String(i.label ?? ''),
+        url: String(i.url ?? ''),
+        codeUrl: i.codeUrl ? String(i.codeUrl) : null,
+      })),
+    })),
     weeks: (parsed.weeks ?? []).map((w: any) => ({
       number: Number(w.number ?? 0),
       entries: (w.entries ?? []).map((e: any) => ({
