@@ -4,7 +4,7 @@
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 7 subjects, 71 units."
+    note: "My custom academic calendar. 7 subjects, 64 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -27,12 +27,13 @@ terms:
         track: "6-3"
         subjectId: null
         status: "in-progress"
-      - code: "14.01"
-        title: "Principles of Microeconomics"
-        school: "MIT"
-        units: 12
-        track: "17"
+      - code: "ENGR 40M"
+        title: "An Introduction to Making: What is EE?"
+        school: "Stanford"
+        units: 5
+        track: null
         subjectId: null
+        classPage: "engr-40m"
         status: "in-progress"
       - code: "3.091"
         title: "Introduction to Solid State Chemistry"

@@ -1,0 +1,512 @@
+# Class: ENGR 40M An Introduction to Making: What is EE? (Summer/Spring 2017)
+# Source: https://web.stanford.edu/class/archive/engr/engr40m.1178/index.html (Stanford). Independent self-study; not Stanford enrollment.
+slug: engr-40m
+code: "ENGR 40M"
+title: "An Introduction to Making: What is EE?"
+term: "Summer 2017"
+school: "Stanford"
+units: 5
+officialUrl: "https://web.stanford.edu/class/archive/engr/engr40m.1178/index.html"
+canvasUrl: null
+announcementsUrl: "http://piazza.com/stanford/summer2017/engr40m"
+description: "Introduction to the broad field of electrical engineering through a series of hands-on projects. Demystifies electronics by tearing devices apart (both literally and figuratively) so you can understand how they work, and gives the skills to construct electronic devices of your own. You will build a solar-powered cell phone charger, a programmable useless box, an LED display, and an electrocardiogram (ECG)."
+weeks:
+  - number: 1
+    entries:
+      - date: "2017-04-03"
+        kind: lecture
+        number: 1
+        title: "Course overview, charge, current, and voltage"
+        readings: "Reader Ch 1 (What makes circuits electrical: charge, voltage, current); Agarwal & Lang 1.6, 1.7"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture01.pdf"
+      - date: "2017-04-05"
+        kind: lecture
+        number: 2
+        title: "Sign conventions, KVL/KCL, and power"
+        readings: "Reader Ch 2 (charge, current, voltage); Agarwal & Lang 1.6, 1.7"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture02.pdf"
+      - date: "2017-04-07"
+        kind: lecture
+        number: 3
+        title: "KCL, KVL, and energy flow; more devices (voltage/current sources, diodes, motors, switches)"
+        readings: "Reader Ch 2-3; Agarwal & Lang 2.1, 2.2, 16.1-16.3"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture03.pdf"
+      - date: "2017-04-07"
+        kind: note
+        label: "Introductory survey due; Homework 1 released"
+  - number: 2
+    entries:
+      - date: "2017-04-10"
+        kind: lecture
+        number: 4
+        title: "Device models, resistors, voltage and current sources, and diodes"
+        readings: "Reader Ch 3 (electrical devices); Agarwal & Lang 3.1, 3.2"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture04.pdf"
+      - date: "2017-04-12"
+        kind: lecture
+        number: 5
+        title: "Solving circuits: nodal analysis and EveryCircuit"
+        readings: "Reader Ch 4 (solving for voltages and currents); Agarwal & Lang 2.4, 3.3, 3.4"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture05.pdf"
+      - date: "2017-04-14"
+        kind: note
+        label: "Prelab 1: building a solar charger"
+      - date: "2017-04-14"
+        kind: note
+        label: "Homework 1 due; Homework 2 released"
+      - date: "2017-04-14"
+        kind: note
+        label: "Lab 1 released: solar USB charger (week 2)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/lab1.pdf"
+  - number: 3
+    entries:
+      - date: "2017-04-17"
+        kind: lecture
+        number: 6
+        title: "More circuits: superposition"
+        readings: "Reader Ch 3.5"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture06.pdf"
+      - date: "2017-04-19"
+        kind: lecture
+        number: 7
+        title: "Boolean logic and the useless box"
+        readings: "Reader Ch 5 (digital systems, MOS/CMOS logic, FSM); Agarwal & Lang 6.1-6.3"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/transistors.pdf"
+      - date: "2017-04-19"
+        kind: note
+        label: "Lab 2a released: basic useless box (week 3)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/uselessbox1.pdf"
+      - date: "2017-04-21"
+        kind: note
+        label: "Prelab 2a: the useless box"
+      - date: "2017-04-21"
+        kind: note
+        label: "Homework 2 due; Homework 3 released"
+  - number: 4
+    entries:
+      - date: "2017-04-24"
+        kind: lecture
+        number: 8
+        title: "MOS devices and CMOS circuits"
+        readings: "Reader Ch 6 (coding: representing stuff with bits)"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/logicgates.pdf"
+      - date: "2017-04-26"
+        kind: lecture
+        number: 9
+        title: "Binary numbers and codes"
+        readings: "Reader Ch 6 (coding); Arduino I/O pins"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/arduino.pdf"
+          code: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/leds.ino"
+      - date: "2017-04-26"
+        kind: note
+        label: "Lab 2b released: smart useless box (week 4)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/uselessbox2.pdf"
+      - date: "2017-04-28"
+        kind: note
+        label: "Prelab 2b: the useless box, enhanced"
+      - date: "2017-04-28"
+        kind: note
+        label: "Homework 3 due; Homework 4 released"
+  - number: 5
+    entries:
+      - date: "2017-05-01"
+        kind: lecture
+        number: 10
+        title: "Light and multiplexing"
+        readings: "Reader Ch 7 (sound and transforms)"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture10.pdf"
+      - date: "2017-05-03"
+        kind: lecture
+        number: 11
+        title: "Sound and music"
+        readings: "Reader Ch 7"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture11.pdf"
+      - date: "2017-05-05"
+        kind: note
+        label: "Prelab 3a: building an LED display"
+      - date: "2017-05-05"
+        kind: note
+        label: "Homework 4 due"
+      - date: "2017-05-05"
+        kind: note
+        label: "Lab 3a released: building an LED cube (week 5)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubebuild.pdf"
+  - number: 6
+    entries:
+      - date: "2017-05-08"
+        kind: lecture
+        number: 12
+        title: "Capacitors and inductors"
+        readings: "Reader Ch 8 (capacitors and RC circuits); Agarwal & Lang 9.1.1, 9.2.1, 10.3"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/reactives.pdf"
+      - date: "2017-05-10"
+        kind: exam
+        title: "Midterm (in class, week 6)"
+        coverage: "All material through capacitors"
+      - date: "2017-05-12"
+        kind: note
+        label: "Prelab 3b: programming the LED display"
+      - date: "2017-05-12"
+        kind: note
+        label: "Homework 5 released"
+      - date: "2017-05-12"
+        kind: note
+        label: "Lab 3b released: programming the cube (week 6)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubeprogram.pdf"
+  - number: 7
+    entries:
+      - date: "2017-05-15"
+        kind: lecture
+        number: 13
+        title: "RC circuits and impedance"
+        readings: "Reader Ch 9 (impedance and filters); Agarwal & Lang 13.3, 13.4-13.5"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/transient.pdf"
+      - date: "2017-05-17"
+        kind: lecture
+        number: 14
+        title: "RC filters"
+        readings: "Reader Ch 9; Agarwal & Lang 13.4-13.5"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture10.pdf"
+      - date: "2017-05-19"
+        kind: note
+        label: "Prelab 3c: displaying cool stuff on your LED cube"
+      - date: "2017-05-19"
+        kind: note
+        label: "Homework 5 due; Homework 6 released"
+      - date: "2017-05-19"
+        kind: note
+        label: "Lab 3c released: LED cube patterns/music/debouncing (week 7)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubeawesome.pdf"
+  - number: 8
+    entries:
+      - date: "2017-05-22"
+        kind: lecture
+        number: 15
+        title: "Bode plots and dB"
+        readings: "Reader Ch 10 (op-amp circuits); Agarwal & Lang 15.6"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/bodeplots.pdf"
+      - date: "2017-05-24"
+        kind: lecture
+        number: 16
+        title: "Operational amplifiers"
+        readings: "Reader Ch 10; Agarwal & Lang 15.1-15.3"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/opamps.pdf"
+      - date: "2017-05-24"
+        kind: note
+        label: "Lab 4 released: electrocardiogram (week 8)"
+        link: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/ecg.pdf"
+      - date: "2017-05-26"
+        kind: note
+        label: "Prelab 4: building an electrocardiogram (ECG)"
+      - date: "2017-05-26"
+        kind: note
+        label: "Homework 6 due; Homework 7 released"
+  - number: 9
+    entries:
+      - date: "2017-05-29"
+        kind: note
+        label: "Memorial Day (no class)"
+      - date: "2017-05-31"
+        kind: lecture
+        number: 17
+        title: "Instrumentation amplifiers and noise"
+        readings: "Reader Ch 11 (inductance); Agarwal & Lang 9.1.2, 9.2.2"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/opampfilters.pdf"
+      - date: "2017-06-02"
+        kind: lecture
+        number: 18
+        title: "Inductors and fun inductor circuits"
+        readings: "Reader Ch 11"
+        links:
+          slides: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/lecture22.pdf"
+      - date: "2017-06-02"
+        kind: note
+        label: "Homework 7 due"
+      - date: "2017-06-02"
+        kind: note
+        label: "Additional advanced lectures (see lecture slides): L19 building filters with op-amps; L20 building the ECG; L21 filters, audio, and DSP; L22 power conversion"
+  - number: 10
+    entries:
+      - date: "2017-06-05"
+        kind: note
+        label: "Review"
+      - date: "2017-06-07"
+        kind: note
+        label: "Review"
+      - date: "2017-06-09"
+        kind: exam
+        title: "Final exam (3:30-6:30 PM)"
+        coverage: "Comprehensive (nearly everything builds on previous material)"
+resources:
+  - label: "Official class site (Stanford)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/index.html"
+    type: "official"
+  - label: "Syllabus (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/syllabus.pdf"
+    type: "official"
+  - label: "Schedule (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/schedule.pdf"
+    type: "official"
+  - label: "Course info"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/info.html"
+    type: "official"
+  - label: "Teaching staff"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/staff.html"
+    type: "official"
+  - label: "Links (what's where)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/links.html"
+    type: "official"
+  - label: "Labs guide"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs-guide.html"
+    type: "official"
+  - label: "Prelabs guide"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/prelabs-guide.html"
+    type: "official"
+  - label: "Arduino guide"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/arduino.html"
+    type: "official"
+  - label: "Section biographies"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/section-bios.html"
+    type: "official"
+  - label: "Course reader (index)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader.html"
+    type: "reading"
+  - label: "Labs index"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs.html"
+    type: "official"
+  - label: "Homework index"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/homework.html"
+    type: "official"
+  - label: "Lecture slides index"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides.html"
+    type: "official"
+  - label: "Exams (restricted)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/restricted/exams.html"
+    type: "official"
+  - label: "Piazza (course forum)"
+    url: "http://piazza.com/stanford/summer2017/engr40m"
+    type: "discussion"
+  - label: "Gradescope"
+    url: "https://www.gradescope.com/"
+    type: "official"
+  - label: "EveryCircuit (simulator)"
+    url: "http://everycircuit.com/app/"
+    type: "tool"
+  - label: "Arduino website"
+    url: "http://www.arduino.cc/"
+    type: "tool"
+  - label: "Glossary (Google Doc)"
+    url: "https://docs.google.com/document/d/1ARN7321clk8rW6dxJ8a6Igz9jrW_9GxgcgsfP8UISow/edit"
+    type: "reference"
+  - label: "Reference manual (PDF)"
+    url: "http://web.stanford.edu/class/engr40m/reader/referencemanual.pdf"
+    type: "reading"
+  - label: "Reader Ch 1: charge, voltage, current (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter1.pdf"
+    type: "reading"
+  - label: "Reader Ch 2: electrical devices (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter2.pdf"
+    type: "reading"
+  - label: "Reader Ch 3: solving for voltages and currents (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter3.pdf"
+    type: "reading"
+  - label: "Reader Ch 4: introduction to digital logic (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter4.pdf"
+    type: "reading"
+  - label: "Reader Ch 5: coding, representing stuff with bits (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter5.pdf"
+    type: "reading"
+  - label: "Reader Ch 6: capacitance (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter6.pdf"
+    type: "reading"
+  - label: "Reader Ch 7: impedance and Bode plots (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/chapter7.pdf"
+    type: "reading"
+  - label: "Complete reader (all chapters, PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/reader.pdf"
+    type: "reading"
+  - label: "Homework 1 (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/hw/hw1.pdf"
+    type: "homework"
+  - label: "Homework 1 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/solutions/hw1_sol.pdf"
+    type: "homework"
+  - label: "Homework 2 (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/hw/hw2.pdf"
+    type: "homework"
+  - label: "Homework 2 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/solutions/hw2_sol.pdf"
+    type: "homework"
+  - label: "Homework 3 (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/hw/hw3.pdf"
+    type: "homework"
+  - label: "Homework 3 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/solutions/hw3_sol.pdf"
+    type: "homework"
+  - label: "Homework 4 (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/hw/hw4.pdf"
+    type: "homework"
+  - label: "Homework 4 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/solutions/hw4_sol.pdf"
+    type: "homework"
+  - label: "Homework 5 (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/hw/hw5.pdf"
+    type: "homework"
+  - label: "Homework 5 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/solutions/hw5_sol.pdf"
+    type: "homework"
+  - label: "Lab 1 handout: solar USB charger (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/lab1.pdf"
+    type: "lab"
+  - label: "Lab 1 advice page"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/advice1.html"
+    type: "lab"
+  - label: "Lab 2a handout: basic useless box (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/uselessbox1.pdf"
+    type: "lab"
+  - label: "Lab 2b handout: smart useless box (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/uselessbox2.pdf"
+    type: "lab"
+  - label: "Motor drive starter code (Arduino)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/motor_input.ino"
+    type: "code"
+  - label: "Lab 3a handout: building an LED cube (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubebuild.pdf"
+    type: "lab"
+  - label: "Lab 3b handout: programming the cube (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubeprogram.pdf"
+    type: "lab"
+  - label: "Lab 3.1 handout: raindrop pattern (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/raindrop.pdf"
+    type: "lab"
+  - label: "Lab 3.2 handout: music-responsive LED cube (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/cubemusic.pdf"
+    type: "lab"
+  - label: "Lab 3.3 handout: switch debouncing (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/debouncing.pdf"
+    type: "lab"
+  - label: "Lab 4 handout: electrocardiogram (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/ecg.pdf"
+    type: "lab"
+  - label: "LM4250 op-amp datasheet (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/lm4250.pdf"
+    type: "reference"
+  - label: "INA126 instrumentation amplifier datasheet (PDF)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/ina126.pdf"
+    type: "reference"
+  - label: "ECG Arduino code (ecg.ino)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/ecg.ino"
+    type: "code"
+  - label: "ECG Processing code (ecg.pde)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/labs/ecg.pde"
+    type: "code"
+  - label: "Lecture 20 Python: simulated ECG filtering (ecgfilter.py)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/ecgfilter.py"
+    type: "code"
+  - label: "Lecture 21 Python: audio filtering with FFT (filter.py)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/filter.py"
+    type: "code"
+  - label: "Lecture 9 code: LEDs (leds.ino)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/leds.ino"
+    type: "code"
+  - label: "Lecture 9 code: switches (switches.ino)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/switches.ino"
+    type: "code"
+  - label: "Lecture 9 FSM example code (fsm-example.ino)"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/fsm-example.ino"
+    type: "code"
+overview: |
+  ENGR 40M provides an introduction to the broad field of electrical engineering through a series of hands-on projects. Countless devices use electronics, from cars to clocks to cameras to cell phones, but the way they work is usually hidden and often mysterious. The objective is to demystify the world of electronics by tearing things apart (both literally and figuratively) so that you can understand how they work, and to give you the skills to construct electronic devices of your own.
+
+  We find that not only do many devices contain electronics inside, but most of them contain small processors as well. Once you grasp the power of adding computing to physical devices and understand how a processor interfaces with other circuitry, you can use this knowledge to construct programmable electronic devices on your own.
+
+  Part of the course is the theoretical analysis of circuits, practiced on homework and prelab assignments. The other half is the construction and debugging of actual electronics projects, learned from making things in the lab. During the quarter you will build:
+  - A solar-powered cell phone charger (batteries, solar cells, power, efficiency).
+  - A programmable "useless box" (switches, motors, transistors, digital logic, controlling physical things with software).
+  - An LED display (multiplexing to control more lights than the microcontroller has outputs).
+  - An electrocardiogram (ECG) to measure your heartbeat (amplifying a tiny electrical signal into something the microcontroller can measure).
+
+  By the end, you will have theory for analyzing simple analog and digital circuits, practical skills for constructing, programming, and debugging electronic devices, and the ability to explain how circuits are used in real products.
+
+  Prerequisites: prior experience with C/C++ or Java programming (such as CS106A). No previous physics/electricity knowledge assumed; calculus helpful but not required. Undergraduates take it for 5 units.
+
+  Grading: Lab 50%, Homework 10%, Midterm 20%, Final 20%. Midterm in class during week 6 (week 5 per syllabus); final comprehensive.
+
+variants: ""
+contact:
+  - label: "Instructors"
+    value: "Steven Bell (sebell@stanford.edu), Chuan-Zheng Lee (czlee@stanford.edu)"
+  - label: "Piazza (course forum)"
+    value: "http://piazza.com/stanford/summer2017/engr40m"
+  - label: "Gradescope"
+    value: "https://www.gradescope.com/"
+  - label: "Lab (Packard 130)"
+    value: "Lab sections meet once a week for 3 hours"
+textbook: null
+textbooks:
+  - title: "Foundations of Analog and Digital Electronic Circuits"
+    author: "Anant Agarwal and Jeffrey Lang"
+    year: 2005
+    publisher: "Morgan Kaufmann"
+    url: null
+    driveUrl: null
+    note: "Recommended if you like to dive deeper into the material or learn from a conventional textbook. On reserve in Terman Engineering Library; available at bookstore and online. ISBN 978-1558607354."
+  - title: "ENGR 40M Course Reader"
+    author: "Stanford ENGR 40M teaching staff"
+    year: 2017
+    publisher: "Stanford"
+    url: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader.html"
+    driveUrl: "https://web.stanford.edu/class/archive/engr/engr40m.1178/reader/reader.pdf"
+    note: "Reader for the major sections of the class; new chapter uploaded roughly weekly (9 chapters total). Complete PDF with all chapters available."
+  - title: "ENGR 40M Reference Manual"
+    author: "Stanford ENGR 40M teaching staff"
+    year: 2017
+    publisher: "Stanford"
+    url: "http://web.stanford.edu/class/engr40m/reader/referencemanual.pdf"
+    driveUrl: "http://web.stanford.edu/class/engr40m/reader/referencemanual.pdf"
+    note: "Summary of the important points of the class; use it to look up a fact."
+readingsNote: |
+  The course reader is the primary text (9 chapters, released weekly). The recommended conventional textbook is Agarwal & Lang, Foundations of Analog and Digital Electronic Circuits (Morgan Kaufmann, 2005). The reference manual summarizes key points for quick lookup. Lecture slides and the reader chapters are linked in the Resources list above.
+
+  Each homework and prelab ties to the lecture material; prelabs are due 24 hours before lab. Problem sets released Fridays, due beginning of class the following week (via Gradescope), about 2 hours each.
+
+  Additional advanced lectures (L19-L22) cover building filters with op-amps, building the ECG, filters/audio/DSP, and power conversion; see the lecture slides index.
+schedule:
+  lectures: "Mondays, Wednesdays, Fridays 1:30-2:50 PM in STLC 115"
+  recitations: "Lab sections meet once a week for 3 hours in Packard 130; no regular Monday sections (lab open for catch-up)"
+  officeHours: "TA office hours in Packard 103; instructor office hours posted first week"
+  instructorOH: "Instructors: Steven Bell (Thu 5-6:30pm), Chuan-Zheng Lee (Mon 3:15-4:45pm)"
+assignments:
+  grading: |
+    Lab: 50% (function and build quality). Homework: 10%. Midterm: 20% (in class, week 6). Final: 20% (comprehensive). Undergraduates must take for 5 units.
+  fingerExercises: ""
+  problemSets: |
+    Problem sets released every Friday, due at the beginning of class the following week via Gradescope. About 2 hours each; solutions published on submission so no late work accepted. You are encouraged to work together, but each person writes up and submits their own answers. EveryCircuit may be used to check answers.
+  exams: |
+    Midterm in class during week 6 (covers material through capacitors). Final comprehensive (nearly everything builds on previous material), Friday Jun 9, 3:30-6:30 PM.
+policies:
+  screens: ""
+  collaboration: |
+    You are encouraged to work together on problem sets, but each individual must write up and turn in their own answers. Lab reports are submitted jointly by lab partners. Solutions are published on submission, so late work is not accepted.
+  extensions: |
+    Prelabs must be submitted at least 24 hours before lab. Lab reports due at the beginning of your lab section the following week. Rescheduling requires advance notice to both your TA and the other section's TA.
+examPractice: []
+problemSets: []
+references: []
