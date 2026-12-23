@@ -17,7 +17,7 @@ weeks:
         kind: lecture
         number: 1
         title: "Unsigned binary, binary operations, C basics"
-        readings: "K&R Ch 1-4; Digital Design Ch 10 (binary arithmetic)"
+        readings: "K&R Ch 1-4 (C basics); Binary arithmetic: Digital Design Ch 10, 10.1-10.3 (to p.218); COD Ch 2.4, Ch 3.2; Computation Structures Notes 3.2.1.1, 3.2.1.2"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L1.pdf"
       - date: "2026-09-14"
@@ -49,7 +49,7 @@ weeks:
         kind: lecture
         number: 2
         title: "Representing negative numbers, floating point, ASCII, Unicode, signed operations, C pointers"
-        readings: "K&R Ch 5 (pointers, arrays)"
+        readings: "K&R Ch 5 (arrays, pointers); Binary representation: Digital Design Ch 10; COD Ch 2.4, Ch 3.2; Computation Structures Notes 3.2.1.1, 3.2.1.2"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L2.pdf"
       - date: "2026-09-21"
@@ -83,7 +83,7 @@ weeks:
         kind: lecture
         number: 3
         title: "C string functions, structs"
-        readings: "K&R Ch 5 (strings), Ch 6 (structs)"
+        readings: "K&R Ch 5 (strings), Ch 6 (structs); strings and structs in depth"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L3.pdf"
       - date: "2026-10-05"
@@ -126,9 +126,10 @@ weeks:
         kind: lecture
         number: 4
         title: "RISC-V Assembly I (Basics)"
-        readings: "COD Ch 2.1-2.3, 2.5-2.7, 2.10 (RISC-V)"
+        readings: "COD Ch 2, 2.1-2.3, 2.5-2.7, 2.10 (RISC-V assembly); RISC-V ISA reference card"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L4.pdf"
+          reference: "https://llp.mit.edu/6190/_static/FA26/material/resources/references/riscv_isa_reference.pdf"
       - date: "2026-10-19"
         kind: note
         label: "Exercise 4 released"
@@ -154,9 +155,10 @@ weeks:
         kind: lecture
         number: 5
         title: "RISC-V Assembly II (Stack and Procedures)"
-        readings: "COD Ch 2.8, 2.13 (procedures)"
+        readings: "COD Ch 2, 2.8, 2.13 (stack, procedures, calling convention); RISC-V ISA reference card"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L5.pdf"
+          reference: "https://llp.mit.edu/6190/_static/FA26/material/resources/references/riscv_isa_reference.pdf"
       - date: "2026-10-26"
         kind: note
         label: "Exercise 5 released"
@@ -188,6 +190,7 @@ weeks:
         kind: lecture
         number: 6
         title: "Memory Management"
+        readings: "Memory management: K&R Ch 7-8 (standard library, storage allocator/malloc) (supplementary); review pointers and structs"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L6.pdf"
       - date: "2026-11-09"
@@ -328,6 +331,18 @@ resources:
   - label: "Reading: The C Programming Language, 2nd ed (online, bibliu)"
     url: "https://bibliu.com/app/#/view/books/9780133086218/epub/OEBPS/xhtml/toc.html"
     type: "reading"
+  - label: "Reading: K&R Ch 1-4 (C basics, bibliu)"
+    url: "https://bibliu.com/app/#/view/books/9780133086218/epub/OEBPS/xhtml/ch01.html"
+    type: "reading"
+  - label: "Reading: K&R Ch 5 (arrays, pointers, bibliu)"
+    url: "https://bibliu.com/app/#/view/books/9780133086218/epub/OEBPS/xhtml/ch05.html"
+    type: "reading"
+  - label: "Reading: K&R Ch 6 (structs, bibliu)"
+    url: "https://bibliu.com/app/#/view/books/9780133086218/epub/OEBPS/xhtml/ch06.html"
+    type: "reading"
+  - label: "Reading: Computation Structures Notes 3.2.1 (binary info)"
+    url: "https://computationstructures.org/notes/information/notes.html"
+    type: "reading"
   - label: "Reading: Digital Design (MIT Libraries)"
     url: "http://library.mit.edu/item/002135433"
     type: "reading"
@@ -367,8 +382,22 @@ textbook:
   driveUrl: null
   note: "Required. MIT Libraries link and online version (bibliu) also available; full PDF linked above."
 readingsNote: |
-  The resources page maps specific sections of each textbook to each topic (binary arithmetic,
-  C basics, arrays and pointers, structs, assembly, procedures). See the Resources section above.
+  The official resources page maps each topic to specific sections of the textbooks (binary
+  arithmetic, C basics, arrays and pointers, structs, assembly, procedures). Use this map to
+  read the right chapters before each lecture, then revisit them before each quiz/exam.
+
+  Topic-to-chapter map (from the official Resources page):
+  - Binary arithmetic: Digital Design Ch 10, 10.1-10.3 (to p.218); COD Ch 2.4, Ch 3.2;
+    Computation Structures Notes 3.2.1.1, 3.2.1.2.
+  - C basics: K&R Ch 1-4.
+  - C arrays and pointers: K&R Ch 5.
+  - C structs: K&R Ch 6.
+  - Assembly (RISC-V): COD Ch 2, 2.1-2.3, 2.5-2.7, 2.10; RISC-V ISA reference card.
+  - Procedures: COD Ch 2, 2.8, 2.13.
+  - Memory management (supplementary): K&R Ch 7-8 (standard library, storage allocator).
+
+  The RISC-V ISA reference card is linked in the Resources list above; keep it open while
+  reading assembly and procedure chapters.
 schedule:
   lectures: "Mondays 9:30-11:00 AM in 32-123"
   recitations: "Tuesdays, four sections (1:00-2:30 pm in 4-270; 2:30-4:00 pm in 4-270; 9:30-11:00 am in E25-117; 11:00 am-12:30 pm in E25-117; plus 9:30-11:00 am and 11:00 am-12:30 pm in 66-168)"
