@@ -2,7 +2,7 @@
 # Terms are self-defined semesters. status: current | past.
 # Add a term here when a semester ends; its subjects become your class history.
 terms:
-  - label: "Early Spring 2026"
+  - label: "Early Spring 2027"
     status: current
     note: "My custom academic calendar. 7 subjects, 71 units."
     subjects:
