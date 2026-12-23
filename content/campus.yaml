@@ -4,7 +4,7 @@
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 8 subjects, 82 units."
+    note: "My custom academic calendar. 8 subjects, 79 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -64,7 +64,7 @@ terms:
       - code: "ESD.051J"
         title: "Engineering Innovation and Design"
         school: "MIT"
-        units: 12
+        units: 9
         track: null
         subjectId: null
         classPage: "esd-051j"
