@@ -118,6 +118,132 @@ const jsonLd = {
   </div>
 
   <div class="container-page section-tight stack" style="--stack-gap: 2.5rem;">
+    {data.overview && (
+      <section aria-labelledby="overview-title">
+        <SectionHeader eyebrow="Overview" title="About this class" id="overview-title" />
+        <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+          <p class="muted" style="white-space: pre-line;">{data.overview}</p>
+        </div>
+      </section>
+    )}
+
+    {data.variants && (
+      <section aria-labelledby="variants-title">
+        <SectionHeader eyebrow="Variants" title="How this class fits the 6.100 family" id="variants-title" />
+        <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+          <p class="muted" style="white-space: pre-line;">{data.variants}</p>
+        </div>
+      </section>
+    )}
+
+    {data.textbook && (
+      <section aria-labelledby="textbook-title">
+        <SectionHeader eyebrow="Readings" title="Textbook" id="textbook-title" />
+        <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+          <p class="list-row-title">{data.textbook.title}</p>
+          <p class="small muted" style="margin-top: 0.25rem;">
+            {data.textbook.author}{data.textbook.year ? `, ${data.textbook.year}` : ''}{data.textbook.publisher ? ` · ${data.textbook.publisher}` : ''}
+          </p>
+          {data.textbook.note && <p class="tiny faint" style="margin-top: 0.5rem;">{data.textbook.note}</p>}
+          {data.textbook.url && (
+            <a class="btn btn-secondary btn-sm" style="margin-top: 0.75rem;" href={data.textbook.url} target="_blank" rel="noopener noreferrer">
+              Code and errata <Icon name="external" size={12} />
+            </a>
+          )}
+          {data.readingsNote && <p class="small muted" style="margin-top: 0.75rem;">{data.readingsNote}</p>}
+        </div>
+      </section>
+    )}
+
+    {data.schedule && (
+      <section aria-labelledby="schedule-title">
+        <SectionHeader eyebrow="Schedule" title="Class and office hours" id="schedule-title" />
+        <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+          <dl class="detail-list">
+            <div><dt>Lectures</dt><dd>{data.schedule.lectures}</dd></div>
+            <div><dt>Recitations</dt><dd>{data.schedule.recitations}</dd></div>
+            <div><dt>Office hours</dt><dd>{data.schedule.officeHours}</dd></div>
+            <div><dt>Instructor office hours</dt><dd>{data.schedule.instructorOH}</dd></div>
+          </dl>
+        </div>
+      </section>
+    )}
+
+    {data.assignments && (
+      <section aria-labelledby="assignments-title">
+        <SectionHeader eyebrow="Assignments" title="Grading and assignments" id="assignments-title" />
+        <div class="stack" style="--stack-gap: 1rem; margin-top: 1rem;">
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Grading</p>
+            <p class="muted" style="white-space: pre-line;">{data.assignments.grading}</p>
+          </div>
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Finger exercises</p>
+            <p class="muted" style="white-space: pre-line;">{data.assignments.fingerExercises}</p>
+          </div>
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Problem sets</p>
+            <p class="muted" style="white-space: pre-line;">{data.assignments.problemSets}</p>
+          </div>
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Exams</p>
+            <p class="muted" style="white-space: pre-line;">{data.assignments.exams}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {data.examPractice.length > 0 && (
+      <section aria-labelledby="practice-title">
+        <SectionHeader eyebrow="Exam practice" title="Practice exams" id="practice-title" />
+        <ul class="aside-links" style="margin-top: 1rem;">
+          {data.examPractice.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                {item.label} <Icon name="external" size={13} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {data.policies && (
+      <section aria-labelledby="policies-title">
+        <SectionHeader eyebrow="Policies" title="Course policies" id="policies-title" />
+        <div class="stack" style="--stack-gap: 1rem; margin-top: 1rem;">
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Screens in class</p>
+            <p class="muted" style="white-space: pre-line;">{data.policies.screens}</p>
+          </div>
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Collaboration and AI</p>
+            <p class="muted" style="white-space: pre-line;">{data.policies.collaboration}</p>
+          </div>
+          <div class="panel" style="padding: 1.25rem 1.5rem;">
+            <p class="card-kicker" style="margin-bottom: 0.4rem;">Extensions</p>
+            <p class="muted" style="white-space: pre-line;">{data.policies.extensions}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {data.contact.length > 0 && (
+      <section aria-labelledby="contact-title">
+        <SectionHeader eyebrow="Contact" title="How to reach the course" id="contact-title" />
+        <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+          <dl class="detail-list">
+            {data.contact.map((c) => (
+              <div>
+                <dt>{c.label}</dt>
+                <dd>{c.value.startsWith('http') ? <a class="text-link" href={c.value} target="_blank" rel="noopener noreferrer">{c.value} <Icon name="external" size={12} /></a> : c.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
     {data.weeks.map((week) => (
       <section aria-labelledby={`week-${week.number}-title`}>
         <SectionHeader eyebrow={`Week ${week.number}`} title={`Week ${week.number}`} id={`week-${week.number}-title`} />

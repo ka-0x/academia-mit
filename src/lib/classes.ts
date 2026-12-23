@@ -34,6 +34,12 @@ export interface ClassResource {
   type: string;
 }
 
+export interface ClassContact { label: string; value: string; }
+export interface ClassTextbook { title: string; author: string; year: number | null; publisher: string; url: string | null; note: string; }
+export interface ClassSchedule { lectures: string; recitations: string; officeHours: string; instructorOH: string; }
+export interface ClassAssignments { grading: string; fingerExercises: string; problemSets: string; exams: string; }
+export interface ClassPolicies { screens: string; collaboration: string; extensions: string; }
+export interface ClassExamPractice { label: string; url: string; }
 export interface ClassData {
   slug: string;
   code: string;
@@ -45,6 +51,15 @@ export interface ClassData {
   canvasUrl: string | null;
   announcementsUrl: string | null;
   description: string;
+  overview: string;
+  variants: string;
+  contact: ClassContact[];
+  textbook: ClassTextbook | null;
+  readingsNote: string;
+  schedule: ClassSchedule | null;
+  assignments: ClassAssignments | null;
+  policies: ClassPolicies | null;
+  examPractice: ClassExamPractice[];
   weeks: ClassWeek[];
   resources: ClassResource[];
 }
@@ -64,6 +79,36 @@ function parseFile(raw: string, file: string): ClassData {
     canvasUrl: parsed.canvasUrl ? String(parsed.canvasUrl) : null,
     announcementsUrl: parsed.announcementsUrl ? String(parsed.announcementsUrl) : null,
     description: String(parsed.description ?? ''),
+    overview: String(parsed.overview ?? ''),
+    variants: String(parsed.variants ?? ''),
+    contact: (parsed.contact ?? []).map((c: any) => ({ label: String(c.label ?? ''), value: String(c.value ?? '') })),
+    textbook: parsed.textbook ? {
+      title: String(parsed.textbook.title ?? ''),
+      author: String(parsed.textbook.author ?? ''),
+      year: parsed.textbook.year == null ? null : Number(parsed.textbook.year),
+      publisher: String(parsed.textbook.publisher ?? ''),
+      url: parsed.textbook.url ? String(parsed.textbook.url) : null,
+      note: String(parsed.textbook.note ?? ''),
+    } : null,
+    readingsNote: String(parsed.readingsNote ?? ''),
+    schedule: parsed.schedule ? {
+      lectures: String(parsed.schedule.lectures ?? ''),
+      recitations: String(parsed.schedule.recitations ?? ''),
+      officeHours: String(parsed.schedule.officeHours ?? ''),
+      instructorOH: String(parsed.schedule.instructorOH ?? ''),
+    } : null,
+    assignments: parsed.assignments ? {
+      grading: String(parsed.assignments.grading ?? ''),
+      fingerExercises: String(parsed.assignments.fingerExercises ?? ''),
+      problemSets: String(parsed.assignments.problemSets ?? ''),
+      exams: String(parsed.assignments.exams ?? ''),
+    } : null,
+    policies: parsed.policies ? {
+      screens: String(parsed.policies.screens ?? ''),
+      collaboration: String(parsed.policies.collaboration ?? ''),
+      extensions: String(parsed.policies.extensions ?? ''),
+    } : null,
+    examPractice: (parsed.examPractice ?? []).map((e: any) => ({ label: String(e.label ?? ''), url: String(e.url ?? '') })),
     weeks: (parsed.weeks ?? []).map((w: any) => ({
       number: Number(w.number ?? 0),
       entries: (w.entries ?? []).map((e: any) => ({

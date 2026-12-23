@@ -504,3 +504,96 @@ resources:
   - label: "Course 6-3 tracker subject page"
     url: "/curriculum/6-3/6-100a"
     type: "internal"
+
+overview: |
+  Welcome to 6.100! Our goal is to impart basic skills in programming and introduce some fundamental concepts in computer science.
+  Programming and computer science are gigantic fields; we can only show you the tip of the iceberg.
+  However, we hope you will leave with newfound confidence in solving problems computationally and understanding how computer programs work.
+
+  6.100 is a requirement for many majors, including the Course 6 degrees in Computer Science (CS) and Artificial Intelligence and Decision-making (AI+D).
+  You may receive equivalent credit by taking 6.100A and 6.100B. You may also receive credit for 6.100A by passing its advanced standing exam (ASE).
+
+variants: |
+  6.100 is a new and combined version of what used to be two half-semester subjects, 6.100A and 6.100B.
+  Meanwhile, 6.100A and 6.100B have become full-semester subjects, but are still six units each.
+  The official subject number is 6.1000, but the course refers to it as 6.100.
+  While 6.100 has no formal prerequisites, it is intended for students with at least some prior exposure to programming.
+  Experience has shown that some students with no programming experience may find 6.100's pacing quite fast;
+  in such situations we recommend taking 6.100A first, then 6.100B or an alternative in a subsequent semester.
+  The last day to switch into 6.100A or 6.100 is Friday, February 20.
+
+contact:
+  - label: "Class staff email"
+    value: "6.100-staff@mit.edu"
+  - label: "Instructors email"
+    value: "6.100-instructors@mit.edu"
+  - label: "Piazza"
+    value: "https://piazza.com/mit/spring2026/61000"
+  - label: "Canvas (announcements)"
+    value: "https://canvas.mit.edu/courses/37175/announcements"
+  - label: "Student Support Services (S3)"
+    value: "https://studentlife.mit.edu/wellbeing-support/student-support-services-s3/"
+
+textbook:
+  title: "Introduction to Computation and Programming Using Python, Third Edition, With Application to Computational Modeling and Understanding Data"
+  author: "John V. Guttag"
+  year: 2021
+  publisher: "MIT Press"
+  url: "https://github.com/guttag/Intro-to-Computation-and-Programming"
+  note: "Available as hard copy and as an e-book from MIT Libraries. Code and errata online."
+
+readingsNote: |
+  For most lectures, the course calendar lists associated sections in the textbook.
+  These readings can be an excellent resource for additional perspective or examples.
+
+schedule:
+  lectures: "Mondays and Wednesdays 3:00-4:30 pm in 34-101"
+  recitations: "Fridays 10 am, 11 am, 1 pm, 2 pm in 56-114"
+  officeHours: "Mondays-Thursdays 5-9 pm and Fridays 3-7 pm in 36-153 (Fridays 3-5 pm in 38-370)"
+  instructorOH: "Andrew: Thursdays 2:30-3:30 pm in 38-648"
+
+assignments:
+  grading: |
+    Rather than compute a weighted average as your total score, the course considers the trajectory of your performance across all assignments.
+    The guiding standard is MIT's grade definitions, and everyone is evaluated individually; no cutoffs on total scores for letter grades.
+    The primary factor for your grade is exam performance.
+    Finger exercises and psets are meant to help you learn; sustained effort throughout the term matters, and imperfect scores on these do not concern the staff as much.
+    The staff also takes into account interactions with students; active participation and early help-seeking are encouraged.
+  fingerExercises: |
+    After most lectures, short exercises reinforce concepts from different angles.
+    Many are adapted from microquizzes in older versions of 6.100A and 6.100B.
+    The website grades your latest submission before the deadline; there is no penalty for repeat submissions.
+    Viewing an answer disables further submissions for that exercise.
+    Recommended to complete within a day of the lecture. All finger exercise submissions accepted without penalty until Friday, May 1 at 11:59 pm. No extensions past that deadline.
+  problemSets: |
+    Seven psets throughout the term: extended programming tasks on grounded scenarios, developing programming fluency, computational modeling, and problem decomposition.
+    Initial code scaffolding and test cases are released; the server runs the same test cases (no hidden tests) and gives an autograder score.
+    You may submit as many times as you like; the last submission before the deadline is graded.
+    Each pset also requires a 15-minute checkoff conversation with course staff during office hours, covering code design and underlying concepts, with feedback on code style.
+    Checkoffs start the weekday after the pset is due and must be completed in about a week.
+    The last pset's checkoff is due at 9 pm on the last day of classes.
+  exams: |
+    Three in-class exams and no final exam. See the course calendar for dates and locations.
+    All exams are closed-book, on paper, hand-graded. No additional resources: no notes, no cheat sheets, no electronics.
+    When scores are released, rough score ranges for middle-A/B/C performance are identified; these may differ per exam.
+
+policies:
+  screens: |
+    You may take notes on paper, laptop, or tablet. Screens must display class material only, not email, games, video, chat, or other coursework, so as not to distract others.
+    Others may ask you to stop if your screen usage is distracting. Step outside to work on something else, then return.
+  collaboration: |
+    Copying or transcribing code from others is prohibited. Limit collaboration to a shared understanding of the problem and high-level strategies, then implement independently.
+    AI tools may be used like talking with other people: for conceptual understanding and code examples, but not to solve problems similar to the assignments.
+  extensions: |
+    A default 24-hour extension for problem set submissions only: email 6.100-staff@mit.edu before the deadline on the day the pset is due.
+    No extensions for finger exercises or pset checkoffs (built-in flexibility already exists).
+    Exams are during class time with expected attendance; no makeups offered.
+    Further consideration requires Student Support Services (S3) support.
+
+examPractice:
+  - label: "Fall 2025 Midterm 1 (revised to match Spring 2026 content)"
+    url: "https://introcomp.mit.edu/spring26/download/exam?name=practice-exam1&solutions=False"
+  - label: "Fall 2025 Midterm 1 solutions"
+    url: "https://introcomp.mit.edu/spring26/download/exam?name=practice-exam1&solutions=True"
+  - label: "Extra practice questions for Exam 1"
+    url: "https://introcomp.mit.edu/spring26/course-info/exam-practice/exam1"

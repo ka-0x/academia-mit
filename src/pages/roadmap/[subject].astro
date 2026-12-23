@@ -33,6 +33,7 @@ import {
   unitString,
 } from '../../lib/mit-subjects';
 import { getSite } from '../../lib/site';
+import { getClasses } from '../../lib/classes';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths: GetStaticPaths = () => {
@@ -79,6 +80,9 @@ const stageHref = `${withBase('/roadmap')}#${stageAnchor(roadmap.id, subject.pri
 const roadmapHref = `${withBase('/roadmap')}#${roadmap.id}`;
 const officialTitle = fr?.title ?? entry.title;
 const officialDescription = fr?.description ?? '';
+const campusClass = (await getClasses()).find(
+  (c) => c.code.toUpperCase().replace(/\s+/g, '') === subject.code.toUpperCase().replace(/\s+/g, ''),
+);
 
 const jsonLd = {
   '@type': 'Course',
@@ -131,6 +135,11 @@ const description = `${subject.code} ${entry.title} on the ${subject.roadmapLabe
             <a class="btn btn-secondary btn-sm" href={stageHref}>
               Back to Stage {subject.primary.stageId}
             </a>
+            {campusClass && (
+              <a class="btn btn-primary btn-sm" href={withBase(`/classes/${campusClass.slug}`)}>
+                My coursework (Campus) <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -491,6 +500,20 @@ const description = `${subject.code} ${entry.title} on the ${subject.roadmapLabe
             </a>
           </div>
         </div>
+
+        {campusClass && (
+          <div class="toc">
+            <p class="toc-title">My coursework</p>
+            <div class="aside-links">
+              <a href={withBase(`/classes/${campusClass.slug}`)}>
+                {campusClass.code} class page <span aria-hidden="true">↗</span>
+              </a>
+              <a href={withBase('/curriculum')}>
+                Campus (this semester) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        )}
 
         <div class="notice-box">
           <h3>Independence notice</h3>
