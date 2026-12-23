@@ -30,6 +30,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 1 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f7e6c47cbd960c7232d163f31cfdaa8_ps1.pdf"
   - number: 2
     entries:
       - date: ""
@@ -43,6 +44,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 2 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/cfc1b9fd7a9e9308b3141831ebf47b87_ps2.pdf"
       - date: ""
         kind: lecture
         number: 6
@@ -53,6 +55,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Exam 1"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f43769bfcbf2be1a6e706aa240ef486_exam1.pdf"
       - date: ""
         kind: lecture
         number: 7
@@ -64,6 +67,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 3 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/34444c2193275cdea4f6bfbe9029279c_ps3.pdf"
   - number: 4
     entries:
       - date: ""
@@ -78,6 +82,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 4 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/e7cc16987059896698f8ccf6d9db1198_ps4.pdf"
       - date: ""
         kind: lecture
         number: 11
@@ -91,9 +96,11 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 5 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/eb1b3419ca14370702016fe3f4cbc944_ps5.pdf"
       - date: ""
         kind: exam
         title: "Exam 2"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/4769e1e9f16e380d2f9a5855e427a3a3_exam2.pdf"
   - number: 6
     entries:
       - date: ""
@@ -108,6 +115,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 6 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/f0d6f9a9dac206550c245d2f05895177_ps6.pdf"
       - date: ""
         kind: lecture
         number: 15
@@ -122,6 +130,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 7 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/250d4c960c29fd28e5ef63bbb6dba716_ps7.pdf"
       - date: ""
         kind: lecture
         number: 17
@@ -133,6 +142,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 8 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/beb75f47b0625ad80652a57e54161a5b_ps8.pdf"
   - number: 8
     entries:
       - date: ""
@@ -142,6 +152,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Exam 3"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d1129d8e8f3fd502c036a7898e8ae994_exam3.pdf"
   - number: 9
     entries:
       - date: ""
@@ -164,6 +175,7 @@ weeks:
       - date: ""
         kind: note
         label: "Problem set 9 due"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/6132ace92420940ffc961284f859a8eb_ps9.pdf"
   - number: 10
     entries:
       - date: ""
@@ -179,6 +191,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Final exam"
+        link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d81322125af1816e7adc21bf498701bc_final_sol.pdf"
 resources:
   - label: "Official class site (OCW)"
     url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"

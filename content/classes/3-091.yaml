@@ -70,6 +70,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Exam 1"
+        link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/4cbf6f994e34b9cbe2630348a59a6cba_MIT3_091F18_Exam1.pdf"
       - date: ""
         kind: lecture
         number: 11
@@ -127,6 +128,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Exam 2"
+        link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/f1ea41b638b861b0bbfef4b9135d0b10_MIT3_091F18_Exam2.pdf"
   - number: 6
     entries:
       - date: ""
@@ -191,6 +193,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Exam 3"
+        link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/122daa2de21eb75279c410b6ebff876a_MIT3_091F18_Exam3.pdf"
   - number: 9
     entries:
       - date: ""
@@ -211,6 +214,7 @@ weeks:
       - date: ""
         kind: exam
         title: "Final Exam"
+        link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/b31b4596f5c2458c69047aeecd92a875_MIT3_091F18_Final.pdf"
 resources:
   - label: "Official class site (OCW)"
     url: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/"
