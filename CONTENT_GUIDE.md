@@ -48,7 +48,7 @@ Both live under the tracker on `/curriculum` (and the timetable also shows on `/
   ```yaml
   term: "Early Spring"
   subjects:
-    - code: "6.100A"
+    - code: "6.100"
       title: "Introduction to Computer Science Programming"
       school: "MIT"
       units: 6
@@ -206,12 +206,12 @@ Write-ups must follow the responsible-disclosure notice. Do not publish live fla
 
 ### Study notes — `content/notes/<name>.mdx`
 
-Notes render on the subject page whose code or alias matches `course`. They are matched on the base code, so `6.100A`, `6.100B` and aliases resolve correctly (`baseCode` strips trailing letters).
+Notes render on the subject page whose code or alias matches `course`. They are matched on the base code, so `6.100`, `6.100B` and aliases resolve correctly (`baseCode` strips trailing letters).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `title` | string | yes | Note title. |
-| `course` | string | yes | Subject code, e.g. `6.100A`. Must match a curriculum code or alias. |
+| `course` | string | yes | Subject code, e.g. `6.100`. Must match a curriculum code or alias. |
 | `date` | date | yes | Date written. |
 | `updated` | date or null | no | Optional. |
 | `summary` | string | no | Short description. |
@@ -219,8 +219,8 @@ Notes render on the subject page whose code or alias matches `course`. They are 
 
 ```mdx
 ---
-title: "6.100A — Lecture 1 notes"
-course: "6.100A"
+title: "6.100 — Lecture 1 notes"
+course: "6.100"
 date: 2027-01-08
 summary: "What computation is, and the first cost model."
 sample: false
@@ -239,7 +239,7 @@ One lecture per YAML file. Entries with a matching `course` code appear as a che
 
 ```yaml
 # Remove sample: true when this becomes a real record.
-course: "6.100A"          # code or alias in the curriculum
+course: "6.100"          # code or alias in the curriculum
 lecture: 1                 # number or string
 title: "Lecture 1 — What is computation?"
 date: null                 # YYYY-MM-DD once completed, or null
@@ -257,7 +257,7 @@ A JSON array. Every entry adds minutes to the analytics heatmap, weekly chart, s
 
 ```json
 [
-  { "date": "2027-01-08", "subject": "6.100A", "minutes": 45, "note": "Lecture 1 and exercises." },
+  { "date": "2027-01-08", "subject": "6.100", "minutes": 45, "note": "Lecture 1 and exercises." },
   { "date": "2027-01-08", "subject": "18.01", "minutes": 30, "note": "Problem set 1, part A." }
 ]
 ```
@@ -310,7 +310,7 @@ Set `contact.email` (or `site.yaml: contactEmail`) to show an email link on `/li
 ```yaml
 updated: null                  # YYYY-MM-DD when you last edited this
 focus: null                    # short line for the Now strip and /now
-currentSubjects: []            # subject codes, e.g. ["6.100A", "18.01"]
+currentSubjects: []            # subject codes, e.g. ["6.100", "18.01"]
 currentProject: null           # shown in the Now strip
 latestLog: null                # one-line latest log
 reading: []                    # list of book / paper titles
@@ -384,7 +384,7 @@ To track progress, edit the subject entries directly:
 
 ```yaml
 - id: "6-100a"            # stable id used in URLs and links
-  code: "6.100A"
+  code: "6.100"
   title: "…"
   kind: "course"          # or "area" for a knowledge area
   level: "C"              # E Essential, C Core, A Advanced, S Specialization, O Optional

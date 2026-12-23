@@ -260,7 +260,7 @@ stages:
   reviewCourses: []
   courses:
   - id: 6-100a
-    code: 6.100A
+    code: "6.100"
     title: Introduction to Computer Science Programming in Python
     kind: course
     level: E
@@ -281,7 +281,7 @@ stages:
     notes: ''
     resources:
     - type: ocw-search
-      url: https://ocw.mit.edu/search/?q=6.100A
+      url: https://ocw.mit.edu/search/?q=6.100
       label: Search MIT OpenCourseWare
     problemSets: []
     reflections: []
@@ -299,8 +299,8 @@ stages:
     stages:
     - 1
     prerequisites:
-    - 6.100A
-    prerequisiteText: 6.100A.
+    - "6.100"
+    prerequisiteText: 6.100.
     corequisiteText: ''
     aliases: []
     topics: []
@@ -361,8 +361,8 @@ stages:
     stages:
     - 1
     prerequisites:
-    - 6.100A
-    prerequisiteText: 6.100A.
+    - "6.100"
+    prerequisiteText: 6.100.
     corequisiteText: ''
     aliases: []
     topics:
@@ -396,8 +396,8 @@ stages:
     - 1
     prerequisites:
     - '6.1000'
-    - 6.100A
-    prerequisiteText: 6.1000 or 6.100A plus the applicable follow-on programming preparation.
+    - "6.100"
+    prerequisiteText: 6.1000 or 6.100 plus the applicable follow-on programming preparation.
     corequisiteText: ''
     aliases: []
     topics:
@@ -429,8 +429,8 @@ stages:
     stages:
     - 1
     prerequisites:
-    - 6.100A
-    prerequisiteText: 6.100A and the applicable discrete mathematics/probability preparation.
+    - "6.100"
+    prerequisiteText: 6.100 and the applicable discrete mathematics/probability preparation.
     corequisiteText: ''
     aliases: []
     topics:
@@ -571,10 +571,10 @@ stages:
     stages:
     - 2
     prerequisites:
-    - 6.100A
+    - "6.100"
     - '6.1903'
     - '6.1904'
-    prerequisiteText: 6.100A, 6.1903 or 6.1904, and Physics II (GIR), or permission.
+    prerequisiteText: 6.100, 6.1903 or 6.1904, and Physics II (GIR), or permission.
     corequisiteText: ''
     aliases: []
     topics:
@@ -1050,8 +1050,8 @@ stages:
     stages:
     - 5
     prerequisites:
-    - 6.100A
-    prerequisiteText: 6.100A.
+    - "6.100"
+    prerequisiteText: 6.100.
     corequisiteText: ''
     aliases: []
     topics:
@@ -2232,7 +2232,7 @@ tiers:
     id: 1
     title: Must master
     items:
-    - code: 6.100A
+    - code: "6.100"
       label: Programming in Python
       course: 6-100a
       external: false

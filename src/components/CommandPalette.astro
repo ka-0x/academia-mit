@@ -131,7 +131,7 @@ const fallback = [
       } else if (error && results.length === 0) {
         html = '<div class="cmdk-empty">The search index could not load. Open a page from the menu instead.</div>';
       } else if (results.length === 0) {
-        html = '<div class="cmdk-empty">No matches. Try a course code such as “6.100A”, a tag, or a page name.</div>';
+        html = '<div class="cmdk-empty">No matches. Try a course code such as “6.100”, a tag, or a page name.</div>';
       } else {
         let flatIndex = 0;
         for (const group of groups) {

@@ -318,7 +318,7 @@
           "entries": [
             {
               "number": "11",
-              "code": "6.100A",
+              "code": "6.100",
               "codeText": null,
               "title": "Introduction to Computer Science Programming in Python",
               "level": "E",
@@ -349,7 +349,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisite",
-                  "text": "6.100A."
+                  "text": "6.100."
                 },
                 {
                   "type": "why",
@@ -410,7 +410,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisite",
-                  "text": "6.100A."
+                  "text": "6.100."
                 },
                 {
                   "type": "topics",
@@ -444,7 +444,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisite",
-                  "text": "6.1000 or 6.100A plus the applicable follow-on programming preparation."
+                  "text": "6.1000 or 6.100 plus the applicable follow-on programming preparation."
                 },
                 {
                   "type": "topics",
@@ -477,7 +477,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisite",
-                  "text": "6.100A and the applicable discrete mathematics/probability preparation."
+                  "text": "6.100 and the applicable discrete mathematics/probability preparation."
                 },
                 {
                   "type": "topics",
@@ -625,7 +625,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisites",
-                  "text": "6.100A, 6.1903 or 6.1904, and Physics II (GIR), or permission."
+                  "text": "6.100, 6.1903 or 6.1904, and Physics II (GIR), or permission."
                 },
                 {
                   "type": "topics",
@@ -1565,7 +1565,7 @@
                 {
                   "type": "prereq",
                   "label": "Prerequisite",
-                  "text": "6.100A."
+                  "text": "6.100."
                 },
                 {
                   "type": "topics",
@@ -3324,8 +3324,8 @@
             "items": [
               {
                 "number": "1",
-                "text": "6.100A — Programming in Python.",
-                "code": "6.100A",
+                "text": "6.100 — Programming in Python.",
+                "code": "6.100",
                 "codeText": null,
                 "label": "Programming in Python.",
                 "slug": "6-100a"
@@ -7113,7 +7113,7 @@
             },
             {
               "number": "3",
-              "code": "6.100A",
+              "code": "6.100",
               "codeText": null,
               "title": "Programming in Python",
               "level": "E",

@@ -32,7 +32,7 @@ export interface FireRoadSubject {
   old_id?: string;
   has_final?: boolean;
   is_variable_units?: boolean;
-  /** FireRoad prerequisite expression, e.g. "GIR:CAL2, (18.03/18.032)" or "6.100A". */
+  /** FireRoad prerequisite expression, e.g. "GIR:CAL2, (18.03/18.032)" or "6.100". */
   prerequisites?: string;
 }
 

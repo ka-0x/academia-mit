@@ -41,7 +41,7 @@ const targetPercent = semester.hoursTarget && semester.hoursTarget > 0 ? Math.mi
         semester.subjects.length === 0 ? (
           <EmptyState
             title="No current subjects set yet"
-            text='Add subjects to <code>content/semester.yaml</code>, for example <code>subjects: [{ code: "6.100A", title: "…", goal: "…" }]</code>. Also add their codes to <code>content/now.yaml</code> for the Home “Now” strip.'
+            text='Add subjects to <code>content/semester.yaml</code>, for example <code>subjects: [{ code: "6.100", title: "…", goal: "…" }]</code>. Also add their codes to <code>content/now.yaml</code> for the Home “Now” strip.'
           />
         ) : (
           <div class="grid grid-3" data-reveal>
@@ -66,7 +66,7 @@ const targetPercent = semester.hoursTarget && semester.hoursTarget > 0 ? Math.mi
         semester.weeklyPlan.length === 0 ? (
           <EmptyState
             title="No weekly plan yet"
-            text='Add a weekly plan to <code>content/semester.yaml</code>, for example <code>weeklyPlan: [{ day: "Monday", focus: "6.100A lecture and exercises", hours: 2 }]</code>.'
+            text='Add a weekly plan to <code>content/semester.yaml</code>, for example <code>weeklyPlan: [{ day: "Monday", focus: "6.100 lecture and exercises", hours: 2 }]</code>.'
           />
         ) : (
           <div class="panel" style="overflow-x: auto;" data-reveal>
@@ -138,7 +138,7 @@ const targetPercent = semester.hoursTarget && semester.hoursTarget > 0 ? Math.mi
         semester.goals.length === 0 ? (
           <EmptyState
             title="No goals set yet"
-            text='Add goals to <code>content/semester.yaml</code>, for example <code>goals: [{ text: "Finish 6.100A problem set 1", done: false }]</code>.'
+            text='Add goals to <code>content/semester.yaml</code>, for example <code>goals: [{ text: "Finish 6.100 problem set 1", done: false }]</code>.'
           />
         ) : (
           <div class="list-rows" data-reveal>

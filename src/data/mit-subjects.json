@@ -435,10 +435,10 @@
     "is_variable_units": false,
     "prerequisites": "GIR:CAL2, (18.03/18.032)"
    },
-   "6.100A": {
-    "subject_id": "6.100A",
+   "6.100": {
+    "subject_id": "6.100",
     "title": "Introduction to Computer Science Programming in Python",
-    "description": "Introduction to computer science and programming. Students develop skills to program and use computational techniques to solve problems. Topics include: the notion of computation, Python, simple algorithms and data structures, object-oriented programming, testing and debugging, and algorithmic complexity. Lectures are viewed outside of class; in-class time is dedicated to problem-solving and discussion. Combination of 6.100A and 6.100B (or 16.C20) counts as REST subject.",
+    "description": "Introduction to computer science and programming. Students develop skills to program and use computational techniques to solve problems. Topics include: the notion of computation, Python, simple algorithms and data structures, object-oriented programming, testing and debugging, and algorithmic complexity. Lectures are viewed outside of class; in-class time is dedicated to problem-solving and discussion. Combination of 6.100 and 6.100B (or 16.C20) counts as REST subject.",
     "instructors": [
      "A. Bell"
     ],
@@ -455,7 +455,7 @@
     "in_class_hours": 3.25,
     "out_of_class_hours": 5.6,
     "level": "U",
-    "url": "http://student.mit.edu/catalog/m6a.html#6.100A",
+    "url": "http://student.mit.edu/catalog/m6a.html#6.100",
     "equivalent_subjects": [
      "6.100L"
     ],
@@ -478,7 +478,7 @@
    "6.100B": {
     "subject_id": "6.100B",
     "title": "Introduction to Computational Thinking and Data Science",
-    "description": "Provides an introduction to using computation to build models that can be used to help understand real-world phenomena. Topics include optimization problems, simulation models, and statistical models. Requires experience programming in Python as a prerequisite. Combination of 6.100A and 6.100B counts as REST subject.",
+    "description": "Provides an introduction to using computation to build models that can be used to help understand real-world phenomena. Topics include optimization problems, simulation models, and statistical models. Requires experience programming in Python as a prerequisite. Combination of 6.100 and 6.100B counts as REST subject.",
     "instructors": [
      "Fall: A. Bell",
      "Spring: A. Bell"
@@ -512,7 +512,7 @@
      "6.3722",
      "6.7300",
      "1.205",
-     "6.100A",
+     "6.100",
      "6.100L",
      "6.4120",
      "1.C571"
@@ -520,7 +520,7 @@
     "old_id": "6.0002",
     "has_final": false,
     "is_variable_units": false,
-    "prerequisites": "6.100A/''permission of instructor''"
+    "prerequisites": "6.100/''permission of instructor''"
    },
    "6.1200": {
     "subject_id": "6.1200",
@@ -566,7 +566,7 @@
    "6.1903": {
     "subject_id": "6.1903",
     "title": "Introduction to Low-level Programming in C and Assembly",
-    "description": "Introduction to C and assembly language for students coming from a Python background (6.100A). Studies the C language, focusing on memory and associated topics including pointers, how different data structures are stored in memory, the stack, and the heap in order to build a strong understanding of the constraints involved in manipulating complex data structures in modern computational systems. Studies assembly language to facilitate a firm understanding of how high-level languages are translated to machine-level instructions.",
+    "description": "Introduction to C and assembly language for students coming from a Python background (6.100). Studies the C language, focusing on memory and associated topics including pointers, how different data structures are stored in memory, the stack, and the heap in order to build a strong understanding of the constraints involved in manipulating complex data structures in modern computational systems. Studies assembly language to facilitate a firm understanding of how high-level languages are translated to machine-level instructions.",
     "instructors": [
      "Fall: S. Hanono Wachman",
      "Spring: J. D. Steinmeyer, S. Z. Hanono Wachman"
@@ -605,7 +605,7 @@
     "old_id": "6.1900",
     "has_final": false,
     "is_variable_units": false,
-    "prerequisites": "6.100A"
+    "prerequisites": "6.100"
    },
    "6.1010": {
     "subject_id": "6.1010",
@@ -646,7 +646,7 @@
     "old_id": "6.009",
     "has_final": true,
     "is_variable_units": false,
-    "prerequisites": "6.1000/(6.100A, (6.100B/16.C20))"
+    "prerequisites": "6.1000/(6.100, (6.100B/16.C20))"
    },
    "6.1210": {
     "subject_id": "6.1210",
@@ -681,12 +681,12 @@
      "6.5230",
      "6.5060",
      "6.5220",
-     "6.100A"
+     "6.100"
     ],
     "old_id": "6.006",
     "has_final": true,
     "is_variable_units": false,
-    "prerequisites": "6.100A, (6.1200/(6.120A, (6.3700/6.3800/18.05/18.600)))"
+    "prerequisites": "6.100, (6.1200/(6.120A, (6.3700/6.3800/18.05/18.600)))"
    },
    "6.1020": {
     "subject_id": "6.1020",
@@ -718,7 +718,7 @@
      "6.5080",
      "6.5081",
      "6.1830",
-     "6.100A",
+     "6.100",
      "6.C25",
      "6.8110"
     ],
@@ -845,7 +845,7 @@
     "old_id": "6.004",
     "has_final": false,
     "is_variable_units": false,
-    "prerequisites": "(GIR:PHY2, 6.100A, (6.1903/6.1904))/''permission of instructor''"
+    "prerequisites": "(GIR:PHY2, 6.100, (6.1903/6.1904))/''permission of instructor''"
    },
    "6.1920": {
     "subject_id": "6.1920",
@@ -1825,7 +1825,7 @@
     "old_id": "6.003",
     "has_final": true,
     "is_variable_units": false,
-    "prerequisites": "6.100A"
+    "prerequisites": "6.100"
    },
    "6.3010": {
     "subject_id": "6.3010",
@@ -2584,7 +2584,7 @@
     "old_id": "6.401",
     "has_final": true,
     "is_variable_units": false,
-    "prerequisites": "6.100A, (6.3700/6.3800/18.600)"
+    "prerequisites": "6.100, (6.3700/6.3800/18.600)"
    },
    "6.3730": {
     "subject_id": "6.3730",
@@ -6127,9 +6127,9 @@
    "6.100B": {
     "number": "6.100B",
     "name": "Introduction to Computational Thinking and Data Science",
-    "description": "Provides an introduction to using computation to build models that can be used to help understand real-world phenomena. Topics include optimization problems, simulation models, and statistical models. Requires experience programming in Python as a prerequisite. Combination of 6.100A and 6.100B counts as REST subject.",
+    "description": "Provides an introduction to using computation to build models that can be used to help understand real-world phenomena. Topics include optimization problems, simulation models, and statistical models. Requires experience programming in Python as a prerequisite. Combination of 6.100 and 6.100B counts as REST subject.",
     "inCharge": "Fall: A. Bell,Spring: A. Bell",
-    "prereqs": "6.100A/''permission of instructor''",
+    "prereqs": "6.100/''permission of instructor''",
     "terms": [
      "FA",
      "SP"
@@ -6203,9 +6203,9 @@
    "6.1903": {
     "number": "6.1903",
     "name": "Introduction to Low-level Programming in C and Assembly",
-    "description": "Introduction to C and assembly language for students coming from a Python background (6.100A). Studies the C language, focusing on memory and associated topics including pointers, how different data structures are stored in memory, the stack, and the heap in order to build a strong understanding of the constraints involved in manipulating complex data structures in modern computational systems. Studies assembly language to facilitate a firm understanding of how high-level languages are translated to machine-level instructions.",
+    "description": "Introduction to C and assembly language for students coming from a Python background (6.100). Studies the C language, focusing on memory and associated topics including pointers, how different data structures are stored in memory, the stack, and the heap in order to build a strong understanding of the constraints involved in manipulating complex data structures in modern computational systems. Studies assembly language to facilitate a firm understanding of how high-level languages are translated to machine-level instructions.",
     "inCharge": "Fall: S. Hanono Wachman,Spring: J. D. Steinmeyer, S. Z. Hanono Wachman",
-    "prereqs": "6.100A",
+    "prereqs": "6.100",
     "terms": [
      "FA",
      "SP"
@@ -6249,7 +6249,7 @@
     "name": "Fundamentals of Programming",
     "description": "Introduces fundamental concepts of programming. Designed to develop skills in applying basic methods from programming languages to abstract problems. Topics include programming and Python basics, computational concepts, software engineering, algorithmic techniques, data types, and recursion. Lab component consists of software design, construction, and implementation of design. Enrollment may be limited.",
     "inCharge": "Fall: A. Wang,Spring: A. Wang",
-    "prereqs": "6.1000/(6.100A, (6.100B/16.C20))",
+    "prereqs": "6.1000/(6.100, (6.100B/16.C20))",
     "terms": [
      "FA",
      "SP"
@@ -6286,7 +6286,7 @@
     "name": "Introduction to Algorithms",
     "description": "Introduction to mathematical modeling of computational problems, as well as common algorithms, algorithmic paradigms, and data structures used to solve these problems. Emphasizes the relationship between algorithms and programming, and introduces basic performance measures and analysis techniques for these problems. Enrollment may be limited.",
     "inCharge": "Fall: B. Chapman,Spring: B. Chapman",
-    "prereqs": "6.100A, (6.1200/(6.120A, (6.3700/6.3800/18.05/18.600)))",
+    "prereqs": "6.100, (6.1200/(6.120A, (6.3700/6.3800/18.05/18.600)))",
     "terms": [
      "FA",
      "SP"
@@ -6438,7 +6438,7 @@
     "name": "Computation Structures",
     "description": "Provides an introduction to the design of digital systems and computer architecture. Emphasizes expressing all hardware designs in a high-level hardware description language and synthesizing the designs. Topics include combinational and sequential circuits, instruction set abstraction for programmable hardware, single-cycle and pipelined processor implementations, multi-level memory hierarchies, virtual memory, exceptions and I/O, and parallel systems.",
     "inCharge": "Fall: S. Hanono Wachman,Spring: S. Hanono Wachman",
-    "prereqs": "(Physics II (GIR), 6.100A, (6.1903/6.1904))/''permission of instructor''",
+    "prereqs": "(Physics II (GIR), 6.100, (6.1903/6.1904))/''permission of instructor''",
     "terms": [
      "FA",
      "SP"
@@ -6761,7 +6761,7 @@
     "name": "Signal Processing",
     "description": "Fundamentals of signal processing, focusing on the use of Fourier methods to analyze and process signals such as sounds and images. Topics include Fourier series, Fourier transforms, the Discrete Fourier Transform, sampling, convolution, deconvolution, filtering, noise reduction, and compression. Applications draw broadly from areas of contemporary interest with emphasis on both analysis and design.",
     "inCharge": "Fall: D. Freeman,Spring: D. Freeman",
-    "prereqs": "6.100A",
+    "prereqs": "6.100",
     "terms": [
      "FA",
      "SP"
@@ -7026,7 +7026,7 @@
     "name": "Introduction to Statistical Data Analysis",
     "description": "Introduction to the central concepts and methods of data science with an emphasis on statistical grounding and modern computational capabilities. Covers principles involved in extracting information from data for the purpose of making predictions or decisions, including data exploration, feature selection, model fitting, and performance assessment. Topics include learning of distributions, hypothesis testing (including multiple comparison procedures), linear and nonlinear regression and prediction, classification, time series, uncertainty quantification, model validation, causal inference, optimization, and decisions. Computational case studies and projects drawn from applications in finance, sports, engineering, and machine learning life sciences. Students taking graduate version complete additional assignments. Recommended prerequisite: 18.06.",
     "inCharge": "M. Roozbehani",
-    "prereqs": "6.100A, (6.3700/6.3800/18.600)",
+    "prereqs": "6.100, (6.3700/6.3800/18.600)",
     "terms": [
      "SP"
     ],

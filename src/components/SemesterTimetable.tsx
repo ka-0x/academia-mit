@@ -248,7 +248,7 @@ export default function SemesterTimetable({ initialTerm, initialSubjects, links 
                             className="input"
                             value={subject.code}
                             onChange={(event) => patchSubject(index, { code: event.target.value })}
-                            placeholder="6.100A"
+                            placeholder="6.100"
                           />
                         </label>
                         <label className="tt-field tt-field-grow">

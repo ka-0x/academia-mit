@@ -1,7 +1,7 @@
-# Class: 6.100A Introduction to Programming and Computer Science (Spring 2026)
+# Class: 6.100 Introduction to Programming and Computer Science (Spring 2026)
 # Source: https://introcomp.mit.edu/spring26 (MIT, CAT-SOOP). Independent self-study; not MIT enrollment.
 slug: 6-100a
-code: "6.100A"
+code: "6.100"
 title: "Introduction to Programming and Computer Science"
 term: "Spring 2026"
 school: "MIT"
@@ -121,7 +121,7 @@ weeks:
         label: "Pset 1 checkoff due at 9 PM"
       - date: "2026-02-20"
         kind: note
-        text: "Last day to switch to 6.100A"
+        text: "Last day to switch to 6.100"
   - number: 4
     entries:
       - date: "2026-02-23"

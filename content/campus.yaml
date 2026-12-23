@@ -12,7 +12,7 @@ terms:
         units: 8
         status: "in-progress"
         note: "1A and 1B, 4 units each"
-      - code: "6.100A"
+      - code: "6.100"
         title: "Introduction to Computer Science Programming"
         school: "MIT"
         units: 6

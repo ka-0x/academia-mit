@@ -50,7 +50,7 @@ Work down the numbers. A subject never comes before something it depends on.
 | --- | --- | --- | --- |
 | 1 | ★ 18.01 Calculus I | None | The language of valuation, growth and risk. |
 | 2 | ★ 18.02 Calculus II | 1 | Optimization with many variables underlies portfolio theory. |
-| 3 | ★ 6.100A Programming in Python | None | Lets you test ideas on data instead of trusting opinions. |
+| 3 | ★ 6.100 Programming in Python | None | Lets you test ideas on data instead of trusting opinions. |
 | 4 | ★ 6.100B Computational Thinking and Data Science | 3 | Simulation and data habits for judging risk. |
 | 5 | ★ 14.01 Microeconomics (or 15.0111) | None | Pricing power and competition decide which businesses compound. |
 | 6 | ★ 14.02 Macroeconomics | None | Rates, inflation and cycles move every asset. |

@@ -94,7 +94,7 @@ These subjects establish the foundations for both computer science and electrica
 
 Your objective is to become proficient in programming before moving into low-level computing and hardware architecture.
 
-### 11. 6.100A — Introduction to Computer Science Programming in Python [E]
+### 11. 6.100 — Introduction to Computer Science Programming in Python [E]
 
 **Prerequisite:** None.
 
@@ -102,7 +102,7 @@ Your objective is to become proficient in programming before moving into low-lev
 
 ### 12. 6.100B — Introduction to Computational Thinking and Data Science [C]
 
-**Prerequisite:** 6.100A.
+**Prerequisite:** 6.100.
 
 **Why it matters:** Develops computational modelling, data analysis and scientific programming skills.
 
@@ -135,7 +135,7 @@ Your objective is to become proficient in programming before moving into low-lev
 
 ### 14. 6.1903 — Introduction to Low-Level Programming in C and Assembly [E]
 
-**Prerequisite:** 6.100A.
+**Prerequisite:** 6.100.
 
 **Topics:**
 
@@ -158,7 +158,7 @@ Your objective is to become proficient in programming before moving into low-lev
 
 ### 15. 6.1010 — Fundamentals of Programming [C]
 
-**Prerequisite:** 6.1000 or 6.100A plus the applicable follow-on programming preparation.
+**Prerequisite:** 6.1000 or 6.100 plus the applicable follow-on programming preparation.
 
 **Topics:**
 
@@ -179,7 +179,7 @@ Your objective is to become proficient in programming before moving into low-lev
 
 ### 16. 6.1210 — Introduction to Algorithms [E]
 
-**Prerequisite:** 6.100A and the applicable discrete mathematics/probability preparation.
+**Prerequisite:** 6.100 and the applicable discrete mathematics/probability preparation.
 
 **Topics:**
 
@@ -275,7 +275,7 @@ This is where you begin understanding how computers actually work internally.
 
 ### 20. 6.1910 — Computation Structures [E]
 
-**Prerequisites:** 6.100A, 6.1903 or 6.1904, and Physics II (GIR), or permission.
+**Prerequisites:** 6.100, 6.1903 or 6.1904, and Physics II (GIR), or permission.
 
 **Topics:**
 
@@ -909,7 +909,7 @@ These subjects connect electrical engineering, computational mathematics and qua
 
 ### 46. 6.3000 — Signal Processing [E]
 
-**Prerequisite:** 6.100A.
+**Prerequisite:** 6.100.
 
 **Topics:**
 
@@ -1664,7 +1664,7 @@ If I were directing your academic development, I would prioritize the following.
 
 ## TIER 1 — MUST MASTER
 
-1. 6.100A — Programming in Python.
+1. 6.100 — Programming in Python.
     
 2. 6.1200 — Mathematics for Computer Science.
     
