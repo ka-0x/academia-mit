@@ -35,7 +35,7 @@ export interface ClassResource {
 }
 
 export interface ClassContact { label: string; value: string; }
-export interface ClassTextbook { title: string; author: string; year: number | null; publisher: string; url: string | null; note: string; }
+export interface ClassTextbook { title: string; author: string; year: number | null; publisher: string; url: string | null; driveUrl: string | null; note: string; }
 export interface ClassSchedule { lectures: string; recitations: string; officeHours: string; instructorOH: string; }
 export interface ClassAssignments { grading: string; fingerExercises: string; problemSets: string; exams: string; }
 export interface ClassPolicies { screens: string; collaboration: string; extensions: string; }
@@ -88,6 +88,7 @@ function parseFile(raw: string, file: string): ClassData {
       year: parsed.textbook.year == null ? null : Number(parsed.textbook.year),
       publisher: String(parsed.textbook.publisher ?? ''),
       url: parsed.textbook.url ? String(parsed.textbook.url) : null,
+      driveUrl: parsed.textbook.driveUrl ? String(parsed.textbook.driveUrl) : null,
       note: String(parsed.textbook.note ?? ''),
     } : null,
     readingsNote: String(parsed.readingsNote ?? ''),

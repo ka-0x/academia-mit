@@ -540,6 +540,7 @@ textbook:
   year: 2021
   publisher: "MIT Press"
   url: "https://github.com/guttag/Intro-to-Computation-and-Programming"
+  driveUrl: "https://drive.google.com/file/d/1sx5CF_g_G8WS4FzlQU025nsORusAqE3O/view?usp=drive_link"
   note: "Available as hard copy and as an e-book from MIT Libraries. Code and errata online."
 
 readingsNote: |

@@ -150,6 +150,11 @@ const jsonLd = {
               Code and errata <Icon name="external" size={12} />
             </a>
           )}
+          {data.textbook.driveUrl && (
+            <a class="btn btn-secondary btn-sm" style="margin-top: 0.75rem; margin-left: 0.5rem;" href={data.textbook.driveUrl} target="_blank" rel="noopener noreferrer">
+              Textbook (Google Drive) <Icon name="external" size={12} />
+            </a>
+          )}
           {data.readingsNote && <p class="small muted" style="margin-top: 0.75rem;">{data.readingsNote}</p>}
         </div>
       </section>
