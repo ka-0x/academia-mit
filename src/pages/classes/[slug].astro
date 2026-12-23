@@ -190,6 +190,22 @@ const jsonLd = {
       </section>
     )}
 
+    {data.readingMaterials.length > 0 && (
+      <section aria-labelledby="reading-materials-title">
+        <SectionHeader eyebrow="Readings" title="Reading materials" id="reading-materials-title" />
+        <ul class="aside-links" style="margin-top: 1rem;">
+          {data.readingMaterials.map((rm) => (
+            <li>
+              <a href={rm.url} target="_blank" rel="noopener noreferrer">
+                {rm.label} <Icon name="external" size={13} />
+              </a>
+              {rm.note && <p class="tiny faint" style="margin-top: 0.25rem;">{rm.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {data.schedule && (
       <section aria-labelledby="schedule-title">
         <SectionHeader eyebrow="Schedule" title="Class and office hours" id="schedule-title" />

@@ -396,6 +396,10 @@ textbooks:
     url: null
     driveUrl: "https://drive.google.com/file/d/1B_Dwuqu9W2x_YXLkc8UMNsDVD3qo3igh/view?usp=sharing"
     note: "1st ed., 2012. Required reading for binary arithmetic and digital logic."
+readingMaterials:
+  - label: "Computation Structures Online Materials"
+    url: "http://computationstructures.org/"
+    note: "Note: These materials correspond to the old version of 6.004, and parts of it are out of date."
 readingsNote: |
   The official resources page maps each topic to specific sections of the textbooks (binary
   arithmetic, C basics, arrays and pointers, structs, assembly, procedures). Use this map to

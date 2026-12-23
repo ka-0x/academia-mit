@@ -34,6 +34,7 @@ export interface ClassResource {
   type: string;
 }
 
+export interface ClassReadingMaterial { label: string; url: string; note: string; }
 export interface ClassContact { label: string; value: string; }
 export interface ClassTextbook { title: string; author: string; year: number | null; publisher: string; url: string | null; driveUrl: string | null; note: string; }
 export interface ClassSchedule { lectures: string; recitations: string; officeHours: string; instructorOH: string; }
@@ -59,6 +60,7 @@ export interface ClassData {
   contact: ClassContact[];
   textbook: ClassTextbook | null;
   textbooks: ClassTextbook[];
+  readingMaterials: ClassReadingMaterial[];
   readingsNote: string;
   schedule: ClassSchedule | null;
   assignments: ClassAssignments | null;
@@ -105,6 +107,11 @@ function parseFile(raw: string, file: string): ClassData {
       url: t.url ? String(t.url) : null,
       driveUrl: t.driveUrl ? String(t.driveUrl) : null,
       note: String(t.note ?? ''),
+    })),
+    readingMaterials: (parsed.readingMaterials ?? []).map((r: any) => ({
+      label: String(r.label ?? ''),
+      url: String(r.url ?? ''),
+      note: String(r.note ?? ''),
     })),
     readingsNote: String(parsed.readingsNote ?? ''),
     schedule: parsed.schedule ? {
