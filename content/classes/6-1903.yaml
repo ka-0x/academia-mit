@@ -373,14 +373,29 @@ contact:
     value: "https://llp.mit.edu/6190/FA26/queue"
   - label: "Staff directory"
     value: "https://llp.mit.edu/6190/FA26/staff"
-textbook:
-  title: "The C Programming Language, Second Edition"
-  author: "Brian W. Kernighan and Dennis M. Ritchie"
-  year: 1988
-  publisher: "Prentice Hall"
-  url: "https://colorcomputerarchive.com/repo/Documents/Books/The%20C%20Programming%20Language%20%28Kernighan%20Ritchie%29.pdf"
-  driveUrl: null
-  note: "Required. MIT Libraries link and online version (bibliu) also available; full PDF linked above."
+textbook: null
+textbooks:
+  - title: "Computer Organization and Design: The Hardware Software Interface, RISC-V Edition"
+    author: "David A. Patterson and John L. Hennessy"
+    year: 2017
+    publisher: "Morgan Kaufmann"
+    url: null
+    driveUrl: "https://drive.google.com/file/d/1B_Dwuqu9W2x_YXLkc8UMNsDVD3qo3igh/view?usp=sharing"
+    note: "RISC-V Edition, 1st ed., 2017. Required reading for assembly and procedures."
+  - title: "The C Programming Language, Second Edition"
+    author: "Brian W. Kernighan and Dennis M. Ritchie"
+    year: 1988
+    publisher: "Prentice Hall"
+    url: "https://colorcomputerarchive.com/repo/Documents/Books/The%20C%20Programming%20Language%20%28Kernighan%20Ritchie%29.pdf"
+    driveUrl: "https://drive.google.com/file/d/15K6DXCDtO72VxeUWjlTpsLTirBsInJ-L/view?usp=sharing"
+    note: "Required. MIT Libraries link and online version (bibliu) also available; full PDF linked above."
+  - title: "Digital Design: A Systems Approach"
+    author: "William J. Dally and R. Curtis Harting"
+    year: 2012
+    publisher: "Cambridge University Press"
+    url: null
+    driveUrl: "https://drive.google.com/file/d/1B_Dwuqu9W2x_YXLkc8UMNsDVD3qo3igh/view?usp=sharing"
+    note: "1st ed., 2012. Required reading for binary arithmetic and digital logic."
 readingsNote: |
   The official resources page maps each topic to specific sections of the textbooks (binary
   arithmetic, C basics, arrays and pointers, structs, assembly, procedures). Use this map to

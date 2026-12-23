@@ -161,6 +161,35 @@ const jsonLd = {
       </section>
     )}
 
+    {data.textbooks.length > 0 && (
+      <section aria-labelledby="textbooks-title">
+        <SectionHeader eyebrow="Readings" title="Textbooks" id="textbooks-title" />
+        <div class="stack" style="--stack-gap: 1rem; margin-top: 1rem;">
+          {data.textbooks.map((tb) => (
+            <div class="panel" style="padding: 1.25rem 1.5rem;">
+              <p class="list-row-title">{tb.title}</p>
+              <p class="small muted" style="margin-top: 0.25rem;">
+                {tb.author}{tb.year ? `, ${tb.year}` : ''}{tb.publisher ? ` · ${tb.publisher}` : ''}
+              </p>
+              {tb.note && <p class="tiny faint" style="margin-top: 0.5rem;">{tb.note}</p>}
+              <div class="chip-row" style="margin-top: 0.75rem; gap: 0.4rem;">
+                {tb.url && (
+                  <a class="btn btn-secondary btn-sm" href={tb.url} target="_blank" rel="noopener noreferrer">
+                    Code and errata <Icon name="external" size={12} />
+                  </a>
+                )}
+                {tb.driveUrl && (
+                  <a class="btn btn-secondary btn-sm" href={tb.driveUrl} target="_blank" rel="noopener noreferrer">
+                    Textbook (Google Drive) <Icon name="external" size={12} />
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     {data.schedule && (
       <section aria-labelledby="schedule-title">
         <SectionHeader eyebrow="Schedule" title="Class and office hours" id="schedule-title" />

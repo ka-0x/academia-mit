@@ -58,6 +58,7 @@ export interface ClassData {
   variants: string;
   contact: ClassContact[];
   textbook: ClassTextbook | null;
+  textbooks: ClassTextbook[];
   readingsNote: string;
   schedule: ClassSchedule | null;
   assignments: ClassAssignments | null;
@@ -96,6 +97,15 @@ function parseFile(raw: string, file: string): ClassData {
       driveUrl: parsed.textbook.driveUrl ? String(parsed.textbook.driveUrl) : null,
       note: String(parsed.textbook.note ?? ''),
     } : null,
+    textbooks: (parsed.textbooks ?? []).map((t: any) => ({
+      title: String(t.title ?? ''),
+      author: String(t.author ?? ''),
+      year: t.year == null ? null : Number(t.year),
+      publisher: String(t.publisher ?? ''),
+      url: t.url ? String(t.url) : null,
+      driveUrl: t.driveUrl ? String(t.driveUrl) : null,
+      note: String(t.note ?? ''),
+    })),
     readingsNote: String(parsed.readingsNote ?? ''),
     schedule: parsed.schedule ? {
       lectures: String(parsed.schedule.lectures ?? ''),
