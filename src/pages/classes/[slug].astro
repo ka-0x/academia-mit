@@ -283,6 +283,27 @@ const jsonLd = {
       </section>
     )}
 
+    {data.references.length > 0 && (
+      <section aria-labelledby="references-title">
+        <SectionHeader eyebrow="Reference" title="Related classes from other years" id="references-title" />
+        <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
+          The same material is taught under different course numbers and years. These official class sites let you compare syllabi, lectures, and problem sets.
+        </p>
+        <div class="stack" style="--stack-gap: 1rem; margin-top: 1rem;">
+          {data.references.map((ref) => (
+            <div class="panel" style="padding: 1.25rem 1.5rem;">
+              <p class="card-kicker" style="margin-bottom: 0.25rem;">{ref.label}</p>
+              <p class="list-row-title" style="margin-bottom: 0.25rem;">{ref.title}</p>
+              {ref.note && <p class="tiny faint" style="margin-bottom: 0.5rem;">{ref.note}</p>}
+              <a class="btn btn-secondary btn-sm" href={ref.url} target="_blank" rel="noopener noreferrer">
+                Open class site <Icon name="external" size={12} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     {data.weeks.map((week) => (
       <section aria-labelledby={`week-${week.number}-title`}>
         <SectionHeader eyebrow={`Week ${week.number}`} title={`Week ${week.number}`} id={`week-${week.number}-title`} />
