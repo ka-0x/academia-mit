@@ -11,7 +11,7 @@ subjects:
   - code: "6.100"
     title: "Introduction to Computer Science Programming"
     school: "MIT"
-    units: 6
+    units: 12
   - code: "8.01"
     title: "Classical Mechanics"
     school: "MIT"

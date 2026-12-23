@@ -51,7 +51,7 @@ Both live under the tracker on `/curriculum` (and the timetable also shows on `/
     - code: "6.100"
       title: "Introduction to Computer Science Programming"
       school: "MIT"
-      units: 6
+      units: 12
       note: "Optional note"
   ```
 

@@ -4,7 +4,7 @@
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 8 subjects, 76 units."
+    note: "My custom academic calendar. 8 subjects, 82 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -16,7 +16,7 @@ terms:
       - code: "6.100"
         title: "Introduction to Computer Science Programming"
         school: "MIT"
-        units: 6
+        units: 12
         track: "6-3"
         subjectId: "6-100a"
         classPage: "6-100a"
