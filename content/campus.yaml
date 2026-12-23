@@ -12,6 +12,7 @@ terms:
         units: 8
         status: "in-progress"
         note: "1A and 1B, 4 units each"
+        classPage: "math-1a1b-precalculus"
       - code: "6.100"
         title: "Introduction to Computer Science Programming"
         school: "MIT"
@@ -20,12 +21,13 @@ terms:
         subjectId: "6-100a"
         classPage: "6-100a"
         status: "in-progress"
-      - code: "8.01"
+      - code: "8.012"
         title: "Classical Mechanics"
         school: "MIT"
         units: 12
         track: "6-3"
         subjectId: null
+        classPage: "8-012"
         status: "in-progress"
       - code: "ENGR 40M"
         title: "An Introduction to Making: What is EE?"
@@ -41,6 +43,7 @@ terms:
         units: 12
         track: "6-3"
         subjectId: null
+        classPage: "3-091"
         status: "in-progress"
       - code: "6.001"
         title: "Structure and Interpretation of Computer Programs"
@@ -48,6 +51,7 @@ terms:
         units: 15
         track: "6-3"
         subjectId: null
+        classPage: "6-001"
         status: "in-progress"
       - code: "6.1903"
         title: "Introduction to Low-level Programming in C and Assembly"

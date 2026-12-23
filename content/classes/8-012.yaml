@@ -1,0 +1,256 @@
+# Class: 8.012 Physics I: Classical Mechanics (Fall 2008)
+# Source: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/ (MIT OCW). Independent self-study; not MIT enrollment.
+slug: 8-012
+code: "8.012"
+title: "Physics I: Classical Mechanics"
+term: "Fall 2008"
+school: "MIT"
+units: 12
+officialUrl: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"
+canvasUrl: null
+announcementsUrl: null
+description: "Advanced version of first-year classical mechanics for students with a strong mathematical background (single-variable calculus and vector algebra). Covers vectors, kinematics, forces, motion, momentum, energy, angular motion, angular momentum, gravity, planetary motion, moving frames, and the motion of rigid bodies. Provides the best preparation for upper-level physics courses."
+weeks:
+  - number: 1
+    entries:
+      - date: ""
+        kind: lecture
+        number: 1
+        title: "Intro and vector definitions"
+        readings: "Kleppner & Kolenkow Ch 1"
+      - date: ""
+        kind: lecture
+        number: 2
+        title: "Motion in cartesian and polar coordinates"
+      - date: ""
+        kind: lecture
+        number: 3
+        title: "Newton's laws and forces"
+        readings: "Kleppner & Kolenkow Ch 2"
+      - date: ""
+        kind: note
+        label: "Problem set 1 due"
+  - number: 2
+    entries:
+      - date: ""
+        kind: lecture
+        number: 4
+        title: "Application of Newton's laws I"
+      - date: ""
+        kind: lecture
+        number: 5
+        title: "Application of Newton's laws II"
+      - date: ""
+        kind: note
+        label: "Problem set 2 due"
+      - date: ""
+        kind: lecture
+        number: 6
+        title: "Momentum"
+        readings: "Kleppner & Kolenkow Ch 3"
+  - number: 3
+    entries:
+      - date: ""
+        kind: exam
+        title: "Exam 1"
+      - date: ""
+        kind: lecture
+        number: 7
+        title: "Collisions I"
+      - date: ""
+        kind: lecture
+        number: 8
+        title: "Rocket motion"
+      - date: ""
+        kind: note
+        label: "Problem set 3 due"
+  - number: 4
+    entries:
+      - date: ""
+        kind: lecture
+        number: 9
+        title: "Energy"
+        readings: "Kleppner & Kolenkow Ch 4"
+      - date: ""
+        kind: lecture
+        number: 10
+        title: "Potential energy"
+      - date: ""
+        kind: note
+        label: "Problem set 4 due"
+      - date: ""
+        kind: lecture
+        number: 11
+        title: "Energy conservation"
+  - number: 5
+    entries:
+      - date: ""
+        kind: lecture
+        number: 12
+        title: "Collisions II"
+      - date: ""
+        kind: note
+        label: "Problem set 5 due"
+      - date: ""
+        kind: exam
+        title: "Exam 2"
+  - number: 6
+    entries:
+      - date: ""
+        kind: lecture
+        number: 13
+        title: "Fixed axis rotation"
+        readings: "Kleppner & Kolenkow Ch 6"
+      - date: ""
+        kind: lecture
+        number: 14
+        title: "Moment of inertia"
+      - date: ""
+        kind: note
+        label: "Problem set 6 due"
+      - date: ""
+        kind: lecture
+        number: 15
+        title: "Rotational and translational motion"
+  - number: 7
+    entries:
+      - date: ""
+        kind: lecture
+        number: 16
+        title: "Rigid body motion"
+        readings: "Kleppner & Kolenkow Ch 7"
+      - date: ""
+        kind: note
+        label: "Problem set 7 due"
+      - date: ""
+        kind: lecture
+        number: 17
+        title: "Gyroscopic motion I"
+      - date: ""
+        kind: lecture
+        number: 18
+        title: "Gyroscopic motion II"
+      - date: ""
+        kind: note
+        label: "Problem set 8 due"
+  - number: 8
+    entries:
+      - date: ""
+        kind: lecture
+        number: 19
+        title: "Cavendish experiment"
+      - date: ""
+        kind: exam
+        title: "Exam 3"
+  - number: 9
+    entries:
+      - date: ""
+        kind: lecture
+        number: 20
+        title: "Moment of inertia tensor"
+      - date: ""
+        kind: lecture
+        number: 21
+        title: "Euler's equations / accelerated reference frames"
+        readings: "Kleppner & Kolenkow Ch 7-8"
+      - date: ""
+        kind: note
+        label: "Project due"
+      - date: ""
+        kind: lecture
+        number: 22
+        title: "Accelerated and rotating reference frames"
+        readings: "Kleppner & Kolenkow Ch 8"
+      - date: ""
+        kind: note
+        label: "Problem set 9 due"
+  - number: 10
+    entries:
+      - date: ""
+        kind: lecture
+        number: 23
+        title: "Central force motion and Kepler's laws"
+        readings: "Kleppner & Kolenkow Ch 9"
+      - date: ""
+        kind: lecture
+        number: 24
+        title: "Foundations of relativity"
+        readings: "Kleppner & Kolenkow Ch 11"
+      - date: ""
+        kind: exam
+        title: "Final exam"
+resources:
+  - label: "Official class site (OCW)"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"
+    type: "official"
+  - label: "Syllabus"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/syllabus/"
+    type: "official"
+  - label: "Calendar"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/calendar/"
+    type: "official"
+  - label: "Readings"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/readings/"
+    type: "official"
+  - label: "Assignments"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/assignments/"
+    type: "official"
+  - label: "Exams"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/exams/"
+    type: "official"
+  - label: "Projects"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/projects/"
+    type: "official"
+  - label: "Related resources"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/related-resources/"
+    type: "official"
+  - label: "Practice exams (previous years)"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/related-resources/"
+    type: "practice"
+  - label: "Cavendish experiment video (MIT TechTV)"
+    url: "http://techtv.mit.edu/videos/1050-cavendish-experiment"
+    type: "video"
+  - label: "Course 6-3 tracker subject page"
+    url: "/curriculum/6-3/8-012"
+    type: "internal"
+overview: |
+  Physics 8.012 is the advanced version of first-year Classical Mechanics. It covers the same material as 8.01 and 8.01L, but at a faster pace and in slightly more depth. 8.012 is intended for students with a strong mathematical background (mastery of single-variable calculus and vector algebra) and interest in physics. It provides the best preparation for upper-level courses, in particular 8.03 Physics III and 8.09 Classical Mechanics III.
+
+  Main topics: Vectors, Kinematics, Forces, Motion, Momentum, Energy, Angular Motion, Angular Momentum, Gravity, Planetary Motion, Moving Frames, and the Motion of Rigid Bodies.
+variants: ""
+contact:
+  - label: "Instructor"
+    value: "Prof. Adam Burgasser"
+textbook:
+  title: "An Introduction to Mechanics"
+  author: "Daniel Kleppner and Robert J. Kolenkow"
+  year: 1973
+  publisher: "McGraw-Hill"
+  url: null
+  driveUrl: null
+  note: "ISBN 9780070350489. Required textbook; readings listed per lecture."
+readingsNote: |
+  Readings are by lecture; see the Readings page for the full lecture-to-chapter map. Problem sets are weekly (10 total) and are linked from the Assignments page.
+schedule:
+  lectures: "2 sessions/week, 1.5 hours/session"
+  recitations: "2 sessions/week, 1 hour/session"
+  officeHours: ""
+  instructorOH: ""
+assignments:
+  grading: |
+    Homework 25%, in-lecture concept tests 5%, project 5%, three midterm exams 45% (15% each), final exam 20%.
+  fingerExercises: ""
+  problemSets: |
+    Weekly problem sets (10 total), graded on correctness with all work shown. Free discussion allowed; write-up must be your own.
+  exams: |
+    Three in-class midterm exams and one comprehensive final exam. No books, notes, calculators, computers, or other study aides permitted; a list of helpful equations is provided.
+policies:
+  screens: ""
+  collaboration: |
+    Students may freely discuss homework problems, but must write up solutions completely on their own. Do not copy solutions from other students. Do not consult solutions from previous years or from the web.
+  extensions: ""
+examPractice:
+  - label: "Practice exams from previous years (2005-2007)"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/pages/related-resources/"
+problemSets: []
+references: []

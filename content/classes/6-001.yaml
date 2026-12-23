@@ -1,0 +1,426 @@
+# Class: 6.001 Structure and Interpretation of Computer Programs (Spring 2005)
+# Source: https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/ (MIT OCW). Independent self-study; not MIT enrollment.
+slug: 6-001
+code: "6.001"
+title: "Structure and Interpretation of Computer Programs"
+term: "Spring 2005"
+school: "MIT"
+units: 12
+officialUrl: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/"
+canvasUrl: null
+announcementsUrl: null
+description: "Introduction to the principles of computation. Students learn to explain and apply basic methods from programming languages to analyze computational systems and generate computational solutions to abstract problems. Substantial weekly programming assignments are an integral part of the course. Topics include building abstractions, controlling interaction, designing new languages, recursion, higher-order procedures, data abstraction, mutation, object-oriented programming, interpreters, lazy evaluation, and computability."
+weeks:
+  - number: 1
+    entries:
+      - date: ""
+        kind: lecture
+        number: 1
+        title: "Introduction to Computation"
+      - date: ""
+        kind: recitation
+        title: "Introduction to Computation (cont.)"
+      - date: ""
+        kind: lecture
+        number: 2
+        title: "Scheme Basics"
+        readings: "SICP 1.1"
+      - date: ""
+        kind: recitation
+        title: "Scheme Basics (cont.)"
+      - date: ""
+        kind: note
+        label: "Project 0 due"
+      - date: ""
+        kind: note
+        label: "Lectures 1-2 exercises due"
+  - number: 2
+    entries:
+      - date: ""
+        kind: lecture
+        number: 3
+        title: "Procedures, Processes, and Recursion"
+        readings: "SICP 1.2"
+      - date: ""
+        kind: recitation
+        title: "Procedures, Processes, and Recursion (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 1 due"
+      - date: ""
+        kind: lecture
+        number: 4
+        title: "Orders of Growth and Kinds of Procedures"
+        readings: "SICP 1.2"
+      - date: ""
+        kind: recitation
+        title: "Orders of Growth and Kinds of Procedures (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 3-4 exercises due"
+  - number: 3
+    entries:
+      - date: ""
+        kind: lecture
+        number: 5
+        title: "Data Abstraction"
+        readings: "SICP 2.1"
+      - date: ""
+        kind: recitation
+        title: "Data Abstraction (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 2 due"
+      - date: ""
+        kind: lecture
+        number: 6
+        title: "Higher Order Procedures"
+        readings: "SICP 1.3"
+      - date: ""
+        kind: recitation
+        title: "Higher Order Procedures (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 5-6 exercises due"
+      - date: ""
+        kind: note
+        label: "Project 1 due"
+  - number: 4
+    entries:
+      - date: ""
+        kind: recitation
+        title: "Higher Order Procedures (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 3 due"
+      - date: ""
+        kind: lecture
+        number: 7
+        title: "Good Programming Practices"
+      - date: ""
+        kind: recitation
+        title: "Good Programming Practices (cont.)"
+  - number: 5
+    entries:
+      - date: ""
+        kind: lecture
+        number: 8
+        title: "Using Higher Order Procedures"
+        readings: "SICP 1.3, 2.2.4"
+      - date: ""
+        kind: exam
+        title: "Quiz 1"
+      - date: ""
+        kind: note
+        label: "Lectures 7-9 exercises due"
+  - number: 6
+    entries:
+      - date: ""
+        kind: lecture
+        number: 9
+        title: "Symbols and Quotation"
+        readings: "SICP 2.3"
+      - date: ""
+        kind: recitation
+        title: "Symbols and Quotation (cont.)"
+      - date: ""
+        kind: lecture
+        number: 10
+        title: "Tagged Data"
+        readings: "SICP 2.4"
+      - date: ""
+        kind: recitation
+        title: "Tagged Data (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 4 due"
+  - number: 7
+    entries:
+      - date: ""
+        kind: lecture
+        number: 11
+        title: "Advanced Data Types"
+      - date: ""
+        kind: recitation
+        title: "Advanced Data Types (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 10-11 exercises due"
+      - date: ""
+        kind: note
+        label: "Project 2 due"
+      - date: ""
+        kind: lecture
+        number: 12
+        title: "Data Mutation"
+        readings: "SICP 3.3.1-3.3.3"
+      - date: ""
+        kind: recitation
+        title: "Data Mutation (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 5 due"
+  - number: 8
+    entries:
+      - date: ""
+        kind: lecture
+        number: 13
+        title: "Trees, Graphs and Search (live lecture)"
+      - date: ""
+        kind: recitation
+        title: "Trees, Graphs and Search (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 12-13 exercises due"
+      - date: ""
+        kind: lecture
+        number: 14
+        title: "Graphs and Search (live lecture)"
+      - date: ""
+        kind: recitation
+        title: "Graphs and Search (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 6 due"
+  - number: 9
+    entries:
+      - date: ""
+        kind: lecture
+        number: 15
+        title: "Environment Model"
+        readings: "SICP 3.1, 3.2"
+      - date: ""
+        kind: recitation
+        title: "Environment Model (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 14-15 exercises due"
+      - date: ""
+        kind: note
+        label: "Project 3 due"
+      - date: ""
+        kind: lecture
+        number: 16
+        title: "Object Oriented Programming I"
+      - date: ""
+        kind: recitation
+        title: "Object Oriented Programming I (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 7 due"
+  - number: 10
+    entries:
+      - date: ""
+        kind: lecture
+        number: 17
+        title: "Object Oriented Programming II"
+      - date: ""
+        kind: recitation
+        title: "Object Oriented Programming II (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 16-17 exercises due"
+      - date: ""
+        kind: lecture
+        number: 18
+        title: "Object Oriented Programming III"
+      - date: ""
+        kind: recitation
+        title: "Object Oriented Programming III (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 8 due"
+  - number: 11
+    entries:
+      - date: ""
+        kind: lecture
+        number: 19
+        title: "Interpretation"
+      - date: ""
+        kind: recitation
+        title: "Interpretation (cont.)"
+      - date: ""
+        kind: note
+        label: "Project 4 due"
+      - date: ""
+        kind: exam
+        title: "Quiz 2"
+  - number: 12
+    entries:
+      - date: ""
+        kind: lecture
+        number: 20
+        title: "The Meta-circular Evaluator"
+        readings: "SICP 4.1"
+      - date: ""
+        kind: recitation
+        title: "The Meta-circular Evaluator (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 18-20 exercises due"
+      - date: ""
+        kind: lecture
+        number: 21
+        title: "Lazy Evaluation"
+        readings: "SICP 4.2, 3.5"
+      - date: ""
+        kind: recitation
+        title: "Lazy Evaluation (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 9 due"
+  - number: 13
+    entries:
+      - date: ""
+        kind: lecture
+        number: 22
+        title: "Asynchronous Computing"
+        readings: "SICP 3.4"
+      - date: ""
+        kind: recitation
+        title: "Asynchronous Computing (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 21-22 exercises due"
+      - date: ""
+        kind: lecture
+        number: 23
+        title: "Universal Machines"
+      - date: ""
+        kind: recitation
+        title: "Universal Machines (cont.)"
+      - date: ""
+        kind: note
+        label: "Problem set 10 due"
+      - date: ""
+        kind: lecture
+        number: 24
+        title: "Geometric Folding Algorithms: Origami, Linkages, and Polyhedra (guest lecture by Erik Demaine)"
+      - date: ""
+        kind: recitation
+        title: "Geometric Folding Algorithms (cont.)"
+      - date: ""
+        kind: note
+        label: "Lectures 23-24 exercises due"
+      - date: ""
+        kind: note
+        label: "Project 5 due"
+      - date: ""
+        kind: lecture
+        number: 25
+        title: "Peer-To-Peer Computing Research: A Fad? (guest lecture by Frans Kaashoek)"
+      - date: ""
+        kind: recitation
+        title: "Peer-To-Peer Computing Research (cont.)"
+      - date: ""
+        kind: lecture
+        number: 26
+        title: "Computability"
+      - date: ""
+        kind: note
+        label: "Lectures 25-26 exercises due"
+      - date: ""
+        kind: exam
+        title: "Final exam"
+resources:
+  - label: "Official class site (OCW)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/"
+    type: "official"
+  - label: "Syllabus"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/syllabus/"
+    type: "official"
+  - label: "Calendar"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/calendar/"
+    type: "official"
+  - label: "Readings"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/readings/"
+    type: "official"
+  - label: "Lecture notes"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/lecture-notes/"
+    type: "official"
+  - label: "Video lectures"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/"
+    type: "video"
+  - label: "Recitations"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/recitations/"
+    type: "official"
+  - label: "Exams"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/exams/"
+    type: "official"
+  - label: "Projects"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/projects/"
+    type: "official"
+  - label: "Tools (Scheme)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/tools/tools/"
+    type: "official"
+  - label: "Related resources"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/related-resources/"
+    type: "official"
+  - label: "Full text of SICP (PDF)"
+    url: "https://web.mit.edu/6.001/6.037/sicp.pdf"
+    type: "reading"
+  - label: "SICP full text (ZIP)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/sicp_fulltext/"
+    type: "reading"
+  - label: "Project 0 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/project0/"
+    type: "project"
+  - label: "Project 1 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/project1/"
+    type: "project"
+  - label: "Project 2 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/project2/"
+    type: "project"
+  - label: "Project 3 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/web/"
+    type: "project"
+  - label: "Project 4 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/st05project4/"
+    type: "project"
+  - label: "Project 5 (PDF)"
+    url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/resources/project5_eval/"
+    type: "project"
+  - label: "Course 6-3 tracker subject page"
+    url: "/curriculum/6-3/6-001"
+    type: "internal"
+overview: |
+  6.001 introduces students to the principles of computation. Upon completion, students should be able to explain and apply basic methods from programming languages to analyze computational systems and generate computational solutions to abstract problems. Substantial weekly programming assignments are an integral part of the course. This course is worth 4 Engineering Design Points.
+
+  Learning objectives include building abstractions, controlling interaction through conventional interfaces, designing new languages, recursive and iterative processes, higher-order procedures, data abstractions, procedures with state, dispatch on type, and understanding/modifying a Scheme interpreter.
+variants: ""
+contact:
+  - label: "Instructors"
+    value: "Prof. Eric Grimson, Prof. Peter Szolovits, Prof. Trevor Darrell"
+textbook:
+  title: "Structure and Interpretation of Computer Programs"
+  author: "Harold Abelson, Gerald Jay Sussman, and Julie Sussman"
+  year: 1996
+  publisher: "MIT Press"
+  url: "https://mitpress.mit.edu/9780262011532"
+  driveUrl: null
+  note: "2nd ed. ISBN 9780262011532. Full text available online (PDF) and as ZIP from OCW."
+readingsNote: |
+  Readings are by lecture and reference sections of SICP (see Readings page for the lecture-to-section map). Problem sets are released weekly onto the 6.001 online tutor system (not freely published here).
+schedule:
+  lectures: "Tuesdays and Thursdays, 1 hour/session (live + online)"
+  recitations: "Wednesdays and Fridays, 1 hour/session"
+  officeHours: "Tutorials: 1 hour/week, small group"
+  instructorOH: ""
+assignments:
+  grading: |
+    Two midterm quizzes 25%, final exam 25%, projects 30%, problem sets 10%, course participation in recitations and tutorials 10%. You must complete the projects to pass.
+  fingerExercises: |
+    Short "finger exercises" reinforce material from each lecture; completed and submitted online via the 6.001 tutor system.
+  problemSets: |
+    Weekly problem sets with short finger exercises and longer problems, due typically Tuesday at midnight. Submitted via the online tutor system. Late homework not accepted.
+  exams: |
+    Quiz 1 after lecture 8, Quiz 2 after recitation 19, final exam during finals period. See Exams page for PDFs.
+policies:
+  screens: ""
+  collaboration: |
+    Problem sets should be completed individually (tutoring help allowed). Projects encourage collaboration in brainstorming/design, but each student writes their own code and write-up; list collaborators. Copying another person's work is an academic offense.
+  extensions: |
+    Late homework not accepted. In case of illness, arrange with recitation instructor and tutor.
+examPractice: []
+problemSets: []
+references: []
