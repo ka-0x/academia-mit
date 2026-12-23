@@ -1,0 +1,171 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { getClass, getClassSlugs, type ClassEntry } from '../../lib/classes';
+import { formatDate } from '../../lib/format';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const slugs = await getClassSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+};
+
+const slug = Astro.params.slug as string;
+const data = await getClass(slug);
+if (!data) throw new Error(`Class ${slug} not found.`);
+
+const kindLabel: Record<ClassEntry['kind'], string> = {
+  lecture: 'Lecture',
+  recitation: 'Recitation',
+  exam: 'Exam',
+  pset: 'Problem set',
+  note: 'Note',
+};
+
+const kindColor: Record<ClassEntry['kind'], string> = {
+  lecture: 'var(--status-progress)',
+  recitation: 'var(--status-idle)',
+  exam: 'var(--status-paused, #b00020)',
+  pset: 'var(--gold)',
+  note: 'var(--muted)',
+};
+
+const linkLabels: Record<string, string> = {
+  preLectureCode: 'Pre-lecture code',
+  slides: 'Slides',
+  code: 'Code',
+  fingerExercise: 'Finger exercise',
+  questions: 'Questions',
+  solutions: 'Solutions',
+};
+
+const internalUrl = (url: string) => (url.startsWith('/') ? withBase(url) : url);
+
+const jsonLd = {
+  '@type': 'Course',
+  name: `${data.code} — ${data.title}`,
+  description: data.description,
+  provider: { '@type': 'Organization', name: 'MIT (official class site, independent self-study)' },
+};
+---
+
+<BaseLayout
+  title={`${data.code} — ${data.title}`}
+  description={`${data.code} ${data.title} (${data.term}): full class calendar with lectures, recitations, exams, problem sets and notes. Independent self-study of the MIT curriculum.`}
+  jsonLd={jsonLd}
+>
+  <header class="page-hero">
+    <div class="container-page">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Campus', href: '/curriculum' },
+          { label: data.code },
+        ]}
+      />
+      <div class="page-hero-inner" style="margin-top: 1.5rem;">
+        <div>
+          <p class="eyebrow">Class · {data.term}</p>
+          <h1 style="max-width: 26ch; font-size: clamp(2rem, 5vw, 4rem);">{data.title}</h1>
+          <div class="meta-row" style="margin-top: 1.2rem;">
+            <span class="gold mono" style="font-size: 0.92rem;">{data.code}</span>
+            <span class="dot">{data.school}</span>
+            {data.units !== null && <span class="dot">{data.units} units</span>}
+            <span class="dot">{data.term}</span>
+          </div>
+          <p class="lede" style="margin-top: 1rem; max-width: 60ch;">{data.description}</p>
+          <div class="chip-row" style="margin-top: 1.1rem;">
+            <a class="btn btn-secondary btn-sm" href={data.officialUrl} target="_blank" rel="noopener noreferrer">
+              Official class site <Icon name="external" size={14} />
+            </a>
+            {data.canvasUrl && (
+              <a class="btn btn-secondary btn-sm" href={data.canvasUrl} target="_blank" rel="noopener noreferrer">
+                Canvas <Icon name="external" size={14} />
+              </a>
+            )}
+            {data.announcementsUrl && (
+              <a class="btn btn-ghost btn-sm" href={data.announcementsUrl} target="_blank" rel="noopener noreferrer">
+                Announcements <Icon name="external" size={14} />
+              </a>
+            )}
+          </div>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Independent self-study</strong>
+          This page mirrors the publicly available calendar of the MIT class. It is not MIT enrollment, a degree or a credential. Source: {data.officialUrl}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <section aria-labelledby="resources-title">
+      <SectionHeader eyebrow="Resources" title="Links" id="resources-title" />
+      <ul class="aside-links" style="margin-top: 1rem;">
+        {data.resources.map((resource) => (
+          <li>
+            <a href={internalUrl(resource.url)} target={resource.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+              {resource.label} <Icon name="external" size={13} />
+            </a>
+            <span class="tiny faint" style="margin-left: 0.4rem;">{resource.type}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <div class="container-page section-tight stack" style="--stack-gap: 2.5rem;">
+    {data.weeks.map((week) => (
+      <section aria-labelledby={`week-${week.number}-title`}>
+        <SectionHeader eyebrow={`Week ${week.number}`} title={`Week ${week.number}`} id={`week-${week.number}-title`} />
+        <div class="list-rows" style="margin-top: 1rem;">
+          {week.entries.map((entry) => (
+            <article class="list-row" style="align-items: flex-start;">
+              <div class="list-row-main" style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <div style="min-width: 6.5rem;">
+                  <p class="mono gold" style="font-size: 0.78rem;">{formatDate(entry.date, '—')}</p>
+                  <span class="badge" style={`margin-top: 0.35rem; color: ${kindColor[entry.kind]};`}>{kindLabel[entry.kind]}</span>
+                </div>
+                <div style="flex: 1;">
+                  {entry.number != null && (
+                    <p class="card-kicker" style="margin-bottom: 0.25rem;">Lecture {entry.number}</p>
+                  )}
+                  {entry.title && <p class="list-row-title">{entry.title}</p>}
+                  {entry.label && <p class="list-row-title">{entry.label}</p>}
+                  {entry.coverage && <p class="small muted" style="margin-top: 0.25rem;">{entry.coverage}</p>}
+                  {entry.readings && (
+                    <p class="small muted" style="margin-top: 0.25rem;">
+                      <strong>Readings:</strong> {entry.readings}
+                    </p>
+                  )}
+                  {entry.note && <p class="tiny faint" style="margin-top: 0.35rem;">{entry.note}</p>}
+                  {entry.links && Object.keys(entry.links).length > 0 && (
+                    <div class="chip-row" style="margin-top: 0.5rem; gap: 0.4rem;">
+                      {Object.entries(entry.links).map(([key, url]) =>
+                        url ? (
+                          <a class="btn btn-secondary btn-sm" href={url} target="_blank" rel="noopener noreferrer">
+                            {linkLabels[key] ?? key} <Icon name="external" size={12} />
+                          </a>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
+                  {entry.link && (
+                    <div class="chip-row" style="margin-top: 0.5rem; gap: 0.4rem;">
+                      <a class="btn btn-secondary btn-sm" href={entry.link} target="_blank" rel="noopener noreferrer">
+                        Open <Icon name="external" size={12} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

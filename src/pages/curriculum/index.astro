@@ -52,6 +52,11 @@ for (const subject of getRoadmapSubjects().values()) {
 for (const [code, info] of subjectLinkMap) {
   subjectLinks[code.toLowerCase()] = withBase(`/curriculum/${info.track}/${info.id}`);
 }
+for (const term of campus.terms) {
+  for (const s of term.subjects) {
+    if (s.classPage) subjectLinks[s.code.toLowerCase()] = withBase(`/classes/${s.classPage}`);
+  }
+}
 const calendarSources = getCalendarSources();
 const registrarUrl =
   getCalendarFeeds().find((feed) => feed.id === 'mit-registrar')?.url ??
@@ -122,7 +127,7 @@ const statusLabel: Record<string, string> = {
         currentTerm && currentTerm.subjects.length > 0 ? (
           <div class="campus-class-grid">
             {currentTerm.subjects.map((subject) => {
-              const href = subjectHref(subject.code);
+              const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
               const status = subject.status ?? 'in-progress';
               return (
                 <article class="panel campus-class-card">
@@ -268,7 +273,7 @@ const statusLabel: Record<string, string> = {
               {term.note && <p class="tiny faint" style="margin-bottom: 0.8rem;">{term.note}</p>}
               <div class="campus-class-grid">
                 {term.subjects.map((subject) => {
-                  const href = subjectHref(subject.code);
+                  const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
                   const status = subject.status ?? 'completed';
                   return (
                     <article class="panel campus-class-card">

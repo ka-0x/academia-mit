@@ -8,6 +8,7 @@ export interface CampusSubject {
   units: number | null;
   track: string | null;
   subjectId: string | null;
+  classPage: string | null;
   status: string | null;
   note: string | null;
 }
@@ -41,6 +42,7 @@ export async function getCampus(): Promise<CampusData> {
       units: subject.units == null ? null : Number(subject.units),
       track: subject.track ? String(subject.track) : null,
       subjectId: subject.subjectId ? String(subject.subjectId) : null,
+      classPage: subject.classPage ? String(subject.classPage) : null,
       status: subject.status ? String(subject.status) : null,
       note: subject.note ? String(subject.note) : null,
     })),

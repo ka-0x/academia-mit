@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { buildViewData, getTracks, LEVEL_NAMES } from '../lib/curriculum';
 import { getRoadmaps, getRoadmapSubjects, entrySummary, roadmapStats } from '../lib/roadmaps';
+import { getClasses } from '../lib/classes';
 import { formatDate } from '../lib/format';
 
 interface SearchItem {
@@ -56,6 +57,18 @@ export const GET: APIRoute = async () => {
       type: 'subject',
       meta: `Subject · Course ${course.tracks.join(', ')} · Stage ${course.stageId} · ${course.level} ${LEVEL_NAMES[course.level]}`,
       badge: course.level,
+    });
+  }
+
+  const classes = await getClasses();
+  for (const cls of classes) {
+    items.push({
+      title: `${cls.code} — ${cls.title} (class)`,
+      description: trim(cls.description),
+      url: `/classes/${cls.slug}`,
+      type: 'page',
+      meta: `Class · ${cls.term} · ${cls.school}`,
+      badge: 'CL',
     });
   }
 

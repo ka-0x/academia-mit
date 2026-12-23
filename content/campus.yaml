@@ -18,6 +18,7 @@ terms:
         units: 6
         track: "6-3"
         subjectId: "6-100a"
+        classPage: "6-100a"
         status: "in-progress"
       - code: "8.01"
         title: "Classical Mechanics"
