@@ -54,6 +54,7 @@ terms:
         units: 6
         track: "6-3"
         subjectId: "6-1903"
+        classPage: "6-1903"
         status: "in-progress"
   - label: "Past terms"
     status: past

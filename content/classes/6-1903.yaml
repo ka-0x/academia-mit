@@ -1,0 +1,426 @@
+# Class: 6.1903 Introduction to Low-level Programming in C and Assembly (Fall 2026)
+# Source: https://llp.mit.edu/6190/FA26 (MIT, CAT-SOOP). Independent self-study; not MIT enrollment.
+slug: 6-1903
+code: "6.1903"
+title: "Introduction to Low-level Programming in C and Assembly"
+term: "Fall 2026"
+school: "MIT"
+units: 6
+officialUrl: "https://llp.mit.edu/6190/FA26"
+canvasUrl: null
+announcementsUrl: "https://piazza.com/mit/fall2026/61903/home"
+description: "Introduction to C and assembly language for students coming from a Python background (6.100A). Studies the C language with a focus on memory, pointers, and how data structures are stored in memory, the stack, and the heap, and studies assembly language to understand how high-level languages are translated to machine-level instructions."
+weeks:
+  - number: 1
+    entries:
+      - date: "2026-09-14"
+        kind: lecture
+        number: 1
+        title: "Unsigned binary, binary operations, C basics"
+        readings: "K&R Ch 1-4; Digital Design Ch 10 (binary arithmetic)"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L1.pdf"
+      - date: "2026-09-14"
+        kind: note
+        label: "Exercise 1 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex1"
+      - date: "2026-09-15"
+        kind: recitation
+        title: "Recitation 1"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation1"
+      - date: "2026-09-16"
+        kind: note
+        label: "Lab 1 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab1"
+      - date: "2026-09-16"
+        kind: note
+        label: "Postlab 1 released"
+        link: "https://llp.mit.edu/6190/FA26/material/postlabs/postlab1"
+      - date: "2026-09-20"
+        kind: note
+        label: "Exercise 1 due (11:59 PM)"
+      - date: "2026-09-20"
+        kind: note
+        label: "Lab 1 and Postlab 1 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab1"
+  - number: 2
+    entries:
+      - date: "2026-09-21"
+        kind: lecture
+        number: 2
+        title: "Representing negative numbers, floating point, ASCII, Unicode, signed operations, C pointers"
+        readings: "K&R Ch 5 (pointers, arrays)"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L2.pdf"
+      - date: "2026-09-21"
+        kind: note
+        label: "Exercise 2 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex2"
+      - date: "2026-09-22"
+        kind: recitation
+        title: "Recitation 2"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation2"
+      - date: "2026-09-27"
+        kind: note
+        label: "Exercise 2 due (11:59 PM)"
+  - number: 3
+    entries:
+      - date: "2026-09-28"
+        kind: exam
+        title: "Quiz 1 (9:30-10:00 AM)"
+        coverage: "Topics 1-2 (binary, C basics, pointers)"
+      - date: "2026-09-30"
+        kind: note
+        label: "Lab 2 and Postlab 2 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab2"
+      - date: "2026-10-04"
+        kind: note
+        label: "Lab 2 and Postlab 2 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab2"
+  - number: 4
+    entries:
+      - date: "2026-10-05"
+        kind: lecture
+        number: 3
+        title: "C string functions, structs"
+        readings: "K&R Ch 5 (strings), Ch 6 (structs)"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L3.pdf"
+      - date: "2026-10-05"
+        kind: note
+        label: "Exercise 3 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex3"
+      - date: "2026-10-06"
+        kind: recitation
+        title: "Recitation 3"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation3"
+      - date: "2026-10-07"
+        kind: note
+        label: "Lab 3 and Postlab 3 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab3"
+  - number: 5
+    entries:
+      - date: "2026-10-12"
+        kind: note
+        label: "Holiday (Indigenous Peoples' Day)"
+      - date: "2026-10-12"
+        kind: note
+        label: "Exercise 3 due (11:59 PM)"
+      - date: "2026-10-12"
+        kind: note
+        label: "Lab 3 and Postlab 3 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab3"
+      - date: "2026-10-13"
+        kind: note
+        label: "Monday schedule; Exam 1 review (7:30-9:30 PM)"
+      - date: "2026-10-15"
+        kind: exam
+        title: "Exam 1 (7:30-9:30 PM)"
+        coverage: "C topics only (Lectures 1-3)"
+        links:
+          questions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_1.pdf"
+          solutions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_1_soln.pdf"
+  - number: 6
+    entries:
+      - date: "2026-10-19"
+        kind: lecture
+        number: 4
+        title: "RISC-V Assembly I (Basics)"
+        readings: "COD Ch 2.1-2.3, 2.5-2.7, 2.10 (RISC-V)"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L4.pdf"
+      - date: "2026-10-19"
+        kind: note
+        label: "Exercise 4 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex4"
+      - date: "2026-10-20"
+        kind: recitation
+        title: "Recitation 4"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation4"
+      - date: "2026-10-21"
+        kind: note
+        label: "Lab 4 and Postlab 4 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab4"
+      - date: "2026-10-25"
+        kind: note
+        label: "Exercise 4 due (11:59 PM)"
+      - date: "2026-10-25"
+        kind: note
+        label: "Lab 4 and Postlab 4 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab4"
+  - number: 7
+    entries:
+      - date: "2026-10-26"
+        kind: lecture
+        number: 5
+        title: "RISC-V Assembly II (Stack and Procedures)"
+        readings: "COD Ch 2.8, 2.13 (procedures)"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L5.pdf"
+      - date: "2026-10-26"
+        kind: note
+        label: "Exercise 5 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex5"
+      - date: "2026-10-27"
+        kind: recitation
+        title: "Recitation 5"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation5"
+      - date: "2026-11-01"
+        kind: note
+        label: "Exercise 5 due (11:59 PM)"
+  - number: 8
+    entries:
+      - date: "2026-11-02"
+        kind: exam
+        title: "Quiz 2 (9:30-10:00 AM)"
+        coverage: "Topics 4-5 (RISC-V assembly, stack, procedures)"
+      - date: "2026-11-04"
+        kind: note
+        label: "Lab 5 and Postlab 5 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab5"
+      - date: "2026-11-08"
+        kind: note
+        label: "Lab 5 and Postlab 5 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab5"
+  - number: 9
+    entries:
+      - date: "2026-11-09"
+        kind: lecture
+        number: 6
+        title: "Memory Management"
+        links:
+          slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L6.pdf"
+      - date: "2026-11-09"
+        kind: note
+        label: "Exercise 6 released"
+        link: "https://llp.mit.edu/6190/FA26/material/exercises/ex6"
+      - date: "2026-11-10"
+        kind: recitation
+        title: "Recitation 6"
+        link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation6"
+      - date: "2026-11-11"
+        kind: note
+        label: "Holiday (Veterans Day)"
+      - date: "2026-11-15"
+        kind: note
+        label: "Exercise 6 due (11:59 PM)"
+  - number: 10
+    entries:
+      - date: "2026-11-16"
+        kind: exam
+        title: "Quiz 3 (9:30-10:00 AM)"
+        coverage: "Topics 1-6 (cumulative)"
+      - date: "2026-11-18"
+        kind: note
+        label: "Lab 6 and Postlab 6 released"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab6"
+      - date: "2026-11-22"
+        kind: note
+        label: "Lab 6 and Postlab 6 due (11:59 PM)"
+        link: "https://llp.mit.edu/6190/FA26/material/labs/lab6"
+  - number: 11
+    entries:
+      - date: "2026-11-26"
+        kind: note
+        label: "Holiday (Thanksgiving)"
+      - date: "2026-11-27"
+        kind: note
+        label: "Holiday (Thanksgiving)"
+  - number: 12
+    entries:
+      - date: "2026-12-01"
+        kind: note
+        label: "Exam 2 review (7:30-9:30 PM)"
+      - date: "2026-12-03"
+        kind: exam
+        title: "Exam 2 (7:30-9:30 PM)"
+        coverage: "All material (Lectures 1-6)"
+        links:
+          questions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_2.pdf"
+          solutions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_2_soln.pdf"
+  - number: 13
+    entries:
+      - date: "2026-12-10"
+        kind: note
+        label: "Last day of classes"
+resources:
+  - label: "Official class site (llp.mit.edu)"
+    url: "https://llp.mit.edu/6190/FA26"
+    type: "official"
+  - label: "Schedule (calendar)"
+    url: "https://llp.mit.edu/6190/FA26/schedule"
+    type: "official"
+  - label: "Staff directory"
+    url: "https://llp.mit.edu/6190/FA26/staff"
+    type: "official"
+  - label: "Piazza (course forum)"
+    url: "https://piazza.com/mit/fall2026/61903/home"
+    type: "discussion"
+  - label: "Help queue (lab checkoffs)"
+    url: "https://llp.mit.edu/6190/FA26/queue"
+    type: "official"
+  - label: "Course info"
+    url: "https://llp.mit.edu/6190/FA26/course_information"
+    type: "official"
+  - label: "Material overview (all topics)"
+    url: "https://llp.mit.edu/6190/FA26/material"
+    type: "official"
+  - label: "Exercises index"
+    url: "https://llp.mit.edu/6190/FA26/material/exercises"
+    type: "official"
+  - label: "Labs index"
+    url: "https://llp.mit.edu/6190/FA26/material/labs"
+    type: "official"
+  - label: "Postlabs index"
+    url: "https://llp.mit.edu/6190/FA26/material/postlabs"
+    type: "official"
+  - label: "Quizzes (all variants + solutions)"
+    url: "https://llp.mit.edu/6190/FA26/material/quizzes"
+    type: "official"
+  - label: "Practice exams (previous quarters)"
+    url: "https://llp.mit.edu/6190/FA26/material/practice_exams"
+    type: "official"
+  - label: "Exams (Fall 2026)"
+    url: "https://llp.mit.edu/6190/FA26/material/exams"
+    type: "official"
+  - label: "Lab 0: setup (starter zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab0/test_project.zip"
+    type: "lab"
+  - label: "Lab 1 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab1/6190_lab1.zip"
+    type: "lab"
+  - label: "Postlab 1 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab1/6190_postlab1.zip"
+    type: "lab"
+  - label: "Lab 2 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab2/6190_lab2.zip"
+    type: "lab"
+  - label: "Postlab 2 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/postlabs/postlab2/6190_postlab2.zip"
+    type: "lab"
+  - label: "Lab 3 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab3/6190_lab3.zip"
+    type: "lab"
+  - label: "Lab 4 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab4/6190_lab4.zip"
+    type: "lab"
+  - label: "Postlab 4 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/postlabs/postlab4/6190_postlab4.zip"
+    type: "lab"
+  - label: "Lab 5 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab5/6190_lab5.zip"
+    type: "lab"
+  - label: "Postlab 5 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/postlabs/postlab5/6190_postlab5.zip"
+    type: "lab"
+  - label: "Lab 6 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/labs/lab6/6190_lab6.zip"
+    type: "lab"
+  - label: "Postlab 6 starter (zip)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/postlabs/postlab6/6190_postlab6.zip"
+    type: "lab"
+  - label: "RISC-V ISA reference (PDF)"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/resources/references/riscv_isa_reference.pdf"
+    type: "reference"
+  - label: "Reading: The C Programming Language, 2nd ed (PDF)"
+    url: "https://colorcomputerarchive.com/repo/Documents/Books/The%20C%20Programming%20Language%20%28Kernighan%20Ritchie%29.pdf"
+    type: "reading"
+  - label: "Reading: The C Programming Language, 2nd ed (online, bibliu)"
+    url: "https://bibliu.com/app/#/view/books/9780133086218/epub/OEBPS/xhtml/toc.html"
+    type: "reading"
+  - label: "Reading: Digital Design (MIT Libraries)"
+    url: "http://library.mit.edu/item/002135433"
+    type: "reading"
+  - label: "Reading: Computer Organization and Design, RISC-V (MIT Libraries)"
+    url: "http://library.mit.edu/item/002588034"
+    type: "reading"
+  - label: "Reading: Computation Structures online materials"
+    url: "http://computationstructures.org/"
+    type: "reading"
+overview: |
+  Introduction to C and assembly language for students coming from a Python background (6.100A).
+  Studies the C language, focusing on memory and associated topics including pointers, and how
+  different data structures are stored in memory, the stack, and the heap, in order to build a
+  strong understanding of the constraints involved in manipulating complex data structures in
+  modern computational systems. Studies assembly language to facilitate a firm understanding of
+  how high-level languages are translated to machine-level instructions.
+
+  Prerequisite: 6.100A (6.0001).
+
+  The course is divided into 6 topics. Each topic has a lecture, recitation, exercises, lab, and postlab.
+variants: ""
+contact:
+  - label: "Instructors email"
+    value: "6190-instructors@csail.mit.edu"
+  - label: "Piazza (course forum)"
+    value: "https://piazza.com/mit/fall2026/61903/home"
+  - label: "Help queue"
+    value: "https://llp.mit.edu/6190/FA26/queue"
+  - label: "Staff directory"
+    value: "https://llp.mit.edu/6190/FA26/staff"
+textbook:
+  title: "The C Programming Language, Second Edition"
+  author: "Brian W. Kernighan and Dennis M. Ritchie"
+  year: 1988
+  publisher: "Prentice Hall"
+  url: "https://colorcomputerarchive.com/repo/Documents/Books/The%20C%20Programming%20Language%20%28Kernighan%20Ritchie%29.pdf"
+  driveUrl: null
+  note: "Required. MIT Libraries link and online version (bibliu) also available; full PDF linked above."
+readingsNote: |
+  The resources page maps specific sections of each textbook to each topic (binary arithmetic,
+  C basics, arrays and pointers, structs, assembly, procedures). See the Resources section above.
+schedule:
+  lectures: "Mondays 9:30-11:00 AM in 32-123"
+  recitations: "Tuesdays, four sections (1:00-2:30 pm in 4-270; 2:30-4:00 pm in 4-270; 9:30-11:00 am in E25-117; 11:00 am-12:30 pm in E25-117; plus 9:30-11:00 am and 11:00 am-12:30 pm in 66-168)"
+  officeHours: "Tuesdays 3-5 PM, Thursdays 6-8 PM, Sundays 2-10 PM in 38-530"
+  instructorOH: "Labs: Wednesdays, four sections (9:30 am-12:00 pm, 12:00-2:30 pm, 2:30-5:00 pm, 7:00-9:30 pm) in 38-530"
+assignments:
+  grading: |
+    Six exercises (6%), recitation attendance/completion (3%), six labs (18%), six postlabs (9%),
+    three quizzes (9%), Exam 1 (25%), Exam 2 (30%). All labs and postlabs must be completed
+    (receive all required checkoffs) to pass the course.
+  fingerExercises: |
+    Six online exercise sets, one per topic, released after each lecture and due the following Sunday 11:59 PM.
+    Exercises are completed on the course website (interactive).
+  problemSets: |
+    Six labs and six postlabs, one per topic. Each week's assignments (exercises, completed lab,
+    completed postlab) are due by the Sunday night after release at 11:59 PM. Checkoffs required
+    for all labs and postlabs; lab checkoffs during lab, postlab checkoffs during office hours.
+  exams: |
+    Three quizzes held during lecture time on weeks without lecture (9:30-10:00 AM).
+    Two evening exams: Exam 1 on Thursday Oct 15, Exam 2 on Thursday Dec 3, both 7:30-9:30 PM.
+policies:
+  screens: |
+    Lab attendance is required at all lab sessions; you must attend your assigned section for the full 2.5 hours.
+    Arriving late reduces the maximum score (10 min late -> 90%, 20 min -> 80%, 30 min -> 70%, 40 min -> 60%,
+    50+ min -> 50%). Leaving lab early without authorization limits the score to 50%.
+    Recitation work must be completed by 11:59 PM of the recitation day to be marked present.
+  collaboration: |
+    All exercises, labs, and postlabs must be completed individually; the work you hand in must be your own.
+    Collaboration is limited to high-level discussion; no sharing code. Generative AI / LLMs may not be used
+    to complete assignments. Solutions and starter code may not be redistributed publicly or privately.
+  extensions: |
+    Assignments are due Sunday 11:59 PM. Grades decrease linearly to 25% over 72 hours after the due date;
+    submissions more than 72 hours late are capped at 25%. No extensions for finger exercises or checkoffs.
+    Further consideration requires Student Support Services (S3).
+examPractice:
+  - label: "Spring 25 (Second Quarter) Quiz"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs25b_quiz.pdf"
+  - label: "Spring 25 (Second Quarter) Quiz solution"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs25b_quiz_soln.pdf"
+  - label: "Spring 25 (Second Quarter) reference packet"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs25a_ref_pack.pdf"
+  - label: "Spring 26 (First Quarter) Exam"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26a_quiz.pdf"
+  - label: "Spring 26 (First Quarter) Exam solution"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26a_quiz_soln.pdf"
+  - label: "Spring 26 (First Quarter) reference packet"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26a_ref_pack.pdf"
+  - label: "Spring 26 (Second Quarter) Exam"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26b_quiz.pdf"
+  - label: "Spring 26 (Second Quarter) Exam solution"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26b_quiz_soln.pdf"
+  - label: "Spring 26 (Second Quarter) reference packet"
+    url: "https://llp.mit.edu/6190/_static/FA26/material/practice_exams/qs26b_ref_pack.pdf"
+problemSets: []
+references: []
