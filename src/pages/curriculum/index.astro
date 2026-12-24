@@ -127,7 +127,7 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
             id="academic-dates-title"
             eyebrow="Academic dates"
             title="My academic calendar"
-            lede="Fixed session dates for my 2026–2027 academic year."
+            lede="Fixed session dates for my academic plan through Fall 2028."
           />
           <div class="academic-dates-wrap">
             <table class="academic-dates-table">
@@ -163,10 +163,14 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
       currentTerms.length > 0 ? (
         currentTerms.map((term, index) =>
           term.kind === 'iap' ? (
-            <section id="iap-2027" aria-labelledby="iap-title" class="campus-iap">
+            <section
+              id={`iap-${term.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+              aria-labelledby={`iap-title-${index}`}
+              class="campus-iap"
+            >
               <header class="campus-iap-head">
                 <p class="eyebrow eyebrow-plain">Special period · {term.dates}</p>
-                <h2 id="iap-title" class="campus-iap-title">{term.title ?? term.label}</h2>
+                <h2 id={`iap-title-${index}`} class="campus-iap-title">{term.title ?? term.label}</h2>
                 {term.note && <p class="small muted">{term.note}</p>}
                 <dl class="campus-iap-stats">
                   <div>
@@ -260,7 +264,7 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                 </table>
               </div>
               <p class="campus-iap-total">
-                {term.summary ?? `IAP 2027 | ${unitsOf(term)} Units | ${term.subjects.length} Courses | ${term.duration}`}
+                {term.summary ?? `${term.label} | ${unitsOf(term)} Units | ${term.subjects.length} Courses | ${term.duration}`}
               </p>
             </section>
           ) : (

@@ -32,6 +32,36 @@ academicDates:
     start: "September 8, 2027"
     end: "—"
     duration: "Classes begin"
+  - session: "IAP 2028"
+    level: "Sophomore"
+    start: "January 3, 2028"
+    end: "January 28, 2028"
+    duration: "4 weeks"
+  - session: "Spring 2028"
+    level: "Sophomore"
+    start: "January 31, 2028"
+    end: "May 14, 2028"
+    duration: "15 weeks"
+  - session: "Spring–Summer Break"
+    level: "Sophomore"
+    start: "May 15, 2028"
+    end: "May 21, 2028"
+    duration: "1 week"
+  - session: "Summer 2028"
+    level: "Sophomore"
+    start: "May 22, 2028"
+    end: "September 3, 2028"
+    duration: "15 weeks"
+  - session: "Junior Fall Transition"
+    level: "Junior"
+    start: "September 4, 2028"
+    end: "September 5, 2028"
+    duration: "2 days"
+  - session: "Junior Fall 2028"
+    level: "Junior"
+    start: "September 6, 2028"
+    end: "—"
+    duration: "Classes begin"
 terms:
   - label: "Early Spring 2027"
     level: "Freshman"
@@ -107,10 +137,24 @@ terms:
     title: "Independent Activities Period (IAP 2027)"
     dates: "April 19 – May 16, 2027"
     duration: "4 weeks"
-    summary: "IAP 2027 | 12 Units | 3 Courses | 4 Weeks"
+    summary: "IAP 2027 | 15 Units | 3 Courses | 4 Weeks"
     status: current
-    note: "April 19 – May 16, 2027 · 4 weeks. Independent Activities Period. 3 courses, 12 units."
+    note: "April 19 – May 16, 2027 · 4 weeks. Independent Activities Period. 3 courses, 15 units."
     subjects:
+      - code: "6.S185"
+        title: "Retro Game Development: Making Games for the Nintendo Game Boy"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "6.101 and/or 6.190 (current equivalents: 6.1010 and/or 6.1903)."
+        description: "A hands-on retro game development class that makes games for the Nintendo Game Boy handheld console. Students build a series of small games from scratch in SM83 assembly, with a focus on both programming and game design. Each student leaves with a cartridge containing one of their games, playable on original hardware."
+        purpose: "Learn Game Boy hardware, assembly programming and game design by building playable games."
+        preparation: "Previous programming experience is expected. No prior Game Boy or game development experience is needed."
       - code: "6.S088"
         title: "Algorithmic Problem Solving"
         school: "MIT"
@@ -124,36 +168,19 @@ terms:
         prerequisite: "6.1010 or fluency in any programming language."
         description: "An intensive algorithmic problem-solving course covering algorithmic techniques and coding challenges. It combines lectures with problem-solving sessions, including beginner and advanced material."
         purpose: "Strengthen algorithmic reasoning, programming fluency, computational problem-solving and the ability to tackle unfamiliar programming problems."
-      - code: "6.S188"
-        title: "Build a Digital Clock From the Eighties"
+      - code: "6.9610"
+        title: "The Battlecode Programming Competition"
         school: "MIT"
         department: "Electrical Engineering and Computer Science"
-        units: 3
+        units: 6
         track: null
         subjectId: null
         classPage: null
         status: "not-started"
         grading: "Pass/Fail"
         prerequisite: "None."
-        description: "A practical digital electronics course investigating logic gates, counters and related concepts through the construction of a TTL- and CMOS-based digital desk clock using 74-series logic chips. The first two weeks involve basic laboratory exercises, while the final two weeks focus on designing and assembling the clock."
-        purpose: "Develop practical knowledge of digital logic, counters, TTL/CMOS technologies, digital circuits and physical hardware construction."
-        preparation: "Stanford ENGR 40M, which I am taking in Early Spring 2027, provides useful foundational electrical engineering and practical electronics experience."
-      - code: "6.S092"
-        title: "The Art and Science of PCB Design"
-        school: "MIT"
-        department: "Electrical Engineering and Computer Science"
-        crossListed: "EC.S03"
-        units: 3
-        track: null
-        subjectId: null
-        classPage: null
-        status: "not-started"
-        grading: "Pass/Fail"
-        prerequisite: "6.2000."
-        recommended: "2.678/2.679."
-        description: "An introductory course in designing electronic systems on printed circuit boards. It includes practical laboratory work involving SPICE simulation, circuit schematics, PCB layout and physical assembly of a PCB-based device."
-        purpose: "Develop practical electronic system design, circuit simulation, PCB engineering and hardware prototyping skills."
-        warning: "6.2000 is planned for Fall 2027, which comes after this IAP 2027 period. This course requires prior 6.2000 knowledge or an appropriate waiver. 6.2000 is not yet completed."
+        description: "A game-theory-focused programming competition in Java and Python where student teams build virtual robots for real-time strategy gameplay. The competition concludes with a live Battlecode tournament. Basic programming knowledge is recommended."
+        purpose: "Develop programming skills, game-theory reasoning and teamwork in a competitive programming contest."
   - label: "Summer 2027"
     level: "Freshman"
     status: current
@@ -286,6 +313,165 @@ terms:
         classPage: null
         status: "not-started"
         note: "First-year discovery class. 1-0-2 units."
+  - label: "IAP 2028"
+    kind: iap
+    level: "Sophomore"
+    title: "Independent Activities Period (IAP 2028)"
+    dates: "January 3 – January 28, 2028"
+    duration: "4 weeks"
+    summary: "IAP 2028 | 12 Units | 3 Courses | 4 Weeks"
+    status: current
+    note: "January 3 – January 28, 2028 · 4 weeks. Independent Activities Period. 3 courses, 12 units."
+    subjects:
+      - code: "6.9630"
+        title: "Pokerbots Competition"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        units: 6
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "None."
+        description: "Build autonomous poker players and acquire knowledge of the game of poker. Showcase decision-making skills and apply concepts in mathematics, computer science and economics. Provides instruction in programming, game theory, probability and statistics, and machine learning. Concludes with a final competition and prizes. Enrollment limited."
+        purpose: "Develop programming, game-theory, probability and machine-learning skills through an autonomous poker competition."
+      - code: "6.S092"
+        title: "The Art and Science of PCB Design"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        crossListed: "EC.S03"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "6.2000."
+        recommended: "2.678/2.679."
+        description: "An introductory course in designing electronic systems on printed circuit boards. It includes practical laboratory work involving SPICE simulation, circuit schematics, PCB layout and physical assembly of a PCB-based device."
+        purpose: "Develop practical electronic system design, circuit simulation, PCB engineering and hardware prototyping skills."
+      - code: "6.S188"
+        title: "Build a Digital Clock From the Eighties"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "None."
+        description: "A practical digital electronics course investigating logic gates, counters and related concepts through the construction of a TTL- and CMOS-based digital desk clock using 74-series logic chips. The first two weeks involve basic laboratory exercises, while the final two weeks focus on designing and assembling the clock."
+        purpose: "Develop practical knowledge of digital logic, counters, TTL/CMOS technologies, digital circuits and physical hardware construction."
+        preparation: "Stanford ENGR 40M, taken in Early Spring 2027, provides useful foundational electrical engineering and practical electronics experience."
+  - label: "Spring 2028"
+    level: "Sophomore"
+    status: current
+    note: "January 31 – May 14, 2028 · 15 weeks. Sophomore term. 6 subjects, 72 units."
+    subjects:
+      - code: "18.06"
+        title: "Linear Algebra"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "18-06"
+        classPage: null
+        status: "not-started"
+      - code: "18.600"
+        title: "Probability and Random Variables"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-600"
+        classPage: null
+        status: "not-started"
+      - code: "18.200"
+        title: "Principles of Discrete Applied Mathematics"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-200"
+        classPage: null
+        status: "not-started"
+      - code: "6.1220"
+        title: "Design and Analysis of Algorithms"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1220"
+        classPage: null
+        status: "not-started"
+      - code: "18.031"
+        title: "System Functions and the Laplace Transform"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-031"
+        classPage: null
+        status: "not-started"
+      - code: "6.3000"
+        title: "Signal Processing"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-3000"
+        classPage: null
+        status: "not-started"
+  - label: "Summer 2028"
+    level: "Sophomore"
+    status: current
+    note: "May 22 – September 3, 2028 · 15 weeks. Sophomore term. 6 subjects, 72 units."
+    subjects:
+      - code: "18.C06"
+        title: "Linear Algebra and Optimization"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        note: "Alternative to 18.06. Take one, not both."
+      - code: "6.3800"
+        title: "Introduction to Inference"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+      - code: "18.650"
+        title: "Fundamentals of Statistics"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-650"
+        classPage: null
+        status: "not-started"
+      - code: "6.1400"
+        title: "Computability and Complexity Theory"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1400"
+        classPage: null
+        status: "not-started"
+      - code: "18.065"
+        title: "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-065"
+        classPage: null
+        status: "not-started"
+      - code: "18.090"
+        title: "Introduction to Mathematical Reasoning"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: "18-090"
+        classPage: null
+        status: "not-started"
   - label: "Past terms"
     status: past
     note: "No past terms recorded yet. Add one above when a semester ends."
