@@ -1,4 +1,5 @@
 # Class: CS106B Programming Abstractions (Stanford, Autumn 2026 archive)
+# The Autumn 2026 week dates are shifted to the Early Spring 2027 term (first week starts 2026-12-28).
 # Source: https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/ (Stanford). Independent self-study; not Stanford enrollment.
 slug: cs106b
 code: "CS106B"
@@ -13,10 +14,10 @@ description: "Second course in Stanford's introductory programming sequence. Lea
 weeks:
   - number: 1
     entries:
-      - date: "2026-09-21"
+      - date: "2026-12-28"
         kind: note
         label: "No class"
-      - date: "2026-09-23"
+      - date: "2026-12-30"
         kind: lecture
         number: 1
         title: "Welcome to CS106B"
@@ -24,7 +25,7 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/13w6LdMZLB_Ud4A0ROSbVUUlHY0h9Naws5lZ03CMUtjE/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/01-welcome/"
-      - date: "2026-09-25"
+      - date: "2027-01-01"
         kind: lecture
         number: 2
         title: "From Python to C++"
@@ -35,7 +36,7 @@ weeks:
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/02-cpp/"
   - number: 2
     entries:
-      - date: "2026-09-28"
+      - date: "2027-01-04"
         kind: lecture
         number: 3
         title: "More C++ Introduction: Parameters and Testing"
@@ -44,11 +45,11 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1mmQHDgxDoeTkTdifQZbUhCZNaVA55AlPVIjLb0ePdZU/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture3Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/03-strings/"
-      - date: "2026-09-28"
+      - date: "2027-01-04"
         kind: pset
         label: "Assignment 0 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/0-namehash/"
-      - date: "2026-09-30"
+      - date: "2027-01-06"
         kind: lecture
         number: 4
         title: "Vectors and Grids"
@@ -57,7 +58,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/189kN_r6I9E0_1RRrhClHb2LQq9jgQ1wvRo9FgqXyD0c/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture4Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/04-vector-grid/"
-      - date: "2026-10-02"
+      - date: "2027-01-08"
         kind: lecture
         number: 5
         title: "Stacks and Queues"
@@ -68,7 +69,7 @@ weeks:
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/05-stack-queue/"
   - number: 3
     entries:
-      - date: "2026-10-05"
+      - date: "2027-01-11"
         kind: lecture
         number: 6
         title: "Sets and Maps"
@@ -77,11 +78,11 @@ weeks:
           slides: "https://docs.google.com/presentation/d/13rL-x-5njPGMf-Pi4QqLW4nMv38cOh6YIQ_z6Sk6yjo/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture6Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/06-set-map/"
-      - date: "2026-10-05"
+      - date: "2027-01-11"
         kind: pset
         label: "Assignment 1 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp/"
-      - date: "2026-10-07"
+      - date: "2027-01-13"
         kind: lecture
         number: 7
         title: "Big O and Asymptotic Analysis"
@@ -89,7 +90,7 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/1Bkd0vVfHHH_zg5F1Am-TnQOrG87wLx7VxBUKOk_L4wM/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/07-bigo/"
-      - date: "2026-10-09"
+      - date: "2027-01-15"
         kind: lecture
         number: 8
         title: "Introduction to Recursion"
@@ -98,7 +99,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1ISNBljMuULEaEbufS8JEgT1NlLcOboYF8rxL4wkx320/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture08Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/08-recursion1/"
-      - date: "2026-10-09"
+      - date: "2027-01-15"
         kind: recitation
         number: 3
         title: "Section 3. Recursion"
@@ -107,7 +108,7 @@ weeks:
           starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section3_starter.zip"
   - number: 4
     entries:
-      - date: "2026-10-12"
+      - date: "2027-01-18"
         kind: lecture
         number: 10
         title: "Recursion Sequences"
@@ -116,11 +117,11 @@ weeks:
           slides: "https://docs.google.com/presentation/d/13Seic-5KQZd5xBIwaJpV6MfOC75REXL6Tcyc5hnaNpE/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture10Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/10-recursion2/"
-      - date: "2026-10-12"
+      - date: "2027-01-18"
         kind: pset
         label: "Assignment 2 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt/"
-      - date: "2026-10-14"
+      - date: "2027-01-20"
         kind: lecture
         number: 9
         title: "Fractals"
@@ -129,7 +130,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1qPp_Dw_qzICCkPAKuwLNrKoR_i0fSiVSggqFWhPWwGE/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture09Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/09-fractals/"
-      - date: "2026-10-16"
+      - date: "2027-01-22"
         kind: lecture
         number: 11
         title: "Backtracking 1"
@@ -140,7 +141,7 @@ weeks:
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/11-backtracking1/"
   - number: 5
     entries:
-      - date: "2026-10-19"
+      - date: "2027-01-25"
         kind: lecture
         number: 12
         title: "Backtracking 2"
@@ -148,7 +149,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1YZiCHF1Iky9RsYnbH1ip95h--xO4MevuXI0GH3wY02k/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture12Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/12-backtracking2/"
-      - date: "2026-10-21"
+      - date: "2027-01-27"
         kind: lecture
         number: 13
         title: "C++ Classes"
@@ -156,11 +157,11 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1rRQ7AfeXU1KuYFZ7SO4SIwJXN763djSatq-CWtMLyG4/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture13Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/13-classes/"
-      - date: "2026-10-21"
+      - date: "2027-01-27"
         kind: pset
         label: "Assignment 3 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion/"
-      - date: "2026-10-23"
+      - date: "2027-01-29"
         kind: lecture
         number: 14
         title: "StackInt and C/C++ Arrays"
@@ -169,7 +170,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/1N7X_qpt_0gTw_fAQB7rtLv2bEn-hYbuWctfnJ-GR8JU/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture14Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/14-memory/"
-      - date: "2026-10-23"
+      - date: "2027-01-29"
         kind: recitation
         number: 5
         title: "Section 5. Classes and Dynamic Memory"
@@ -178,7 +179,7 @@ weeks:
           starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section5_starter.zip"
   - number: 6
     entries:
-      - date: "2026-10-26"
+      - date: "2027-02-01"
         kind: lecture
         number: 15
         title: "Pointers"
@@ -187,7 +188,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/16_2vHZqGFrghABFBtKO1axPVm7KRTKdw9Dj19PveDEo/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture15Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/15-pointers/"
-      - date: "2026-10-28"
+      - date: "2027-02-03"
         kind: lecture
         number: 16
         title: "Pointers II"
@@ -196,7 +197,7 @@ weeks:
           slides: "https://docs.google.com/presentation/d/13zSx9uu-omnvYod8DEBTdji8d-qWQiV6eJh4cG9I5Cg/edit?usp=sharing"
           code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture16Code.zip"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/16-pointers2/"
-      - date: "2026-10-30"
+      - date: "2027-02-05"
         kind: lecture
         number: 17
         title: "Heaps"
@@ -204,11 +205,11 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/1ukONEi9STq6ZiRBmJ76H0jHsxclDnMbwA9LGNyzJ2X4/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/17-heaps/"
-      - date: "2026-10-30"
+      - date: "2027-02-05"
         kind: pset
         label: "Assignment 4 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking/"
-      - date: "2026-10-30"
+      - date: "2027-02-05"
         kind: recitation
         number: 6
         title: "Section 6. Memory Management, Pointers, and Linked Lists"
@@ -217,17 +218,17 @@ weeks:
           starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section6_starter.zip"
   - number: 7
     entries:
-      - date: "2026-11-02"
+      - date: "2027-02-08"
         kind: lecture
         number: 18
         title: "Ethics of Prioritization"
         links:
           slides: "https://docs.google.com/presentation/d/1Mr927xaoRwHDrkPFuICFne5k_EUlJojux5GGz7bAeK0/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/18-ethics-prioritization/"
-      - date: "2026-11-03"
+      - date: "2027-02-09"
         kind: note
         label: "Democracy Day"
-      - date: "2026-11-04"
+      - date: "2027-02-10"
         kind: lecture
         number: 19
         title: "Linked Lists 1"
@@ -235,18 +236,18 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/1HfGZnrWQfNemuVhRx7beN00aaXUW650bB47QSQGqTGQ/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/19-linked-lists-1/"
-      - date: "2026-11-06"
+      - date: "2027-02-12"
         kind: lecture
         number: 20
         title: "Linked Lists 2"
         links:
           slides: "https://docs.google.com/presentation/d/1sn95jhEiWRhZgRS46FtlJXWUdTMRL2L6bAtVigScnTg/edit?slide=id.p1#slide=id.p1"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/20-linked-lists-2/"
-      - date: "2026-11-06"
+      - date: "2027-02-12"
         kind: pset
         label: "Assignment 5 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix/"
-      - date: "2026-11-06"
+      - date: "2027-02-12"
         kind: recitation
         number: 7
         title: "Section 7. Linked Lists"
@@ -255,7 +256,7 @@ weeks:
           starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/starter_sect7.zip"
   - number: 8
     entries:
-      - date: "2026-11-09"
+      - date: "2027-02-15"
         kind: lecture
         number: 21
         title: "BST Intro"
@@ -263,7 +264,7 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/17fC8dDBYSiOGO2faPbLfezu76o32HBU186Ya0kUmK3U/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/21-bst-intro/"
-      - date: "2026-11-11"
+      - date: "2027-02-17"
         kind: lecture
         number: 22
         title: "More BSTs"
@@ -271,7 +272,7 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/1AiFc_XluZkQgdlNMvFoVlYF-Z-xh2NV4F2HP_nFRDzM/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/22-tree-traversals/"
-      - date: "2026-11-13"
+      - date: "2027-02-19"
         kind: lecture
         number: 23
         title: "Sorting"
@@ -281,18 +282,18 @@ weeks:
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/23-sorting/"
   - number: 9
     entries:
-      - date: "2026-11-16"
+      - date: "2027-02-22"
         kind: lecture
         number: 24
         title: "Huffman Coding"
         links:
           slides: "https://docs.google.com/presentation/d/1NsGmVZ_ljMDrpqxjPqA9f7G_GW3zGZjP07oSRbPii_o/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/24-huffman/"
-      - date: "2026-11-16"
+      - date: "2027-02-22"
         kind: pset
         label: "Assignment 6 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists/"
-      - date: "2026-11-18"
+      - date: "2027-02-24"
         kind: lecture
         number: 25
         title: "Hashing"
@@ -300,7 +301,7 @@ weeks:
         links:
           slides: "https://docs.google.com/presentation/d/177v1gAJFH2ZscVZrP0T-zHoqOhkCZFhfyWheWAPFDhU/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/25-hashing/"
-      - date: "2026-11-20"
+      - date: "2027-02-26"
         kind: lecture
         number: 26
         title: "Graphs"
@@ -310,41 +311,41 @@ weeks:
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/26-graphs/"
   - number: 10
     entries:
-      - date: "2026-11-23"
+      - date: "2027-03-01"
         kind: note
         label: "Thanksgiving holiday"
-      - date: "2026-11-25"
+      - date: "2027-03-03"
         kind: note
         label: "Thanksgiving holiday"
-      - date: "2026-11-27"
+      - date: "2027-03-05"
         kind: note
         label: "Thanksgiving holiday"
   - number: 11
     entries:
-      - date: "2026-11-30"
+      - date: "2027-03-08"
         kind: lecture
         number: 27
         title: "Graphs, continued"
         links:
           slides: "https://docs.google.com/presentation/d/1Nq5rUcOSG68QH0_s9crydxo_3epTJFEkDAAvjbdMmjE/edit?slide=id.p33#slide=id.p33"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/27-graphs-cont/"
-      - date: "2026-12-02"
+      - date: "2027-03-10"
         kind: lecture
         number: 28
         title: "Final Exam Review and Course Wrap-Up"
         links:
           slides: "https://docs.google.com/presentation/d/1QDcaUb8gkVecsmCitOAGb9JfMLVvOeC38uzTOBic5-4/edit?usp=sharing"
           lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/28-course-wrapup/"
-      - date: "2026-12-02"
+      - date: "2027-03-10"
         kind: pset
         label: "Assignment 7 due (11:59 PM)"
         link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman/"
-      - date: "2026-12-04"
+      - date: "2027-03-12"
         kind: note
         label: "No class (or AMA)"
   - number: 12
     entries:
-      - date: "2026-12-07"
+      - date: "2027-03-15"
         kind: exam
         title: "Final Exam \u2014 8:30 am\u201311:30 am"
 resources:

@@ -32,9 +32,9 @@ subjects:
     title: "Introduction to Low-level Programming in C and Assembly"
     school: "MIT"
     units: 6
-  - code: "ESD.051J"
-    title: "Engineering Innovation and Design"
-    school: "MIT"
-    units: 9
+  - code: "CS106B"
+    title: "Programming Abstractions"
+    school: "Stanford"
+    units: 5
 weeklyPlan: []
 goals: []

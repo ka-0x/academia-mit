@@ -1,6 +1,7 @@
 import { getCalendarSources } from './calendar';
 import { getClasses, type ClassData } from './classes';
 import { parseIcs } from './ics';
+import { getSemester } from './site';
 
 /**
  * Builds the reminder list for the notification bell in the header.
@@ -130,7 +131,13 @@ export async function getNotifications(): Promise<NotificationsData> {
   const classes = await getClasses();
   const codes = [...new Set(classes.map((klass) => klass.code).filter(Boolean))].sort((a, b) => b.length - a.length);
 
-  const yaml = yamlReminders(classes).filter(({ item }) => {
+  // Only remind for classes in the term shown on /semester (Early Spring right now).
+  const currentTerm = (getSemester().term ?? '').toLowerCase();
+  const currentClasses = currentTerm
+    ? classes.filter((klass) => !klass.term || klass.term.toLowerCase().includes(currentTerm))
+    : classes;
+
+  const yaml = yamlReminders(currentClasses).filter(({ item }) => {
     const ms = new Date(item.start).getTime();
     return Number.isFinite(ms) && ms >= from && ms <= to;
   });
