@@ -1,5 +1,5 @@
 # Class: 8.012 Physics I: Classical Mechanics (Fall 2008)
-# Source: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/ (MIT OCW). Independent self-study; not MIT enrollment.
+# Source: https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/ (MIT OpenCourseWare). Independent self-study; not MIT enrollment.
 slug: 8-012
 code: "8.012"
 title: "Physics I: Classical Mechanics"
@@ -193,7 +193,7 @@ weeks:
         title: "Final exam"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d81322125af1816e7adc21bf498701bc_final_sol.pdf"
 resources:
-  - label: "Official class site (OCW)"
+  - label: "Official class site (OpenCourseWare)"
     url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"
     type: "official"
   - label: "Syllabus"

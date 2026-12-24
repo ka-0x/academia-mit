@@ -1,5 +1,5 @@
 # Class: 3.091 Introduction to Solid State Chemistry (Fall 2018)
-# Source: https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/ (MIT OCW). Independent self-study; not MIT enrollment.
+# Source: https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/ (MIT OpenCourseWare). Independent self-study; not MIT enrollment.
 slug: 3-091
 code: "3.091"
 title: "Introduction to Solid-State Chemistry"
@@ -216,7 +216,7 @@ weeks:
         title: "Final Exam"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/b31b4596f5c2458c69047aeecd92a875_MIT3_091F18_Final.pdf"
 resources:
-  - label: "Official class site (OCW)"
+  - label: "Official class site (OpenCourseWare)"
     url: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/"
     type: "official"
   - label: "Syllabus"
