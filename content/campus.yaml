@@ -432,8 +432,8 @@ terms:
         classPage: null
         status: "not-started"
         note: "Alternative to 18.06. Take one, not both."
-      - code: "6.3800"
-        title: "Introduction to Inference"
+      - code: "6.437"
+        title: "Inference and Information"
         school: "MIT"
         units: 12
         track: null
