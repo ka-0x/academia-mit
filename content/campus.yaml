@@ -4,7 +4,7 @@
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 8 subjects, 74 units."
+    note: "My custom academic calendar. 8 subjects, 75 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -64,10 +64,10 @@ terms:
       - code: "CS106B"
         title: "Programming Abstractions"
         school: "Stanford"
-        units: 4
+        units: 5
         track: null
         subjectId: null
-        classPage: null
+        classPage: "cs106b"
         status: "in-progress"
   - label: "Summer"
     status: current

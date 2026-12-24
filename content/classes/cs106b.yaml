@@ -1,0 +1,779 @@
+# Class: CS106B Programming Abstractions (Stanford, Autumn 2026 archive)
+# Source: https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/ (Stanford). Independent self-study; not Stanford enrollment.
+slug: cs106b
+code: "CS106B"
+title: "Programming Abstractions"
+term: "Early Spring 2027"
+school: "Stanford"
+units: 5
+officialUrl: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/"
+canvasUrl: null
+announcementsUrl: "https://edstem.org/us/courses/100776/discussion"
+description: "Second course in Stanford's introductory programming sequence. Learn C++, recursion, algorithm analysis, data abstraction, classic data structures and algorithms, and how to apply them to real problems."
+weeks:
+  - number: 1
+    entries:
+      - date: "2026-09-21"
+        kind: note
+        label: "No class"
+      - date: "2026-09-23"
+        kind: lecture
+        number: 1
+        title: "Welcome to CS106B"
+        readings: "Readings: Syllabus"
+        links:
+          slides: "https://docs.google.com/presentation/d/13w6LdMZLB_Ud4A0ROSbVUUlHY0h9Naws5lZ03CMUtjE/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/01-welcome/"
+      - date: "2026-09-25"
+        kind: lecture
+        number: 2
+        title: "From Python to C++"
+        readings: "Text Ch. 1, 2.1\u20132.4"
+        links:
+          slides: "https://docs.google.com/presentation/d/1I_0cKVf3f1osSUDvpXtdUJubv2sMFw-j1GAe29UjIJs/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture2Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/02-cpp/"
+  - number: 2
+    entries:
+      - date: "2026-09-28"
+        kind: lecture
+        number: 3
+        title: "More C++ Introduction: Parameters and Testing"
+        readings: "Text Ch. 3, strlib.h, GPoint"
+        links:
+          slides: "https://docs.google.com/presentation/d/1mmQHDgxDoeTkTdifQZbUhCZNaVA55AlPVIjLb0ePdZU/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture3Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/03-strings/"
+      - date: "2026-09-28"
+        kind: pset
+        label: "Assignment 0 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/0-namehash/"
+      - date: "2026-09-30"
+        kind: lecture
+        number: 4
+        title: "Vectors and Grids"
+        readings: "Text 5.1, Vectors, Grids"
+        links:
+          slides: "https://docs.google.com/presentation/d/189kN_r6I9E0_1RRrhClHb2LQq9jgQ1wvRo9FgqXyD0c/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture4Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/04-vector-grid/"
+      - date: "2026-10-02"
+        kind: lecture
+        number: 5
+        title: "Stacks and Queues"
+        readings: "Text 5.2, 5.3, Stack, Queue"
+        links:
+          slides: "https://docs.google.com/presentation/d/1Mmz0zfsy2RgYu01lUW2-QDHALuvb43miNS0sQr60vAU/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture5Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/05-stack-queue/"
+  - number: 3
+    entries:
+      - date: "2026-10-05"
+        kind: lecture
+        number: 6
+        title: "Sets and Maps"
+        readings: "Text 5.4, 5.5, 5.6, Set, Map"
+        links:
+          slides: "https://docs.google.com/presentation/d/13rL-x-5njPGMf-Pi4QqLW4nMv38cOh6YIQ_z6Sk6yjo/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture6Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/06-set-map/"
+      - date: "2026-10-05"
+        kind: pset
+        label: "Assignment 1 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp/"
+      - date: "2026-10-07"
+        kind: lecture
+        number: 7
+        title: "Big O and Asymptotic Analysis"
+        readings: "Text 10.1, 10.2"
+        links:
+          slides: "https://docs.google.com/presentation/d/1Bkd0vVfHHH_zg5F1Am-TnQOrG87wLx7VxBUKOk_L4wM/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/07-bigo/"
+      - date: "2026-10-09"
+        kind: lecture
+        number: 8
+        title: "Introduction to Recursion"
+        readings: "Text Ch. 7"
+        links:
+          slides: "https://docs.google.com/presentation/d/1ISNBljMuULEaEbufS8JEgT1NlLcOboYF8rxL4wkx320/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture08Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/08-recursion1/"
+      - date: "2026-10-09"
+        kind: recitation
+        number: 3
+        title: "Section 3. Recursion"
+        links:
+          sectionPage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section3/"
+          starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section3_starter.zip"
+  - number: 4
+    entries:
+      - date: "2026-10-12"
+        kind: lecture
+        number: 10
+        title: "Recursion Sequences"
+        readings: "Text 8.1, 8.2, 8.3"
+        links:
+          slides: "https://docs.google.com/presentation/d/13Seic-5KQZd5xBIwaJpV6MfOC75REXL6Tcyc5hnaNpE/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture10Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/10-recursion2/"
+      - date: "2026-10-12"
+        kind: pset
+        label: "Assignment 2 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt/"
+      - date: "2026-10-14"
+        kind: lecture
+        number: 9
+        title: "Fractals"
+        readings: "Text 8.4"
+        links:
+          slides: "https://docs.google.com/presentation/d/1qPp_Dw_qzICCkPAKuwLNrKoR_i0fSiVSggqFWhPWwGE/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture09Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/09-fractals/"
+      - date: "2026-10-16"
+        kind: lecture
+        number: 11
+        title: "Backtracking 1"
+        readings: "Text 9.1"
+        links:
+          slides: "https://docs.google.com/presentation/d/1JmzGkXJ7J9Al6DDV3vPSWjPaRlKFZDbAdp8bOFiKgnM/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture11Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/11-backtracking1/"
+  - number: 5
+    entries:
+      - date: "2026-10-19"
+        kind: lecture
+        number: 12
+        title: "Backtracking 2"
+        links:
+          slides: "https://docs.google.com/presentation/d/1YZiCHF1Iky9RsYnbH1ip95h--xO4MevuXI0GH3wY02k/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture12Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/12-backtracking2/"
+      - date: "2026-10-21"
+        kind: lecture
+        number: 13
+        title: "C++ Classes"
+        links:
+          slides: "https://docs.google.com/presentation/d/1rRQ7AfeXU1KuYFZ7SO4SIwJXN763djSatq-CWtMLyG4/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture13Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/13-classes/"
+      - date: "2026-10-21"
+        kind: pset
+        label: "Assignment 3 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion/"
+      - date: "2026-10-23"
+        kind: lecture
+        number: 14
+        title: "StackInt and C/C++ Arrays"
+        readings: "Text 12.1, 12.3, 14.4, Stack"
+        links:
+          slides: "https://docs.google.com/presentation/d/1N7X_qpt_0gTw_fAQB7rtLv2bEn-hYbuWctfnJ-GR8JU/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture14Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/14-memory/"
+      - date: "2026-10-23"
+        kind: recitation
+        number: 5
+        title: "Section 5. Classes and Dynamic Memory"
+        links:
+          sectionPage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section5/"
+          starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section5_starter.zip"
+  - number: 6
+    entries:
+      - date: "2026-10-26"
+        kind: lecture
+        number: 15
+        title: "Pointers"
+        readings: "Text Ch. 11"
+        links:
+          slides: "https://docs.google.com/presentation/d/16_2vHZqGFrghABFBtKO1axPVm7KRTKdw9Dj19PveDEo/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture15Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/15-pointers/"
+      - date: "2026-10-28"
+        kind: lecture
+        number: 16
+        title: "Pointers II"
+        readings: "Text Ch. 11"
+        links:
+          slides: "https://docs.google.com/presentation/d/13zSx9uu-omnvYod8DEBTdji8d-qWQiV6eJh4cG9I5Cg/edit?usp=sharing"
+          code: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Lecture16Code.zip"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/16-pointers2/"
+      - date: "2026-10-30"
+        kind: lecture
+        number: 17
+        title: "Heaps"
+        readings: "Text 14.3, 16.5"
+        links:
+          slides: "https://docs.google.com/presentation/d/1ukONEi9STq6ZiRBmJ76H0jHsxclDnMbwA9LGNyzJ2X4/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/17-heaps/"
+      - date: "2026-10-30"
+        kind: pset
+        label: "Assignment 4 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking/"
+      - date: "2026-10-30"
+        kind: recitation
+        number: 6
+        title: "Section 6. Memory Management, Pointers, and Linked Lists"
+        links:
+          sectionPage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section6/"
+          starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section6_starter.zip"
+  - number: 7
+    entries:
+      - date: "2026-11-02"
+        kind: lecture
+        number: 18
+        title: "Ethics of Prioritization"
+        links:
+          slides: "https://docs.google.com/presentation/d/1Mr927xaoRwHDrkPFuICFne5k_EUlJojux5GGz7bAeK0/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/18-ethics-prioritization/"
+      - date: "2026-11-03"
+        kind: note
+        label: "Democracy Day"
+      - date: "2026-11-04"
+        kind: lecture
+        number: 19
+        title: "Linked Lists 1"
+        readings: "Text 12.2"
+        links:
+          slides: "https://docs.google.com/presentation/d/1HfGZnrWQfNemuVhRx7beN00aaXUW650bB47QSQGqTGQ/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/19-linked-lists-1/"
+      - date: "2026-11-06"
+        kind: lecture
+        number: 20
+        title: "Linked Lists 2"
+        links:
+          slides: "https://docs.google.com/presentation/d/1sn95jhEiWRhZgRS46FtlJXWUdTMRL2L6bAtVigScnTg/edit?slide=id.p1#slide=id.p1"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/20-linked-lists-2/"
+      - date: "2026-11-06"
+        kind: pset
+        label: "Assignment 5 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix/"
+      - date: "2026-11-06"
+        kind: recitation
+        number: 7
+        title: "Section 7. Linked Lists"
+        links:
+          sectionPage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section7/"
+          starterCode: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/starter_sect7.zip"
+  - number: 8
+    entries:
+      - date: "2026-11-09"
+        kind: lecture
+        number: 21
+        title: "BST Intro"
+        readings: "Text 16.1"
+        links:
+          slides: "https://docs.google.com/presentation/d/17fC8dDBYSiOGO2faPbLfezu76o32HBU186Ya0kUmK3U/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/21-bst-intro/"
+      - date: "2026-11-11"
+        kind: lecture
+        number: 22
+        title: "More BSTs"
+        readings: "Text 10.1, 10.3, 10.5"
+        links:
+          slides: "https://docs.google.com/presentation/d/1AiFc_XluZkQgdlNMvFoVlYF-Z-xh2NV4F2HP_nFRDzM/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/22-tree-traversals/"
+      - date: "2026-11-13"
+        kind: lecture
+        number: 23
+        title: "Sorting"
+        readings: "Text 16.2"
+        links:
+          slides: "https://docs.google.com/presentation/d/1bixbQGvXKfnQdygcFkos5ReL0Cfdzg7A0QxOWj1cG3g/edit?slide=id.p24#slide=id.p24"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/23-sorting/"
+  - number: 9
+    entries:
+      - date: "2026-11-16"
+        kind: lecture
+        number: 24
+        title: "Huffman Coding"
+        links:
+          slides: "https://docs.google.com/presentation/d/1NsGmVZ_ljMDrpqxjPqA9f7G_GW3zGZjP07oSRbPii_o/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/24-huffman/"
+      - date: "2026-11-16"
+        kind: pset
+        label: "Assignment 6 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists/"
+      - date: "2026-11-18"
+        kind: lecture
+        number: 25
+        title: "Hashing"
+        readings: "Text 15.3, 15.4"
+        links:
+          slides: "https://docs.google.com/presentation/d/177v1gAJFH2ZscVZrP0T-zHoqOhkCZFhfyWheWAPFDhU/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/25-hashing/"
+      - date: "2026-11-20"
+        kind: lecture
+        number: 26
+        title: "Graphs"
+        readings: "Text 18.1, 18.4"
+        links:
+          slides: "https://docs.google.com/presentation/d/1Nq5rUcOSG68QH0_s9crydxo_3epTJFEkDAAvjbdMmjE/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/26-graphs/"
+  - number: 10
+    entries:
+      - date: "2026-11-23"
+        kind: note
+        label: "Thanksgiving holiday"
+      - date: "2026-11-25"
+        kind: note
+        label: "Thanksgiving holiday"
+      - date: "2026-11-27"
+        kind: note
+        label: "Thanksgiving holiday"
+  - number: 11
+    entries:
+      - date: "2026-11-30"
+        kind: lecture
+        number: 27
+        title: "Graphs, continued"
+        links:
+          slides: "https://docs.google.com/presentation/d/1Nq5rUcOSG68QH0_s9crydxo_3epTJFEkDAAvjbdMmjE/edit?slide=id.p33#slide=id.p33"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/27-graphs-cont/"
+      - date: "2026-12-02"
+        kind: lecture
+        number: 28
+        title: "Final Exam Review and Course Wrap-Up"
+        links:
+          slides: "https://docs.google.com/presentation/d/1QDcaUb8gkVecsmCitOAGb9JfMLVvOeC38uzTOBic5-4/edit?usp=sharing"
+          lecturePage: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/lectures/28-course-wrapup/"
+      - date: "2026-12-02"
+        kind: pset
+        label: "Assignment 7 due (11:59 PM)"
+        link: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman/"
+      - date: "2026-12-04"
+        kind: note
+        label: "No class (or AMA)"
+  - number: 12
+    entries:
+      - date: "2026-12-07"
+        kind: exam
+        title: "Final Exam \u2014 8:30 am\u201311:30 am"
+resources:
+  - label: "Official class site (Stanford archive, Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/"
+    type: "official"
+  - label: "Syllabus"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/syllabus"
+    type: "official"
+  - label: "Course schedule"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/schedule"
+    type: "official"
+  - label: "About assignments"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/about_assignments/"
+    type: "official"
+  - label: "About sections"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/about_section/"
+    type: "official"
+  - label: "About assessments"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/about_assessments/"
+    type: "official"
+  - label: "Late policy"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/late_policy"
+    type: "official"
+  - label: "Getting help"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/getting_help"
+    type: "official"
+  - label: "Office hours"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/office_hours"
+    type: "official"
+  - label: "LaIR helper hours"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/lair"
+    type: "official"
+  - label: "Honor code"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/honor_code"
+    type: "official"
+  - label: "Style guide"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/style_guide"
+    type: "official"
+  - label: "Testing guide (SimpleTest)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/testing_guide"
+    type: "official"
+  - label: "Python to C++ guide"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/python_to_cpp"
+    type: "official"
+  - label: "Submission checklist"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/submit_checklist"
+    type: "official"
+  - label: "Course placement"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/course_placement"
+    type: "official"
+  - label: "Common questions (FAQ)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/faq"
+    type: "official"
+  - label: "Common Qt build/run issues"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/qt/commonissues.html"
+    type: "official"
+  - label: "Textbook page"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/textbook"
+    type: "reading"
+  - label: "CS106B Course Reader (Beta 2012, PDF)"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/textbook/Reader-Beta-2012.pdf"
+    type: "reading"
+  - label: "Syntax reference sheet (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/refsheet.pdf"
+    type: "reference"
+  - label: "Classes syntax reference sheet"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1252/section/section5/syntax"
+    type: "reference"
+  - label: "Stanford C++ library documentation"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/cslib_docs/"
+    type: "reference"
+  - label: "C++ reference (cppreference)"
+    url: "http://en.cppreference.com/"
+    type: "reference"
+  - label: "Qt Creator installation guide"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/qt/"
+    type: "tool"
+  - label: "Blank Qt project (ZIP)"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/qt/BlankProject.zip"
+    type: "code"
+  - label: "Blank Qt project with test suite (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/BlankProjectWithTesting.zip"
+    type: "code"
+  - label: "Ed Discussion forum"
+    url: "https://edstem.org/us/courses/100776/discussion"
+    type: "discussion"
+  - label: "Paperless (submit and grades)"
+    url: "https://cs198.stanford.edu/paperless"
+    type: "official"
+  - label: "Gradescope"
+    url: "https://www.gradescope.com/courses/1337640"
+    type: "official"
+  - label: "LaIR signup"
+    url: "https://cs198.stanford.edu/lair/student"
+    type: "official"
+  - label: "PollEv (in-class questions)"
+    url: "https://pollev.com/cs106b"
+    type: "tool"
+  - label: "Assignment 0: Welcome to CS106B"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/0-namehash/"
+    type: "homework"
+  - label: "Assignment 1: Getting Your C++ Legs"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp/"
+    type: "homework"
+  - label: "Assignment 1 part: Perfect Numbers"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp-perfect/"
+    type: "homework"
+  - label: "Assignment 1 part: Soundex"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp-soundex/"
+    type: "homework"
+  - label: "Assignment 2: Fun with Collections"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt/"
+    type: "homework"
+  - label: "Assignment 2 part: Warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt-warmup/"
+    type: "homework"
+  - label: "Assignment 2 part: Mazes"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt-maze/"
+    type: "homework"
+  - label: "Assignment 2 part: Search Engine"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt-searchengine/"
+    type: "homework"
+  - label: "Assignment 2 part: Beyond Algorithmic Analysis"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt-ethics/"
+    type: "homework"
+  - label: "Assignment 3: Recursion Etudes"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion/"
+    type: "homework"
+  - label: "Assignment 3 part: Warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion-warmup/"
+    type: "homework"
+  - label: "Assignment 3 part: Sierpinski"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion-sierpinski/"
+    type: "homework"
+  - label: "Assignment 3 part: Merge"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion-merge/"
+    type: "homework"
+  - label: "Assignment 3 part: Ballots"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion-ballots/"
+    type: "homework"
+  - label: "Assignment 3 part: Balanced"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion-balanced/"
+    type: "homework"
+  - label: "Assignment 4: Backtracking"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking/"
+    type: "homework"
+  - label: "Assignment 4 part: Warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking-warmup/"
+    type: "homework"
+  - label: "Assignment 4 part: Marbles"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking-marbles/"
+    type: "homework"
+  - label: "Assignment 4 part: Redistrict"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking-redistrict/"
+    type: "homework"
+  - label: "Assignment 5: Classes"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix/"
+    type: "homework"
+  - label: "Assignment 5 part: Warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix-warmup/"
+    type: "homework"
+  - label: "Assignment 5 part: Tone Matrix"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix-tonematrix/"
+    type: "homework"
+  - label: "Assignment 5 part: String Instrument"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix-stringinstrument/"
+    type: "homework"
+  - label: "Assignment 6: Linked Lists"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists/"
+    type: "homework"
+  - label: "Assignment 6 part: DLL warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists-dll-warmup/"
+    type: "homework"
+  - label: "Assignment 6 part: Labyrinth"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists-labyrinth/"
+    type: "homework"
+  - label: "Assignment 6 part: Particle System"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/6-lists-particle-system/"
+    type: "homework"
+  - label: "Assignment 7: Huffman Coding"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman/"
+    type: "homework"
+  - label: "Assignment 7 part: Warmup"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman-warmup/"
+    type: "homework"
+  - label: "Assignment 7 part: Huffman"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman-huffman/"
+    type: "homework"
+  - label: "Assignment 7 background reading"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/7-huffman_background/"
+    type: "reading"
+  - label: "Section 1: C++ Fundamentals"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section1/"
+    type: "section"
+  - label: "Section 1 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/starter_section1.zip"
+    type: "code"
+  - label: "Section 2: ADTs and Big O"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section2/"
+    type: "section"
+  - label: "Section 2 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/starter_section2.zip"
+    type: "code"
+  - label: "Section 3: Recursion"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section3/"
+    type: "section"
+  - label: "Section 3 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section3_starter.zip"
+    type: "code"
+  - label: "Section 4: Recursive Backtracking"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section4/"
+    type: "section"
+  - label: "Section 4 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section4_starter.zip"
+    type: "code"
+  - label: "Section 5: Classes and Dynamic Memory"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section5/"
+    type: "section"
+  - label: "Section 5 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section5_starter.zip"
+    type: "code"
+  - label: "Section 6: Memory Management, Pointers, and Linked Lists"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section6/"
+    type: "section"
+  - label: "Section 6 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section6_starter.zip"
+    type: "code"
+  - label: "Section 7: Linked Lists"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section7/"
+    type: "section"
+  - label: "Section 7 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/starter_sect7.zip"
+    type: "code"
+  - label: "Section 8: Trees"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section8/"
+    type: "section"
+  - label: "Section 8 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section8_starter.zip"
+    type: "code"
+  - label: "Section 9: Final Review"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/sections/section9/"
+    type: "section"
+  - label: "Section 9 starter code (ZIP)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/section9_starter.zip"
+    type: "code"
+  - label: "Midterm 1 information"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/1-midterm/"
+    type: "exam"
+  - label: "Midterm 2 information"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/2-midterm/"
+    type: "exam"
+  - label: "Final exam information"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/3-final/"
+    type: "exam"
+  - label: "Practice Midterm 1 (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm1-AUT26.pdf"
+    type: "exam"
+  - label: "Practice Midterm 1 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm1Solutions-AUT26.pdf"
+    type: "exam"
+  - label: "Practice Midterm 2 (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm2-AUT26.pdf"
+    type: "exam"
+  - label: "Practice Midterm 2 solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm2Solutions-AUT26.pdf"
+    type: "exam"
+  - label: "Practice Final Exam (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeFinalExam-AUT26.pdf"
+    type: "exam"
+  - label: "Practice Final Exam solutions (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeFinalExamSolutions-AUT26.pdf"
+    type: "exam"
+  - label: "Midterm 2 review session problems"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/2-review-session-probs/"
+    type: "exam"
+  - label: "Midterm 2 review session solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/2-review-session-solns/"
+    type: "exam"
+  - label: "All interactive grading (IG) problems"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/all-ig-problems/"
+    type: "exam"
+  - label: "Debugger tutorial (PDF)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/DebuggerTutorial.pdf"
+    type: "reference"
+  - label: "Yasmine's exam-taking advice (Google Doc)"
+    url: "https://docs.google.com/document/d/1PhEiK4MVk1l0m5CsC6S0GUfOCJZDmwtZCLCZzbUZ-CQ/edit?usp=sharing"
+    type: "reference"
+overview: |
+  CS106B Programming Abstractions is the second course in Stanford's introductory programming sequence. The prerequisite CS106A gives a base in programming and problem solving in Python. CS106B teaches the C++ language and introduces recursion, algorithm analysis, data abstraction, classic data structures and algorithms, and practice with complex problems.
+
+  Lectures: MWF 12:30-1:20 PM in Hewlett 200 (Autumn 2026). One 50-minute section each week. Two proctored midterms and one proctored final exam, all on paper.
+
+  Topics: C++ basics, abstract data structures, recursion, classes and object-oriented programming, memory management, linked data structures, advanced algorithms (sorting, hashing, graphs, Huffman coding).
+
+  Units: undergraduates must take CS106B for 5 units. Graduate students may take 3 or 4 units, with no change in workload.
+
+  Grading: 25% programming assignments, 20% Midterm 1, 20% Midterm 2, 25% final exam (must pass the final to pass the course), 5% section participation, 5% lecture attendance. Your worse midterm score can be replaced by your final exam score.
+
+  This page mirrors the public archive of the Autumn 2026 class site. It is not Stanford enrollment, a degree or a credential.
+variants: ""
+contact:
+  - label: "Lecturer"
+    value: "Cynthia Bailey (cbl@stanford.edu). Office hours after class Mon/Wed 1:30-3:00 PM, CoDa E116."
+  - label: "Head TA"
+    value: "Tommy DeBenedetti (tommydb@stanford.edu). Office hours Tue 1:30-3:30 PM and Thu 1:00-3:00 PM, CoDa B45."
+  - label: "Ed Discussion forum"
+    value: "https://edstem.org/us/courses/100776/discussion"
+  - label: "Paperless (submission and grading)"
+    value: "https://cs198.stanford.edu/paperless"
+  - label: "Gradescope"
+    value: "https://www.gradescope.com/courses/1337640"
+  - label: "LaIR helper hours (CoDa B60)"
+    value: "Sunday-Thursday 7-11 PM Pacific. Sign up at https://cs198.stanford.edu/lair/student"
+textbook: null
+textbooks:
+  - title: "Programming Abstractions in C++"
+    author: "Eric S. Roberts"
+    year: 2011
+    publisher: "Pearson"
+    url: null
+    driveUrl: null
+    note: "ISBN 978-0133454840. Written for CS106B. Readings are suggested to go with each lecture. Also on reserve in the engineering library."
+  - title: "CS106B Course Reader, Beta 2012"
+    author: "Eric S. Roberts"
+    year: 2012
+    publisher: "Stanford"
+    url: "https://web.stanford.edu/dept/cs_edu/resources/textbook/Reader-Beta-2012.pdf"
+    driveUrl: "https://web.stanford.edu/dept/cs_edu/resources/textbook/Reader-Beta-2012.pdf"
+    note: "Free earlier version of the textbook. It is missing some content and polish of the final book, but it may be enough for self-study."
+readingMaterials: []
+readingsNote: |
+  Readings for each lecture come from Roberts, Programming Abstractions in C++. The planned schedule lists the reading for each lecture day.
+
+  The official development environment is Qt Creator, with the Stanford C++ libraries. Use the Qt installation guide and the blank Qt project.
+schedule:
+  lectures: "Mondays, Wednesdays, Fridays 12:30-1:20 PM in Hewlett 200 (Autumn 2026 archive)"
+  recitations: "One 50-minute discussion section each week, led by your section leader. Section times are arranged in week 1."
+  officeHours: "LaIR helper hours: Sunday-Thursday 7-11 PM Pacific in CoDa B60, sign up with the LaIR queue. Instructor and Head TA hold weekly group office hours."
+  instructorOH: "Cynthia Bailey: Mon/Wed 1:30-3:00 PM, CoDa E116. Tommy DeBenedetti: Tue 1:30-3:30 PM and Thu 1:00-3:00 PM, CoDa B45."
+assignments:
+  grading: |
+    Programming assignments: 25%. Midterm 1: 20%. Midterm 2: 20%. Final exam: 25% (you must pass the final to pass the course). Section participation: 5%. Lecture attendance: 5%.
+
+    Assignments are graded on function (is the behavior correct?) and style (is the code clean and elegant?) on a bucket scale: +, ✓+, ✓, ✓-, -, 0. You meet with your section leader to review your work.
+  fingerExercises: |
+    Section problems and interactive grading (IG) exercises give practice with lecture topics. See the All IG problems page for the full list.
+  problemSets: |
+    7 programming assignments, about one each week, plus Assignment 0 (welcome). Students report 10 to 20 hours on each assignment. Assignments are due at 11:59 PM Pacific. You may work in pairs, or alone if you opt out on Ed.
+  exams: |
+    Midterm 1: Wednesday, October 14, 2026, 7:00-8:30 PM, in person. Midterm 2: Wednesday, November 11, 2026, 7:00-8:30 PM, in person. Final exam: Monday, December 7, 2026, 8:30-11:30 AM, in person.
+
+    All exams are on paper and proctored, with no electronic devices. Your one worse midterm score can be replaced by your final exam score (scaled), so the final can count for up to 45% of the course grade. There are no makeup final exams.
+policies:
+  screens: ""
+  collaboration: |
+    Read the course honor code. You may work on assignments in pairs (read the guide to pair programming), or alone if you submit the opt-out form on Ed. You may not work with anyone beyond your partner. Do not use AI tools (Claude, ChatGPT, GitHub Copilot, etc.) for your programs. Do not copy the work of others. All suspected cases go to the Office of Community Standards.
+  extensions: |
+    All deadlines are 11:59 PM Pacific time. Everyone gets 4 automatic 24-hour late days for the quarter, with at most 2 late days on one assignment (so no more than 48 hours late). You do not need to ask to use a late day; just submit on Paperless. For a larger emergency, email the instructors at least 24 hours before the original deadline.
+examPractice:
+  - label: "Practice Midterm 1 (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm1-AUT26.pdf"
+  - label: "Practice Midterm 1 solutions (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm1Solutions-AUT26.pdf"
+  - label: "Practice Midterm 1 (CS106B-ACE, Google Doc)"
+    url: "https://docs.google.com/document/d/1ou45WFqBxfO50HLFwhm0CePumdWsW-Xe3zxrESwsOr4/edit?tab=t.0"
+  - label: "Previous Exam 1 (Winter 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Winter2026-PracticeExam1.pdf"
+  - label: "Winter 2026 Practice Exam 1 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/midterm-practice-exam-solution"
+  - label: "Previous Exam 2 (Winter 2026 review session exam)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Winter2026-ReviewSessionExam.pdf"
+  - label: "Previous Exam 2 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Winter2026-ReviewSessionExam-SOLUTIONS.pdf"
+  - label: "Practice Midterm 2 (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm2-AUT26.pdf"
+  - label: "Practice Midterm 2 solutions (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeMidterm2Solutions-AUT26.pdf"
+  - label: "Midterm 1 (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Midterm1-AUT26.pdf"
+  - label: "Midterm 1 solutions (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/Midterm1Solutions-AUT26.pdf"
+  - label: "Midterm 2 review session problems"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/2-review-session-probs/"
+  - label: "Midterm 2 review session solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/2-review-session-solns/"
+  - label: "Practice Final Exam (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeFinalExam-AUT26.pdf"
+  - label: "Practice Final Exam solutions (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/PracticeFinalExamSolutions-AUT26.pdf"
+  - label: "Practice Final Exam 1"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-1.pdf"
+  - label: "Practice Final Exam 1 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-1-solutions.pdf"
+  - label: "Practice Final Exam 2"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-2.pdf"
+  - label: "Practice Final Exam 2 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-2-solutions.pdf"
+  - label: "Practice Final Exam 3"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-3.pdf"
+  - label: "Practice Final Exam 3 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-3-solutions.pdf"
+  - label: "Practice Final Exam 4"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-4.pdf"
+  - label: "Practice Final Exam 4 solutions"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/practice-finals/practice-final-4-solutions.pdf"
+  - label: "All IG problems and starter code"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assessments/all-ig-problems/"
+  - label: "Advice from Keith Schwarz about coding without an IDE"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/keithadvice"
+  - label: "Advice from Julie Zelenski about coding exams"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/julieadvice"
+  - label: "Problem bank from another offering of CS106B"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1254/practice-problems/auth.html#p149"
+problemSets: []
+references:
+  - label: "Current CS106B site"
+    title: "CS106B (current quarter)"
+    url: "https://cs106b.stanford.edu"
+    note: "The current quarter site. It is published on the first day of class."
+  - label: "CS106B archive"
+    title: "CS106B Programming Abstractions (Autumn 2026)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/"
+    note: "The archive used on this page."
+  - label: "CS106B archive"
+    title: "CS106B (prior offering)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1252/"
+    note: "Older offering with more sections, exams, and handouts."
+  - label: "CS106B archive"
+    title: "CS106B (practice problem bank)"
+    url: "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1254/practice-problems/auth.html#p149"
+    note: "Large bank of practice problems from another offering."
