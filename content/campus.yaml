@@ -69,6 +69,111 @@ terms:
         subjectId: null
         classPage: "esd-051j"
         status: "in-progress"
+  - label: "Summer"
+    status: current
+    note: "Freshman summer term. 6 subjects, 66 units."
+    subjects:
+      - code: "18.01"
+        title: "Single Variable Calculus"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "18-01"
+        classPage: null
+        status: "not-started"
+      - code: "8.02"
+        title: "Electricity and Magnetism"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "8-02"
+        classPage: null
+        status: "not-started"
+      - code: "6.1910"
+        title: "Computation Structures"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1910"
+        classPage: null
+        status: "not-started"
+      - code: "6.1010"
+        title: "Fundamentals of Programming"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1010"
+        classPage: null
+        status: "not-started"
+      - code: "6.1200"
+        title: "Mathematics for Computer Science"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1200"
+        classPage: null
+        status: "not-started"
+      - code: "18.C20"
+        title: "Introduction to Computational Science and Engineering"
+        school: "MIT"
+        units: 6
+        track: "6-3"
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        note: "Second half of term"
+  - label: "Fall"
+    status: current
+    note: "Freshman fall term. 6 subjects, 75 units."
+    subjects:
+      - code: "18.02"
+        title: "Multivariable Calculus"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "18-02"
+        classPage: null
+        status: "not-started"
+      - code: "18.03"
+        title: "Differential Equations"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "18-03"
+        classPage: null
+        status: "not-started"
+      - code: "6.2000"
+        title: "Electrical Circuits: Modeling and Design of Physical Systems"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-2000"
+        classPage: null
+        status: "not-started"
+      - code: "6.1210"
+        title: "Introduction to Algorithms"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1210"
+        classPage: null
+        status: "not-started"
+      - code: "6.1020"
+        title: "Software Construction"
+        school: "MIT"
+        units: 15
+        track: "6-3"
+        subjectId: "6-1020"
+        classPage: null
+        status: "not-started"
+      - code: "6.1800"
+        title: "Computer Systems Engineering"
+        school: "MIT"
+        units: 12
+        track: "6-3"
+        subjectId: "6-1800"
+        classPage: null
+        status: "not-started"
   - label: "Past terms"
     status: past
     note: "No past terms recorded yet. Add one above when a semester ends."

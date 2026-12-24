@@ -77,7 +77,7 @@ const noteEntries = (await getCollection('notes'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 4);
 
-const currentTerm = campus.terms.find((term) => term.status === 'current') ?? campus.terms[0];
+const currentTerms = campus.terms.filter((term) => term.status === 'current');
 const pastTerms = campus.terms.filter((term) => term.status === 'past' && term.subjects.length > 0);
 
 const statusLabel: Record<string, string> = {
@@ -117,45 +117,58 @@ const statusLabel: Record<string, string> = {
   </header>
 
   <div class="container-page section-tight">
-    <section id="current-semester" aria-labelledby="current-semester-title">
-      <SectionHeader
-        eyebrow="Current semester"
-        title={currentTerm?.label ?? 'This semester'}
-        lede={currentTerm?.note ?? 'The subjects I am taking right now.'}
-      />
-      {
-        currentTerm && currentTerm.subjects.length > 0 ? (
-          <div class="campus-class-grid">
-            {currentTerm.subjects.map((subject) => {
-              const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
-              const status = subject.status ?? 'in-progress';
-              return (
-                <article class="panel campus-class-card">
-                  <div class="campus-class-top">
-                    <span class="gold mono campus-class-code">{subject.code}</span>
-                    {subject.units !== null && <span class="badge">{subject.units} units</span>}
-                    <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
-                  </div>
-                  <h3 class="campus-class-title">{subject.title}</h3>
-                  <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
-                  <div class="campus-class-actions">
-                    {href ? (
-                      <a class="btn btn-secondary btn-sm" href={href}>
-                        Open class page <span aria-hidden="true">→</span>
-                      </a>
-                    ) : (
-                      <span class="tiny faint">No class page yet.</span>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <p class="muted">No current subjects. Add them to <code>content/campus.yaml</code>.</p>
-        )
-      }
-    </section>
+    {
+      currentTerms.length > 0 ? (
+        currentTerms.map((term, index) => (
+          <section
+            id={index === 0 ? 'current-semester' : `term-${index}`}
+            aria-labelledby={`current-semester-title-${index}`}
+            class="campus-term-block"
+          >
+            <SectionHeader
+              id={`current-semester-title-${index}`}
+              eyebrow={index === 0 ? 'Current semester' : 'Upcoming term'}
+              title={term.label}
+              lede={term.note ?? 'The subjects I am taking right now.'}
+            />
+            {
+              term.subjects.length > 0 ? (
+                <div class="campus-class-grid">
+                  {term.subjects.map((subject) => {
+                    const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
+                    const status = subject.status ?? 'in-progress';
+                    return (
+                      <article class="panel campus-class-card">
+                        <div class="campus-class-top">
+                          <span class="gold mono campus-class-code">{subject.code}</span>
+                          {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                          <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+                        </div>
+                        <h3 class="campus-class-title">{subject.title}</h3>
+                        <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
+                        <div class="campus-class-actions">
+                          {href ? (
+                            <a class="btn btn-secondary btn-sm" href={href}>
+                              Open class page <span aria-hidden="true">→</span>
+                            </a>
+                          ) : (
+                            <span class="tiny faint">No class page yet.</span>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="muted">No subjects in this term yet. Add them to <code>content/campus.yaml</code>.</p>
+              )
+            }
+          </section>
+        ))
+      ) : (
+        <p class="muted">No current subjects. Add them to <code>content/campus.yaml</code>.</p>
+      )
+    }
   </div>
 
   <div class="container-page section-tight">
@@ -243,7 +256,7 @@ const statusLabel: Record<string, string> = {
         <article class="panel campus-activity-card">
           <p class="card-kicker" style="margin-bottom: 0.6rem;">Current topics</p>
           <ul class="campus-activity-list">
-            {currentTerm?.subjects.map((subject) => (
+            {currentTerms.flatMap((term) => term.subjects).map((subject) => (
               <li>
                 <span class="mono gold">{subject.code}</span>
                 <span class="tiny faint">{subject.title}</span>
