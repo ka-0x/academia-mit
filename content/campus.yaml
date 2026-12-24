@@ -140,7 +140,7 @@ terms:
         status: "not-started"
   - label: "Fall"
     status: current
-    note: "Freshman fall term. 6 subjects, 75 units."
+    note: "Freshman fall term. 7 subjects, 78 units."
     subjects:
       - code: "18.02"
         title: "Multivariable Calculus"
@@ -190,6 +190,15 @@ terms:
         subjectId: "6-1800"
         classPage: null
         status: "not-started"
+      - code: "SP.248"
+        title: "The NEET Experience"
+        school: "MIT"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        note: "First-year discovery class. 1-0-2 units."
   - label: "Past terms"
     status: past
     note: "No past terms recorded yet. Add one above when a semester ends."
