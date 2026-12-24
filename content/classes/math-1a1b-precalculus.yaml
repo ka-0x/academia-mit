@@ -3,7 +3,7 @@
 slug: math-1a1b-precalculus
 code: "Math 1A/1B"
 title: "Pre-Calculus"
-term: "Self-paced"
+term: "Early Spring 2027"
 school: "UC Irvine"
 units: 8
 officialUrl: "https://ocw.uci.edu/courses/math_1a1b_precalculus.html"
@@ -13,601 +13,601 @@ description: "Pre-Calculus course designed to prepare students for a calculus co
 weeks:
   - number: 1
     entries:
-      - date: ""
+      - date: "2026-12-28"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Intro to the Course"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_intro_to_the_course.html"
-      - date: ""
+      - date: "2026-12-30"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Math Prep Intro"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_math_prep_intro.html"
   - number: 2
     entries:
-      - date: ""
+      - date: "2027-01-04"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Algebra and Geometry Review"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_algebra_and_geometry_review.html"
-      - date: ""
+      - date: "2027-01-04"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Absolute Value Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_absolute_value_equations.html"
-      - date: ""
+      - date: "2027-01-04"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Absolute Value Inequalities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_absolute_value_inequalities.html"
-      - date: ""
+      - date: "2027-01-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Adding and Subtracting Polynomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_adding_and_subtracting_polynomials.html"
-      - date: ""
+      - date: "2027-01-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Adding and Subtracting Rational Expressions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_adding_and_subtracting_rational_expressions.html"
-      - date: ""
+      - date: "2027-01-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Algebraic Symbol Manipulation"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_algebraic_symbol_manipulation.html"
-      - date: ""
+      - date: "2027-01-06"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Area and Perimeter Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_area_and_perimeter_word_problems.html"
-      - date: ""
+      - date: "2027-01-06"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Simplifying Fractions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_simplifying_fractions.html"
-      - date: ""
+      - date: "2027-01-07"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Compound Inequalities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_compound_inequalities.html"
-      - date: ""
+      - date: "2027-01-07"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Complex Numbers and Radicals"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_complex_numbers_and_radicals.html"
-      - date: ""
+      - date: "2027-01-07"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving a Quadratic Equation - Completing the Square"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_a_quadratic_equation__completing_the_square.html"
-      - date: ""
+      - date: "2027-01-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Discriminant"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_discriminant.html"
-      - date: ""
+      - date: "2027-01-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Dividing Rational Expressions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_dividing_rational_expressions.html"
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Distance-Rate-Time"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_distanceratetime.html"
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Factoring by Grouping"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_factoring_by_grouping.html"
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Factoring a Quadratic Expression"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_factoring_a_quadratic_expression.html"
-      - date: ""
+      - date: "2027-01-12"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Properties of Integer Exponents"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_properties_of_integer_exponents.html"
-      - date: ""
+      - date: "2027-01-12"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Linear Inequality Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_linear_inequality_word_problems.html"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Linear Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_linear_word_problems.html"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Mixture Problems Using Linear Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_mixture_problems_using_linear_equations.html"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiplication of Binomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiplication_of_binomials.html"
-      - date: ""
+      - date: "2027-01-14"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiple Operations with Complex Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiple_operations_with_complex_numbers.html"
-      - date: ""
+      - date: "2027-01-14"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiple Operations with Polynomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiple_operations_with_polynomials.html"
-      - date: ""
+      - date: "2027-01-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiplication of Polynomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiplication_of_polynomials.html"
-      - date: ""
+      - date: "2027-01-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiplying Rational Expressions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiplying_rational_expressions.html"
-      - date: ""
+      - date: "2027-01-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiplication Involving Square Roots"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiplication_involving_square_roots.html"
-      - date: ""
+      - date: "2027-01-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Adding and Subtracting Complex Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_adding_and_subtracting_complex_numbers.html"
-      - date: ""
+      - date: "2027-01-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Multiplying Complex Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_multiplying_complex_numbers.html"
-      - date: ""
+      - date: "2027-01-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Dividing Complex Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_dividing_complex_numbers.html"
-      - date: ""
+      - date: "2027-01-19"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Percentage Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_percentage_word_problems.html"
-      - date: ""
+      - date: "2027-01-19"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Properties of Real Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_properties_of_real_numbers.html"
-      - date: ""
+      - date: "2027-01-20"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Quadratic Formula"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_quadratic_formula.html"
-      - date: ""
+      - date: "2027-01-20"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Quadratic Equation Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_quadratic_equation_word_problems.html"
-      - date: ""
+      - date: "2027-01-20"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Rationalizing a Denominator"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_rationalizing_a_denominator.html"
-      - date: ""
+      - date: "2027-01-21"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Rational Exponents"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_rational_exponents.html"
-      - date: ""
+      - date: "2027-01-21"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Scientific Notation"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_scientific_notation.html"
-      - date: ""
+      - date: "2027-01-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: The Set of Real Numbers"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_the_set_of_real_numbers.html"
-      - date: ""
+      - date: "2027-01-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Simplifying Powers of i"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_simplifying_powers_of_i.html"
-      - date: ""
+      - date: "2027-01-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Simplified Radical Form"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_simplified_radical_form.html"
-      - date: ""
+      - date: "2027-01-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Simplifying a Ratio of Polynomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_simplifying_a_ratio_of_polynomials.html"
-      - date: ""
+      - date: "2027-01-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving an Equation Quadratic in Form"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_an_equation_quadratic_in_form.html"
-      - date: ""
+      - date: "2027-01-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Linear Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_linear_equations.html"
-      - date: ""
+      - date: "2027-01-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving a Linear Inequality"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_a_linear_inequality.html"
-      - date: ""
+      - date: "2027-01-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving a Quadratic Equation, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_a_quadratic_equation_part_1.html"
-      - date: ""
+      - date: "2027-01-27"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Square Root Property"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_square_root_property.html"
-      - date: ""
+      - date: "2027-01-27"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Equations Involving Radicals"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_equations_involving_radicals.html"
-      - date: ""
+      - date: "2027-01-28"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Inequalities Involving Radicals"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_inequalities_involving_radicals.html"
-      - date: ""
+      - date: "2027-01-28"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Rational Equations, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_rational_equations_part_1.html"
-      - date: ""
+      - date: "2027-01-28"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Rational Equations, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_rational_equations_part_2.html"
-      - date: ""
+      - date: "2027-01-29"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Special Factoring Formulas"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_special_factoring_formulas.html"
-      - date: ""
+      - date: "2027-01-29"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Square Root Addition and Subtraction"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_square_root_addition_and_subtraction.html"
   - number: 3
     entries:
-      - date: ""
+      - date: "2027-02-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Intro to Functions and Graphs"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_intro_to_functions_and_graphs.html"
-      - date: ""
+      - date: "2027-02-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Circle Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_circle_equations.html"
-      - date: ""
+      - date: "2027-02-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Composition of Functions, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_composition_of_functions_part_1.html"
-      - date: ""
+      - date: "2027-02-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Composition of Functions, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_composition_of_functions_part_2.html"
-      - date: ""
+      - date: "2027-02-03"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Composition of Functions, Part 3"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_composition_of_functions_part_3.html"
-      - date: ""
+      - date: "2027-02-03"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Difference Quotient"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_difference_quotient.html"
-      - date: ""
+      - date: "2027-02-04"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Distance in the Plane"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_distance_in_the_plane.html"
-      - date: ""
+      - date: "2027-02-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Domain"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_domain.html"
-      - date: ""
+      - date: "2027-02-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Domain and Intercepts"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_domain_and_intercepts.html"
-      - date: ""
+      - date: "2027-02-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Finding the Domain and Range from a Graph"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_finding_the_domain_and_range_from_a_graph.html"
-      - date: ""
+      - date: "2027-02-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Equations of Quadratic Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_equations_of_quadratic_functions.html"
-      - date: ""
+      - date: "2027-02-09"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Evaluating Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_evaluating_functions.html"
-      - date: ""
+      - date: "2027-02-09"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Piecewise-Defined Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_piecewisedefined_functions.html"
-      - date: ""
+      - date: "2027-02-10"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Finding the Inverse of a Function"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_finding_the_inverse_of_a_function.html"
-      - date: ""
+      - date: "2027-02-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Functions and the Vertical Line Test"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_functions_and_the_vertical_line_test.html"
-      - date: ""
+      - date: "2027-02-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Line"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_line.html"
-      - date: ""
+      - date: "2027-02-12"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Parabola, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_parabola_part_1.html"
-      - date: ""
+      - date: "2027-02-12"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Parabola, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_parabola_part_2.html"
-      - date: ""
+      - date: "2027-02-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graph Transformations, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graph_transformations_part_1.html"
-      - date: ""
+      - date: "2027-02-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graph Transformations, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graph_transformations_part_2.html"
-      - date: ""
+      - date: "2027-02-16"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Increasing/Decreasing/Constant"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_increasingdecreasingconstant.html"
-      - date: ""
+      - date: "2027-02-17"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Inverse Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_inverse_functions.html"
-      - date: ""
+      - date: "2027-02-17"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Equations of Lines"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_equations_of_lines.html"
-      - date: ""
+      - date: "2027-02-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Maximum/Minimum Quadratic Function Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_maximumminimum_quadratic_function_word_problems.html"
-      - date: ""
+      - date: "2027-02-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Midpoint"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_midpoint.html"
-      - date: ""
+      - date: "2027-02-19"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Odd and Even Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_odd_and_even_functions.html"
-      - date: ""
+      - date: "2027-02-19"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Parallel and Perpendicular Lines"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_parallel_and_perpendicular_lines.html"
-      - date: ""
+      - date: "2027-02-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Plotting Points in the Rectangular Coordinate System"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_plotting_points_in_the_rectangular_coordinate_system.html"
-      - date: ""
+      - date: "2027-02-23"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Quadratic Inequalities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_quadratic_inequalities.html"
-      - date: ""
+      - date: "2027-02-23"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Relation Versus Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_relation_versus_functions.html"
-      - date: ""
+      - date: "2027-02-24"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: The Slope of a Line"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_the_slope_of_a_line.html"
-      - date: ""
+      - date: "2027-02-24"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Finding the Slope of a Line Given Its Equation"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_finding_the_slope_of_a_line_given_its_equation.html"
-      - date: ""
+      - date: "2027-02-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Converting a Quadratic Function from Standard to Vertex Form"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_converting_a_quadratic_function_from_standard_to_vertex_form.html"
-      - date: ""
+      - date: "2027-02-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Sum, Difference, Product, and Quotient of Two Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_sum_difference_product_and_quotient_of_two_functions.html"
-      - date: ""
+      - date: "2027-02-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Verifying Inverse Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_verifying_inverse_functions.html"
   - number: 4
     entries:
-      - date: ""
+      - date: "2027-03-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Intro to Polynomial and Rational Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_intro_to_polynomial_and_rational_functions.html"
-      - date: ""
+      - date: "2027-03-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Conjugate Zeros Theorem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_conjugate_zeros_theorem.html"
-      - date: ""
+      - date: "2027-03-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Factor Theorem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_factor_theorem.html"
-      - date: ""
+      - date: "2027-03-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Rational Function"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_rational_function.html"
-      - date: ""
+      - date: "2027-03-03"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Rational Function with Holes"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_rational_function_with_holes.html"
-      - date: ""
+      - date: "2027-03-03"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphing a Rational Function with a Slant Asymptote"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphing_a_rational_function_with_a_slant_asymptote.html"
-      - date: ""
+      - date: "2027-03-04"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Graphs of Polynomial Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_graphs_of_polynomial_functions.html"
-      - date: ""
+      - date: "2027-03-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Polynomial Inequalities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_polynomial_inequalities.html"
-      - date: ""
+      - date: "2027-03-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Polynomial Long Division"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_polynomial_long_division.html"
-      - date: ""
+      - date: "2027-03-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Properties of Polynomials"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_properties_of_polynomials.html"
-      - date: ""
+      - date: "2027-03-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Vertical Asymptotes of a Rational Function"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_vertical_asymptotes_of_a_rational_function.html"
-      - date: ""
+      - date: "2027-03-09"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Rational Inequalities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_rational_inequalities.html"
-      - date: ""
+      - date: "2027-03-10"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Rational Zeros Theorem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_rational_zeros_theorem.html"
-      - date: ""
+      - date: "2027-03-10"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Remainder Theorem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_remainder_theorem.html"
-      - date: ""
+      - date: "2027-03-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Synthetic Division"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_synthetic_division.html"
-      - date: ""
+      - date: "2027-03-11"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Finding Zeros of a Polynomial, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_finding_zeros_of_a_polynomial_part_1.html"
-      - date: ""
+      - date: "2027-03-12"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Finding Zeros of a Polynomial, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_finding_zeros_of_a_polynomial_part_2.html"
   - number: 5
     entries:
-      - date: ""
+      - date: "2027-03-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Intro to Exponential and Logarithmic Functions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_intro_to_exponential_and_logarithmic_functions.html"
-      - date: ""
+      - date: "2027-03-15"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Change of Base Formula for Logarithms"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_change_of_base_formula_for_logarithms.html"
-      - date: ""
+      - date: "2027-03-16"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Converting Between Logarithmic and Exponential Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_converting_between_logarithmic_and_exponential_equations.html"
-      - date: ""
+      - date: "2027-03-16"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Evaluating Logarithmic Expressions"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_evaluating_logarithmic_expressions.html"
-      - date: ""
+      - date: "2027-03-17"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Exponential Graphs"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_exponential_graphs.html"
-      - date: ""
+      - date: "2027-03-17"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Logarithmic Graphs"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_logarithmic_graphs.html"
-      - date: ""
+      - date: "2027-03-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Properties of Logarithms"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_properties_of_logarithms.html"
-      - date: ""
+      - date: "2027-03-18"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Exponential Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_exponential_equations.html"
-      - date: ""
+      - date: "2027-03-19"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Logarithmic Equations"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_logarithmic_equations.html"
   - number: 6
     entries:
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Intro to Trigonometry"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_intro_to_trigonometry.html"
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Coterminal Angles"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_coterminal_angles.html"
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Converting Between Degrees-Minutes-Seconds and Degrees"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_converting_between_degreesminutesseconds_and_degrees.html"
-      - date: ""
+      - date: "2027-03-23"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Converting Between Degrees and Radians"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_converting_between_degrees_and_radians.html"
-      - date: ""
+      - date: "2027-03-23"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Half-Angle Identities, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_halfangle_identities_part_1.html"
-      - date: ""
+      - date: "2027-03-24"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Half-Angle Identities, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_halfangle_identities_part_2.html"
-      - date: ""
+      - date: "2027-03-24"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Compositions Involving Inverse Trigonometric Functions, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_compositions_involving_inverse_trigonometric_functions_part_1.html"
-      - date: ""
+      - date: "2027-03-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Compositions Involving Inverse Trigonometric Functions, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_compositions_involving_inverse_trigonometric_functions_part_2.html"
-      - date: ""
+      - date: "2027-03-25"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Inverse Trigonometric Values"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_inverse_trigonometric_values.html"
-      - date: ""
+      - date: "2027-03-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Cosines Word Problem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_cosines_word_problem.html"
-      - date: ""
+      - date: "2027-03-26"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Sines and Cosines - ASA Case"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_sines_and_cosines__asa_case.html"
-      - date: ""
+      - date: "2027-03-29"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Sines and Cosines - SAS Case"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_sines_and_cosines__sas_case.html"
-      - date: ""
+      - date: "2027-03-29"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Sines and Cosines - SSA Case"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_sines_and_cosines__ssa_case.html"
-      - date: ""
+      - date: "2027-03-29"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Sines and Cosines - SSS Case"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_sines_and_cosines__sss_case.html"
-      - date: ""
+      - date: "2027-03-30"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Law of Sines Word Problem"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_law_of_sines_word_problem.html"
-      - date: ""
+      - date: "2027-03-30"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Reference Angles"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_reference_angles.html"
-      - date: ""
+      - date: "2027-03-31"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Right Triangle Trigonometry"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_right_triangle_trigonometry.html"
-      - date: ""
+      - date: "2027-03-31"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Right Triangle Word Problems"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_right_triangle_word_problems.html"
-      - date: ""
+      - date: "2027-04-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Sketching an Angle in Standard Position"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_sketching_an_angle_in_standard_position.html"
-      - date: ""
+      - date: "2027-04-01"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Trigonometric Equations, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_trigonometric_equations_part_1.html"
-      - date: ""
+      - date: "2027-04-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Trigonometric Equations, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_trigonometric_equations_part_2.html"
-      - date: ""
+      - date: "2027-04-02"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Trigonometric Equations, Part 3"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_trigonometric_equations_part_3.html"
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Sum and Difference Identities, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_sum_and_difference_identities_part_1.html"
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Sum and Difference Identities, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_sum_and_difference_identities_part_2.html"
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Sum and Difference Identities, Part 3"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_sum_and_difference_identities_part_3.html"
-      - date: ""
+      - date: "2027-04-06"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Solving Trigonometric Equations Quadratic in Form"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_solving_trigonometric_equations_quadratic_in_form.html"
-      - date: ""
+      - date: "2027-04-06"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Trigonometric Values Given Information About the Angle, Part 1"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_trigonometric_values_given_information_about_the_angle_part_1.html"
-      - date: ""
+      - date: "2027-04-07"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Trigonometric Values Given Information About the Angle, Part 2"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_trigonometric_values_given_information_about_the_angle_part_2.html"
-      - date: ""
+      - date: "2027-04-07"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Trigonometric Values of Special Angles"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_trigonometric_values_of_special_angles.html"
-      - date: ""
+      - date: "2027-04-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Trigonometric Values Given a Point on the Unit Circle"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_trigonometric_values_given_a_point_on_the_unit_circle.html"
-      - date: ""
+      - date: "2027-04-08"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Verifying Trigonometric Identities"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_verifying_trigonometric_identities.html"
-      - date: ""
+      - date: "2027-04-09"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Verifying Trigonometric Identities - Double Angle Formulas"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_verifying_trigonometric_identities__double_angle_formulas.html"
-      - date: ""
+      - date: "2027-04-09"
         kind: lecture
         title: "Math 1A/1B. Pre-Calculus: Verifying Trigonometric Identities - Sum & Difference Formulas"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_verifying_trigonometric_identities__sum__difference_formulas.html"

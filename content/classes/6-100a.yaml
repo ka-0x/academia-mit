@@ -3,7 +3,7 @@
 slug: 6-100a
 code: "6.100"
 title: "Introduction to Programming and Computer Science"
-term: "Spring 2026"
+term: "Early Spring 2027"
 school: "MIT"
 units: 12
 officialUrl: "https://introcomp.mit.edu/spring26"
@@ -13,7 +13,7 @@ description: "Introduction to programming and computer science using Python. Top
 weeks:
   - number: 1
     entries:
-      - date: "2026-02-02"
+      - date: "2026-12-28"
         kind: lecture
         number: 1
         title: "Intro, Objects, Variables, Branching"
@@ -22,17 +22,17 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec01-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec01-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec01"
-      - date: "2026-02-02"
+      - date: "2026-12-28"
         kind: pset
         label: "Pset 1 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps1"
-      - date: "2026-02-02"
+      - date: "2026-12-28"
         kind: note
         text: "First day of class"
-      - date: "2026-02-03"
+      - date: "2026-12-29"
         kind: note
         text: "First day of office hours"
-      - date: "2026-02-04"
+      - date: "2026-12-30"
         kind: lecture
         number: 2
         title: "Looping, Enumeration, Functions"
@@ -42,14 +42,14 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec02-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec02-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec02"
-      - date: "2026-02-06"
+      - date: "2027-01-01"
         kind: recitation
         title: "F-strings, Python REPL"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec01-code.py"
   - number: 2
     entries:
-      - date: "2026-02-09"
+      - date: "2027-01-04"
         kind: lecture
         number: 3
         title: "Lists, Mutation, Scope"
@@ -59,7 +59,7 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec03-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec03-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec03"
-      - date: "2026-02-11"
+      - date: "2027-01-06"
         kind: lecture
         number: 4
         title: "Wrap-up functions, Simulation, Stochastic programs"
@@ -69,27 +69,27 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec04-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec04-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec04"
-      - date: "2026-02-11"
+      - date: "2027-01-06"
         kind: pset
         label: "Pset 2 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps2"
-      - date: "2026-02-13"
+      - date: "2027-01-08"
         kind: recitation
         title: "Function environment diagrams, Decomposing programs"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec02-code.py"
-      - date: "2026-02-13"
+      - date: "2027-01-08"
         kind: pset
         label: "Pset 1 due at 10 PM"
   - number: 3
     entries:
-      - date: "2026-02-16"
+      - date: "2027-01-11"
         kind: note
         text: "Presidents' Day holiday – no lecture, no office hours"
-      - date: "2026-02-17"
+      - date: "2027-01-12"
         kind: note
         text: "Monday schedule"
-      - date: "2026-02-17"
+      - date: "2027-01-12"
         kind: lecture
         number: 5
         title: "Random walks, Functions as arguments"
@@ -99,10 +99,10 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec05-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec05-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec05"
-      - date: "2026-02-17"
+      - date: "2027-01-12"
         kind: pset
         label: "Pset 1 checkoffs start"
-      - date: "2026-02-18"
+      - date: "2027-01-13"
         kind: lecture
         number: 6
         title: "Probability, Distributions, Variance"
@@ -111,20 +111,20 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec06-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec06-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec06"
-      - date: "2026-02-20"
+      - date: "2027-01-15"
         kind: recitation
         title: "Matplotlib, Exam review"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec03-code.py"
-      - date: "2026-02-20"
+      - date: "2027-01-15"
         kind: pset
         label: "Pset 1 checkoff due at 9 PM"
-      - date: "2026-02-20"
+      - date: "2027-01-15"
         kind: note
         text: "Last day to switch to 6.100"
   - number: 4
     entries:
-      - date: "2026-02-23"
+      - date: "2027-01-18"
         kind: lecture
         number: 7
         title: "Continuous optimization, Bisection search"
@@ -134,37 +134,37 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec07-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec07-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec07"
-      - date: "2026-02-23"
+      - date: "2027-01-18"
         kind: pset
         label: "Pset 2 due at 10 PM"
-      - date: "2026-02-23"
+      - date: "2027-01-18"
         kind: note
         text: "Snow day – class moved to Zoom (https://mit.zoom.us/j/92428430166)"
-      - date: "2026-02-25"
+      - date: "2027-01-20"
         kind: exam
         title: "EXAM 1"
         coverage: "Covers Lectures 1–6"
         links:
           questions: "https://introcomp.mit.edu/spring26/download/exam?name=exam1&solutions=False"
           solutions: "https://introcomp.mit.edu/spring26/download/exam?name=exam1&solutions=True"
-      - date: "2026-02-25"
+      - date: "2027-01-20"
         kind: pset
         label: "Pset 3 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps3"
-      - date: "2026-02-25"
+      - date: "2027-01-20"
         kind: pset
         label: "Pset 2 checkoffs start"
-      - date: "2026-02-26"
+      - date: "2027-01-21"
         kind: note
         text: "Andrew's office hours canceled"
-      - date: "2026-02-27"
+      - date: "2027-01-22"
         kind: recitation
         title: "Discrete bisection search, Applying CLT to random walks"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec04-code.py"
   - number: 5
     entries:
-      - date: "2026-03-02"
+      - date: "2027-01-25"
         kind: lecture
         number: 9
         title: "Curve-fitting, Validation"
@@ -174,7 +174,7 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec09-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec09-code.zip"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec09"
-      - date: "2026-03-04"
+      - date: "2027-01-27"
         kind: lecture
         number: 10
         title: "Confidence, Statistical significance"
@@ -184,20 +184,20 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec10-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec10-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec10"
-      - date: "2026-03-04"
+      - date: "2027-01-27"
         kind: pset
         label: "Pset 2 checkoff due at 9 PM"
-      - date: "2026-03-06"
+      - date: "2027-01-29"
         kind: recitation
         title: "Fitting non-polynomial data, Train-validate-test"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec05-code.zip"
-      - date: "2026-03-06"
+      - date: "2027-01-29"
         kind: note
         text: "Institute Add Date"
   - number: 6
     entries:
-      - date: "2026-03-09"
+      - date: "2027-02-01"
         kind: lecture
         number: 11
         title: "Dictionaries, Tuples, Graphs"
@@ -207,17 +207,17 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec11-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec11-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec11"
-      - date: "2026-03-09"
+      - date: "2027-02-01"
         kind: pset
         label: "Pset 4 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps4"
-      - date: "2026-03-09"
+      - date: "2027-02-01"
         kind: pset
         label: "Pset 3 due at 10 PM"
-      - date: "2026-03-10"
+      - date: "2027-02-02"
         kind: pset
         label: "Pset 3 checkoffs start"
-      - date: "2026-03-11"
+      - date: "2027-02-03"
         kind: lecture
         number: 12
         title: "Hashing, Sets, Breadth-first search, Shortest paths"
@@ -227,14 +227,14 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec12-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec12-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec12"
-      - date: "2026-03-13"
+      - date: "2027-02-05"
         kind: recitation
         title: "Dictionary manipulation, BFS maze-solving"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec06-code.py"
   - number: 7
     entries:
-      - date: "2026-03-16"
+      - date: "2027-02-08"
         kind: lecture
         number: 13
         title: "Depth-first search, Recursion"
@@ -244,10 +244,10 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec13-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec13-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec13"
-      - date: "2026-03-16"
+      - date: "2027-02-08"
         kind: pset
         label: "Pset 3 checkoff due at 9 PM"
-      - date: "2026-03-18"
+      - date: "2027-02-10"
         kind: lecture
         number: 14
         title: "Dijkstra's algorithm, Other graph problems"
@@ -257,34 +257,34 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec14-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec14-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec14"
-      - date: "2026-03-20"
+      - date: "2027-02-12"
         kind: recitation
         title: "Dijkstra's with non-positive weights, Iterative deepening"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec07-code.py"
-      - date: "2026-03-20"
+      - date: "2027-02-12"
         kind: pset
         label: "Pset 4 due at 10 PM"
   - number: 8
     entries:
-      - date: "2026-03-23"
+      - date: "2027-02-15"
         kind: note
         text: "Spring Break"
-      - date: "2026-03-24"
+      - date: "2027-02-16"
         kind: note
         text: "Spring Break"
-      - date: "2026-03-25"
+      - date: "2027-02-17"
         kind: note
         text: "Spring Break"
-      - date: "2026-03-26"
+      - date: "2027-02-18"
         kind: note
         text: "Spring Break"
-      - date: "2026-03-27"
+      - date: "2027-02-19"
         kind: note
         text: "Spring Break"
   - number: 9
     entries:
-      - date: "2026-03-30"
+      - date: "2027-02-22"
         kind: lecture
         number: 15
         title: "Review, Lambda, Comprehensions"
@@ -293,10 +293,10 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec15-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec15-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec15"
-      - date: "2026-03-30"
+      - date: "2027-02-22"
         kind: pset
         label: "Pset 4 checkoffs start"
-      - date: "2026-04-01"
+      - date: "2027-02-24"
         kind: lecture
         number: 16
         title: "Combinatorial optimization, Decision trees"
@@ -306,28 +306,28 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec16-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec16-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec16"
-      - date: "2026-04-01"
+      - date: "2027-02-24"
         kind: pset
         label: "Pset 5 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps5"
-      - date: "2026-04-03"
+      - date: "2027-02-26"
         kind: recitation
         title: "Generating subsets"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec09-code.py"
-      - date: "2026-04-03"
+      - date: "2027-02-26"
         kind: pset
         label: "Pset 4 checkoff due at 9 PM"
   - number: 10
     entries:
-      - date: "2026-04-06"
+      - date: "2027-03-01"
         kind: exam
         title: "EXAM 2"
         coverage: "Covers Lectures 1–14"
         links:
           questions: "https://introcomp.mit.edu/spring26/download/exam?name=exam2&solutions=False"
           solutions: "https://introcomp.mit.edu/spring26/download/exam?name=exam2&solutions=True"
-      - date: "2026-04-08"
+      - date: "2027-03-03"
         kind: lecture
         number: 18
         title: "Knapsack, Dynamic programming"
@@ -336,17 +336,17 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec18-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec18-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec18"
-      - date: "2026-04-10"
+      - date: "2027-03-05"
         kind: recitation
         title: "Complementary knapsack"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec10-code.py"
-      - date: "2026-04-10"
+      - date: "2027-03-05"
         kind: note
         text: "Friday office hours shifted to 3–7 pm moving forward; 3–5 pm in 38-370"
   - number: 11
     entries:
-      - date: "2026-04-13"
+      - date: "2027-03-08"
         kind: lecture
         number: 19
         title: "Classes, Attributes, Methods"
@@ -356,17 +356,17 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec19-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec19-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec19"
-      - date: "2026-04-13"
+      - date: "2027-03-08"
         kind: pset
         label: "Pset 6 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps6"
-      - date: "2026-04-13"
+      - date: "2027-03-08"
         kind: pset
         label: "Pset 5 due at 10 PM"
-      - date: "2026-04-14"
+      - date: "2027-03-09"
         kind: pset
         label: "Pset 5 checkoffs start"
-      - date: "2026-04-15"
+      - date: "2027-03-10"
         kind: lecture
         number: 20
         title: "Exceptions, Assertions"
@@ -376,23 +376,23 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec20-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec20-code.zip"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec20"
-      - date: "2026-04-17"
+      - date: "2027-03-12"
         kind: recitation
         title: "Using exceptions within a class"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec11-code.py"
-      - date: "2026-04-16"
+      - date: "2027-03-11"
         kind: note
         text: "Campus Preview Weekend"
-      - date: "2026-04-17"
+      - date: "2027-03-12"
         kind: note
         text: "Campus Preview Weekend"
   - number: 12
     entries:
-      - date: "2026-04-21"
+      - date: "2027-03-16"
         kind: pset
         label: "Pset 5 checkoff due at 9 PM"
-      - date: "2026-04-22"
+      - date: "2027-03-17"
         kind: lecture
         number: 21
         title: "Inheritance"
@@ -402,27 +402,27 @@ weeks:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec21-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec21-code.py"
           fingerExercise: "https://introcomp.mit.edu/spring26/exercises/lec21"
-      - date: "2026-04-22"
+      - date: "2027-03-17"
         kind: pset
         label: "Pset 7 released after class"
         link: "https://introcomp.mit.edu/spring26/psets/ps7"
-      - date: "2026-04-24"
+      - date: "2027-03-19"
         kind: recitation
         title: "Inheritance practice"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec12-code.py"
-      - date: "2026-04-24"
+      - date: "2027-03-19"
         kind: pset
         label: "Pset 6 due at 10 PM"
-      - date: "2026-04-20"
+      - date: "2027-03-15"
         kind: note
         text: "Patriots' Day holiday – no lecture, no office hours"
-      - date: "2026-04-21"
+      - date: "2027-03-16"
         kind: note
         text: "Institute Drop Date"
   - number: 13
     entries:
-      - date: "2026-04-27"
+      - date: "2027-03-22"
         kind: lecture
         number: 22
         title: "Revisit simulation using classes"
@@ -430,37 +430,37 @@ weeks:
         links:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec22-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec22-code.py"
-      - date: "2026-04-27"
+      - date: "2027-03-22"
         kind: pset
         label: "Pset 6 checkoffs start"
-      - date: "2026-04-29"
+      - date: "2027-03-24"
         kind: lecture
         number: 23
         title: "Revisit graphs using classes"
         readings: "None"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/lec23-code.py"
-      - date: "2026-05-01"
+      - date: "2027-03-26"
         kind: recitation
         title: "Exam review"
         links:
           code: "https://introcomp.mit.edu/_static/spring26/download/rec13-code.py"
-      - date: "2026-05-01"
+      - date: "2027-03-26"
         kind: pset
         label: "Pset 6 checkoff due at 7 PM"
-      - date: "2026-05-01"
+      - date: "2027-03-26"
         kind: note
         text: "All finger exercises due by 11:59 PM"
   - number: 14
     entries:
-      - date: "2026-05-04"
+      - date: "2027-03-29"
         kind: exam
         title: "EXAM 3"
         coverage: "Covers Lectures 1–23"
         links:
           questions: "https://introcomp.mit.edu/spring26/download/exam?name=exam3&solutions=False"
           solutions: "https://introcomp.mit.edu/spring26/download/exam?name=exam3&solutions=True"
-      - date: "2026-05-06"
+      - date: "2027-03-31"
         kind: lecture
         number: 25
         title: "Computer architecture"
@@ -468,19 +468,19 @@ weeks:
         links:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec25-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec25-code.zip"
-      - date: "2026-05-06"
+      - date: "2027-03-31"
         kind: pset
         label: "Pset 7 due at 10 PM"
-      - date: "2026-05-07"
+      - date: "2027-04-01"
         kind: pset
         label: "Pset 7 checkoffs start"
-      - date: "2026-05-08"
+      - date: "2027-04-02"
         kind: recitation
         title: "CS curriculum topics"
         note: "code (link not provided on the official page)"
   - number: 15
     entries:
-      - date: "2026-05-11"
+      - date: "2027-04-05"
         kind: lecture
         number: 26
         title: "Other programming languages"
@@ -488,10 +488,10 @@ weeks:
         links:
           slides: "https://introcomp.mit.edu/_static/spring26/download/lec26-slides.pdf"
           code: "https://introcomp.mit.edu/_static/spring26/download/lec26-code.zip"
-      - date: "2026-05-12"
+      - date: "2027-04-06"
         kind: pset
         label: "Pset 7 checkoff due at 9 PM"
-      - date: "2026-05-12"
+      - date: "2027-04-06"
         kind: note
         text: "Last day of office hours"
 resources:

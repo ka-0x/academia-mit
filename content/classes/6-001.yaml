@@ -3,7 +3,7 @@
 slug: 6-001
 code: "6.001"
 title: "Structure and Interpretation of Computer Programs"
-term: "Spring 2005"
+term: "Early Spring 2027"
 school: "MIT"
 units: 12
 officialUrl: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/"
@@ -13,17 +13,17 @@ description: "Introduction to the principles of computation. Students learn to e
 weeks:
   - number: 1
     entries:
-      - date: ""
+      - date: "2026-12-28"
         kind: lecture
         number: 1
         title: "Introduction to Computation"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec1a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/4da40a0c0b8066031d6f1b93b7fe8588_-J_xL4IGhJA.pdf"
-      - date: ""
+      - date: "2026-12-29"
         kind: recitation
         title: "Introduction to Computation (cont.)"
-      - date: ""
+      - date: "2026-12-30"
         kind: lecture
         number: 2
         title: "Scheme Basics"
@@ -31,18 +31,18 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec1b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/c4d1f16f3b0cb1e702defba51ba0f9ed_V_7mmwpgJHU.pdf"
-      - date: ""
+      - date: "2026-12-31"
         kind: recitation
         title: "Scheme Basics (cont.)"
-      - date: ""
+      - date: "2027-01-03"
         kind: note
         label: "Project 0 due"
-      - date: ""
+      - date: "2027-01-03"
         kind: note
         label: "Lectures 1-2 exercises due"
   - number: 2
     entries:
-      - date: ""
+      - date: "2027-01-04"
         kind: lecture
         number: 3
         title: "Procedures, Processes, and Recursion"
@@ -50,13 +50,13 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec2a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/32465b886efeca0f6edafaed2f0586c3_eJeMOEiHv8c.pdf"
-      - date: ""
+      - date: "2027-01-05"
         kind: recitation
         title: "Procedures, Processes, and Recursion (cont.)"
-      - date: ""
+      - date: "2027-01-10"
         kind: note
         label: "Problem set 1 due"
-      - date: ""
+      - date: "2027-01-06"
         kind: lecture
         number: 4
         title: "Orders of Growth and Kinds of Procedures"
@@ -64,15 +64,15 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec2b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/2fb7874c262b32016f3635d8143326ff_DrFkf-T-6Co.pdf"
-      - date: ""
+      - date: "2027-01-07"
         kind: recitation
         title: "Orders of Growth and Kinds of Procedures (cont.)"
-      - date: ""
+      - date: "2027-01-10"
         kind: note
         label: "Lectures 3-4 exercises due"
   - number: 3
     entries:
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         number: 5
         title: "Data Abstraction"
@@ -80,13 +80,13 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec3a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/453216e53b2225221a756bf42bfdcd3d_PEwZL3H2oKg.pdf"
-      - date: ""
+      - date: "2027-01-12"
         kind: recitation
         title: "Data Abstraction (cont.)"
-      - date: ""
+      - date: "2027-01-17"
         kind: note
         label: "Problem set 2 due"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         number: 6
         title: "Higher Order Procedures"
@@ -94,36 +94,36 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec3b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/20ace20264e0b891145a184405f6ef10_bV87UzKMRtE.pdf"
-      - date: ""
+      - date: "2027-01-14"
         kind: recitation
         title: "Higher Order Procedures (cont.)"
-      - date: ""
+      - date: "2027-01-17"
         kind: note
         label: "Lectures 5-6 exercises due"
-      - date: ""
+      - date: "2027-01-17"
         kind: note
         label: "Project 1 due"
   - number: 4
     entries:
-      - date: ""
+      - date: "2027-01-25"
         kind: recitation
         title: "Higher Order Procedures (cont.)"
-      - date: ""
+      - date: "2027-01-31"
         kind: note
         label: "Problem set 3 due"
-      - date: ""
+      - date: "2027-01-26"
         kind: lecture
         number: 7
         title: "Good Programming Practices"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec4a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/6ac1de7c1a6862dab0992e7d2e45a766_fXQ1SwKjDg.pdf"
-      - date: ""
+      - date: "2027-01-27"
         kind: recitation
         title: "Good Programming Practices (cont.)"
   - number: 5
     entries:
-      - date: ""
+      - date: "2027-02-01"
         kind: lecture
         number: 8
         title: "Using Higher Order Procedures"
@@ -131,15 +131,15 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec4b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/b31a4b69d5162b24879fa9318c2ef884_OscT4N2qq7o.pdf"
-      - date: ""
+      - date: "2027-02-05"
         kind: exam
         title: "Quiz 1"
-      - date: ""
+      - date: "2027-02-07"
         kind: note
         label: "Lectures 7-9 exercises due"
   - number: 6
     entries:
-      - date: ""
+      - date: "2027-02-08"
         kind: lecture
         number: 9
         title: "Symbols and Quotation"
@@ -147,10 +147,10 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec5a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/16ee3e36a574a5d66e45961725170e73_dO1aqPBJCPg.pdf"
-      - date: ""
+      - date: "2027-02-09"
         kind: recitation
         title: "Symbols and Quotation (cont.)"
-      - date: ""
+      - date: "2027-02-10"
         kind: lecture
         number: 10
         title: "Tagged Data"
@@ -158,31 +158,31 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec5b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/e2dd7fe7a875819f96a33bf59f8a38ba_yedzRWhi-9E.pdf"
-      - date: ""
+      - date: "2027-02-11"
         kind: recitation
         title: "Tagged Data (cont.)"
-      - date: ""
+      - date: "2027-02-14"
         kind: note
         label: "Problem set 4 due"
   - number: 7
     entries:
-      - date: ""
+      - date: "2027-02-15"
         kind: lecture
         number: 11
         title: "Advanced Data Types"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec6a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/d196a566ea0e1f1ea0d866431de4560c_JkGKLILLy0I.pdf"
-      - date: ""
+      - date: "2027-02-16"
         kind: recitation
         title: "Advanced Data Types (cont.)"
-      - date: ""
+      - date: "2027-02-21"
         kind: note
         label: "Lectures 10-11 exercises due"
-      - date: ""
+      - date: "2027-02-21"
         kind: note
         label: "Project 2 due"
-      - date: ""
+      - date: "2027-02-17"
         kind: lecture
         number: 12
         title: "Data Mutation"
@@ -190,43 +190,43 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec6b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/449fc46f264e5f94d2151e42b5fb7b60_qp05AtXbOP0.pdf"
-      - date: ""
+      - date: "2027-02-18"
         kind: recitation
         title: "Data Mutation (cont.)"
-      - date: ""
+      - date: "2027-02-21"
         kind: note
         label: "Problem set 5 due"
   - number: 8
     entries:
-      - date: ""
+      - date: "2027-02-22"
         kind: lecture
         number: 13
         title: "Trees, Graphs and Search (live lecture)"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec7a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/0b41187e21dfe262000f4d3adac855b1_aAlR3cezPJg.pdf"
-      - date: ""
+      - date: "2027-02-23"
         kind: recitation
         title: "Trees, Graphs and Search (cont.)"
-      - date: ""
+      - date: "2027-02-28"
         kind: note
         label: "Lectures 12-13 exercises due"
-      - date: ""
+      - date: "2027-02-24"
         kind: lecture
         number: 14
         title: "Graphs and Search (live lecture)"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec7b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/771092351b136b40083a0f5d147ed2b9_QVEOq5k6Xi0.pdf"
-      - date: ""
+      - date: "2027-02-25"
         kind: recitation
         title: "Graphs and Search (cont.)"
-      - date: ""
+      - date: "2027-02-28"
         kind: note
         label: "Problem set 6 due"
   - number: 9
     entries:
-      - date: ""
+      - date: "2027-03-01"
         kind: lecture
         number: 15
         title: "Environment Model"
@@ -234,77 +234,77 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec8a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/147df578d3f2f520318ee63d2f64a54e_rCqMiPk1BJE.pdf"
-      - date: ""
+      - date: "2027-03-02"
         kind: recitation
         title: "Environment Model (cont.)"
-      - date: ""
+      - date: "2027-03-07"
         kind: note
         label: "Lectures 14-15 exercises due"
-      - date: ""
+      - date: "2027-03-07"
         kind: note
         label: "Project 3 due"
-      - date: ""
+      - date: "2027-03-03"
         kind: lecture
         number: 16
         title: "Object Oriented Programming I"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec8b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/f4784e2d396f83a7d2a0af9cb8925d3c_GReBwkGFZcs.pdf"
-      - date: ""
+      - date: "2027-03-04"
         kind: recitation
         title: "Object Oriented Programming I (cont.)"
-      - date: ""
+      - date: "2027-03-07"
         kind: note
         label: "Problem set 7 due"
   - number: 10
     entries:
-      - date: ""
+      - date: "2027-03-15"
         kind: lecture
         number: 17
         title: "Object Oriented Programming II"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec9a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/8b955a3bffbbe00a8aa32576b43695dc_cIc8ZBMcqAc.pdf"
-      - date: ""
+      - date: "2027-03-16"
         kind: recitation
         title: "Object Oriented Programming II (cont.)"
-      - date: ""
+      - date: "2027-03-21"
         kind: note
         label: "Lectures 16-17 exercises due"
-      - date: ""
+      - date: "2027-03-17"
         kind: lecture
         number: 18
         title: "Object Oriented Programming III"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec9b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/72af89dc6655dbce058b68ea42edebf8_Z8-qWEEwTCk.pdf"
-      - date: ""
+      - date: "2027-03-18"
         kind: recitation
         title: "Object Oriented Programming III (cont.)"
-      - date: ""
+      - date: "2027-03-21"
         kind: note
         label: "Problem set 8 due"
   - number: 11
     entries:
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         number: 19
         title: "Interpretation"
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec10a.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/9dfa296596372438318a4315c5a53a0e_TqO6V3qR9Ws.pdf"
-      - date: ""
+      - date: "2027-03-23"
         kind: recitation
         title: "Interpretation (cont.)"
-      - date: ""
+      - date: "2027-03-28"
         kind: note
         label: "Project 4 due"
-      - date: ""
+      - date: "2027-03-26"
         kind: exam
         title: "Quiz 2"
   - number: 12
     entries:
-      - date: ""
+      - date: "2027-03-29"
         kind: lecture
         number: 20
         title: "The Meta-circular Evaluator"
@@ -312,74 +312,74 @@ weeks:
         links:
           video: "http://www.archive.org/download/MIT_Structure_of_Computer_Programs_1986/lec10b.mp4"
           notes: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/a087f7372af7b42f1252ba55ad781557_AbK4bZhUk48.pdf"
-      - date: ""
+      - date: "2027-03-30"
         kind: recitation
         title: "The Meta-circular Evaluator (cont.)"
-      - date: ""
+      - date: "2027-04-04"
         kind: note
         label: "Lectures 18-20 exercises due"
-      - date: ""
+      - date: "2027-03-31"
         kind: lecture
         number: 21
         title: "Lazy Evaluation"
         readings: "SICP 4.2, 3.5"
-      - date: ""
+      - date: "2027-04-01"
         kind: recitation
         title: "Lazy Evaluation (cont.)"
-      - date: ""
+      - date: "2027-04-04"
         kind: note
         label: "Problem set 9 due"
   - number: 13
     entries:
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         number: 22
         title: "Asynchronous Computing"
         readings: "SICP 3.4"
-      - date: ""
+      - date: "2027-04-06"
         kind: recitation
         title: "Asynchronous Computing (cont.)"
-      - date: ""
+      - date: "2027-04-11"
         kind: note
         label: "Lectures 21-22 exercises due"
-      - date: ""
+      - date: "2027-04-07"
         kind: lecture
         number: 23
         title: "Universal Machines"
-      - date: ""
+      - date: "2027-04-08"
         kind: recitation
         title: "Universal Machines (cont.)"
-      - date: ""
+      - date: "2027-04-11"
         kind: note
         label: "Problem set 10 due"
-      - date: ""
+      - date: "2027-04-09"
         kind: lecture
         number: 24
         title: "Geometric Folding Algorithms: Origami, Linkages, and Polyhedra (guest lecture by Erik Demaine)"
-      - date: ""
+      - date: "2027-04-05"
         kind: recitation
         title: "Geometric Folding Algorithms (cont.)"
-      - date: ""
+      - date: "2027-04-11"
         kind: note
         label: "Lectures 23-24 exercises due"
-      - date: ""
+      - date: "2027-04-11"
         kind: note
         label: "Project 5 due"
-      - date: ""
+      - date: "2027-04-06"
         kind: lecture
         number: 25
         title: "Peer-To-Peer Computing Research: A Fad? (guest lecture by Frans Kaashoek)"
-      - date: ""
+      - date: "2027-04-07"
         kind: recitation
         title: "Peer-To-Peer Computing Research (cont.)"
-      - date: ""
+      - date: "2027-04-08"
         kind: lecture
         number: 26
         title: "Computability"
-      - date: ""
+      - date: "2027-04-11"
         kind: note
         label: "Lectures 25-26 exercises due"
-      - date: ""
+      - date: "2027-04-09"
         kind: exam
         title: "Final exam"
 resources:

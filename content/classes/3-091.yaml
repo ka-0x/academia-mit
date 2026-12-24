@@ -3,7 +3,7 @@
 slug: 3-091
 code: "3.091"
 title: "Introduction to Solid-State Chemistry"
-term: "Fall 2018"
+term: "Early Spring 2027"
 school: "MIT"
 units: 12
 officialUrl: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/"
@@ -13,205 +13,205 @@ description: "Explores what makes materials the way they are and why, to underst
 weeks:
   - number: 1
     entries:
-      - date: ""
+      - date: "2026-12-28"
         kind: lecture
         number: 1
         title: "Introduction"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-1/"
-      - date: ""
+      - date: "2026-12-29"
         kind: lecture
         number: 2
         title: "The Periodic Table"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-2/"
-      - date: ""
+      - date: "2026-12-30"
         kind: lecture
         number: 3
         title: "Atomic Models"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-3/"
-      - date: ""
+      - date: "2026-12-31"
         kind: lecture
         number: 4
         title: "Atomic Spectra"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-4/"
   - number: 2
     entries:
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         number: 5
         title: "Shell Models and Quantum Numbers"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-5/"
-      - date: ""
+      - date: "2027-01-12"
         kind: lecture
         number: 6
         title: "Electron Shell Model, Quantum Numbers, and Potential Energy Surface"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-6/"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         number: 7
         title: "Aufbau Principle and Atomic Orbitals"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-7/"
-      - date: ""
+      - date: "2027-01-14"
         kind: lecture
         number: 8
         title: "Ionization Energy and Potential Energy Surface"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-8/"
-      - date: ""
+      - date: "2027-01-15"
         kind: lecture
         number: 9
         title: "Lewis Structures I"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-9/"
   - number: 3
     entries:
-      - date: ""
+      - date: "2027-01-25"
         kind: lecture
         number: 10
         title: "Lewis Structures II"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-10/"
-      - date: ""
+      - date: "2027-01-26"
         kind: exam
         title: "Exam 1"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/4cbf6f994e34b9cbe2630348a59a6cba_MIT3_091F18_Exam1.pdf"
-      - date: ""
+      - date: "2027-01-27"
         kind: lecture
         number: 11
         title: "Shapes of Molecules and VSEPR"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-11/"
-      - date: ""
+      - date: "2027-01-28"
         kind: lecture
         number: 12
         title: "Molecular Orbitals"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-12/"
-      - date: ""
+      - date: "2027-01-29"
         kind: lecture
         number: 13
         title: "Hybridization"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-13/"
   - number: 4
     entries:
-      - date: ""
+      - date: "2027-02-01"
         kind: lecture
         number: 14
         title: "Intermolecular Forces"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-14/"
-      - date: ""
+      - date: "2027-02-02"
         kind: lecture
         number: 15
         title: "Semiconductors"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-15/"
-      - date: ""
+      - date: "2027-02-03"
         kind: lecture
         number: 16
         title: "Doping"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-16/"
-      - date: ""
+      - date: "2027-02-04"
         kind: lecture
         number: 17
         title: "Metals"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-17/"
   - number: 5
     entries:
-      - date: ""
+      - date: "2027-02-15"
         kind: lecture
         number: 18
         title: "Introduction to Crystallography"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-18/"
-      - date: ""
+      - date: "2027-02-16"
         kind: lecture
         number: 19
         title: "Introduction to Crystallography (cont.)"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-19/"
-      - date: ""
+      - date: "2027-02-17"
         kind: lecture
         number: 20
         title: "X-ray Emission and Absorption"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-20/"
-      - date: ""
+      - date: "2027-02-18"
         kind: exam
         title: "Exam 2"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/f1ea41b638b861b0bbfef4b9135d0b10_MIT3_091F18_Exam2.pdf"
   - number: 6
     entries:
-      - date: ""
+      - date: "2027-03-01"
         kind: lecture
         number: 21
         title: "X-ray Diffraction Techniques I"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-21/"
-      - date: ""
+      - date: "2027-03-02"
         kind: lecture
         number: 22
         title: "X-ray Diffraction Techniques II"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-22/"
-      - date: ""
+      - date: "2027-03-03"
         kind: lecture
         number: 23
         title: "Point and Line Defects I"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-23/"
-      - date: ""
+      - date: "2027-03-04"
         kind: lecture
         number: 24
         title: "Point and Line Defects II"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-24/"
   - number: 7
     entries:
-      - date: ""
+      - date: "2027-03-15"
         kind: lecture
         number: 25
         title: "Introduction to Glassy Solids"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-25/"
-      - date: ""
+      - date: "2027-03-16"
         kind: lecture
         number: 26
         title: "Engineering Glass Properties"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-26/"
-      - date: ""
+      - date: "2027-03-17"
         kind: lecture
         number: 27
         title: "Reaction Rates"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-27/"
-      - date: ""
+      - date: "2027-03-18"
         kind: lecture
         number: 28
         title: "Introduction to Aqueous Solutions"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-28/"
   - number: 8
     entries:
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         number: 29
         title: "Acids and Bases I"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-29/"
-      - date: ""
+      - date: "2027-03-23"
         kind: lecture
         number: 30
         title: "Acids and Bases II"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-30/"
-      - date: ""
+      - date: "2027-03-24"
         kind: lecture
         number: 31
         title: "Exam Review"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-31/"
-      - date: ""
+      - date: "2027-03-25"
         kind: exam
         title: "Exam 3"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/122daa2de21eb75279c410b6ebff876a_MIT3_091F18_Exam3.pdf"
   - number: 9
     entries:
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         number: 32
         title: "Polymers I"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-32/"
-      - date: ""
+      - date: "2027-04-06"
         kind: lecture
         number: 33
         title: "Polymers II"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-33/"
-      - date: ""
+      - date: "2027-04-07"
         kind: lecture
         number: 34
         title: "Introduction to Organic Chemistry"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/resources/lecture-34/"
-      - date: ""
+      - date: "2027-04-08"
         kind: exam
         title: "Final Exam"
         link: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/b31b4596f5c2458c69047aeecd92a875_MIT3_091F18_Final.pdf"

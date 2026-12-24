@@ -3,7 +3,7 @@
 slug: 8-012
 code: "8.012"
 title: "Physics I: Classical Mechanics"
-term: "Fall 2008"
+term: "Early Spring 2027"
 school: "MIT"
 units: 12
 officialUrl: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"
@@ -13,182 +13,182 @@ description: "Advanced version of first-year classical mechanics for students wi
 weeks:
   - number: 1
     entries:
-      - date: ""
+      - date: "2026-12-28"
         kind: lecture
         number: 1
         title: "Intro and vector definitions"
         readings: "Kleppner & Kolenkow Ch 1"
-      - date: ""
+      - date: "2026-12-29"
         kind: lecture
         number: 2
         title: "Motion in cartesian and polar coordinates"
-      - date: ""
+      - date: "2026-12-30"
         kind: lecture
         number: 3
         title: "Newton's laws and forces"
         readings: "Kleppner & Kolenkow Ch 2"
-      - date: ""
+      - date: "2027-01-03"
         kind: note
         label: "Problem set 1 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f7e6c47cbd960c7232d163f31cfdaa8_ps1.pdf"
   - number: 2
     entries:
-      - date: ""
+      - date: "2027-01-11"
         kind: lecture
         number: 4
         title: "Application of Newton's laws I"
-      - date: ""
+      - date: "2027-01-12"
         kind: lecture
         number: 5
         title: "Application of Newton's laws II"
-      - date: ""
+      - date: "2027-01-17"
         kind: note
         label: "Problem set 2 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/cfc1b9fd7a9e9308b3141831ebf47b87_ps2.pdf"
-      - date: ""
+      - date: "2027-01-13"
         kind: lecture
         number: 6
         title: "Momentum"
         readings: "Kleppner & Kolenkow Ch 3"
   - number: 3
     entries:
-      - date: ""
+      - date: "2027-01-22"
         kind: exam
         title: "Exam 1"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/9f43769bfcbf2be1a6e706aa240ef486_exam1.pdf"
-      - date: ""
+      - date: "2027-01-18"
         kind: lecture
         number: 7
         title: "Collisions I"
-      - date: ""
+      - date: "2027-01-19"
         kind: lecture
         number: 8
         title: "Rocket motion"
-      - date: ""
+      - date: "2027-01-24"
         kind: note
         label: "Problem set 3 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/34444c2193275cdea4f6bfbe9029279c_ps3.pdf"
   - number: 4
     entries:
-      - date: ""
+      - date: "2027-02-01"
         kind: lecture
         number: 9
         title: "Energy"
         readings: "Kleppner & Kolenkow Ch 4"
-      - date: ""
+      - date: "2027-02-02"
         kind: lecture
         number: 10
         title: "Potential energy"
-      - date: ""
+      - date: "2027-02-07"
         kind: note
         label: "Problem set 4 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/e7cc16987059896698f8ccf6d9db1198_ps4.pdf"
-      - date: ""
+      - date: "2027-02-03"
         kind: lecture
         number: 11
         title: "Energy conservation"
   - number: 5
     entries:
-      - date: ""
+      - date: "2027-02-08"
         kind: lecture
         number: 12
         title: "Collisions II"
-      - date: ""
+      - date: "2027-02-14"
         kind: note
         label: "Problem set 5 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/eb1b3419ca14370702016fe3f4cbc944_ps5.pdf"
-      - date: ""
+      - date: "2027-02-12"
         kind: exam
         title: "Exam 2"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/4769e1e9f16e380d2f9a5855e427a3a3_exam2.pdf"
   - number: 6
     entries:
-      - date: ""
+      - date: "2027-02-22"
         kind: lecture
         number: 13
         title: "Fixed axis rotation"
         readings: "Kleppner & Kolenkow Ch 6"
-      - date: ""
+      - date: "2027-02-23"
         kind: lecture
         number: 14
         title: "Moment of inertia"
-      - date: ""
+      - date: "2027-02-28"
         kind: note
         label: "Problem set 6 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/f0d6f9a9dac206550c245d2f05895177_ps6.pdf"
-      - date: ""
+      - date: "2027-02-24"
         kind: lecture
         number: 15
         title: "Rotational and translational motion"
   - number: 7
     entries:
-      - date: ""
+      - date: "2027-03-01"
         kind: lecture
         number: 16
         title: "Rigid body motion"
         readings: "Kleppner & Kolenkow Ch 7"
-      - date: ""
+      - date: "2027-03-07"
         kind: note
         label: "Problem set 7 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/250d4c960c29fd28e5ef63bbb6dba716_ps7.pdf"
-      - date: ""
+      - date: "2027-03-02"
         kind: lecture
         number: 17
         title: "Gyroscopic motion I"
-      - date: ""
+      - date: "2027-03-03"
         kind: lecture
         number: 18
         title: "Gyroscopic motion II"
-      - date: ""
+      - date: "2027-03-07"
         kind: note
         label: "Problem set 8 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/beb75f47b0625ad80652a57e54161a5b_ps8.pdf"
   - number: 8
     entries:
-      - date: ""
+      - date: "2027-03-15"
         kind: lecture
         number: 19
         title: "Cavendish experiment"
-      - date: ""
+      - date: "2027-03-19"
         kind: exam
         title: "Exam 3"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d1129d8e8f3fd502c036a7898e8ae994_exam3.pdf"
   - number: 9
     entries:
-      - date: ""
+      - date: "2027-03-22"
         kind: lecture
         number: 20
         title: "Moment of inertia tensor"
-      - date: ""
+      - date: "2027-03-23"
         kind: lecture
         number: 21
         title: "Euler's equations / accelerated reference frames"
         readings: "Kleppner & Kolenkow Ch 7-8"
-      - date: ""
+      - date: "2027-03-28"
         kind: note
         label: "Project due"
-      - date: ""
+      - date: "2027-03-24"
         kind: lecture
         number: 22
         title: "Accelerated and rotating reference frames"
         readings: "Kleppner & Kolenkow Ch 8"
-      - date: ""
+      - date: "2027-03-28"
         kind: note
         label: "Problem set 9 due"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/6132ace92420940ffc961284f859a8eb_ps9.pdf"
   - number: 10
     entries:
-      - date: ""
+      - date: "2027-04-05"
         kind: lecture
         number: 23
         title: "Central force motion and Kepler's laws"
         readings: "Kleppner & Kolenkow Ch 9"
-      - date: ""
+      - date: "2027-04-06"
         kind: lecture
         number: 24
         title: "Foundations of relativity"
         readings: "Kleppner & Kolenkow Ch 11"
-      - date: ""
+      - date: "2027-04-09"
         kind: exam
         title: "Final exam"
         link: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/d81322125af1816e7adc21bf498701bc_final_sol.pdf"

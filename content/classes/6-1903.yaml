@@ -3,7 +3,7 @@
 slug: 6-1903
 code: "6.1903"
 title: "Introduction to Low-level Programming in C and Assembly"
-term: "Fall 2026"
+term: "Early Spring 2027"
 school: "MIT"
 units: 6
 officialUrl: "https://llp.mit.edu/6190/FA26"
@@ -13,107 +13,107 @@ description: "Introduction to C and assembly language for students coming from a
 weeks:
   - number: 1
     entries:
-      - date: "2026-09-14"
+      - date: "2026-12-28"
         kind: lecture
         number: 1
         title: "Unsigned binary, binary operations, C basics"
         readings: "K&R Ch 1-4 (C basics); Binary arithmetic: Digital Design Ch 10, 10.1-10.3 (to p.218); COD Ch 2.4, Ch 3.2; Computation Structures Notes 3.2.1.1, 3.2.1.2"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L1.pdf"
-      - date: "2026-09-14"
+      - date: "2026-12-28"
         kind: note
         label: "Exercise 1 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex1"
-      - date: "2026-09-15"
+      - date: "2026-12-29"
         kind: recitation
         title: "Recitation 1"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation1"
-      - date: "2026-09-16"
+      - date: "2026-12-30"
         kind: note
         label: "Lab 1 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab1"
-      - date: "2026-09-16"
+      - date: "2026-12-30"
         kind: note
         label: "Postlab 1 released"
         link: "https://llp.mit.edu/6190/FA26/material/postlabs/postlab1"
-      - date: "2026-09-20"
+      - date: "2027-01-03"
         kind: note
         label: "Exercise 1 due (11:59 PM)"
-      - date: "2026-09-20"
+      - date: "2027-01-03"
         kind: note
         label: "Lab 1 and Postlab 1 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab1"
   - number: 2
     entries:
-      - date: "2026-09-21"
+      - date: "2027-01-04"
         kind: lecture
         number: 2
         title: "Representing negative numbers, floating point, ASCII, Unicode, signed operations, C pointers"
         readings: "K&R Ch 5 (arrays, pointers); Binary representation: Digital Design Ch 10; COD Ch 2.4, Ch 3.2; Computation Structures Notes 3.2.1.1, 3.2.1.2"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L2.pdf"
-      - date: "2026-09-21"
+      - date: "2027-01-04"
         kind: note
         label: "Exercise 2 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex2"
-      - date: "2026-09-22"
+      - date: "2027-01-05"
         kind: recitation
         title: "Recitation 2"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation2"
-      - date: "2026-09-27"
+      - date: "2027-01-10"
         kind: note
         label: "Exercise 2 due (11:59 PM)"
   - number: 3
     entries:
-      - date: "2026-09-28"
+      - date: "2027-01-11"
         kind: exam
         title: "Quiz 1 (9:30-10:00 AM)"
         coverage: "Topics 1-2 (binary, C basics, pointers)"
-      - date: "2026-09-30"
+      - date: "2027-01-13"
         kind: note
         label: "Lab 2 and Postlab 2 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab2"
-      - date: "2026-10-04"
+      - date: "2027-01-17"
         kind: note
         label: "Lab 2 and Postlab 2 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab2"
   - number: 4
     entries:
-      - date: "2026-10-05"
+      - date: "2027-01-25"
         kind: lecture
         number: 3
         title: "C string functions, structs"
         readings: "K&R Ch 5 (strings), Ch 6 (structs); strings and structs in depth"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L3.pdf"
-      - date: "2026-10-05"
+      - date: "2027-01-25"
         kind: note
         label: "Exercise 3 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex3"
-      - date: "2026-10-06"
+      - date: "2027-01-26"
         kind: recitation
         title: "Recitation 3"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation3"
-      - date: "2026-10-07"
+      - date: "2027-01-27"
         kind: note
         label: "Lab 3 and Postlab 3 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab3"
   - number: 5
     entries:
-      - date: "2026-10-12"
+      - date: "2027-02-01"
         kind: note
         label: "Holiday (Indigenous Peoples' Day)"
-      - date: "2026-10-12"
+      - date: "2027-02-01"
         kind: note
         label: "Exercise 3 due (11:59 PM)"
-      - date: "2026-10-12"
+      - date: "2027-02-01"
         kind: note
         label: "Lab 3 and Postlab 3 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab3"
-      - date: "2026-10-13"
+      - date: "2027-02-02"
         kind: note
         label: "Monday schedule; Exam 1 review (7:30-9:30 PM)"
-      - date: "2026-10-15"
+      - date: "2027-02-04"
         kind: exam
         title: "Exam 1 (7:30-9:30 PM)"
         coverage: "C topics only (Lectures 1-3)"
@@ -122,7 +122,7 @@ weeks:
           solutions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_1_soln.pdf"
   - number: 6
     entries:
-      - date: "2026-10-19"
+      - date: "2027-02-08"
         kind: lecture
         number: 4
         title: "RISC-V Assembly I (Basics)"
@@ -130,28 +130,28 @@ weeks:
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L4.pdf"
           reference: "https://llp.mit.edu/6190/_static/FA26/material/resources/references/riscv_isa_reference.pdf"
-      - date: "2026-10-19"
+      - date: "2027-02-08"
         kind: note
         label: "Exercise 4 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex4"
-      - date: "2026-10-20"
+      - date: "2027-02-09"
         kind: recitation
         title: "Recitation 4"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation4"
-      - date: "2026-10-21"
+      - date: "2027-02-10"
         kind: note
         label: "Lab 4 and Postlab 4 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab4"
-      - date: "2026-10-25"
+      - date: "2027-02-14"
         kind: note
         label: "Exercise 4 due (11:59 PM)"
-      - date: "2026-10-25"
+      - date: "2027-02-14"
         kind: note
         label: "Lab 4 and Postlab 4 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab4"
   - number: 7
     entries:
-      - date: "2026-10-26"
+      - date: "2027-02-15"
         kind: lecture
         number: 5
         title: "RISC-V Assembly II (Stack and Procedures)"
@@ -159,82 +159,82 @@ weeks:
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L5.pdf"
           reference: "https://llp.mit.edu/6190/_static/FA26/material/resources/references/riscv_isa_reference.pdf"
-      - date: "2026-10-26"
+      - date: "2027-02-15"
         kind: note
         label: "Exercise 5 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex5"
-      - date: "2026-10-27"
+      - date: "2027-02-16"
         kind: recitation
         title: "Recitation 5"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation5"
-      - date: "2026-11-01"
+      - date: "2027-02-21"
         kind: note
         label: "Exercise 5 due (11:59 PM)"
   - number: 8
     entries:
-      - date: "2026-11-02"
+      - date: "2027-02-22"
         kind: exam
         title: "Quiz 2 (9:30-10:00 AM)"
         coverage: "Topics 4-5 (RISC-V assembly, stack, procedures)"
-      - date: "2026-11-04"
+      - date: "2027-02-24"
         kind: note
         label: "Lab 5 and Postlab 5 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab5"
-      - date: "2026-11-08"
+      - date: "2027-02-28"
         kind: note
         label: "Lab 5 and Postlab 5 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab5"
   - number: 9
     entries:
-      - date: "2026-11-09"
+      - date: "2027-03-01"
         kind: lecture
         number: 6
         title: "Memory Management"
         readings: "Memory management: K&R Ch 7-8 (standard library, storage allocator/malloc) (supplementary); review pointers and structs"
         links:
           slides: "https://llp.mit.edu/6190/_static/FA26/material/lectures/L6.pdf"
-      - date: "2026-11-09"
+      - date: "2027-03-01"
         kind: note
         label: "Exercise 6 released"
         link: "https://llp.mit.edu/6190/FA26/material/exercises/ex6"
-      - date: "2026-11-10"
+      - date: "2027-03-02"
         kind: recitation
         title: "Recitation 6"
         link: "https://llp.mit.edu/6190/FA26/material/recitations/recitation6"
-      - date: "2026-11-11"
+      - date: "2027-03-03"
         kind: note
         label: "Holiday (Veterans Day)"
-      - date: "2026-11-15"
+      - date: "2027-03-07"
         kind: note
         label: "Exercise 6 due (11:59 PM)"
   - number: 10
     entries:
-      - date: "2026-11-16"
+      - date: "2027-03-15"
         kind: exam
         title: "Quiz 3 (9:30-10:00 AM)"
         coverage: "Topics 1-6 (cumulative)"
-      - date: "2026-11-18"
+      - date: "2027-03-17"
         kind: note
         label: "Lab 6 and Postlab 6 released"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab6"
-      - date: "2026-11-22"
+      - date: "2027-03-21"
         kind: note
         label: "Lab 6 and Postlab 6 due (11:59 PM)"
         link: "https://llp.mit.edu/6190/FA26/material/labs/lab6"
   - number: 11
     entries:
-      - date: "2026-11-26"
+      - date: "2027-03-25"
         kind: note
         label: "Holiday (Thanksgiving)"
-      - date: "2026-11-27"
+      - date: "2027-03-26"
         kind: note
         label: "Holiday (Thanksgiving)"
   - number: 12
     entries:
-      - date: "2026-12-01"
+      - date: "2027-03-30"
         kind: note
         label: "Exam 2 review (7:30-9:30 PM)"
-      - date: "2026-12-03"
+      - date: "2027-04-01"
         kind: exam
         title: "Exam 2 (7:30-9:30 PM)"
         coverage: "All material (Lectures 1-6)"
@@ -243,7 +243,7 @@ weeks:
           solutions: "https://llp.mit.edu/6190/_static/FA26/material/exams/FA26_exam_2_soln.pdf"
   - number: 13
     entries:
-      - date: "2026-12-10"
+      - date: "2027-04-08"
         kind: note
         label: "Last day of classes"
 resources:
