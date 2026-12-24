@@ -1,6 +1,6 @@
 # "This semester" plan. Shown on /semester and as the Schedule section on /curriculum.
-term: "Early Spring"
-academicNote: "My custom academic calendar"
+term: "Early Spring 2027"
+academicNote: "Early Spring 2027 runs December 28, 2026 – April 11, 2027 (15 weeks)."
 hoursTarget: null
 subjects:
   - code: "Math 1A/1B"

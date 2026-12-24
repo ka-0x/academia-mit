@@ -1,10 +1,31 @@
 # Campus: my class history and current school activities.
 # Terms are self-defined semesters. status: current | past.
 # Add a term here when a semester ends; its subjects become your class history.
+academicDates:
+  - session: "Early Spring 2027"
+    start: "December 28, 2026"
+    end: "April 11, 2027"
+    duration: "15 weeks"
+  - session: "Inter-semester break"
+    start: "April 12, 2027"
+    end: "April 18, 2027"
+    duration: "1 week"
+  - session: "Summer 2027"
+    start: "April 19, 2027"
+    end: "July 25, 2027"
+    duration: "15 weeks"
+  - session: "Fall preparation period"
+    start: "July 26, 2027"
+    end: "September 7, 2027"
+    duration: "6 weeks + 2 days"
+  - session: "Official Fall 2027 alignment"
+    start: "September 8, 2027"
+    end: "—"
+    duration: "Classes begin"
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 8 subjects, 75 units."
+    note: "December 28, 2026 – April 11, 2027 · 15 weeks. My custom academic calendar. 8 subjects, 75 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -69,9 +90,9 @@ terms:
         subjectId: null
         classPage: "cs106b"
         status: "in-progress"
-  - label: "Summer"
+  - label: "Summer 2027"
     status: current
-    note: "Freshman summer term. 8 subjects, 79 units."
+    note: "April 19, 2027 – July 25, 2027 · 15 weeks. Freshman summer term. 8 subjects, 79 units."
     subjects:
       - code: "18.01"
         title: "Single Variable Calculus"
@@ -138,9 +159,9 @@ terms:
         subjectId: null
         classPage: null
         status: "not-started"
-  - label: "Fall"
+  - label: "Fall 2027"
     status: current
-    note: "Freshman fall term. 7 subjects, 78 units."
+    note: "Preparation period July 26 – September 7, 2027. Classes begin September 8, 2027. Freshman fall term. 7 subjects, 78 units."
     subjects:
       - code: "18.02"
         title: "Multivariable Calculus"

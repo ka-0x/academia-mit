@@ -116,6 +116,43 @@ const statusLabel: Record<string, string> = {
     </div>
   </header>
 
+  {
+    campus.academicDates.length > 0 && (
+      <div class="container-page section-tight">
+        <section id="academic-dates" aria-labelledby="academic-dates-title">
+          <SectionHeader
+            id="academic-dates-title"
+            eyebrow="Academic dates"
+            title="My academic calendar"
+            lede="Fixed session dates for my 2026–2027 academic year."
+          />
+          <div class="academic-dates-wrap">
+            <table class="academic-dates-table">
+              <thead>
+                <tr>
+                  <th scope="col">Session</th>
+                  <th scope="col">Start date</th>
+                  <th scope="col">End date</th>
+                  <th scope="col">Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                {campus.academicDates.map((row) => (
+                  <tr>
+                    <th scope="row">{row.session}</th>
+                    <td>{row.start}</td>
+                    <td>{row.end}</td>
+                    <td>{row.duration}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    )
+  }
+
   <div class="container-page section-tight">
     {
       currentTerms.length > 0 ? (
@@ -348,6 +385,39 @@ const statusLabel: Record<string, string> = {
 </BaseLayout>
 
 <style>
+  .academic-dates-wrap {
+    margin-top: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .academic-dates-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .academic-dates-table th,
+  .academic-dates-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .academic-dates-table thead th {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .academic-dates-table tbody th {
+    color: var(--heading);
+    font-weight: 620;
+  }
+  .academic-dates-table tbody tr:last-child th,
+  .academic-dates-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
   .campus-class-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

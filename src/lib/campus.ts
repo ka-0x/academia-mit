@@ -13,6 +13,13 @@ export interface CampusSubject {
   note: string | null;
 }
 
+export interface AcademicDateRow {
+  session: string;
+  start: string;
+  end: string;
+  duration: string;
+}
+
 export interface CampusTerm {
   label: string;
   status: 'current' | 'past';
@@ -21,6 +28,7 @@ export interface CampusTerm {
 }
 
 export interface CampusData {
+  academicDates: AcademicDateRow[];
   terms: CampusTerm[];
 }
 
@@ -30,7 +38,13 @@ export async function getCampus(): Promise<CampusData> {
   if (cache) return cache;
   const url = new URL('../../content/campus.yaml', import.meta.url);
   const raw = await readFile(url, 'utf8');
-  const parsed = parse(raw) as { terms?: any[] };
+  const parsed = parse(raw) as { academicDates?: any[]; terms?: any[] };
+  const academicDates: AcademicDateRow[] = (parsed?.academicDates ?? []).map((row: any) => ({
+    session: String(row.session ?? ''),
+    start: String(row.start ?? ''),
+    end: String(row.end ?? ''),
+    duration: String(row.duration ?? ''),
+  }));
   const terms: CampusTerm[] = (parsed?.terms ?? []).map((term) => ({
     label: String(term.label ?? ''),
     status: term.status === 'past' ? 'past' : 'current',
@@ -47,6 +61,6 @@ export async function getCampus(): Promise<CampusData> {
       note: subject.note ? String(subject.note) : null,
     })),
   }));
-  cache = { terms };
+  cache = { academicDates, terms };
   return cache;
 }
