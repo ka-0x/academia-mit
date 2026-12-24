@@ -4,7 +4,7 @@
 terms:
   - label: "Early Spring 2027"
     status: current
-    note: "My custom academic calendar. 8 subjects, 79 units."
+    note: "My custom academic calendar. 8 subjects, 74 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -61,17 +61,17 @@ terms:
         subjectId: "6-1903"
         classPage: "6-1903"
         status: "in-progress"
-      - code: "ESD.051J"
-        title: "Engineering Innovation and Design"
-        school: "MIT"
-        units: 9
+      - code: "CS106B"
+        title: "Programming Abstractions"
+        school: "Stanford"
+        units: 4
         track: null
         subjectId: null
-        classPage: "esd-051j"
+        classPage: null
         status: "in-progress"
   - label: "Summer"
     status: current
-    note: "Freshman summer term. 6 subjects, 66 units."
+    note: "Freshman summer term. 8 subjects, 79 units."
     subjects:
       - code: "18.01"
         title: "Single Variable Calculus"
@@ -122,6 +122,22 @@ terms:
         classPage: null
         status: "not-started"
         note: "Second half of term"
+      - code: "ESD.051J"
+        title: "Engineering Innovation and Design"
+        school: "MIT"
+        units: 9
+        track: null
+        subjectId: null
+        classPage: "esd-051j"
+        status: "not-started"
+      - code: "CS107"
+        title: "Computer Organization and Systems"
+        school: "Stanford"
+        units: 4
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
   - label: "Fall"
     status: current
     note: "Freshman fall term. 6 subjects, 75 units."
