@@ -994,7 +994,7 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts, gr
         {viewTab === 'graph' && (
           <div>
             <p className="explorer-note">
-              A 3D mindmap of the whole Career Roadmap: all {graph.stats.subjects} subjects from the Course 6, Course 15-3 and Course 18 roadmaps and the{' '}
+              A 3D mindmap of the whole Career Roadmap: all {graph.stats.subjects} subjects from the Course 6 and Course 18 roadmaps and the{' '}
               {graph.stats.edges} prerequisite links between them. It always shows both roadmaps; the track tabs do not change it. Hover a
               node to light up its prerequisites and unlocks, click to pin its details, drag to rotate, scroll or pinch to zoom.
             </p>
