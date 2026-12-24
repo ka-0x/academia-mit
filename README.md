@@ -1,6 +1,6 @@
 # Francis Nyoro | Career Journey
 
-The public learning log, portfolio and build-in-public journal of Francis Nyoro: self-study of the MIT undergraduate curricula for Course 6-3, 6-5, 17 and 18, research notes, project case studies and a public-safe overview of Khaos Group.
+The public learning log, portfolio and build-in-public journal of Francis Nyoro: building a career in Quantitative & Security via MIT OCW, research notes, project case studies and a public-safe overview of Khaos Group.
 
 This is a **static, front-end-only** Astro site. Every page is pre-rendered at build time and deploys to GitHub Pages with no server. All content lives in `content/` and `public/`. Components do not hard-code facts, numbers or dates.
 
