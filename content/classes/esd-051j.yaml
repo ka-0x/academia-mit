@@ -1,5 +1,5 @@
 # Class: ESD.051J Engineering Innovation and Design (Fall 2012 archive)
-# Dates aligned to Summer 2027: April 19, 2027 – July 25, 2027 (15 weeks).
+# Dates aligned to Summer 2027: May 17, 2027 – August 29, 2027 (15 weeks).
 # Source: https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/ (MIT). Independent self-study; not MIT enrollment.
 slug: esd-051j
 code: "ESD.051J"
@@ -14,143 +14,143 @@ description: "Learn to produce great designs, be a more effective engineer, and 
 weeks:
   - number: 1
     entries:
-      - date: "2027-04-19"
+      - date: "2027-05-17"
         kind: lecture
         number: 1
         title: "Introduction"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/2248b77de571b8e6306924bf6c5fffaa_MITESD_051JF12_Lec01.pdf"
-      - date: "2027-04-20"
+      - date: "2027-05-18"
         kind: note
         label: "HW1 released"
-      - date: "2027-04-21"
+      - date: "2027-05-19"
         kind: lecture
         number: 2
         title: "10 Step Design Process; Dieter Rams"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/14535d886827ff8e3482729867d69587_MITESD_051JF12_Lec02.pdf"
           video: "http://www.archive.org/download/MITESD.051JF12/MITESD_051JF12_lec02_300k.mp4"
-      - date: "2027-04-22"
+      - date: "2027-05-20"
         kind: note
         label: "HW2 released"
-      - date: "2027-04-23"
+      - date: "2027-05-21"
         kind: note
         label: "HW1 due"
   - number: 2
     entries:
-      - date: "2027-04-26"
+      - date: "2027-05-24"
         kind: lecture
         number: 3
         title: "Research; Stakeholder Analysis"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/cbe497a45983470033bf23d1bab77605_MITESD_051JF12_Lec03.pdf"
           video: "http://www.archive.org/download/MITESD.051JF12/MITESD_051JF12_lec03_300k.mp4"
-      - date: "2027-04-27"
+      - date: "2027-05-25"
         kind: note
         label: "HW3 released"
-      - date: "2027-04-28"
+      - date: "2027-05-26"
         kind: lecture
         number: 4
         title: "Articulating Design"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/08c7bb95be21bae327288650b266e31c_MITESD_051JF12_Lec04.pdf"
-      - date: "2027-04-29"
+      - date: "2027-05-27"
         kind: note
         label: "HW4 released"
-      - date: "2027-04-30"
+      - date: "2027-05-28"
         kind: note
         label: "HW2 and HW3 due"
   - number: 3
     entries:
-      - date: "2027-05-03"
+      - date: "2027-05-31"
         kind: lecture
         number: 5
         title: "Psychology"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/8ad2e7624bd3d8aacbb4e3eded8d80e5_MITESD_051JF12_Lec05.pdf"
-      - date: "2027-05-04"
+      - date: "2027-06-01"
         kind: lecture
         number: 6
         title: "Psychology (Cont'd)"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/f2a78d5eee40c87be54c430d235273c5_MITESD_051JF12_Lec06.pdf"
-      - date: "2027-05-05"
+      - date: "2027-06-02"
         kind: note
         label: "HW5 released"
-      - date: "2027-05-06"
+      - date: "2027-06-03"
         kind: note
         label: "HW4 due"
   - number: 4
     entries:
-      - date: "2027-05-10"
+      - date: "2027-06-07"
         kind: lecture
         number: 7
         title: "Dialogue Systems Technology"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/ed90d06549d4970d81138577d5391bd9_MITESD_051JF12_Lec07.pdf"
-      - date: "2027-05-11"
+      - date: "2027-06-08"
         kind: note
         label: "HW6 released"
-      - date: "2027-05-12"
+      - date: "2027-06-09"
         kind: note
         label: "HW5 due"
-      - date: "2027-05-13"
+      - date: "2027-06-10"
         kind: lecture
         number: 8
         title: "Usability"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/94945a341a11f64a1d8b4d5a56b073fe_MITESD_051JF12_Lec08.pdf"
-      - date: "2027-05-14"
+      - date: "2027-06-11"
         kind: note
         label: "HW7 released"
-      - date: "2027-05-10"
+      - date: "2027-06-07"
         kind: note
         label: "HW6 due"
   - number: 5
     entries:
-      - date: "2027-05-17"
+      - date: "2027-06-14"
         kind: lecture
         number: 9
         title: "Branding"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/dc74700833a35192caf361090d434d90_MITESD_051JF12_Lec09.pdf"
-      - date: "2027-05-18"
+      - date: "2027-06-15"
         kind: note
         label: "HW8 released"
-      - date: "2027-05-19"
+      - date: "2027-06-16"
         kind: note
         label: "HW7 due"
-      - date: "2027-05-20"
+      - date: "2027-06-17"
         kind: lecture
         number: 10
         title: "Dialogue System Design"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/a33d9168a7ed28bf0e0540cbed8e5522_MITESD_051JF12_Lec10.pdf"
-      - date: "2027-05-21"
+      - date: "2027-06-18"
         kind: note
         label: "HW9 released"
-      - date: "2027-05-17"
+      - date: "2027-06-14"
         kind: note
         label: "HW8 due"
-      - date: "2027-05-18"
+      - date: "2027-06-15"
         kind: lecture
         number: 10
         title: "Angel: Angel Review"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/b0a81b59ee547895dfd6fec52b542c18_MITESD_051JF12_Lec10AnRev.pdf"
-      - date: "2027-05-19"
+      - date: "2027-06-16"
         kind: lecture
         number: 10
         title: "Angel: Live Weather Data with Angel"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/5f49e3958310398446b68d733c38c1b7_MITESD_051JF12_Lec10AnLive.pdf"
-      - date: "2027-05-20"
+      - date: "2027-06-17"
         kind: lecture
         number: 10
         title: "Angel: Recording Audio"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/cf42ea8b6b4174d379edd5fd1acd033d_MITESD_051JF12_Lec10RecAu.pdf"
-      - date: "2027-05-21"
+      - date: "2027-06-18"
         kind: lecture
         number: 10
         title: "Angel: Texting with Angel"
@@ -158,34 +158,34 @@ weeks:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/ea454057a6608ee3b2abe978e245d350_MITESD_051JF12_Lec10TxtAng.pdf"
   - number: 6
     entries:
-      - date: "2027-05-24"
+      - date: "2027-06-21"
         kind: lecture
         number: 11
         title: "Creativity"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/e6d6e5ebe986d41f334111b01a9e22ad_MITESD_051JF12_Lec11.pdf"
-      - date: "2027-05-25"
+      - date: "2027-06-22"
         kind: note
         label: "HW10 released"
-      - date: "2027-05-26"
+      - date: "2027-06-23"
         kind: note
         label: "HW9 due"
-      - date: "2027-05-27"
+      - date: "2027-06-24"
         kind: lecture
         number: 12
         title: "Project Management"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/11de5556cada96c6f0a45293549110ed_MITESD_051JF12_Lec12.pdf"
-      - date: "2027-05-28"
+      - date: "2027-06-25"
         kind: note
         label: "HW10 due"
   - number: 7
     entries:
-      - date: "2027-05-31"
+      - date: "2027-06-28"
         kind: lecture
         number: 13
         title: "Guest Lecture"
-      - date: "2027-06-01"
+      - date: "2027-06-29"
         kind: lecture
         number: 14
         title: "Presentation Skills"
@@ -193,13 +193,13 @@ weeks:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/053460b01e26cefd26e9768dd1945dfa_MITESD_051JF12_Lec14_2.pdf"
   - number: 8
     entries:
-      - date: "2027-06-14"
+      - date: "2027-07-12"
         kind: lecture
         number: 15
         title: "Group Project Success"
         links:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/25f4f6cb655f345948a2477d960ad557_MITESD_051JF12_Lec15PrTeam.pdf"
-      - date: "2027-06-15"
+      - date: "2027-07-13"
         kind: lecture
         number: 16
         title: "Innovation and Ethics; Build a Company (Part 1)"
@@ -207,57 +207,57 @@ weeks:
           slides: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/f2d654fc48f026dedb6120b66aeecf68_MITESD_051JF12_Lec16_1.pdf"
   - number: 9
     entries:
-      - date: "2027-06-21"
+      - date: "2027-07-19"
         kind: lecture
         number: 17
         title: "Individual Presentations"
-      - date: "2027-06-22"
+      - date: "2027-07-20"
         kind: lecture
         number: 18
         title: "Individual Presentations (cont.)"
   - number: 10
     entries:
-      - date: "2027-06-28"
+      - date: "2027-07-26"
         kind: lecture
         number: 19
         title: "Buy or Build; Process Improvement"
-      - date: "2027-06-29"
+      - date: "2027-07-27"
         kind: lecture
         number: 20
         title: "Group Project Review Session"
   - number: 11
     entries:
-      - date: "2027-07-05"
+      - date: "2027-08-02"
         kind: lecture
         number: 21
         title: "Helvetica"
-      - date: "2027-07-06"
+      - date: "2027-08-03"
         kind: lecture
         number: 22
         title: "Guest Lecture"
   - number: 12
     entries:
-      - date: "2027-07-12"
+      - date: "2027-08-09"
         kind: lecture
         number: 23
         title: "Guest Lecture/Work-Class"
-      - date: "2027-07-13"
+      - date: "2027-08-10"
         kind: lecture
         number: 24
         title: "Guest Lecture (cont.)"
   - number: 13
     entries:
-      - date: "2027-07-19"
+      - date: "2027-08-16"
         kind: lecture
         number: 25
         title: "Guest Lecture/Work-Class (cont.)"
-      - date: "2027-07-20"
+      - date: "2027-08-17"
         kind: lecture
         number: 26
         title: "Group Project Presentations"
   - number: 14
     entries:
-      - date: "2027-07-23"
+      - date: "2027-08-20"
         kind: lecture
         number: 27
         title: "Group Project Presentations (cont.)"

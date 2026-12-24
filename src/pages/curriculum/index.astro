@@ -87,6 +87,9 @@ const statusLabel: Record<string, string> = {
   paused: 'Paused',
 };
 
+const unitsOf = (term: { subjects: { units: number | null }[] }) =>
+  term.subjects.reduce((sum, subject) => sum + (subject.units ?? 0), 0);
+
 ---
 
 <BaseLayout
@@ -158,52 +161,155 @@ const statusLabel: Record<string, string> = {
   <div class="container-page section-tight">
     {
       currentTerms.length > 0 ? (
-        currentTerms.map((term, index) => (
-          <section
-            id={index === 0 ? 'current-semester' : `term-${index}`}
-            aria-labelledby={`current-semester-title-${index}`}
-            class="campus-term-block"
-          >
-            <SectionHeader
-              id={`current-semester-title-${index}`}
-              eyebrow={`${term.level ? `${term.level} · ` : ''}${index === 0 ? 'Current semester' : 'Upcoming term'}`}
-              title={`${term.level ? `${term.level} — ` : ''}${term.label}`}
-              lede={term.note ?? 'The subjects I am taking right now.'}
-            />
-            {
-              term.subjects.length > 0 ? (
-                <div class="campus-class-grid">
-                  {term.subjects.map((subject) => {
-                    const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
-                    const status = subject.status ?? 'in-progress';
-                    return (
-                      <article class="panel campus-class-card">
-                        <div class="campus-class-top">
-                          <span class="gold mono campus-class-code">{subject.code}</span>
-                          {subject.units !== null && <span class="badge">{subject.units} units</span>}
-                          <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+        currentTerms.map((term, index) =>
+          term.kind === 'iap' ? (
+            <section id="iap-2027" aria-labelledby="iap-title" class="campus-iap">
+              <header class="campus-iap-head">
+                <p class="eyebrow eyebrow-plain">Special period · {term.dates}</p>
+                <h2 id="iap-title" class="campus-iap-title">{term.title ?? term.label}</h2>
+                {term.note && <p class="small muted">{term.note}</p>}
+                <dl class="campus-iap-stats">
+                  <div>
+                    <dt>Dates</dt>
+                    <dd>{term.dates}</dd>
+                  </div>
+                  <div>
+                    <dt>Duration</dt>
+                    <dd>{term.duration}</dd>
+                  </div>
+                  <div>
+                    <dt>Total</dt>
+                    <dd>{unitsOf(term)} units</dd>
+                  </div>
+                  <div>
+                    <dt>Courses</dt>
+                    <dd>{term.subjects.length}</dd>
+                  </div>
+                </dl>
+              </header>
+              <div class="campus-iap-grid">
+                {term.subjects.map((subject) => (
+                  <article class="panel campus-iap-card">
+                    <div class="campus-class-top">
+                      <span class="gold mono campus-class-code">{subject.code}</span>
+                      {subject.crossListed && <span class="badge">Cross-listed: {subject.crossListed}</span>}
+                      {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                      {subject.grading && <span class="badge">{subject.grading}</span>}
+                    </div>
+                    <h3 class="campus-class-title">{subject.title}</h3>
+                    <p class="campus-class-meta">
+                      {subject.school}{subject.department ? ` · ${subject.department}` : ''}
+                    </p>
+                    <dl class="campus-iap-fields">
+                      {subject.prerequisite && (
+                        <div>
+                          <dt>Prerequisite</dt>
+                          <dd>{subject.prerequisite}</dd>
                         </div>
-                        <h3 class="campus-class-title">{subject.title}</h3>
-                        <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
-                        <div class="campus-class-actions">
-                          {href ? (
-                            <a class="btn btn-secondary btn-sm" href={href}>
-                              Open class page <span aria-hidden="true">→</span>
-                            </a>
-                          ) : (
-                            <span class="tiny faint">No class page yet.</span>
-                          )}
+                      )}
+                      {subject.recommended && (
+                        <div>
+                          <dt>Recommended</dt>
+                          <dd>{subject.recommended}</dd>
                         </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              ) : (
-                <p class="muted">No subjects in this term yet. Add them to <code>content/campus.yaml</code>.</p>
-              )
-            }
-          </section>
-        ))
+                      )}
+                    </dl>
+                    {subject.description && <p class="campus-iap-text">{subject.description}</p>}
+                    {subject.purpose && (
+                      <p class="campus-iap-text">
+                        <strong>Purpose:</strong> {subject.purpose}
+                      </p>
+                    )}
+                    {subject.preparation && (
+                      <p class="campus-iap-text">
+                        <strong>Preparation:</strong> {subject.preparation}
+                      </p>
+                    )}
+                    {subject.warning && (
+                      <p class="campus-iap-warning" role="note">
+                        {subject.warning}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+              <div class="academic-dates-wrap campus-iap-summary">
+                <table class="academic-dates-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Course</th>
+                      <th scope="col" class="num">
+                        Units
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {term.subjects.map((subject) => (
+                      <tr>
+                        <th scope="row">
+                          {subject.code} {subject.title}
+                        </th>
+                        <td class="num">{subject.units ?? '—'}</td>
+                      </tr>
+                    ))}
+                    <tr class="is-total">
+                      <th scope="row">TOTAL</th>
+                      <td class="num">{unitsOf(term)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="campus-iap-total">
+                {term.summary ?? `IAP 2027 | ${unitsOf(term)} Units | ${term.subjects.length} Courses | ${term.duration}`}
+              </p>
+            </section>
+          ) : (
+            <section
+              id={index === 0 ? 'current-semester' : `term-${index}`}
+              aria-labelledby={`current-semester-title-${index}`}
+              class="campus-term-block"
+            >
+              <SectionHeader
+                id={`current-semester-title-${index}`}
+                eyebrow={`${term.level ? `${term.level} · ` : ''}${index === 0 ? 'Current semester' : 'Upcoming term'}`}
+                title={`${term.level ? `${term.level} — ` : ''}${term.label}`}
+                lede={term.note ?? 'The subjects I am taking right now.'}
+              />
+              {
+                term.subjects.length > 0 ? (
+                  <div class="campus-class-grid">
+                    {term.subjects.map((subject) => {
+                      const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
+                      const status = subject.status ?? 'in-progress';
+                      return (
+                        <article class="panel campus-class-card">
+                          <div class="campus-class-top">
+                            <span class="gold mono campus-class-code">{subject.code}</span>
+                            {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                            <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+                          </div>
+                          <h3 class="campus-class-title">{subject.title}</h3>
+                          <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
+                          <div class="campus-class-actions">
+                            {href ? (
+                              <a class="btn btn-secondary btn-sm" href={href}>
+                                Open class page <span aria-hidden="true">→</span>
+                              </a>
+                            ) : (
+                              <span class="tiny faint">No class page yet.</span>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p class="muted">No subjects in this term yet. Add them to <code>content/campus.yaml</code>.</p>
+                )
+              }
+            </section>
+          ),
+        )
       ) : (
         <p class="muted">No current subjects. Add them to <code>content/campus.yaml</code>.</p>
       )
@@ -489,6 +595,126 @@ const statusLabel: Record<string, string> = {
     font-size: 1.25rem;
     margin: 0 0 0.5rem;
     color: var(--heading);
+  }
+  .campus-iap {
+    margin: 0 0 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: 18px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, transparent), transparent 45%), var(--surface);
+  }
+  .campus-iap-head {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .campus-iap-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+  }
+  .campus-iap-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin: 0.85rem 0 0;
+  }
+  .campus-iap-stats > div {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .campus-iap-stats dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .campus-iap-stats dd {
+    margin: 0.2rem 0 0;
+    font-weight: 620;
+    color: var(--heading);
+  }
+  .campus-iap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .campus-iap-card {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .campus-iap-fields {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+  .campus-iap-fields > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .campus-iap-fields dt {
+    color: var(--muted);
+  }
+  .campus-iap-fields dd {
+    margin: 0;
+    color: var(--heading);
+  }
+  .campus-iap-text {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .campus-iap-text strong {
+    color: var(--heading);
+  }
+  .campus-iap-warning {
+    margin: 0.35rem 0 0;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--status-paused);
+    background: var(--status-paused-bg);
+    color: var(--status-paused);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .campus-iap-summary {
+    margin-top: 1.25rem;
+  }
+  .academic-dates-table th.num,
+  .academic-dates-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .academic-dates-table tr.is-total th,
+  .academic-dates-table tr.is-total td {
+    font-weight: 700;
+    color: var(--heading);
+    background: color-mix(in srgb, var(--gold) 6%, transparent);
+  }
+  .campus-iap-total {
+    margin: 0.9rem 0 0;
+    font-family: var(--type-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+  @media (max-width: 560px) {
+    .campus-iap-grid {
+      grid-template-columns: 1fr;
+    }
+    .campus-iap-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
 EOF

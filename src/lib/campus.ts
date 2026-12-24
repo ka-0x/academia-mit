@@ -11,6 +11,15 @@ export interface CampusSubject {
   classPage: string | null;
   status: string | null;
   note: string | null;
+  department: string | null;
+  grading: string | null;
+  crossListed: string | null;
+  prerequisite: string | null;
+  recommended: string | null;
+  description: string | null;
+  purpose: string | null;
+  preparation: string | null;
+  warning: string | null;
 }
 
 export interface AcademicDateRow {
@@ -23,7 +32,12 @@ export interface AcademicDateRow {
 
 export interface CampusTerm {
   label: string;
+  kind: string | null;
   level: string | null;
+  title: string | null;
+  dates: string | null;
+  duration: string | null;
+  summary: string | null;
   status: 'current' | 'past';
   note: string | null;
   subjects: CampusSubject[];
@@ -48,21 +62,36 @@ export async function getCampus(): Promise<CampusData> {
     end: String(row.end ?? ''),
     duration: String(row.duration ?? ''),
   }));
+  const opt = (value: any): string | null => (value ? String(value) : null);
   const terms: CampusTerm[] = (parsed?.terms ?? []).map((term) => ({
     label: String(term.label ?? ''),
-    level: term.level ? String(term.level) : null,
+    kind: opt(term.kind),
+    level: opt(term.level),
+    title: opt(term.title),
+    dates: opt(term.dates),
+    duration: opt(term.duration),
+    summary: opt(term.summary),
     status: term.status === 'past' ? 'past' : 'current',
-    note: term.note ? String(term.note) : null,
+    note: opt(term.note),
     subjects: (term.subjects ?? []).map((subject: any) => ({
       code: String(subject.code ?? ''),
       title: String(subject.title ?? ''),
       school: String(subject.school ?? ''),
       units: subject.units == null ? null : Number(subject.units),
-      track: subject.track ? String(subject.track) : null,
-      subjectId: subject.subjectId ? String(subject.subjectId) : null,
-      classPage: subject.classPage ? String(subject.classPage) : null,
-      status: subject.status ? String(subject.status) : null,
-      note: subject.note ? String(subject.note) : null,
+      track: opt(subject.track),
+      subjectId: opt(subject.subjectId),
+      classPage: opt(subject.classPage),
+      status: opt(subject.status),
+      note: opt(subject.note),
+      department: opt(subject.department),
+      grading: opt(subject.grading),
+      crossListed: opt(subject.crossListed),
+      prerequisite: opt(subject.prerequisite),
+      recommended: opt(subject.recommended),
+      description: opt(subject.description),
+      purpose: opt(subject.purpose),
+      preparation: opt(subject.preparation),
+      warning: opt(subject.warning),
     })),
   }));
   cache = { academicDates, terms };

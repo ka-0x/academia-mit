@@ -7,22 +7,27 @@ academicDates:
     start: "December 28, 2026"
     end: "April 11, 2027"
     duration: "15 weeks"
-  - session: "Inter-semester break"
+  - session: "Inter-semester Break"
     level: "Freshman"
     start: "April 12, 2027"
     end: "April 18, 2027"
     duration: "1 week"
-  - session: "Summer 2027"
+  - session: "IAP 2027"
     level: "Freshman"
     start: "April 19, 2027"
-    end: "July 25, 2027"
+    end: "May 16, 2027"
+    duration: "4 weeks"
+  - session: "Summer 2027"
+    level: "Freshman"
+    start: "May 17, 2027"
+    end: "August 29, 2027"
     duration: "15 weeks"
-  - session: "Fall preparation period"
+  - session: "Fall Transition"
     level: "Sophomore"
-    start: "July 26, 2027"
+    start: "August 30, 2027"
     end: "September 7, 2027"
-    duration: "6 weeks + 2 days"
-  - session: "Official Fall 2027 alignment"
+    duration: "9 days"
+  - session: "Fall 2027"
     level: "Sophomore"
     start: "September 8, 2027"
     end: "—"
@@ -96,10 +101,63 @@ terms:
         subjectId: null
         classPage: "cs106b"
         status: "in-progress"
+  - label: "IAP 2027"
+    kind: iap
+    level: "Freshman"
+    title: "Independent Activities Period (IAP 2027)"
+    dates: "April 19 – May 16, 2027"
+    duration: "4 weeks"
+    summary: "IAP 2027 | 12 Units | 3 Courses | 4 Weeks"
+    status: current
+    note: "April 19 – May 16, 2027 · 4 weeks. Independent Activities Period. 3 courses, 12 units."
+    subjects:
+      - code: "6.S088"
+        title: "Algorithmic Problem Solving"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        units: 6
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "6.1010 or fluency in any programming language."
+        description: "An intensive algorithmic problem-solving course covering algorithmic techniques and coding challenges. It combines lectures with problem-solving sessions, including beginner and advanced material."
+        purpose: "Strengthen algorithmic reasoning, programming fluency, computational problem-solving and the ability to tackle unfamiliar programming problems."
+      - code: "6.S188"
+        title: "Build a Digital Clock From the Eighties"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "None."
+        description: "A practical digital electronics course investigating logic gates, counters and related concepts through the construction of a TTL- and CMOS-based digital desk clock using 74-series logic chips. The first two weeks involve basic laboratory exercises, while the final two weeks focus on designing and assembling the clock."
+        purpose: "Develop practical knowledge of digital logic, counters, TTL/CMOS technologies, digital circuits and physical hardware construction."
+        preparation: "Stanford ENGR 40M, which I am taking in Early Spring 2027, provides useful foundational electrical engineering and practical electronics experience."
+      - code: "6.S092"
+        title: "The Art and Science of PCB Design"
+        school: "MIT"
+        department: "Electrical Engineering and Computer Science"
+        crossListed: "EC.S03"
+        units: 3
+        track: null
+        subjectId: null
+        classPage: null
+        status: "not-started"
+        grading: "Pass/Fail"
+        prerequisite: "6.2000."
+        recommended: "2.678/2.679."
+        description: "An introductory course in designing electronic systems on printed circuit boards. It includes practical laboratory work involving SPICE simulation, circuit schematics, PCB layout and physical assembly of a PCB-based device."
+        purpose: "Develop practical electronic system design, circuit simulation, PCB engineering and hardware prototyping skills."
+        warning: "6.2000 is planned for Fall 2027, which comes after this IAP 2027 period. This course requires prior 6.2000 knowledge or an appropriate waiver. 6.2000 is not yet completed."
   - label: "Summer 2027"
     level: "Freshman"
     status: current
-    note: "April 19, 2027 – July 25, 2027 · 15 weeks. Freshman term. 8 subjects, 79 units."
+    note: "May 17, 2027 – August 29, 2027 · 15 weeks. Freshman term. 8 subjects, 79 units."
     subjects:
       - code: "18.01"
         title: "Single Variable Calculus"
@@ -169,7 +227,7 @@ terms:
   - label: "Fall 2027"
     level: "Sophomore"
     status: current
-    note: "Classes begin September 8, 2027. Preparation period July 26 – September 7, 2027. Sophomore term. 7 subjects, 78 units."
+    note: "Classes begin September 8, 2027. Fall transition August 30 – September 7, 2027. Sophomore term. 7 subjects, 78 units."
     subjects:
       - code: "18.02"
         title: "Multivariable Calculus"
