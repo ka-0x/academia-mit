@@ -52,7 +52,7 @@ const repo = site.githubRepo;
         var statusEl = root.querySelector('[data-github-status]');
         var reposEl = root.querySelector('[data-github-repos]');
         var eventsEl = root.querySelector('[data-github-events]');
-        var CACHE_KEY = 'github-cache-v1:' + username;
+        var CACHE_KEY = 'github-cache-v2:' + username;
         var MAX_AGE = 30 * 60 * 1000;
 
         function safeUrl(value) {
@@ -81,7 +81,7 @@ const repo = site.githubRepo;
           reposEl.textContent = '';
           var seen = {};
           var unique = (repos || []).filter(function (repoItem) {
-            var key = (repoItem && (repoItem.full_name || repoItem.html_url || repoItem.name)) || '';
+            var key = repoItem && repoItem.name ? String(repoItem.name).toLowerCase() : ((repoItem && (repoItem.full_name || repoItem.html_url)) || '');
             if (seen[key]) return false;
             seen[key] = true;
             return true;
@@ -231,7 +231,7 @@ const repo = site.githubRepo;
           var seenRepos = {};
           var repos = items
             .filter(function (item) { return !item.archived && item.owner && String(item.owner.login).toLowerCase() === String(username).toLowerCase(); })
-            .filter(function (item) { var key = item.full_name || item.html_url || item.name; if (seenRepos[key]) return false; seenRepos[key] = true; return true; })
+            .filter(function (item) { var key = item.name ? String(item.name).toLowerCase() : (item.full_name || item.html_url); if (seenRepos[key]) return false; seenRepos[key] = true; return true; })
             .sort(function (a, b) { return new Date(b.pushed_at || b.updated_at || 0) - new Date(a.pushed_at || a.updated_at || 0); })
             .map(function (item) {
               return {
