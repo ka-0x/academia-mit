@@ -1,0 +1,392 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/url';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="notif" data-notif data-src={withBase('/notifications.json')} data-base={base}>
+  <button
+    class="btn btn-icon notif-toggle"
+    type="button"
+    data-notif-toggle
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="notif-panel"
+    aria-label="Notifications"
+    title="Notifications"
+  >
+    <Icon name="bell" size={18} />
+    <span class="notif-badge" data-notif-badge hidden>0</span>
+  </button>
+
+  <div class="notif-panel" id="notif-panel" role="dialog" aria-label="Notifications" hidden>
+    <div class="notif-head">
+      <div>
+        <p class="notif-eyebrow">Reminders</p>
+        <p class="notif-heading">Notifications</p>
+      </div>
+      <button type="button" class="notif-close" data-notif-close aria-label="Close notifications">×</button>
+    </div>
+
+    <div class="notif-alert-row">
+      <button type="button" class="notif-alert-btn" data-notif-alerts>Turn on browser alerts</button>
+      <span class="notif-alert-note" data-notif-alert-note></span>
+    </div>
+
+    <div class="notif-body" data-notif-body aria-live="polite">
+      <p class="notif-empty">Loading reminders…</p>
+    </div>
+
+    <div class="notif-foot">
+      <a class="notif-foot-link" href={withBase('/curriculum#calendar')}>Open calendar →</a>
+      <span class="notif-foot-note">Each reminder shows 24 hours before.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface Item {
+    id: string;
+    kind: string;
+    title: string;
+    course: string | null;
+    start: string;
+    end?: string;
+    allDay?: boolean;
+    location?: string | null;
+    url: string;
+  }
+
+  const KIND_LABEL: Record<string, string> = {
+    class: 'Class',
+    due: 'Due',
+    exam: 'Exam',
+    deadline: 'Deadline',
+  };
+
+  const READ_KEY = 'fn-notif-read-v1';
+  const SENT_KEY = 'fn-notif-sent-v1';
+  const ALERTS_KEY = 'fn-notif-alerts-v1';
+  const WINDOW_MS = 24 * 60 * 60 * 1000;
+  const UPCOMING_MS = 7 * 24 * 60 * 60 * 1000;
+
+  const root = document.querySelector<HTMLElement>('[data-notif]');
+  if (root) {
+    const src = root.dataset.src ?? '';
+    const base = root.dataset.base ?? '';
+    const toggle = root.querySelector<HTMLButtonElement>('[data-notif-toggle]');
+    const panel = root.querySelector<HTMLElement>('#notif-panel');
+    const body = root.querySelector<HTMLElement>('[data-notif-body]');
+    const badge = root.querySelector<HTMLElement>('[data-notif-badge]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-notif-close]');
+    const alertsBtn = root.querySelector<HTMLButtonElement>('[data-notif-alerts]');
+    const alertsNote = root.querySelector<HTMLElement>('[data-notif-alert-note]');
+
+    if (toggle && panel && body && badge && closeBtn && alertsBtn && alertsNote) {
+      let items: Item[] = [];
+      let loaded = false;
+      let isOpen = false;
+
+      const readSet = (key: string): Set<string> => {
+        try {
+          const raw = localStorage.getItem(key);
+          const parsed: unknown = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : []);
+        } catch {
+          return new Set();
+        }
+      };
+      const writeSet = (key: string, set: Set<string>) => {
+        try {
+          localStorage.setItem(key, JSON.stringify([...set]));
+        } catch {
+          // Storage may be full or blocked; the reminder still shows in the panel.
+        }
+      };
+      const alertsOn = (): boolean => {
+        try {
+          return localStorage.getItem(ALERTS_KEY) === '1';
+        } catch {
+          return false;
+        }
+      };
+
+      const startMs = (item: Item): number => new Date(item.start).getTime();
+      const endMs = (item: Item): number => {
+        const end = item.end ? new Date(item.end).getTime() : NaN;
+        return Number.isFinite(end) ? Math.max(end, startMs(item)) : startMs(item);
+      };
+      const isActive = (item: Item, now: number): boolean => {
+        const start = startMs(item);
+        return Number.isFinite(start) && now >= start - WINDOW_MS && now <= endMs(item);
+      };
+
+      const pad = (value: number): string => String(value).padStart(2, '0');
+      const formatWhen = (item: Item, now: number): string => {
+        const date = new Date(item.start);
+        const today = new Date(now);
+        today.setHours(0, 0, 0, 0);
+        const day = new Date(date);
+        day.setHours(0, 0, 0, 0);
+        const diff = Math.round((day.getTime() - today.getTime()) / (24 * 60 * 60 * 1000));
+        const time = item.allDay ? '' : ` · ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        if (diff === 0) return `Today${time}`;
+        if (diff === 1) return `Tomorrow${time}`;
+        const label = date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+        return `${label}${time}`;
+      };
+
+      const refreshBadge = () => {
+        const now = Date.now();
+        const read = readSet(READ_KEY);
+        const unread = items.filter((item) => isActive(item, now) && !read.has(item.id));
+        badge.hidden = unread.length === 0;
+        badge.textContent = unread.length > 9 ? '9+' : String(unread.length);
+        toggle.setAttribute(
+          'aria-label',
+          unread.length > 0 ? `Notifications, ${unread.length} new` : 'Notifications',
+        );
+      };
+
+      const renderList = (
+        heading: string,
+        list: Item[],
+        now: number,
+        read: Set<string>,
+        emptyText: string,
+      ): HTMLElement => {
+        const section = document.createElement('section');
+        section.className = 'notif-section';
+        const title = document.createElement('p');
+        title.className = 'notif-section-title';
+        title.textContent = heading;
+        section.appendChild(title);
+
+        if (list.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'notif-empty';
+          empty.textContent = emptyText;
+          section.appendChild(empty);
+          return section;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'notif-list';
+        for (const item of list) {
+          const li = document.createElement('li');
+          li.className = 'notif-item';
+          li.dataset.kind = item.kind;
+
+          const link = document.createElement('a');
+          link.className = 'notif-link';
+          link.href = `${base}${item.url}`;
+
+          const top = document.createElement('span');
+          top.className = 'notif-item-top';
+
+          const kind = document.createElement('span');
+          kind.className = 'notif-kind';
+          kind.textContent = KIND_LABEL[item.kind] ?? 'Reminder';
+          top.appendChild(kind);
+
+          if (item.course) {
+            const code = document.createElement('span');
+            code.className = 'notif-code';
+            code.textContent = item.course;
+            top.appendChild(code);
+          }
+
+          const when = document.createElement('span');
+          when.className = 'notif-when';
+          when.textContent = formatWhen(item, now);
+          top.appendChild(when);
+
+          if (!read.has(item.id)) {
+            const fresh = document.createElement('span');
+            fresh.className = 'notif-new';
+            fresh.textContent = 'New';
+            top.appendChild(fresh);
+          }
+
+          link.appendChild(top);
+
+          const name = document.createElement('span');
+          name.className = 'notif-item-title';
+          name.textContent = item.title;
+          link.appendChild(name);
+
+          if (item.location) {
+            const place = document.createElement('span');
+            place.className = 'notif-item-meta';
+            place.textContent = item.location;
+            link.appendChild(place);
+          }
+
+          li.appendChild(link);
+          ul.appendChild(li);
+        }
+        section.appendChild(ul);
+        return section;
+      };
+
+      const render = () => {
+        const now = Date.now();
+        const read = readSet(READ_KEY);
+        body.replaceChildren();
+        if (!loaded) {
+          const loading = document.createElement('p');
+          loading.className = 'notif-empty';
+          loading.textContent = 'Loading reminders…';
+          body.appendChild(loading);
+          return;
+        }
+        const active = items
+          .filter((item) => isActive(item, now))
+          .sort((a, b) => startMs(a) - startMs(b));
+        const upcoming = items
+          .filter((item) => startMs(item) > now + WINDOW_MS && startMs(item) <= now + UPCOMING_MS)
+          .sort((a, b) => startMs(a) - startMs(b))
+          .slice(0, 8);
+
+        body.appendChild(renderList('Next 24 hours', active, now, read, 'Nothing due or scheduled in the next 24 hours.'));
+        body.appendChild(renderList('Coming up this week', upcoming, now, read, 'Nothing else in the next 7 days.'));
+        refreshBadge();
+      };
+
+      const markRead = () => {
+        const now = Date.now();
+        const read = readSet(READ_KEY);
+        let changed = false;
+        for (const item of items) {
+          if (isActive(item, now) && !read.has(item.id)) {
+            read.add(item.id);
+            changed = true;
+          }
+        }
+        if (changed) writeSet(READ_KEY, read);
+      };
+
+      const updateAlertButton = () => {
+        if (!('Notification' in window)) {
+          alertsBtn.hidden = true;
+          alertsNote.textContent = 'This browser does not support system alerts.';
+          return;
+        }
+        const permission = Notification.permission;
+        if (permission === 'granted' && alertsOn()) {
+          alertsBtn.disabled = true;
+          alertsBtn.textContent = 'Browser alerts on';
+          alertsNote.textContent = 'Alerts show while a tab is open.';
+        } else if (permission === 'denied') {
+          alertsBtn.disabled = true;
+          alertsBtn.textContent = 'Browser alerts blocked';
+          alertsNote.textContent = 'Allow notifications for this site in your browser settings.';
+        } else {
+          alertsBtn.disabled = false;
+          alertsBtn.textContent = 'Turn on browser alerts';
+          alertsNote.textContent = 'Get a system alert 24 hours before each item.';
+        }
+      };
+
+      const fireAlerts = () => {
+        if (!alertsOn() || !('Notification' in window) || Notification.permission !== 'granted') return;
+        const now = Date.now();
+        const sent = readSet(SENT_KEY);
+        let changed = false;
+        for (const item of items) {
+          if (!isActive(item, now) || sent.has(item.id)) continue;
+          try {
+            const notification = new Notification(
+              `${KIND_LABEL[item.kind] ?? 'Reminder'}: ${item.course ? `${item.course} — ` : ''}${item.title}`,
+              {
+                body: [formatWhen(item, now), item.location].filter(Boolean).join(' · '),
+                tag: item.id,
+                icon: `${base}/icon-192.png`,
+              },
+            );
+            notification.onclick = () => {
+              window.focus();
+              window.location.assign(`${base}${item.url}`);
+            };
+            sent.add(item.id);
+            changed = true;
+          } catch {
+            // The panel list is still available.
+          }
+        }
+        if (changed) writeSet(SENT_KEY, sent);
+      };
+
+      const setOpen = (open: boolean) => {
+        isOpen = open;
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        root.classList.toggle('is-open', open);
+        if (open) {
+          render();
+          markRead();
+          refreshBadge();
+          updateAlertButton();
+        }
+      };
+
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setOpen(!isOpen);
+      });
+      closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (isOpen && event.target instanceof Node && !root.contains(event.target)) setOpen(false);
+      });
+
+      alertsBtn.addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        try {
+          const permission = await Notification.requestPermission();
+          if (permission === 'granted') {
+            try {
+              localStorage.setItem(ALERTS_KEY, '1');
+            } catch {
+              // Permission is granted for this visit; it may ask again next time.
+            }
+          }
+        } catch {
+          // The button state below shows what happened.
+        }
+        updateAlertButton();
+        fireAlerts();
+      });
+
+      const load = async () => {
+        try {
+          const response = await fetch(src, { headers: { Accept: 'application/json' } });
+          if (response.ok) {
+            const data = (await response.json()) as { items?: Item[] };
+            if (Array.isArray(data.items)) items = data.items;
+          }
+        } catch {
+          // Keep an empty list; the panel says there is nothing.
+        }
+        loaded = true;
+        refreshBadge();
+        if (isOpen) render();
+        fireAlerts();
+      };
+
+      updateAlertButton();
+      void load();
+      window.setInterval(() => {
+        refreshBadge();
+        if (isOpen) render();
+        fireAlerts();
+      }, 60000);
+    }
+  }
+</script>

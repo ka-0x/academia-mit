@@ -1,7 +1,15 @@
 # The Now strip (Home) and the /now page read this file.
 updated: null
 focus: "Self-study of MIT Course 6-3, 6-5, 17 and 18"
-currentSubjects: []
+currentSubjects:
+  - "Math 1A/1B"
+  - "6.100"
+  - "8.012"
+  - "ENGR 40M"
+  - "3.091"
+  - "6.001"
+  - "6.1903"
+  - "ESD.051J"
 currentProject: "Building Khaos Group"
 latestLog: null
 reading: []

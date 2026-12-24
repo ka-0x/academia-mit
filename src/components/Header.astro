@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import NotificationBell from './NotificationBell.astro';
 import { getLinks } from '../lib/site';
 import { isActivePath, stripBase, withBase } from '../lib/url';
 
@@ -61,6 +62,8 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
     </nav>
 
     <div class="header-actions">
+      <NotificationBell />
+
       <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Search Ctrl K — open the command palette">
         <Icon name="search" size={16} />
         <span>Search</span>
