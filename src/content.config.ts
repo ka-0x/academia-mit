@@ -106,7 +106,7 @@ const prioritiesSchema = z.object({
 const curriculum = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './content/curriculum' }),
   schema: z.object({
-    track: z.enum(['6-3', '6-5', '17', '18']),
+    track: z.enum(['6-3', '6-5', '18']),
     title: z.string().min(1),
     shortTitle: z.string().min(1),
     department: z.string().min(1),

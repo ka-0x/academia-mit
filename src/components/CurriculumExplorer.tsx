@@ -21,7 +21,7 @@ interface Props {
 
 type ViewTab = 'roadmap' | 'graph' | 'priorities' | 'analytics';
 
-const TRACK_ORDER: TrackSlug[] = ['6-3', '6-5', '17', '18'];
+const TRACK_ORDER: TrackSlug[] = ['6-3', '6-5', '18'];
 const STATUS_ORDER: CourseStatus[] = ['in-progress', 'completed', 'paused', 'not-started'];
 const STATUS_LABELS: Record<CourseStatus, string> = {
   'not-started': 'Not started',
@@ -721,7 +721,7 @@ export default function CurriculumExplorer({ view, base, studyLog, tabCounts, gr
         <div>
           <p className="eyebrow">Interactive tracker</p>
           <h2 id="explorer-title" className="section-title" style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.9rem)' }}>
-            {view.track === 'all' ? 'One graph, four roadmaps' : 'Track overview'}
+            {view.track === 'all' ? 'One graph, three roadmaps' : 'Track overview'}
           </h2>
           <span className="title-bar" aria-hidden="true" />
           <p className="explorer-summary" style={{ marginTop: '1.2rem' }}>

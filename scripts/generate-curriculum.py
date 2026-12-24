@@ -2,8 +2,8 @@
 """Build the four curriculum YAML files from the source roadmap Markdown.
 
 Usage: python3 scripts/generate-curriculum.py
-Sources: scripts/sources/course-6.md, course-17.md, course-18.md
-Outputs: content/curriculum/6-3.yaml, 6-5.yaml, 17.yaml, 18.yaml
+Sources: scripts/sources/course-6.md, course-18.md
+Outputs: content/curriculum/6-3.yaml, 6-5.yaml, 18.yaml
 
 The source roadmaps are the user's own curriculum documents. This script only
 restructures them; it does not add courses, completions or claims.
@@ -719,7 +719,6 @@ def main() -> None:
 
     six_all = parse_course_6_or_18(6)
     eighteen = parse_course_6_or_18(18)
-    seventeen = parse_course_17()
 
     # Course 18 final normalization first: build lookup for tiers.
     meta18 = {
@@ -734,42 +733,6 @@ def main() -> None:
     lookup18 = {c["key"] if "key" in c else canonical_key(c["code"]): {"id": c["id"]} for c in flatten_courses(eighteen_preview) if c["kind"] == "course"}
     tiers18 = parse_tiers(18, lookup18)
     eighteen_final = normalize_track("18", eighteen, meta18, tiers18)
-
-    meta17 = {
-        "title": "Political Science",
-        "shortTitle": "Course 17",
-        "department": "Political Science",
-        "summary": "A roadmap for power, leadership, governance and decision-making: political philosophy, institutions, comparative politics, public policy, international relations, methods and leadership.",
-        "mission": "Develop the intellectual, analytical, ethical and practical capabilities necessary to lead people and institutions responsibly, understand power, make sound decisions under uncertainty and design effective institutions.",
-        "sourceNote": "Built from the supplied MIT Course 17 roadmap. The source has no tier lists. Where it gives no E/C/A/S/O tag, subjects use the source group (Essential → E, Core → C, Advanced → A, otherwise C).",
-    }
-    seventeen_final = normalize_track("17", seventeen, meta17, {})
-    # Public-safe priorities block for the Priorities tab. It restates SECTION 14
-    # ("THE FORMAL COURSE 17 DEGREE SELECTION I WOULD PRIORITISE") of
-    # scripts/sources/course-17.md. It is a proposed selection, not a requirement.
-    id_by_code = {c["code"]: c["id"] for c in flatten_courses(seventeen_final) if c["kind"] == "course"}
-
-    def course_id(code: str) -> str | None:
-        return id_by_code.get(code)
-
-    seventeen_final["priorities"] = {
-        "note": "Course 17 uses a field-based degree selection instead of tiers. Students pick restricted electives across the department's fields, plus the required research subjects. No tier list exists in the source roadmap, so none was invented.",
-        "selectionTitle": "My proposed seven-subject restricted-elective selection (thesis route)",
-        "selection": [
-            {"field": "Political Philosophy / Social Theory", "code": "17.045[J]", "course": course_id("17.045[J]"), "label": "Power", "reason": "Direct study of power, authority and influence."},
-            {"field": "American Politics", "code": "17.263", "course": course_id("17.263"), "label": "Electoral Politics, Public Opinion, and Democracy", "reason": "Political behaviour, elections and public opinion."},
-            {"field": "Public Policy", "code": "17.30[J]", "course": course_id("17.30[J]"), "label": "Making Public Policy", "reason": "Understand how government decisions are made."},
-            {"field": "International Relations / Comparative Politics", "code": "17.50", "course": course_id("17.50"), "label": "Introduction to Comparative Politics", "reason": "Compare institutions and political systems across countries."},
-            {"field": "Additional elective 1", "code": "17.571", "course": course_id("17.571"), "label": "African Democracy and Development", "reason": "Regional governance and state-building."},
-            {"field": "Additional elective 2", "code": "17.309[J]", "course": course_id("17.309[J]"), "label": "Science, Technology, and Public Policy", "reason": "Technology, government and national development."},
-            {"field": "Additional elective 3", "code": "17.41", "course": course_id("17.41"), "label": "Introduction to International Relations", "reason": "International power, conflict and cooperation."},
-        ],
-        "required": [
-            {"code": "17.801", "label": "Political Science Scope and Methods", "course": course_id("17.801")},
-            {"code": "17.803", "label": "Political Science Laboratory", "course": course_id("17.803")},
-        ],
-        "footnote": "The thesis route also needs 17.THT (Thesis Research Design Seminar) and 17.THU (Undergraduate Political Science Thesis), which are not in the subject list above. The department must confirm that the selected subjects satisfy the relevant field classifications for the student's catalogue year. This selection is a proposal, not a claim about degree requirements.",
-    }
 
     # Course 6 tiers are the same combined list for both tracks; external items
     # are preserved with course: null and are not counted in track progress.
@@ -821,7 +784,7 @@ def main() -> None:
                 course["tier"] = tier["id"]
     six_65["tiers"] = tiers65
 
-    for track in (six_63, six_65, seventeen_final, eighteen_final):
+    for track in (six_63, six_65, eighteen_final):
         name = track["track"]
         path = OUT / f"{name}.yaml"
         path.write_text(yaml.safe_dump(track, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")

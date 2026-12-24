@@ -376,7 +376,7 @@ Phase 0 is interactive and selected by default on `/khaos`; later phases remain 
 
 ### Curriculum — `content/curriculum/<track>.yaml`
 
-Tracks: `6-3`, `6-5`, `17`, `18`.
+Tracks: `6-3`, `6-5`, `18`.
 
 **Warning:** `npm run generate:curriculum` rebuilds these four files from the roadmap text files in `scripts/sources/` and resets hand-added `status`, `hoursLogged`, `problemSets`, `reflections`, `notes` and dates. Only run it when you intend to replace the YAML from the sources, and keep a backup of your progress first.
 
@@ -408,8 +408,8 @@ To track progress, edit the subject entries directly:
 
 - **Progress** is computed from `status`: a subject is completed only when `status: completed`. Nothing is pre-completed.
 - **Prerequisites** drive the graph and the “Unlocks” / “Requires” relations. Codes must match another subject's `code` or alias; references to subjects outside the roadmap stay as plain text.
-- **Cross-listed subjects** (for example `24.04[J]` and `17.01[J]`, `15.302[J]` and `17.045[J]`, `18.C06` and `18.06`) are merged in the combined view. Keep `aliases` intact so both codes find the same page.
-- **Tiers** live under `tiers:` per track. Course 17 has no tier list in the source; leave `tiers: {}` rather than inventing one.
+- **Cross-listed subjects** (for example `18.C06` and `18.06`) are merged in the combined view. Keep `aliases` intact so both codes find the same page.
+- **Tiers** live under `tiers:` per track.
 - **Knowledge areas** (`kind: area`) are not counted as subjects and have no status.
 - **Stage `reviewCourses`** are codes for review material shown with a stage, not extra subjects.
 

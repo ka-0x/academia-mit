@@ -6,11 +6,10 @@ milestones:
     date: null
     category: "learning"
     title: "Self-directed study of the MIT curriculum"
-    summary: "Began following the publicly available MIT curriculum for Course 6-3, 6-5, 17 and 18 through MIT OpenCourseWare and other open resources."
+    summary: "Began following the publicly available MIT curriculum for Course 6-3, 6-5 and 18 through MIT OpenCourseWare and other open resources."
     details:
       - "Course 6-3: Computer Science and Engineering."
       - "Course 6-5: Electrical Engineering with Computing."
-      - "Course 17: Political Science."
       - "Course 18: Mathematics."
       - "Date to add: [TO ADD]."
     link: "/curriculum"
@@ -18,7 +17,7 @@ milestones:
     date: null
     category: "research"
     title: "Focus on quantitative and security research"
-    summary: "Set a direction toward quantitative and security research, supported by mathematics, computing, hardware and political science."
+    summary: "Set a direction toward quantitative and security research, supported by mathematics, computing and hardware."
     details:
       - "Date to add: [TO ADD]."
       - "No publications or results are claimed yet."

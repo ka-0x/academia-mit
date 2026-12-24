@@ -4,7 +4,7 @@ import { buildGraph, courseLookup, identityOf } from './curriculum-graph';
 // Re-exported for server code. Client islands import from curriculum-graph directly.
 export { buildGraph, courseLookup, identityOf };
 
-export const TRACK_ORDER = ['6-3', '6-5', '17', '18'] as const;
+export const TRACK_ORDER = ['6-3', '6-5', '18'] as const;
 export type TrackSlug = (typeof TRACK_ORDER)[number];
 export type TrackFilter = 'all' | TrackSlug;
 export type CourseStatus = 'not-started' | 'in-progress' | 'completed' | 'paused';
@@ -104,7 +104,7 @@ export interface PriorityRequired {
   course: string | null;
 }
 
-/** Field-based selection shown instead of tiers for tracks without a tier list (Course 17). */
+/** Field-based selection shown instead of tiers for tracks without a tier list. */
 export interface TrackPriorities {
   note: string;
   selectionTitle: string;
@@ -299,14 +299,14 @@ export function buildViewData(tracks: TrackData[], filter: TrackFilter): ViewDat
   const single = selected.length === 1 ? selected[0] : undefined;
   return {
     track: filter,
-    title: single ? single.title : 'All four curricula',
+    title: single ? single.title : 'All three curricula',
     shortTitle: single ? single.shortTitle : 'All tracks',
     summary: single
       ? single.summary
-      : 'One view of MIT Course 6-3, 6-5, 17 and 18. Shared and cross-listed subjects appear once and keep every alias.',
+      : 'One view of MIT Course 6-3, 6-5 and 18. Shared and cross-listed subjects appear once and keep every alias.',
     sourceNote: single
       ? single.sourceNote
-      : 'Combined view. The four source roadmaps are kept separate on their track pages; progress here counts each unique subject once.',
+      : 'Combined view. The three source roadmaps are kept separate on their track pages; progress here counts each unique subject once.',
     courses,
     sourceTracks,
     tierGroups,
@@ -374,5 +374,5 @@ export function countStatusesByStage(courses: ExplorerCourse[], track: TrackSlug
 }
 
 export function normalizeFilter(value: string | null): TrackFilter {
-  return value === '6-3' || value === '6-5' || value === '17' || value === '18' ? value : 'all';
+  return value === '6-3' || value === '6-5' || value === '18' ? value : 'all';
 }

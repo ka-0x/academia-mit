@@ -43,7 +43,7 @@ npm run preview   # serve dist/ at http://127.0.0.1:4321
 
 ```text
 content/
-  curriculum/        6-3.yaml, 6-5.yaml, 17.yaml, 18.yaml (stages, subjects, tiers)
+  curriculum/        6-3.yaml, 6-5.yaml, 18.yaml (stages, subjects, tiers)
   notes/             MDX study notes, shown on the matching subject page
   lectures/          YAML lecture log
   research/          MDX papers, preprints and reading notes
@@ -153,7 +153,7 @@ npm run preview   # open http://127.0.0.1:4321/francis-nyoro-career/
 - **3D roadmap graph** (`/curriculum?view=graph`): a 3D mindmap of the whole Career Roadmap — every subject from the Course 6 and Course 18 roadmaps (154 nodes) and their prerequisite links (275 edges: 109 named in the roadmap notes, 264 listed by the MIT catalog via FireRoad, 98 confirmed by both). Built at build time in `src/lib/roadmap-graph.ts`, laid out with a small force layout in `src/lib/mindmap-layout.ts`, and drawn with a dependency-free Canvas 2D perspective renderer in `src/components/Mindmap3D.tsx`. Hover or focus a node to light up its prerequisites (gold) and the subjects it unlocks (blue); click to pin a node and read its level, roadmaps and stages, units, rating, instructors, roadmap note, direct prerequisites, direct unlocks and total downstream unlocks; search by code or title, filter by roadmap, drag to rotate, scroll or pinch to zoom, Shift-drag or right-drag to pan, arrow keys / + / − / 0 for keyboard control; a collapsed table lists all 154 subjects with prerequisites and unlocks. Reduced motion is respected.
 - **Subject pages**: status, level, stage, prerequisites, topics, why it matters, resources, notes, lecture checklist, problem-set log, reflections and logged hours. Shared codes link to the cross-listed subject.
 - **Analytics**: a 20-week activity heatmap, weekly bar chart, streak, totals and milestones computed only from `content/log/study-log.json`. Hours in the study log are never added to `hoursLogged` in curriculum YAML.
-- **Tier view**: priorities per track with “not started” flags. Course 17 has no tier list in the source, so none is shown or invented.
+- **Tier view**: priorities per track with “not started” flags.
 - **Research**: status badges, abstract, PDF preview dialog (only if `pdf` is set), arXiv / Scholar / DOI links, BibTeX block with copy button, and prev/next navigation.
 - **Projects**: tag and text filters as a React island, URL state (`?tag=` / `?q=`), case-study pages with optional cover, repository and demo links.
 - **Events**: timeline plus cards, and write-up pages with format, team, result and disclosure notice.
