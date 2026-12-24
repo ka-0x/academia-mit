@@ -617,7 +617,7 @@ def normalize_track(track: str, stages: list[dict], meta: dict, tiers_raw: dict 
                     {
                         "type": "ocw-search",
                         "url": "https://ocw.mit.edu/search/?q=" + c["code"].replace("[J]", "J"),
-                        "label": "Search MIT OpenCourseWare",
+                        "label": "Search MIT",
                     }
                 ]
                 if c["kind"] == "course"

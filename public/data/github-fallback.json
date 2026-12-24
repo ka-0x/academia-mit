@@ -1,1 +1,79 @@
-{ "generatedAt": null, "repos": [], "events": [] }
+{
+  "generatedAt": "2026-12-24T11:47:29.245Z",
+  "repos": [
+    {
+      "name": "academia-mit",
+      "html_url": "https://github.com/ka-0x/academia-mit",
+      "description": "My Documented Journey as an MIT Academic",
+      "language": "Astro",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-24T11:43:03Z"
+    },
+    {
+      "name": "independent-mit",
+      "html_url": "https://github.com/ka-0x/independent-mit",
+      "description": "LMS for self-taught education at MIT",
+      "language": "Python",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-21T08:36:08Z"
+    }
+  ],
+  "events": [
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T06:59:17Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T08:53:44Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T08:17:41Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T07:08:45Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T07:44:41Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T07:33:28Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T06:24:20Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": {
+        "name": "ka-0x/academia-mit"
+      },
+      "created_at": "2026-12-23T08:01:53Z"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 # Class: ESD.051J Engineering Innovation and Design (Fall 2012)
-# Source: https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/ (MIT OpenCourseWare). Independent self-study; not MIT enrollment.
+# Source: https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/ (MIT). Independent self-study; not MIT enrollment.
 slug: esd-051j
 code: "ESD.051J"
 title: "Engineering Innovation and Design"
@@ -261,7 +261,7 @@ weeks:
         number: 27
         title: "Group Project Presentations (cont.)"
 resources:
-  - label: "Official course page (MIT OpenCourseWare)"
+  - label: "Official MIT course page"
     url: "https://ocw.mit.edu/courses/esd-051j-engineering-innovation-and-design-fall-2012/"
     type: "official"
   - label: "Syllabus"

@@ -138,7 +138,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.01
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-02
@@ -172,7 +172,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.02
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-03
@@ -206,7 +206,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.03
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-031
@@ -237,7 +237,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.031
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-05
@@ -273,7 +273,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.05
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-06
@@ -311,7 +311,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.06
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-065
@@ -344,7 +344,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.065
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 2
@@ -380,7 +380,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.090
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-200
@@ -413,7 +413,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.200
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-062
@@ -445,7 +445,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.062
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-211
@@ -477,7 +477,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.211
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-212
@@ -507,7 +507,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.212
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-300
@@ -541,7 +541,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.300
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-330
@@ -576,7 +576,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.330
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-c21
@@ -608,7 +608,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.C21
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-04
@@ -639,7 +639,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.04
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: area-018-18-300-18-303-preparation-fourier-analysis
@@ -707,7 +707,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.600
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-650
@@ -743,7 +743,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.650
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-615
@@ -777,7 +777,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.615
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-619
@@ -806,7 +806,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.619
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-604
@@ -834,7 +834,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.604
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-642
@@ -860,7 +860,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.642
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-675
@@ -898,7 +898,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.675
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-676
@@ -931,7 +931,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.676
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-677
@@ -958,7 +958,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.677
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 4
@@ -996,7 +996,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.100A
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-100b
@@ -1027,7 +1027,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.100B
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-100p
@@ -1053,7 +1053,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.100P
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-100q
@@ -1079,7 +1079,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.100Q
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-101
@@ -1109,7 +1109,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.101
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-102
@@ -1140,7 +1140,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.102
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-103
@@ -1170,7 +1170,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.103
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-104
@@ -1196,7 +1196,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.104
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-112
@@ -1222,7 +1222,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.112
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 5
@@ -1262,7 +1262,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.655
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-656
@@ -1295,7 +1295,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.656
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-657
@@ -1321,7 +1321,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.657
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 6
@@ -1355,7 +1355,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.204
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-410j
@@ -1387,7 +1387,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.410J
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-400j
@@ -1414,7 +1414,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.400J
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-404j
@@ -1441,7 +1441,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.404J
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-453
@@ -1467,7 +1467,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.453
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-335
@@ -1497,7 +1497,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.335
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-337
@@ -1523,7 +1523,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.337
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-338
@@ -1550,7 +1550,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.338
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-416
@@ -1576,7 +1576,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.416
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 7
@@ -1613,7 +1613,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.424
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-781
@@ -1639,7 +1639,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.781
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-901
@@ -1665,7 +1665,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.901
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-950
@@ -1691,7 +1691,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.950
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 8
@@ -1722,7 +1722,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.152
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-303
@@ -1755,7 +1755,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.303
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-352
@@ -1781,7 +1781,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.352
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-353j
@@ -1809,7 +1809,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.353J
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-354j
@@ -1835,7 +1835,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.354J
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-384
@@ -1862,7 +1862,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.384
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-821
@@ -1888,7 +1888,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.821
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 9
@@ -1919,7 +1919,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.125
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-155
@@ -1945,7 +1945,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.155
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-156
@@ -1971,7 +1971,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.156
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-965
@@ -1997,7 +1997,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.965
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-966
@@ -2023,7 +2023,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.966
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-952
@@ -2049,7 +2049,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.952
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-994
@@ -2075,7 +2075,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.994
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-704
@@ -2101,7 +2101,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.704
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-710
@@ -2128,7 +2128,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.710
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-702
@@ -2155,7 +2155,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.702
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-703
@@ -2181,7 +2181,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.703
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 10
@@ -2214,7 +2214,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.217
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-218
@@ -2240,7 +2240,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.218
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-225
@@ -2266,7 +2266,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.225
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-226
@@ -2292,7 +2292,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.226
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-367
@@ -2318,7 +2318,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.367
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-455
@@ -2344,7 +2344,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.455
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-510
@@ -2370,7 +2370,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.510
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-515
@@ -2396,7 +2396,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.515
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-721
@@ -2422,7 +2422,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.721
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-782
@@ -2448,7 +2448,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.782
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-783
@@ -2474,7 +2474,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.783
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-784
@@ -2500,7 +2500,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.784
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
   - id: 18-785
@@ -2526,7 +2526,7 @@ stages:
     resources:
     - type: ocw-search
       url: https://ocw.mit.edu/search/?q=18.785
-      label: Search MIT OpenCourseWare
+      label: Search MIT
     problemSets: []
     reflections: []
 - id: 11

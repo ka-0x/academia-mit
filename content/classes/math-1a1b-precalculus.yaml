@@ -1,4 +1,4 @@
-# Class: Math 1A/1B Pre-Calculus (UC Irvine OpenCourseWare)
+# Class: Math 1A/1B Pre-Calculus (UC Irvine)
 # Source: https://ocw.uci.edu/courses/math_1a1b_precalculus.html (UC Irvine). Independent self-study; not UC Irvine enrollment.
 slug: math-1a1b-precalculus
 code: "Math 1A/1B"
@@ -612,7 +612,7 @@ weeks:
         title: "Math 1A/1B. Pre-Calculus: Verifying Trigonometric Identities - Sum & Difference Formulas"
         link: "https://ocw.uci.edu/lectures/lectures/math_1a1b_precalculus_verifying_trigonometric_identities__sum__difference_formulas.html"
 resources:
-  - label: "Official course page (UCI OpenCourseWare)"
+  - label: "Official UCI course page"
     url: "https://ocw.uci.edu/courses/math_1a1b_precalculus.html"
     type: "official"
   - label: "Download course (ZIP, 21.97 MB)"

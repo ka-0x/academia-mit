@@ -1,6 +1,6 @@
 # Francis Nyoro | Career Journey
 
-The public learning log, portfolio and build-in-public journal of Francis Nyoro: building a career in Quantitative & Security via MIT OpenCourseWare, research notes, project case studies and a public-safe overview of Khaos Group.
+The public learning log, portfolio and build-in-public journal of Francis Nyoro: building a career in Quantitative & Security via MIT, research notes, project case studies and a public-safe overview of Khaos Group.
 
 This is a **static, front-end-only** Astro site. Every page is pre-rendered at build time and deploys to GitHub Pages with no server. All content lives in `content/` and `public/`. Components do not hard-code facts, numbers or dates.
 
@@ -169,10 +169,10 @@ Tokens live at the top of `src/styles/global.css`: charcoal `#0D0D0D` (dark back
 
 ## Notices
 
-- **Independence from MIT.** Francis Nyoro is a self-directed learner following publicly available MIT OpenCourseWare materials and curriculum structures. This site and Khaos Group are independent and are not affiliated with, endorsed by or sponsored by MIT. No degree, enrollment or credential from MIT is claimed or implied.
+- **Independence from MIT.** Francis Nyoro is a self-directed learner following publicly available MIT materials and curriculum structures. This site and Khaos Group are independent and are not affiliated with, endorsed by or sponsored by MIT. No degree, enrollment or credential from MIT is claimed or implied.
 - **Khaos Group.** An independent venture in formation. Goals, timelines and business lines are plans, not results. Nothing here is an offer or solicitation of securities or fund interests. No fund is accepting capital and no regulated financial services are provided. Investor terms, valuations, tranches and capital amounts are not published.
 - **Responsible disclosure.** Security work described is authorized only. Write-ups cover retired or permitted challenges, or issues after vendor remediation. No live exploit code against real systems is published and no exploits are sold or promoted.
-- **Credits and licences.** Third-party course names, curricula and materials belong to their owners. MIT OpenCourseWare and other sources are linked with attribution and remain under their own licences (for example CC BY-NC-SA 4.0); course materials are not re-hosted. Fonts: Inter and JetBrains Mono under the SIL Open Font License. KaTeX (MIT), D3 (ISC), Fuse.js (Apache 2.0).
+- **Credits and licences.** Third-party course names, curricula and materials belong to their owners. MIT and other sources are linked with attribution and remain under their own licences (for example CC BY-NC-SA 4.0); course materials are not re-hosted. Fonts: Inter and JetBrains Mono under the SIL Open Font License. KaTeX (MIT), D3 (ISC), Fuse.js (Apache 2.0).
 
 The same notices appear in the footer, on `/about` and on `/khaos`.
 

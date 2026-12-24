@@ -128,7 +128,7 @@ function ogSvg() {
   <text x="140" y="92" fill="${GOLD}" font-family="DejaVu Sans Mono, monospace" font-size="18" letter-spacing="5">CAREER JOURNEY · PUBLIC LEARNING LOG</text>
   <text x="72" y="255" fill="${INK}" font-family="DejaVu Sans, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-5">FRANCIS</text>
   <text x="72" y="362" fill="${INK}" font-family="DejaVu Sans, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-5">NYORO<tspan fill="${GOLD}">.</tspan></text>
-  <text x="78" y="438" fill="${MUTED}" font-family="DejaVu Sans, Arial, sans-serif" font-size="28">Building a career in Quantitative &amp; Security via MIT OpenCourseWare.</text>
+  <text x="78" y="438" fill="${MUTED}" font-family="DejaVu Sans, Arial, sans-serif" font-size="28">Building a career in Quantitative &amp; Security via MIT.</text>
   <line x1="78" y1="492" x2="620" y2="492" stroke="${GOLD}" stroke-opacity="0.3" stroke-width="1"/>
   <text x="78" y="538" fill="${GOLD}" font-family="DejaVu Sans Mono, monospace" font-size="18" letter-spacing="4">NAIROBI, KENYA</text>
   <text x="360" y="538" fill="${MUTED}" font-family="DejaVu Sans Mono, monospace" font-size="18" letter-spacing="4">QUANTITATIVE · SECURITY · RESEARCH</text>

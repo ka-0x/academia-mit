@@ -1,5 +1,5 @@
 # Class: 6.001 Structure and Interpretation of Computer Programs (Spring 2005)
-# Source: https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/ (MIT OpenCourseWare). Independent self-study; not MIT enrollment.
+# Source: https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/ (MIT). Independent self-study; not MIT enrollment.
 slug: 6-001
 code: "6.001"
 title: "Structure and Interpretation of Computer Programs"
@@ -383,7 +383,7 @@ weeks:
         kind: exam
         title: "Final exam"
 resources:
-  - label: "Official class site (OpenCourseWare)"
+  - label: "Official MIT class site"
     url: "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/"
     type: "official"
   - label: "Syllabus"
@@ -458,7 +458,7 @@ textbook:
   publisher: "MIT Press"
   url: "https://mitpress.mit.edu/9780262011532"
   driveUrl: null
-  note: "2nd ed. ISBN 9780262011532. Full text available online (PDF) and as ZIP from OpenCourseWare."
+  note: "2nd ed. ISBN 9780262011532. Full text available online (PDF) and as ZIP from MIT."
 readingsNote: |
   Readings are by lecture and reference sections of SICP (see Readings page for the lecture-to-section map). Problem sets are released weekly onto the 6.001 online tutor system (not freely published here).
 schedule:

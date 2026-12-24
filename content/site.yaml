@@ -1,8 +1,8 @@
 name: "Francis Nyoro"
 shortName: "Francis Nyoro"
 role: "Self-directed learner in computer science, electrical engineering and mathematics."
-tagline: "Building a career in Quantitative & Security via MIT OpenCourseWare."
-description: "The public learning log, portfolio and build-in-public journal of Francis Nyoro: building a career in Quantitative & Security via MIT OpenCourseWare."
+tagline: "Building a career in Quantitative & Security via MIT."
+description: "The public learning log, portfolio and build-in-public journal of Francis Nyoro: building a career in Quantitative & Security via MIT."
 url: "https://example.com"
 location: "Nairobi, Kenya"
 githubUsername: "ka-0x"
@@ -15,7 +15,7 @@ analytics:
   domain: null
 notices:
   mit: >-
-    I am a self-directed learner following publicly available MIT OpenCourseWare materials and curriculum
+    I am a self-directed learner following publicly available MIT materials and curriculum
     structures. This site and Khaos Group are independent and are not affiliated with, endorsed by, or
     sponsored by MIT. No degree, enrollment or credential from MIT is claimed or implied.
   khaos: >-
@@ -27,6 +27,6 @@ notices:
     or issues after vendor remediation. This site does not publish live exploit code against real systems and
     does not sell or promote exploits.
   credits: >-
-    Third-party course names, curricula and materials belong to their owners. MIT OpenCourseWare and other
+    Third-party course names, curricula and materials belong to their owners. MIT and other
     sources are linked with attribution and remain under their own licenses (for example CC BY-NC-SA 4.0).
     Course materials are not re-hosted here.

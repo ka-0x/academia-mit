@@ -243,9 +243,9 @@ course: "6.100"          # code or alias in the curriculum
 lecture: 1                 # number or string
 title: "Lecture 1 — What is computation?"
 date: null                 # YYYY-MM-DD once completed, or null
-link: null                 # https://… (for example the OpenCourseWare lecture page)
+link: null                 # https://… (for example the MIT lecture page)
 notes: "notes/6-100a.mdx"  # optional path under content/, or null
-provider: "MIT OpenCourseWare"
+provider: "MIT"
 sample: true
 ```
 
