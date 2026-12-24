@@ -3,29 +3,35 @@
 # Add a term here when a semester ends; its subjects become your class history.
 academicDates:
   - session: "Early Spring 2027"
+    level: "Freshman"
     start: "December 28, 2026"
     end: "April 11, 2027"
     duration: "15 weeks"
   - session: "Inter-semester break"
+    level: "Freshman"
     start: "April 12, 2027"
     end: "April 18, 2027"
     duration: "1 week"
   - session: "Summer 2027"
+    level: "Freshman"
     start: "April 19, 2027"
     end: "July 25, 2027"
     duration: "15 weeks"
   - session: "Fall preparation period"
+    level: "Sophomore"
     start: "July 26, 2027"
     end: "September 7, 2027"
     duration: "6 weeks + 2 days"
   - session: "Official Fall 2027 alignment"
+    level: "Sophomore"
     start: "September 8, 2027"
     end: "—"
     duration: "Classes begin"
 terms:
   - label: "Early Spring 2027"
+    level: "Freshman"
     status: current
-    note: "December 28, 2026 – April 11, 2027 · 15 weeks. My custom academic calendar. 8 subjects, 75 units."
+    note: "December 28, 2026 – April 11, 2027 · 15 weeks. Freshman term. 8 subjects, 75 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -91,8 +97,9 @@ terms:
         classPage: "cs106b"
         status: "in-progress"
   - label: "Summer 2027"
+    level: "Freshman"
     status: current
-    note: "April 19, 2027 – July 25, 2027 · 15 weeks. Freshman summer term. 8 subjects, 79 units."
+    note: "April 19, 2027 – July 25, 2027 · 15 weeks. Freshman term. 8 subjects, 79 units."
     subjects:
       - code: "18.01"
         title: "Single Variable Calculus"
@@ -160,8 +167,9 @@ terms:
         classPage: null
         status: "not-started"
   - label: "Fall 2027"
+    level: "Sophomore"
     status: current
-    note: "Preparation period July 26 – September 7, 2027. Classes begin September 8, 2027. Freshman fall term. 7 subjects, 78 units."
+    note: "Classes begin September 8, 2027. Preparation period July 26 – September 7, 2027. Sophomore term. 7 subjects, 78 units."
     subjects:
       - code: "18.02"
         title: "Multivariable Calculus"

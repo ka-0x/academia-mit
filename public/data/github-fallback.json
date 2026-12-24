@@ -16,6 +16,15 @@
       "language": "Python",
       "stargazers_count": 0,
       "updated_at": "2026-12-21T08:36:08Z"
+    },
+    {
+      "name": "Space-landing-page",
+      "html_url": "https://github.com/ka-0x/Space-landing-page",
+      "description": "An AI-assisted digital platform for American Corner Mtaani, making programmes, events, services, and visitor support more accessible through an interactive website and chatbot.",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-20T19:03:41Z",
+      "fork": true
     }
   ],
   "events": [

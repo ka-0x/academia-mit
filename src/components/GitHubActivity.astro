@@ -93,7 +93,7 @@ const repo = site.githubRepo;
             reposEl.appendChild(empty);
             return;
           }
-          repos.slice(0, 6).forEach(function (repoItem) {
+          repos.slice(0, 8).forEach(function (repoItem) {
             var url = safeUrl(repoItem.html_url);
             var card = document.createElement(url ? 'a' : 'div');
             card.className = 'repo-card';
@@ -107,11 +107,16 @@ const repo = site.githubRepo;
             card.appendChild(name);
             if (repoItem.description) {
               var desc = document.createElement('p');
-              desc.textContent = repoItem.description;
+              desc.textContent = String(repoItem.description).replace(/\s*OCW\b/g, '');
               card.appendChild(desc);
             }
             var meta = document.createElement('div');
             meta.className = 'repo-meta';
+            if (repoItem.fork) {
+              var fork = document.createElement('span');
+              fork.textContent = 'Fork';
+              meta.appendChild(fork);
+            }
             if (repoItem.language) {
               var lang = document.createElement('span');
               lang.textContent = repoItem.language;
@@ -199,7 +204,7 @@ const repo = site.githubRepo;
               if (!response.ok) throw new Error('GitHub returned ' + response.status);
               return response.json().then(function (item) { return [item]; });
             })
-          : fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/repos?sort=pushed&per_page=12&type=owner', { headers: headers }).then(function (response) {
+          : fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/repos?sort=pushed&per_page=30&type=all', { headers: headers }).then(function (response) {
               if (!response.ok) throw new Error('GitHub returned ' + response.status);
               return response.json();
             });
@@ -216,7 +221,7 @@ const repo = site.githubRepo;
           }
           var items = Array.isArray(reposResult.value) ? reposResult.value : [];
           var repos = items
-            .filter(function (item) { return !item.fork; })
+            .filter(function (item) { return !item.archived; })
             .sort(function (a, b) { return new Date(b.pushed_at || b.updated_at || 0) - new Date(a.pushed_at || a.updated_at || 0); })
             .map(function (item) {
               return {
@@ -226,6 +231,7 @@ const repo = site.githubRepo;
                 language: item.language,
                 stargazers_count: item.stargazers_count,
                 updated_at: item.pushed_at || item.updated_at,
+                fork: !!item.fork,
               };
             });
           var events = results[1].status === 'fulfilled' && Array.isArray(results[1].value) ? results[1].value.slice(0, 5) : [];

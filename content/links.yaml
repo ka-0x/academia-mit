@@ -46,6 +46,21 @@ socials:
     icon: "flag"
     handle: null
     url: null
+  - id: hackerone
+    label: "HackerOne"
+    icon: "shield"
+    handle: null
+    url: null
+  - id: leetcode
+    label: "LeetCode"
+    icon: "code"
+    handle: null
+    url: null
+  - id: instagram
+    label: "Instagram"
+    icon: "instagram"
+    handle: null
+    url: null
 contact:
   email: "frankie.ka0x@gmail.com"
   location: "Nairobi, Kenya"

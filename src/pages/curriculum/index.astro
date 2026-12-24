@@ -131,6 +131,7 @@ const statusLabel: Record<string, string> = {
               <thead>
                 <tr>
                   <th scope="col">Session</th>
+                  <th scope="col">Level</th>
                   <th scope="col">Start date</th>
                   <th scope="col">End date</th>
                   <th scope="col">Duration</th>
@@ -140,6 +141,7 @@ const statusLabel: Record<string, string> = {
                 {campus.academicDates.map((row) => (
                   <tr>
                     <th scope="row">{row.session}</th>
+                    <td>{row.level}</td>
                     <td>{row.start}</td>
                     <td>{row.end}</td>
                     <td>{row.duration}</td>
@@ -164,8 +166,8 @@ const statusLabel: Record<string, string> = {
           >
             <SectionHeader
               id={`current-semester-title-${index}`}
-              eyebrow={index === 0 ? 'Current semester' : 'Upcoming term'}
-              title={term.label}
+              eyebrow={`${term.level ? `${term.level} · ` : ''}${index === 0 ? 'Current semester' : 'Upcoming term'}`}
+              title={`${term.level ? `${term.level} — ` : ''}${term.label}`}
               lede={term.note ?? 'The subjects I am taking right now.'}
             />
             {

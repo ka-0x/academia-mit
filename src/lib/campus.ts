@@ -15,6 +15,7 @@ export interface CampusSubject {
 
 export interface AcademicDateRow {
   session: string;
+  level: string;
   start: string;
   end: string;
   duration: string;
@@ -22,6 +23,7 @@ export interface AcademicDateRow {
 
 export interface CampusTerm {
   label: string;
+  level: string | null;
   status: 'current' | 'past';
   note: string | null;
   subjects: CampusSubject[];
@@ -41,12 +43,14 @@ export async function getCampus(): Promise<CampusData> {
   const parsed = parse(raw) as { academicDates?: any[]; terms?: any[] };
   const academicDates: AcademicDateRow[] = (parsed?.academicDates ?? []).map((row: any) => ({
     session: String(row.session ?? ''),
+    level: String(row.level ?? ''),
     start: String(row.start ?? ''),
     end: String(row.end ?? ''),
     duration: String(row.duration ?? ''),
   }));
   const terms: CampusTerm[] = (parsed?.terms ?? []).map((term) => ({
     label: String(term.label ?? ''),
+    level: term.level ? String(term.level) : null,
     status: term.status === 'past' ? 'past' : 'current',
     note: term.note ? String(term.note) : null,
     subjects: (term.subjects ?? []).map((subject: any) => ({
