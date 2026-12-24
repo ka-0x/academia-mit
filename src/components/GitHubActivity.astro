@@ -79,6 +79,14 @@ const repo = site.githubRepo;
 
         function renderRepos(repos) {
           reposEl.textContent = '';
+          var seen = {};
+          var unique = (repos || []).filter(function (repoItem) {
+            var key = (repoItem && (repoItem.full_name || repoItem.html_url || repoItem.name)) || '';
+            if (seen[key]) return false;
+            seen[key] = true;
+            return true;
+          });
+          repos = unique;
           if (!repos || repos.length === 0) {
             var empty = document.createElement('div');
             empty.className = 'empty-state';
@@ -220,8 +228,10 @@ const repo = site.githubRepo;
             return;
           }
           var items = Array.isArray(reposResult.value) ? reposResult.value : [];
+          var seenRepos = {};
           var repos = items
-            .filter(function (item) { return !item.archived; })
+            .filter(function (item) { return !item.archived && item.owner && String(item.owner.login).toLowerCase() === String(username).toLowerCase(); })
+            .filter(function (item) { var key = item.full_name || item.html_url || item.name; if (seenRepos[key]) return false; seenRepos[key] = true; return true; })
             .sort(function (a, b) { return new Date(b.pushed_at || b.updated_at || 0) - new Date(a.pushed_at || a.updated_at || 0); })
             .map(function (item) {
               return {
