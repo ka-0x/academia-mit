@@ -284,6 +284,69 @@ export default function AcademicCalendar({ initialSources, initialDate, registra
     void addFiles(Array.from(event.dataTransfer?.files ?? []));
   };
 
+  const escapeIcsText = (value: string): string =>
+    value
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+
+  const formatIcsDate = (iso: string, allDay: boolean): string => {
+    const date = new Date(iso);
+    if (allDay) {
+      const y = date.getUTCFullYear();
+      const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(date.getUTCDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+    return `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}T${String(date.getUTCHours()).padStart(2, '0')}${String(date.getUTCMinutes()).padStart(2, '0')}${String(date.getUTCSeconds()).padStart(2, '0')}Z`;
+  };
+
+  const exportCalendar = () => {
+    const lines: string[] = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Francis Nyoro//Academic Calendar//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Academic calendar',
+    ];
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    let count = 0;
+    for (const source of parsedSources) {
+      for (const event of source.events) {
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${escapeIcsText(`${source.id}-${event.uid}`)}`);
+        lines.push(`DTSTAMP:${stamp}`);
+        if (event.allDay) {
+          lines.push(`DTSTART;VALUE=DATE:${formatIcsDate(event.start, true)}`);
+          lines.push(`DTEND;VALUE=DATE:${formatIcsDate(event.end, true)}`);
+        } else {
+          lines.push(`DTSTART:${formatIcsDate(event.start, false)}`);
+          lines.push(`DTEND:${formatIcsDate(event.end, false)}`);
+        }
+        lines.push(`SUMMARY:${escapeIcsText(event.summary)}`);
+        if (event.description) lines.push(`DESCRIPTION:${escapeIcsText(event.description)}`);
+        if (event.location) lines.push(`LOCATION:${escapeIcsText(event.location)}`);
+        lines.push(`X-SOURCE:${escapeIcsText(source.label)}`);
+        lines.push('END:VEVENT');
+        count += 1;
+      }
+    }
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'academic-calendar.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setStatus(`Exported ${count} ${count === 1 ? 'event' : 'events'} to academic-calendar.ics.`);
+    setError('');
+  };
+
   const onDragOver = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragOver(true);
@@ -328,6 +391,9 @@ export default function AcademicCalendar({ initialSources, initialDate, registra
           <input ref={fileInput} className="sr-only" type="file" accept=".ics,text/calendar" multiple onChange={onPick} />
           Import .ics file
         </label>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={exportCalendar}>
+          Export .ics
+        </button>
         <span className="cal-drop-hint tiny">or drop .ics files anywhere on the calendar</span>
         <span className="cal-total tiny">
           {totalEvents} {totalEvents === 1 ? 'event' : 'events'}
