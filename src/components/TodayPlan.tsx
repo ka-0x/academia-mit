@@ -344,30 +344,34 @@ function ActivityRow({ item, compact, nowMs, status }: { item: DayItem; compact:
 
 function DayList({
   data,
-  tomorrow,
   nowMs,
   compact,
+  live,
+  emptyTitle,
+  showNextPlanned,
 }: {
   data: DayData;
-  tomorrow: boolean;
   nowMs: number;
   compact: boolean;
+  live: boolean;
+  emptyTitle: string;
+  showNextPlanned: boolean;
 }) {
   if (data.allDay.length === 0 && data.timed.length === 0) {
     return (
       <div className="tp-empty">
-        <p className="tp-empty-title">{tomorrow ? 'Nothing scheduled for tomorrow.' : 'Nothing scheduled today.'}</p>
-        {!tomorrow && data.nextPlannedKey && (
+        <p className="tp-empty-title">{emptyTitle}</p>
+        {showNextPlanned && data.nextPlannedKey && (
           <p className="tp-empty-text">Next planned activities: {shortDate(data.nextPlannedKey)}.</p>
         )}
-        {!tomorrow && !data.nextPlannedKey && (
+        {showNextPlanned && !data.nextPlannedKey && (
           <p className="tp-empty-text">No study-plan activities are in the next week.</p>
         )}
       </div>
     );
   }
 
-  const nextIndex = tomorrow ? -1 : data.timed.findIndex((item) => item.startMs > nowMs);
+  const nextIndex = live ? data.timed.findIndex((item) => item.startMs > nowMs) : -1;
 
   return (
     <>
@@ -400,6 +404,8 @@ function DayList({
 export default function TodayPlan({ initialSources }: Props) {
   const [mounted, setMounted] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  // Date picked by the user. Null means "follow today", so the card rolls over at midnight.
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -418,21 +424,28 @@ export default function TodayPlan({ initialSources }: Props) {
   }, []);
 
   const todayKey = mounted ? localDateKey(now) : '';
-  const tomorrowKey = useMemo(() => {
-    if (!mounted) return '';
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    return localDateKey(tomorrow);
-  }, [mounted, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const viewKey = selectedKey ?? todayKey;
+
+  // If a picked date becomes today at midnight, go back to the live view.
+  useEffect(() => {
+    if (selectedKey && selectedKey === todayKey) setSelectedKey(null);
+  }, [selectedKey, todayKey]);
+
+  const nextKey = useMemo(() => {
+    if (!mounted || !viewKey) return '';
+    const [year, month, day] = viewKey.split('-').map(Number);
+    return localDateKey(new Date(year, month - 1, day + 1));
+  }, [mounted, viewKey]);
 
   const dayData = useMemo(() => {
-    if (!mounted || !todayKey) return null;
-    const [year, month, day] = todayKey.split('-').map(Number);
-    const todayStart = new Date(year, month - 1, day).getTime();
-    const todayEnd = new Date(year, month - 1, day + 1).getTime();
-    const tomorrowStart = new Date(year, month - 1, day + 1).getTime();
-    const tomorrowEnd = new Date(year, month - 1, day + 2).getTime();
-    const expandFrom = todayStart - 7 * DAY_MS;
-    const expandTo = todayStart + 8 * DAY_MS;
+    if (!mounted || !viewKey || !nextKey) return null;
+    const [year, month, day] = viewKey.split('-').map(Number);
+    const viewStart = new Date(year, month - 1, day).getTime();
+    const viewEnd = new Date(year, month - 1, day + 1).getTime();
+    const nextStart = new Date(year, month - 1, day + 1).getTime();
+    const nextEnd = new Date(year, month - 1, day + 2).getTime();
+    const expandFrom = viewStart - 7 * DAY_MS;
+    const expandTo = viewStart + 8 * DAY_MS;
 
     const items: DayItem[] = [];
     let counter = 0;
@@ -457,42 +470,40 @@ export default function TodayPlan({ initialSources }: Props) {
         .filter((item) => !item.allDay && item.startMs >= start && item.startMs < end && localDateKey(new Date(item.startMs)) === key)
         .sort((a, b) => a.startMs - b.startMs || a.title.localeCompare(b.title));
 
-    const week = items
-      .filter((item) => item.allDay && /^Weekly Objectives\s+—\s+Week \d+/i.test(item.summary) && item.startMs <= todayEnd)
-      .sort((a, b) => b.startMs - a.startMs)[0];
-    const weekLabel = week ? week.summary.replace(/^Weekly Objectives\s+—\s+/i, '') : null;
-
     const plannedKeys = new Set<string>();
     for (const item of items) {
-      if (item.startMs > todayStart && item.startMs <= expandTo) {
+      if (item.startMs > viewStart && item.startMs <= expandTo) {
         plannedKeys.add(item.allDay ? new Date(item.startMs).toISOString().slice(0, 10) : localDateKey(new Date(item.startMs)));
       }
     }
     const nextPlannedKey =
       [...plannedKeys]
-        .filter((key) => key > todayKey)
+        .filter((key) => key > viewKey)
         .sort()[0] ?? null;
 
     const makeDay = (key: string, start: number, end: number): DayData => {
       const [y, m, d] = key.split('-').map(Number);
       const timed = timedItems(start, end, key);
       const totalMinutes = timed.reduce((sum, item) => sum + Math.max(0, item.endMs - item.startMs), 0) / 60000;
+      const week = items
+        .filter((item) => item.allDay && /^Weekly Objectives\s+—\s+Week \d+/i.test(item.summary) && item.startMs <= end)
+        .sort((a, b) => b.startMs - a.startMs)[0];
       return {
         key,
         date: new Date(y, m - 1, d),
         allDay: allDayItems(key),
         timed,
         totalMinutes,
-        weekLabel,
-        nextPlannedKey: key === todayKey ? nextPlannedKey : null,
+        weekLabel: week ? week.summary.replace(/^Weekly Objectives\s+—\s+/i, '') : null,
+        nextPlannedKey: key === viewKey ? nextPlannedKey : null,
       };
     };
 
     return {
-      today: makeDay(todayKey, todayStart, todayEnd),
-      tomorrow: makeDay(tomorrowKey, tomorrowStart, tomorrowEnd),
+      base: makeDay(viewKey, viewStart, viewEnd),
+      next: makeDay(nextKey, nextStart, nextEnd),
     };
-  }, [mounted, todayKey, tomorrowKey, initialSources]);
+  }, [mounted, viewKey, nextKey, initialSources]);
 
   if (!mounted || !dayData) {
     return (
@@ -505,31 +516,67 @@ export default function TodayPlan({ initialSources }: Props) {
   }
 
   const nowMs = now.getTime();
-  const { today, tomorrow } = dayData;
-  const timedMinutes = today.timed.reduce((sum, item) => sum + Math.max(0, item.endMs - item.startMs), 0) / 60000;
+  const { base, next } = dayData;
+  const live = viewKey === todayKey;
+  const timedMinutes = base.totalMinutes;
   const doneMinutes =
-    today.timed.reduce((sum, item) => sum + Math.max(0, Math.min(item.endMs, nowMs) - item.startMs), 0) / 60000;
+    base.timed.reduce((sum, item) => sum + Math.max(0, Math.min(item.endMs, nowMs) - item.startMs), 0) / 60000;
   const percent = timedMinutes > 0 ? Math.min(100, Math.round((doneMinutes / timedMinutes) * 100)) : 0;
-  const current = today.timed.find((item) => item.startMs <= nowMs && nowMs < item.endMs) ?? null;
-  const next = today.timed.find((item) => item.startMs > nowMs) ?? null;
+  const current = live ? base.timed.find((item) => item.startMs <= nowMs && nowMs < item.endMs) ?? null : null;
+  const upNext = live ? base.timed.find((item) => item.startMs > nowMs) ?? null : null;
   const hours = (minutes: number) => `${(minutes / 60).toFixed(1)} h`;
-  const tomorrowHours = tomorrow.totalMinutes / 60;
+  const nextHours = next.totalMinutes / 60;
+
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const dayDiff = Math.round((base.date.getTime() - todayStart) / DAY_MS);
+  const dayDiffText =
+    dayDiff > 0
+      ? `${dayDiff} day${dayDiff === 1 ? '' : 's'} after today`
+      : `${Math.abs(dayDiff)} day${dayDiff === -1 ? '' : 's'} before today`;
+
+  const pickDate = (value: string) => {
+    setSelectedKey(!value || value === todayKey ? null : value);
+  };
 
   return (
     <section className="tp" aria-labelledby="today-plan-title">
+      <div className="tp-toolbar">
+        <p className="tp-toolbar-note tiny">
+          <strong>{live ? 'Today’s plan' : 'Custom date'}</strong> · this day and the following day.
+        </p>
+        <div className="tp-controls">
+          <label className="tp-date-field">
+            <span className="tp-date-label">Pick a date</span>
+            <input
+              className="tp-date-input"
+              type="date"
+              value={viewKey}
+              min="2020-01-01"
+              max="2035-12-31"
+              onChange={(event) => pickDate(event.target.value)}
+            />
+          </label>
+          {!live && (
+            <button type="button" className="tp-reset" onClick={() => setSelectedKey(null)}>
+              Back to today
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="tp-grid">
         <article className="tp-card tp-today">
           <header className="tp-head">
             <div className="tp-head-main">
               <p className="tp-eyebrow">
-                <span className="tp-pulse" aria-hidden="true" />
-                Today
-                {today.weekLabel && <span className="tp-week">{today.weekLabel}</span>}
+                {live && <span className="tp-pulse" aria-hidden="true" />}
+                {live ? 'Today' : 'Selected date'}
+                {base.weekLabel && <span className="tp-week">{base.weekLabel}</span>}
               </p>
               <h2 id="today-plan-title" className="tp-date">
-                {WEEKDAYS[today.date.getDay()]}
+                {WEEKDAYS[base.date.getDay()]}
                 <span>
-                  {today.date.getDate()} {MONTHS[today.date.getMonth()]} {today.date.getFullYear()}
+                  {base.date.getDate()} {MONTHS[base.date.getMonth()]} {base.date.getFullYear()}
                 </span>
               </h2>
             </div>
@@ -540,73 +587,99 @@ export default function TodayPlan({ initialSources }: Props) {
               </div>
               <div>
                 <dt>Blocks</dt>
-                <dd>{today.timed.length}</dd>
+                <dd>{base.timed.length}</dd>
               </div>
-              <div>
-                <dt>Done</dt>
-                <dd>{hours(doneMinutes)}</dd>
-              </div>
+              {live && (
+                <div>
+                  <dt>Done</dt>
+                  <dd>{hours(doneMinutes)}</dd>
+                </div>
+              )}
             </dl>
           </header>
 
           <div className="tp-progress-wrap">
-            <div
-              className="tp-progress"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={percent}
-              aria-label={`Today’s planned study time completed: ${percent}%`}
-            >
-              <span style={{ width: `${percent}%` }} />
-            </div>
-            <p className="tp-status tiny">
-              {current ? (
-                <>
-                  <strong>Now:</strong> {current.course ? `${current.course} · ` : ''}
-                  {current.title} · ends {hhmm(current.endMs)}
-                </>
-              ) : next ? (
-                <>
-                  <strong>Next:</strong> {hhmm(next.startMs)} · {next.course ? `${next.course} · ` : ''}
-                  {next.title}
-                </>
-              ) : today.timed.length > 0 ? (
-                'All of today’s planned blocks have ended.'
-              ) : (
-                'No timed blocks today.'
-              )}
-            </p>
+            {live ? (
+              <>
+                <div
+                  className="tp-progress"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={percent}
+                  aria-label={`Today’s planned study time completed: ${percent}%`}
+                >
+                  <span style={{ width: `${percent}%` }} />
+                </div>
+                <p className="tp-status tiny">
+                  {current ? (
+                    <>
+                      <strong>Now:</strong> {current.course ? `${current.course} · ` : ''}
+                      {current.title} · ends {hhmm(current.endMs)}
+                    </>
+                  ) : upNext ? (
+                    <>
+                      <strong>Next:</strong> {hhmm(upNext.startMs)} · {upNext.course ? `${upNext.course} · ` : ''}
+                      {upNext.title}
+                    </>
+                  ) : base.timed.length > 0 ? (
+                    'All of today’s planned blocks have ended.'
+                  ) : (
+                    'No timed blocks today.'
+                  )}
+                </p>
+              </>
+            ) : (
+              <p className="tp-status tiny">
+                <strong>Custom view:</strong> {dayDiffText}. Live progress and Now/Next show for today only.
+              </p>
+            )}
           </div>
 
-          <DayList data={today} tomorrow={false} nowMs={nowMs} compact={false} />
+          <DayList
+            data={base}
+            nowMs={nowMs}
+            compact={false}
+            live={live}
+            emptyTitle={live ? 'Nothing scheduled today.' : 'Nothing scheduled for this date.'}
+            showNextPlanned
+          />
         </article>
 
         <aside className="tp-card tp-tomorrow" aria-labelledby="tomorrow-plan-title">
           <header className="tp-head tp-head-tomorrow">
             <div className="tp-head-main">
               <p className="tp-eyebrow">
-                Tomorrow
-                <span className="tp-week">Prepare now</span>
+                {live ? 'Tomorrow' : 'Next day'}
+                <span className="tp-week">{live ? 'Prepare now' : 'Following day'}</span>
               </p>
               <h2 id="tomorrow-plan-title" className="tp-date">
-                {WEEKDAYS[tomorrow.date.getDay()]}
+                {WEEKDAYS[next.date.getDay()]}
                 <span>
-                  {tomorrow.date.getDate()} {MONTHS[tomorrow.date.getMonth()]} {tomorrow.date.getFullYear()}
+                  {next.date.getDate()} {MONTHS[next.date.getMonth()]} {next.date.getFullYear()}
                 </span>
               </h2>
             </div>
             <p className="tp-tomorrow-count tiny">
-              {tomorrow.timed.length > 0
-                ? `${tomorrow.timed.length} blocks · ${tomorrowHours.toFixed(1)} h planned`
+              {next.timed.length > 0
+                ? `${next.timed.length} blocks · ${nextHours.toFixed(1)} h planned`
                 : 'No blocks planned'}
             </p>
           </header>
-          <DayList data={tomorrow} tomorrow nowMs={nowMs} compact />
+          <DayList
+            data={next}
+            nowMs={nowMs}
+            compact
+            live={false}
+            emptyTitle={live ? 'Nothing scheduled for tomorrow.' : 'Nothing scheduled for the next day.'}
+            showNextPlanned={false}
+          />
         </aside>
       </div>
       <p className="tp-foot tiny">
-        Today is {longDate(today.date)} in your local time. The card rolls over at midnight.
+        {live
+          ? `Today is ${longDate(base.date)} in your local time. The card rolls over at midnight.`
+          : `Showing ${longDate(base.date)} in your local time. Live progress and Now/Next are for today only.`}
       </p>
     </section>
   );

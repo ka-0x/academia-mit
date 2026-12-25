@@ -8767,6 +8767,99 @@ html.js .magnetic {
   --tp-now: var(--gold);
 }
 
+.tp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.9rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.tp-toolbar-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tp-toolbar-note strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.tp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tp-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tp-date-label {
+  color: var(--muted);
+  font-family: var(--type-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tp-date-input {
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--heading);
+  font-family: var(--type-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light dark;
+  transition: border-color var(--motion-base) var(--ease-out);
+}
+
+.tp-date-input:hover {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line-strong));
+}
+
+.tp-date-input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tp-reset {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--type-mono);
+  font-size: 0.62rem;
+  font-weight: 620;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--motion-base) var(--ease-out), background var(--motion-base) var(--ease-out);
+}
+
+.tp-reset:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+}
+
+.tp-reset:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 .tp-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -9307,13 +9400,29 @@ summary.tp-row:focus-visible {
   }
 }
 
+@media (max-width: 560px) {
+  .tp-toolbar {
+    padding: 0.55rem 0.65rem;
+  }
+  .tp-controls,
+  .tp-date-field {
+    width: 100%;
+  }
+  .tp-date-input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tp-pulse {
     animation: none;
   }
   .tp-progress span,
   .tp-chevron,
-  .tp-item {
+  .tp-item,
+  .tp-date-input,
+  .tp-reset {
     transition: none;
   }
 }
