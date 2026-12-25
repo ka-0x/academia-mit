@@ -64,6 +64,54 @@ const registrarUrl =
   'https://registrar.mit.edu/calendar-ical/current/all/all/calendar.ics';
 const buildDay = new Date().toISOString().slice(0, 10);
 
+// Group fixed session dates by level and mark each session as past, now or upcoming.
+type SessionState = 'past' | 'now' | 'upcoming';
+interface SessionItem {
+  session: string;
+  start: string;
+  end: string;
+  duration: string;
+  state: SessionState;
+}
+const parseDay = (value: string): number | null => {
+  if (!value || value === '—') return null;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) ? null : ms;
+};
+const academicDateGroups: { level: string; rows: SessionItem[] }[] = [];
+{
+  const rows = campus.academicDates;
+  const nowMs = Date.now();
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const start = parseDay(row.start);
+    let end = parseDay(row.end);
+    if (end === null && i + 1 < rows.length) {
+      const nextStart = parseDay(rows[i + 1].start);
+      if (nextStart !== null) end = nextStart - 86400000;
+    }
+    let state: SessionState = 'upcoming';
+    if (start !== null && end !== null) {
+      if (nowMs > end + 86399999) state = 'past';
+      else if (nowMs >= start) state = 'now';
+    } else if (start !== null && nowMs >= start) {
+      state = 'now';
+    }
+    let group = academicDateGroups.find((item) => item.level === row.level);
+    if (!group) {
+      group = { level: row.level, rows: [] };
+      academicDateGroups.push(group);
+    }
+    group.rows.push({
+      session: row.session,
+      start: row.start,
+      end: row.end,
+      duration: row.duration,
+      state,
+    });
+  }
+}
+
 // Current activities: recent research, blog posts and notes.
 const researchEntries = (await getCollection('research'))
   .filter((entry) => !entry.data.sample)
@@ -137,29 +185,42 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
             title="My academic calendar"
             lede="Fixed session dates for my academic plan through Fall 2028."
           />
-          <div class="academic-dates-wrap">
-            <table class="academic-dates-table">
-              <thead>
-                <tr>
-                  <th scope="col">Session</th>
-                  <th scope="col">Level</th>
-                  <th scope="col">Start date</th>
-                  <th scope="col">End date</th>
-                  <th scope="col">Duration</th>
-                </tr>
-              </thead>
-              <tbody>
-                {campus.academicDates.map((row) => (
-                  <tr>
-                    <th scope="row">{row.session}</th>
-                    <td>{row.level}</td>
-                    <td>{row.start}</td>
-                    <td>{row.end}</td>
-                    <td>{row.duration}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div class="ad-groups">
+            {academicDateGroups.map((group, groupIndex) => (
+              <section class="ad-group" aria-labelledby={`ad-level-${groupIndex}`}>
+                <header class="ad-group-head">
+                  <h3 id={`ad-level-${groupIndex}`} class="ad-level">
+                    {group.level}
+                  </h3>
+                  <span class="ad-count">
+                    {group.rows.length} {group.rows.length === 1 ? 'session' : 'sessions'}
+                  </span>
+                </header>
+                <ol class="ad-list">
+                  {group.rows.map((row) => (
+                    <li class={`ad-item ad-item-${row.state}`}>
+                      <span class="ad-node" aria-hidden="true" />
+                      <div class="ad-body">
+                        <h4 class="ad-session">
+                          {row.session}
+                          {row.state === 'now' && <span class="ad-now">Now</span>}
+                        </h4>
+                        <p class="ad-range">
+                          <span>{row.start}</span>
+                          {row.end !== '—' && (
+                            <>
+                              <span class="ad-arrow" aria-hidden="true">→</span>
+                              <span>{row.end}</span>
+                            </>
+                          )}
+                        </p>
+                      </div>
+                      <span class="ad-pill">{row.duration}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
           </div>
         </section>
       </div>
@@ -505,6 +566,186 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
 </BaseLayout>
 
 <style>
+  .ad-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    align-items: start;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .ad-group {
+    position: relative;
+    overflow: hidden;
+    padding: 1.1rem 1.15rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface) 46%);
+    box-shadow: var(--shadow-sm);
+  }
+  .ad-group::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright) 40%, transparent 92%);
+    opacity: 0.85;
+  }
+  .ad-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .ad-level {
+    margin: 0;
+    padding: 0.16rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+    border-radius: var(--radius-pill);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-family: var(--type-mono);
+    font-size: 0.66rem;
+    font-weight: 620;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .ad-count {
+    color: var(--faint);
+    font-family: var(--type-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ad-list {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .ad-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.6rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: background var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out);
+  }
+  .ad-item + .ad-item {
+    margin-top: 0.15rem;
+  }
+  .ad-item::before {
+    content: '';
+    position: absolute;
+    left: calc(0.6rem + 6px);
+    top: 1.25rem;
+    bottom: -0.75rem;
+    width: 1px;
+    background: var(--line-strong);
+    opacity: 0.6;
+  }
+  .ad-item:last-child::before {
+    display: none;
+  }
+  .ad-node {
+    position: relative;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    margin: 0.3rem auto 0;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .ad-item-now .ad-node {
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--gold-soft);
+  }
+  .ad-item-past .ad-node {
+    border-color: var(--line);
+    opacity: 0.7;
+  }
+  .ad-body {
+    min-width: 0;
+  }
+  .ad-session {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--heading);
+    font-size: 0.95rem;
+    font-weight: 620;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .ad-now {
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--radius-pill);
+    background: var(--gold);
+    color: var(--on-gold);
+    font-family: var(--type-mono);
+    font-size: 0.54rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ad-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-family: var(--type-mono);
+    font-size: 0.7rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-arrow {
+    color: var(--faint);
+  }
+  .ad-pill {
+    margin-top: 0.08rem;
+    padding: 0.14rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--muted);
+    font-family: var(--type-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .ad-item-now {
+    border-color: color-mix(in srgb, var(--gold) 38%, var(--line));
+    background: linear-gradient(90deg, var(--gold-soft), transparent 85%);
+  }
+  .ad-item-now .ad-pill {
+    border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .ad-item-past {
+    opacity: 0.55;
+  }
+  @media (hover: hover) {
+    .ad-item:hover {
+      background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+      border-color: var(--line);
+    }
+    .ad-item-now:hover {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent 85%);
+      border-color: color-mix(in srgb, var(--gold) 50%, var(--line));
+    }
+  }
   .academic-dates-wrap {
     margin-top: 1.25rem;
     overflow-x: auto;
