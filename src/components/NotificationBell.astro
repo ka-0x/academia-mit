@@ -55,6 +55,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     end?: string;
     allDay?: boolean;
     location?: string | null;
+    objective?: string | null;
     url: string;
   }
 
@@ -63,6 +64,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     due: 'Due',
     exam: 'Exam',
     deadline: 'Deadline',
+    study: 'Study',
   };
 
   const READ_KEY = 'fn-notif-read-v1';
@@ -216,6 +218,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           name.textContent = item.title;
           link.appendChild(name);
 
+          if (item.objective) {
+            const objective = document.createElement('span');
+            objective.className = 'notif-item-meta notif-item-objective';
+            objective.textContent = item.objective;
+            link.appendChild(objective);
+          }
+
           if (item.location) {
             const place = document.createElement('span');
             place.className = 'notif-item-meta';
@@ -300,7 +309,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             const notification = new Notification(
               `${KIND_LABEL[item.kind] ?? 'Reminder'}: ${item.course ? `${item.course} — ` : ''}${item.title}`,
               {
-                body: [formatWhen(item, now), item.location].filter(Boolean).join(' · '),
+                body: [formatWhen(item, now), item.objective, item.location].filter(Boolean).join(' · '),
                 tag: item.id,
                 icon: `${base}/icon-192.png`,
               },

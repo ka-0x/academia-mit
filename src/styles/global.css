@@ -8683,6 +8683,11 @@ html.js .magnetic {
   background: var(--status-idle-bg);
 }
 
+.notif-item[data-kind='study'] .notif-kind {
+  color: var(--gold);
+  background: var(--status-progress-bg);
+}
+
 .notif-code {
   color: var(--gold);
   font-weight: 600;
