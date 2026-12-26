@@ -36,7 +36,7 @@ export const GET: APIRoute = async () => {
     { title: 'Projects', url: '/projects', description: 'Project showcase and case studies across quant, security, hardware, systems and math.', badge: 'PR' },
     { title: 'Events', url: '/events', description: 'Hackathons, online CTFs and conferences with results and write-ups.', badge: 'EV' },
     { title: 'Blog & vlog', url: '/blog', description: 'Posts and videos from the work, in public.', badge: 'BL' },
-    { title: 'Khaos Group', url: '/khaos', description: 'Public-safe overview: architecture, phases and principles.', badge: 'KG' },
+    { title: 'Khaos Group', url: '/khaos', description: 'Founder & CEO Francis Nyoro. Public-safe overview: architecture, phases and principles.', badge: 'KG' },
     { title: 'Contact', url: '/contact', description: 'How to reach me and my profiles on HackerOne, CTFs, LeetCode, GitHub and other sites.', badge: 'CT' },
     { title: 'About', url: '/about', description: 'Story, motivation, principles, notices and credits.', badge: 'AB' },
     { title: 'Now', url: '/now', description: 'What I am doing this month.', badge: 'NW' },

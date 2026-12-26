@@ -418,7 +418,9 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
           {khaos.tagline}
         </h2>
         <span class="title-bar title-bar-light" aria-hidden="true"></span>
-        <p class="lede" style="margin-top: 1.2rem;">{khaos.summary}</p>
+        <p style="margin-top: 1.1rem; font-weight: 600; color: #f6f3ea;">{khaos.founder.name} · {khaos.founder.title}</p>
+        <p class="lede" style="margin-top: 0.6rem;">{khaos.founder.line}</p>
+        <p class="lede" style="margin-top: 0.9rem;">{khaos.summary}</p>
         <div style="margin-top: 1.75rem;">
           <a class="btn btn-primary magnetic" href={withBase('/khaos')}>Public overview <Icon name="arrow-right" size={17} /></a>
         </div>

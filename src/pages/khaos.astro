@@ -23,7 +23,7 @@ const jsonLd = {
   name: khaos.name,
   description: khaos.summary,
   url: absoluteUrl('/khaos', origin),
-  founder: { '@type': 'Person', name: site.name },
+  founder: { '@type': 'Person', name: khaos.founder.name, jobTitle: khaos.founder.title },
 };
 ---
 
@@ -39,7 +39,11 @@ const jsonLd = {
         <p class="eyebrow">Khaos Group · {khaos.status}</p>
         <h1>{khaos.tagline}</h1>
         <span class="title-bar" aria-hidden="true"></span>
-        <p class="lede">{khaos.summary}</p>
+        <p class="khaos-founder" style="margin-top: 1.1rem; font-weight: 600; color: var(--heading);">
+          {khaos.founder.name} · {khaos.founder.title}
+        </p>
+        <p class="lede" style="margin-top: 0.6rem;">{khaos.founder.line}</p>
+        <p class="lede" style="margin-top: 0.9rem;">{khaos.summary}</p>
       </div>
       <div class="page-hero-aside">
         <strong>Public-safe overview only</strong>

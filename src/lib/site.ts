@@ -156,6 +156,11 @@ const khaosSchema = z.object({
   name: z.string().min(1),
   status: z.string().min(1),
   tagline: z.string().min(1),
+  founder: z.object({
+    name: z.string().min(1),
+    title: z.string().min(1),
+    line: z.string().min(1),
+  }),
   summary: z.string().min(1),
   timeframeNote: z.string().min(1),
   layers: z

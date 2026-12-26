@@ -5,9 +5,16 @@
 name: "Khaos Group"
 status: "In formation"
 tagline: "A research-led holding company."
+founder:
+  name: "Francis Nyoro"
+  title: "Founder & CEO · Lead Engineer & Researcher"
+  line: >-
+    Founded and led by Francis Nyoro, who sets the research direction, builds the first systems
+    and runs the firm.
 summary: >-
-  Khaos Group is being built as a research-led holding company across quantitative trading, systematic
-  investment, security, software, research and long-term ownership. This page gives a high-level,
+  Khaos Group is a founder-led, research-led holding company across quantitative trading, systematic
+  investment, security, software, research and long-term ownership. It is being built by Francis
+  Nyoro, Founder & CEO, Lead Engineer and Researcher. This page gives a high-level,
   public-safe view only, taken from the roadmap.
 timeframeNote: "Timeframes are planning targets, not results. Each business starts only when its gates are met."
 layers:
