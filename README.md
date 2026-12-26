@@ -83,7 +83,7 @@ src/
 
 ### Routes
 
-`/` · `/journey` · `/curriculum` (tracker, `#schedule` timetable, `#calendar` academic calendar) · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/roadmap` · `/roadmap/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/links` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
+`/` · `/journey` · `/curriculum` (tracker, `#schedule` timetable, `#calendar` academic calendar) · `/curriculum/[track]` · `/curriculum/[track]/[subject]` · `/roadmap` · `/roadmap/[subject]` · `/semester` · `/lectures` · `/research` · `/research/[slug]` · `/projects` · `/projects/[slug]` · `/events` · `/events/[slug]` · `/blog` · `/blog/[slug]` · `/khaos` · `/contact` · `/about` · `/now` · `/style-guide` · `/404` · `/rss.xml` · `/search-index.json` · `/sitemap-index.xml`.
 
 ## Editing content
 
@@ -120,7 +120,7 @@ Optional integrations:
 - **Analytics**: `content/site.yaml` → `analytics.enabled: true`, `provider: plausible | umami`, `domain: <site-id or domain>`. Cookieless scripts are injected only when enabled. Off by default.
 - **GitHub activity**: set `githubUsername` and `githubRepo` in `content/site.yaml`. The Home page then fetches public repo data in the browser with `sessionStorage` caching and falls back to `public/data/github-fallback.json`.
 - **Search / command palette**: `Ctrl/Cmd+K` or the header search button. Items come from `/search-index.json` (pages, all subjects, posts, papers, projects, events) plus theme and social actions.
-- **Social links**: fill `url` (and optionally `handle`) in `content/links.yaml`. Links with `null` URLs are hidden in the header and footer but listed on `/links` as inactive rows.
+- **Social links**: fill `url` (and optionally `handle`) in `content/links.yaml`. Links with `null` URLs are hidden in the header and footer but listed on `/contact` as inactive rows.
 
 ## Deploy to GitHub Pages
 

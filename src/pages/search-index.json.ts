@@ -37,7 +37,7 @@ export const GET: APIRoute = async () => {
     { title: 'Events', url: '/events', description: 'Hackathons, online CTFs and conferences with results and write-ups.', badge: 'EV' },
     { title: 'Blog & vlog', url: '/blog', description: 'Posts and videos from the work, in public.', badge: 'BL' },
     { title: 'Khaos Group', url: '/khaos', description: 'Public-safe overview: architecture, phases and principles.', badge: 'KG' },
-    { title: 'Links', url: '/links', description: 'Social profiles, contact details and a vCard-style block.', badge: 'LK' },
+    { title: 'Contact', url: '/contact', description: 'How to reach me and my profiles on HackerOne, CTFs, LeetCode, GitHub and other sites.', badge: 'CT' },
     { title: 'About', url: '/about', description: 'Story, motivation, principles, notices and credits.', badge: 'AB' },
     { title: 'Now', url: '/now', description: 'What I am doing this month.', badge: 'NW' },
     { title: 'Style guide', url: '/style-guide', description: 'Design tokens, type, colour, components and motion.', badge: 'SG' },

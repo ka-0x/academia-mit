@@ -1141,6 +1141,29 @@ a.card:hover {
   color: var(--text);
 }
 
+.nav-link.nav-cta {
+  margin-left: 0.35rem;
+  padding-inline: 0.95rem;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  color: var(--accent-ink);
+  font-weight: 640;
+}
+
+.nav-link.nav-cta:hover {
+  border-color: var(--gold-bright);
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.nav-link.nav-cta[aria-current='page'] {
+  color: var(--accent-ink);
+}
+
+.nav-link.nav-cta[aria-current='page']::after {
+  display: none;
+}
+
 .nav-link[aria-current='page'] {
   color: var(--heading);
 }
@@ -1213,6 +1236,12 @@ a.card:hover {
   align-items: center;
   gap: 0.45rem;
   flex: 0 0 auto;
+}
+
+.header-contact {
+  display: none;
+  gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .cmdk-trigger {
@@ -1314,8 +1343,22 @@ a.card:hover {
   .header-actions {
     margin-left: auto;
   }
+  .header-contact {
+    display: inline-flex;
+  }
   .mobile-menu-button {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-contact span {
+    display: none;
+  }
+  .header-contact {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
   }
 }
 
@@ -1795,6 +1838,18 @@ a.card:hover {
   border-color: #f2c230;
   background: rgba(242, 194, 48, 0.1);
   color: #f2c230;
+}
+
+.hero-actions .btn-contact {
+  border: 1px solid rgba(242, 194, 48, 0.8);
+  background: rgba(242, 194, 48, 0.12);
+  color: #f6cd4b;
+}
+
+.hero-actions .btn-contact:hover {
+  border-color: #f2c230;
+  background: #f2c230;
+  color: #0b0b0c;
 }
 
 .hero-meta {

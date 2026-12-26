@@ -301,9 +301,9 @@ The four notices are rendered in the footer, on `/about` and on `/khaos`. Edit t
 
 ### Links — `content/links.yaml`
 
-Each social has `id`, `label`, `icon`, `handle` and `url`. **Use `null` for the URL when you do not have a profile yet.** A social with a `null` URL is hidden in the header and footer; on `/links` it appears as a dashed, unclickable row marked “[TO ADD]”. Supported icon names are in `src/components/Icon.astro` (`linkedin`, `github`, `x`, `scholar`, `youtube`, `globe`, `terminal`, `flag`, `rss`, …).
+Each social has `id`, `label`, `icon`, `handle` and `url`. **Use `null` for the URL when you do not have a profile yet.** A social with a `null` URL is hidden in the header and footer; on `/contact` it appears as a dashed, unclickable row marked “[TO ADD]”. Supported icon names are in `src/components/Icon.astro` (`linkedin`, `github`, `x`, `scholar`, `youtube`, `globe`, `terminal`, `flag`, `rss`, …).
 
-Set `contact.email` (or `site.yaml: contactEmail`) to show an email link on `/links` and in structured data. `contact.location` appears on the contact card.
+Set `contact.email` (or `site.yaml: contactEmail`) to show an email link on `/contact` and in structured data. `contact.location` appears on the contact card.
 
 ### Now — `content/now.yaml`
 

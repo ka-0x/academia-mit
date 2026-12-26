@@ -20,21 +20,21 @@ function hostOf(url: string): string {
 ---
 
 <BaseLayout
-  title="Links"
-  description="All social handles and contact links for Francis Nyoro: LinkedIn, GitHub, X, Instagram, Google Scholar, YouTube, CTF profiles, Hack The Box, HackerOne, LeetCode and email."
+  title="Contact"
+  description="How to reach Francis Nyoro and see his skills on other profiles: HackerOne, CTF platforms, LeetCode, GitHub, LinkedIn, Google Scholar and email."
 >
   <header class="page-hero">
     <div class="container-page page-hero-inner">
       <div>
-        <p class="eyebrow">Links · Contact</p>
-        <h1>Find me <span class="muted">elsewhere.</span></h1>
+        <p class="eyebrow">Contact</p>
+        <h1>Reach me, or see <span class="muted">my work elsewhere.</span></h1>
         <p class="lede">
-          Social profiles, research handles and CTF accounts in one place. Only links with a URL are shown in the header and footer. Empty rows stay here as a checklist.
+          This page lists how to reach me and my profiles on HackerOne, CTF platforms, LeetCode and other sites. Use it to check my skills, results and public work.
         </p>
       </div>
       <div class="page-hero-aside">
-        <strong>{active} of {total} links active</strong>
-        Handles and contact email live in <code>content/links.yaml</code>. Only rows with a URL are shown in the header and footer.
+        <strong>{active} of {total} profiles active</strong>
+        For research, work or security conversations, email is the fastest way to reach me.
       </div>
     </div>
   </header>
@@ -82,7 +82,7 @@ function hostOf(url: string): string {
 
       <section aria-labelledby="profiles-title">
         <p class="eyebrow">Profiles</p>
-        <h2 id="profiles-title" style="margin-top: 0.7rem; font-size: 1.7rem;">Handles and accounts</h2>
+        <h2 id="profiles-title" style="margin-top: 0.7rem; font-size: 1.7rem;">My profiles on other sites</h2>
         <div class="list-rows" style="margin-top: 1rem;">
           {links.socials.map((social) => {
             const content = (
@@ -108,7 +108,7 @@ function hostOf(url: string): string {
             );
           })}
         </div>
-        <p class="tiny faint" style="margin-top: 1rem;">Empty rows make no link. Fill a <code>url</code> in <code>content/links.yaml</code> to activate one.</p>
+        <p class="tiny faint" style="margin-top: 1rem;">More profiles will appear here as they are added. Empty rows make no link. Fill a <code>url</code> in <code>content/links.yaml</code> to activate one.</p>
       </section>
     </div>
   </div>

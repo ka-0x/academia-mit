@@ -16,6 +16,7 @@ const primary = [
   { label: 'Research', href: '/research' },
   { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 const more = [
@@ -24,7 +25,6 @@ const more = [
   { label: 'Lectures', href: '/lectures', index: '03' },
   { label: 'Events', href: '/events', index: '04' },
   { label: 'Khaos Group', href: '/khaos', index: '05' },
-  { label: 'Links', href: '/links', index: '06' },
   { label: 'About', href: '/about', index: '07' },
   { label: 'Now', href: '/now', index: '08' },
 ];
@@ -40,7 +40,11 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
     <nav class="desktop-nav" aria-label="Primary">
       {
         primary.map((item) => (
-          <a class="nav-link" href={withBase(item.href)} aria-current={isActivePath(current, item.href) ? 'page' : undefined}>
+          <a
+            class:list={['nav-link', { 'nav-cta': item.href === '/contact' }]}
+            href={withBase(item.href)}
+            aria-current={isActivePath(current, item.href) ? 'page' : undefined}
+          >
             {item.label}
           </a>
         ))
@@ -62,6 +66,11 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
     </nav>
 
     <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-contact" href={withBase('/contact')}>
+        <Icon name="mail" size={15} />
+        <span>Contact</span>
+      </a>
+
       <NotificationBell />
 
       <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Search Ctrl K — open the command palette">

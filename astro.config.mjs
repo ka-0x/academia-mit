@@ -20,6 +20,9 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  redirects: {
+    '/links': '/contact',
+  },
   integrations: [
     react(),
     mdx({
