@@ -175,9 +175,6 @@ const paletteSocials = links.socials.filter((social) => social.url).map((social)
           root.classList.toggle('no-scroll', open);
         }
 
-        /* Header dropdown ------------------------------------------------ */
-        var more = document.querySelector('.nav-more');
-
         /* Global click handling ------------------------------------------ */
         document.addEventListener('click', function (event) {
           var target = event.target;
@@ -197,9 +194,6 @@ const paletteSocials = links.socials.filter((social) => social.url).map((social)
             setMobileMenu(false);
           }
 
-          if (more && more.open && !target.closest('.nav-more')) {
-            more.open = false;
-          }
         });
 
         document.addEventListener('keydown', function (event) {
@@ -207,11 +201,6 @@ const paletteSocials = links.socials.filter((social) => social.url).map((social)
             if (mobileNav && !mobileNav.hidden) {
               setMobileMenu(false);
               if (mobileToggle) mobileToggle.focus();
-            }
-            if (more && more.open) {
-              more.open = false;
-              var summary = more.querySelector('summary');
-              if (summary) summary.focus();
             }
           }
         });
