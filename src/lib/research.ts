@@ -8,6 +8,7 @@
  * the same UID, so they cannot drift apart.
  */
 import { parseIcs, type IcsEvent } from './ics.ts';
+import { PLAN_SEEDS, buildResearchPlan, type ResearchPlan } from './research-plans.ts';
 
 export interface ResearchResource {
   label: string;
@@ -41,6 +42,8 @@ export interface ResearchRecord {
   scopeEthics: string;
   continuation: string;
   allocation: string;
+  week: number;
+  plans: ResearchPlan[];
   url: string;
 }
 
@@ -111,6 +114,13 @@ export function researchRecordFromEvent(event: IcsEvent): ResearchRecord | null 
   }
   const resources = parseResources(listBlock(description, 'Resources', 'Deliverable'));
   const references = resources.filter((r) => /paper|textbook|course|article|book|reference/i.test(r.label));
+  const date = event.start.slice(0, 10);
+  const week = Math.min(15, Math.max(1, Math.floor((Date.parse(date) - Date.parse('2026-12-28')) / (7 * 86400000)) + 1));
+  const planDisciplines: ('quant' | 'security')[] = discipline === 'review' ? ['quant', 'security'] : [discipline];
+  const plans = planDisciplines
+    .map((d) => PLAN_SEEDS.find((seed) => seed.discipline === d && seed.week === week))
+    .filter((seed): seed is (typeof PLAN_SEEDS)[number] => Boolean(seed))
+    .map((seed) => buildResearchPlan(seed, PLAN_SEEDS, resources));
   const durationMin = Math.max(1, Math.round((new Date(event.end).getTime() - new Date(event.start).getTime()) / 60000));
   const category = discipline === 'quant' ? 'Quantitative research' : discipline === 'security' ? 'Security research' : 'Research review';
   const pathway =
@@ -132,7 +142,7 @@ export function researchRecordFromEvent(event: IcsEvent): ResearchRecord | null 
     project,
     step: step || title.split(': ').pop() || '',
     topic: fieldOf(description, 'Research topic'),
-    date: event.start.slice(0, 10),
+    date,
     start: event.start,
     end: event.end,
     durationMin,
@@ -147,6 +157,8 @@ export function researchRecordFromEvent(event: IcsEvent): ResearchRecord | null 
     scopeEthics: fieldOf(description, 'Scope and ethics'),
     continuation: fieldOf(description, 'Continuation'),
     allocation: fieldOf(description, 'Allocation'),
+    week,
+    plans,
     url: researchUrl(id),
   };
 }
@@ -174,6 +186,19 @@ export function researchFromSources(
       if (seen.has(key)) continue;
       seen.add(key);
       records.push(record);
+    }
+  }
+  // Review sessions have no separate bibliography: attach the references of
+  // the quantitative and security questions reviewed that week.
+  for (const record of records) {
+    if (record.discipline !== 'review') continue;
+    const weekRefs = records
+      .filter((r) => r.week === record.week && (r.discipline === 'quant' || r.discipline === 'security'))
+      .flatMap((r) => r.resources);
+    const seenUrls = new Set<string>();
+    const refs = weekRefs.filter((r) => (seenUrls.has(r.url) ? false : (seenUrls.add(r.url), true)));
+    if (refs.length > 0) {
+      record.plans = record.plans.map((plan) => ({ ...plan, references: refs }));
     }
   }
   return records.sort((a, b) => a.start.localeCompare(b.start));

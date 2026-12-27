@@ -3,7 +3,8 @@ import { getClasses, type ClassData } from './classes';
 import { parseIcs } from './ics';
 import { getSemester } from './site';
 import { makeActivityId } from './workspace';
-import { researchIdFromUid, researchUrl } from './research';
+import { researchIdFromUid } from './research';
+import { notificationUrlFor } from './notification-routes';
 
 /**
  * Builds the reminder list for the notification bell in the header.
@@ -187,21 +188,18 @@ export async function getNotifications(): Promise<NotificationsData> {
       if (!summary) continue;
       const { course, rest } = courseOf(summary, codes);
       const kind = kindOf(summary, course, rest, isRegistrar);
-      const isResearchKind = kind === 'study' || kind === 'quant' || kind === 'security' || kind === 'review';
-      const objective = isResearchKind ? objectiveOf(event.description) : undefined;
+      const isResearchKind = kind === 'quant' || kind === 'security' || kind === 'review';
+      const isStudyKind = kind === 'study';
+      const objective = isResearchKind || isStudyKind ? objectiveOf(event.description) : undefined;
       const date = event.start.slice(0, 10);
       // Skip an all-day calendar due date when the class file already lists the same due item that day.
       if (kind === 'due' && event.allDay && course && yamlDueKeys.has(`${course.toLowerCase()}|${date}`)) continue;
 
-      // Direct destinations: research notifications open the exact research workspace;
-      // class reminders open the matching course workspace or calendar fallback.
-      let url = '/curriculum#calendar';
-      if (isResearchKind) {
-        url = researchUrl(researchIdFromUid(event.uid));
-      } else if (course) {
-        const slug = slugByCode.get(course.toLowerCase());
-        if (slug) url = `/classes/${slug}#academic-workspace`;
-      }
+      // Research kinds open the exact research workspace. Class study blocks
+      // and class reminders open the matching course page. Never route a class
+      // study event to a research page that does not exist.
+      const courseSlug = course ? slugByCode.get(course.toLowerCase()) ?? null : null;
+      const url = notificationUrlFor(kind, { courseSlug, researchId: researchIdFromUid(event.uid) });
       const item: ReminderItem = {
         id: `c-${hash(`${source.id}|${event.uid}|${event.start}|${summary}`)}`,
         kind,

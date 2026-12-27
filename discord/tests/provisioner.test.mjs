@@ -16,7 +16,22 @@ const GUILD_ID = '111111111111111111';
 const BOT_USER_ID = '222222222222222222';
 const BOT_INTEGRATION_ROLE_ID = '900000000000000001';
 const EXISTING_ADMIN_ROLE_ID = '999999999999999999';
+function loadAllActiveConfig() {
+  const dir = mkdtempSync(join(tmpdir(), 'khaos-all-active-'));
+  try {
+    cpSync(configDir(), dir, { recursive: true });
+    const path = join(dir, 'categories.json');
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    for (const cat of data.categories) cat.active = true;
+    writeFileSync(path, JSON.stringify(data));
+    return loadConfig(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const config = loadConfig();
+const allConfig = loadAllActiveConfig();
 const logger = silentLogger();
 const CONFIGURED_ROLE_NAMES = new Set(config.roles.map((role) => role.name));
 const BOT_CONFIGURED_PERMISSIONS = permissionsToBitfield(config.roles.find((role) => role.kind === 'bot').permissions).toString();
@@ -160,6 +175,7 @@ const counts = () => {
   return byCat;
 };
 
+
 const snapshotOf = (transport) => ({
   guildId: GUILD_ID,
   features: transport.guild.features,
@@ -169,18 +185,18 @@ const snapshotOf = (transport) => ({
   botRoleIds: [...transport.botRoleIds],
 });
 
-async function runSetup(transport, options = {}) {
-  return runProvisioning({ transport, config, guildId: GUILD_ID, mode: 'setup', logger, ...options });
+async function runSetup(transport, options = {}, cfg = config) {
+  return runProvisioning({ transport, config: cfg, guildId: GUILD_ID, mode: 'setup', logger, ...options });
 }
 
-async function bootstrapTransport(options = {}) {
+async function bootstrapTransport(options = {}, cfg = config) {
   const transport = new InMemoryTransport(options);
-  const first = await runSetup(transport);
+  const first = await runSetup(transport, {}, cfg);
   return { transport, first };
 }
 
-async function readyForFull(options = {}) {
-  const { transport, first } = await bootstrapTransport(options);
+async function readyForFull(options = {}, cfg = config) {
+  const { transport, first } = await bootstrapTransport(options, cfg);
   assert.equal(first.stage, 'bootstrap_required', JSON.stringify(first.errors));
   assert.equal(first.applied.categoriesCreated, 0);
   assert.equal(first.applied.channelsCreated, 0);
@@ -189,36 +205,37 @@ async function readyForFull(options = {}) {
   return transport;
 }
 
-async function fullyProvisioned(options = {}) {
-  const transport = await readyForFull(options);
-  const result = await runSetup(transport);
+async function fullyProvisioned(options = {}, cfg = config) {
+  const transport = await readyForFull(options, cfg);
+  const result = await runSetup(transport, {}, cfg);
   assert.equal(result.ok, true, JSON.stringify(result.errors));
   assert.equal(result.stage, 'ready');
   return transport;
 }
 
-test('config defines 17 categories, all required channels and roles', () => {
-  assert.equal(config.categories.length, 17);
-  assert.equal(config.categories[0].name, '00 — EXECUTIVE OFFICE');
-  assert.equal(config.categories[16].name, '16 — COMMUNITY & EXTERNAL COLLABORATION');
+test('config keeps full infrastructure and activates only five categories', () => {
+  assert.equal(allConfig.categories.length, 22);
+  assert.equal(allConfig.channels.length, 176);
+  assert.equal(config.categories.length, 5);
+  assert.deepEqual(config.categories.map((c) => c.name), ['Engineering', 'Quantitative Research', 'Security Research', 'Research Library', 'Project Management']);
+  assert.equal(config.channels.length, 15);
+  assert.equal(config.inactiveCategories.length, 17);
+  assert.equal(config.inactiveChannels.length, 161);
   const expectedCounts = counts();
-  for (const cat of config.categories) {
-    const list = config.channels.filter((c) => c.category === cat.name);
+  for (const cat of allConfig.categories) {
+    const list = allConfig.channels.filter((c) => c.category === cat.name);
     assert.equal(list.length, expectedCounts[cat.name], `channel count for ${cat.name}`);
   }
-  assert.equal(config.channels.length, 161);
-  const byName = Object.fromEntries(config.channels.map((c) => [c.name, c]));
+  const byName = Object.fromEntries(allConfig.channels.map((c) => [c.name, c]));
   assert.equal(byName['research-proposals'].type, 'forum');
   assert.equal(byName['research-papers'].type, 'forum');
-  assert.equal(byName['active-research'].type, 'forum');
-  assert.equal(byName['product-development'].type, 'forum');
-  assert.equal(byName['project-proposals'].type, 'forum');
-  assert.equal(byName['active-projects'].type, 'forum');
+  assert.equal(byName['active-projects'].type, 'text');
   assert.equal(byName['company-announcements'].type, 'announcement');
-  assert.equal(byName['executive-announcements'].type, 'announcement');
   assert.equal(byName['confidential-executive'].type, 'text');
   assert.equal(byName['group-meeting-room'].type, 'voice');
   assert.ok(byName['confidential-executive'].topic.includes('Never forward'));
+  assert.ok(config.channels.some((c) => c.name === 'mit-eecs'));
+  assert.ok(config.channels.some((c) => c.name === 'hardware-security'));
   const roleNames = new Set(config.roles.map((r) => r.name));
   for (const required of ['Founder / CEO', 'Executive Leadership', 'Business Director', 'Department Manager', 'Project Manager', 'Senior Researcher', 'Research Associate', 'Engineer', 'Intern', 'External Collaborator', 'Community Member', 'Khaos Operations Bot', 'KR', 'KT', 'KS', 'KM', 'KC', 'KAM', 'KPE', 'KV']) {
     assert.ok(roleNames.has(required), `missing role ${required}`);
@@ -250,7 +267,7 @@ test('config validation rejects Administrator on the bot and unknown references'
 });
 
 test('overwrites: community is open only to community category; confidential and executive channels are restricted', () => {
-  const ow = (channelName) => Object.fromEntries(desiredOverwrites(config, config.channels.find((c) => c.name === channelName)).map((o) => [o.targetName, o]));
+  const ow = (channelName) => Object.fromEntries(desiredOverwrites(allConfig, allConfig.channels.find((c) => c.name === channelName)).map((o) => [o.targetName, o]));
   const general = ow('general');
   assert.ok((BigInt(general['@everyone'].deny) & PERMISSION_BITS.ViewChannel) !== 0n, '@everyone denied on internal channel');
   assert.equal(general['Community Member'], undefined);
@@ -309,14 +326,14 @@ test('dry-run plan on a fresh server reports bootstrap stage without writing and
   assert.equal(result.ok, false);
   assert.equal(result.applied.rolesCreated, 0);
   assert.equal(result.summary.rolesToCreate, 20);
-  assert.equal(result.summary.categoriesToCreate, 17);
+  assert.equal(result.summary.categoriesToCreate, 5);
   assert.equal(result.summary.channelsToCreate, config.channels.length);
   assert.equal(result.summary.rolePositionChanges, 0);
   assert.ok(result.actionsRequired.some((action) => action.includes('Khaos Operations Bot')));
   assert.ok(result.actionsRequired.some((action) => /Khaos Group Operations/.test(action) && /above/i.test(action)));
   assert.equal(fresh.calls.length, 0, 'dry run must not call write operations');
   const noCommunity = new InMemoryTransport({ features: [] });
-  const blocked = await runSetup(noCommunity, { dryRun: true });
+  const blocked = await runSetup(noCommunity, { dryRun: true }, allConfig);
   assert.equal(blocked.ok, false);
   assert.equal(blocked.stage, 'blocked');
   assert.ok(blocked.plan.conflicts.some((c) => c.kind === 'missing-community'));
@@ -355,7 +372,7 @@ test('two-stage setup bootstraps roles, stops before channels, then completes af
   assert.equal(third.ok, true, JSON.stringify(third.errors));
   assert.equal(third.stage, 'ready');
   assert.equal(third.applied.rolesCreated, 0);
-  assert.equal(third.applied.categoriesCreated, 17);
+  assert.equal(third.applied.categoriesCreated, 5);
   assert.equal(third.applied.channelsCreated, config.channels.length);
   assert.equal(third.errors.length, 0);
   assert.ok(third.plan.rolePositions.every((position) => position.id !== BOT_INTEGRATION_ROLE_ID), 'integration role must never be moved');
@@ -363,20 +380,22 @@ test('two-stage setup bootstraps roles, stops before channels, then completes af
 
   const report = verifyGuild(config, snapshotOf(transport), 'KHAOS GROUP');
   assert.equal(report.ok, true, JSON.stringify(report.checks.filter((c) => c.status === 'fail'), null, 2));
-  assert.equal(report.inventory.foundCategories, 17);
+  assert.equal(report.inventory.foundCategories, 5);
   assert.equal(report.inventory.foundChannels, config.channels.length);
   assert.equal(report.inventory.foundRoles, 20);
-  assert.equal(report.inventory.channelTypes.forum.expected, 7);
-  assert.equal(report.inventory.channelTypes.voice.expected, 3);
+  assert.equal(report.inventory.channelTypes.forum.expected, 0);
+  assert.equal(report.inventory.channelTypes.voice.expected, 0);
   assert.ok(report.checks.some((c) => c.id === 'role.bot.integration' && c.status === 'pass'));
   assert.ok(report.checks.some((c) => c.id === 'role.bot.custom-role' && c.status === 'pass'));
   assert.ok(report.checks.some((c) => c.id === 'role.bot.actual.no-admin' && c.status === 'pass'));
   assert.ok(report.checks.some((c) => c.id === 'role.bot.no-admin' && c.status === 'pass'));
   assert.ok(report.checks.some((c) => c.id === 'roles.hierarchy' && c.status === 'pass'));
   assert.ok(report.checks.some((c) => c.id === 'isolation.community' && c.status === 'pass'));
-  for (const confidential of config.permissions.confidentialChannels) {
-    assert.ok(report.checks.some((c) => c.id === `confidential.${confidential}` && c.status === 'pass'), `confidential check ${confidential}`);
-  }
+      const allReport = verifyGuild(allConfig, snapshotOf(await fullyProvisioned({}, allConfig)), 'KHAOS GROUP');
+    assert.equal(allReport.ok, true, JSON.stringify(allReport.checks.filter((c) => c.status === 'fail')));
+    for (const confidential of allConfig.permissions.confidentialChannels) {
+      assert.ok(allReport.checks.some((c) => c.id === `confidential.${confidential}` && c.status === 'pass'), `confidential check ${confidential}`);
+    }
 
   // Existing unmanaged resources are untouched.
   assert.ok(transport.roles.some((r) => r.name === 'Existing Admin'));
@@ -391,7 +410,7 @@ test('two-stage setup bootstraps roles, stops before channels, then completes af
   assert.equal(fourth.applied.categoriesCreated, 0);
   assert.equal(fourth.applied.channelsCreated, 0);
   assert.equal(transport.calls.length, callsBeforeRepeat, 'repeat setup must not write anything');
-  assert.equal(transport.channels.filter((c) => c.name === 'general').length, 1);
+  assert.equal(transport.channels.filter((c) => c.name === 'mit-eecs').length, 1);
   assert.equal(transport.roles.filter((r) => r.name === 'Founder / CEO').length, 1);
   const secondReport = verifyGuild(config, snapshotOf(transport), 'KHAOS GROUP');
   assert.equal(secondReport.ok, true);
@@ -455,20 +474,20 @@ test('Discord rejecting role-position changes stops before categories and channe
 });
 
 test('verification detects missing resources, type drift, permission drift and community leaks', async () => {
-  const transport = await fullyProvisioned();
+  const transport = await fullyProvisioned({}, allConfig);
   const snapshot = snapshotOf(transport);
-  assert.equal(verifyGuild(config, snapshot).ok, true);
+  assert.equal(verifyGuild(allConfig, snapshot).ok, true);
 
   // Missing channel.
   const missing = structuredClone(snapshot);
   missing.channels = missing.channels.filter((c) => c.name !== 'research-papers');
-  let r = verifyGuild(config, missing);
+  let r = verifyGuild(allConfig, missing);
   assert.equal(r.ok, false);
   assert.ok(r.checks.some((c) => c.id === 'channel.exists.research-papers' && c.status === 'fail'));
 
   // Wrong channel type: never auto changed, reported as conflict.
   const wrongType = { ...missing, channels: snapshot.channels.map((c) => (c.name === 'research-papers' ? { ...c, type: 0 } : { ...c })) };
-  const plan = buildPlan(config, wrongType);
+  const plan = buildPlan(allConfig, wrongType);
   assert.ok(plan.conflicts.some((c) => c.kind === 'channel-type' && c.resource === 'research-papers'));
 
   // Join community role to confidential channel (leak).
@@ -476,7 +495,7 @@ test('verification detects missing resources, type drift, permission drift and c
   const community = leak.roles.find((x) => x.name === 'Community Member');
   const exec = leak.channels.find((c) => c.name === 'confidential-executive');
   exec.permission_overwrites.push({ id: community.id, type: 0, allow: PERMISSION_BITS.ViewChannel.toString(), deny: '0' });
-  r = verifyGuild(config, leak);
+  r = verifyGuild(allConfig, leak);
   assert.equal(r.ok, false);
   assert.ok(r.checks.some((c) => c.id === 'confidential.confidential-executive' && c.status === 'fail'));
   assert.ok(r.checks.some((c) => c.id === 'isolation.Community Member.confidential-executive' && c.status === 'fail'));
@@ -486,7 +505,7 @@ test('verification detects missing resources, type drift, permission drift and c
   const community2 = leak2.roles.find((x) => x.name === 'Community Member');
   const general = leak2.channels.find((c) => c.name === 'general');
   general.permission_overwrites.push({ id: community2.id, type: 0, allow: PERMISSION_BITS.ViewChannel.toString(), deny: '0' });
-  r = verifyGuild(config, leak2);
+  r = verifyGuild(allConfig, leak2);
   assert.equal(r.ok, false);
   assert.ok(r.checks.some((c) => c.id === 'isolation.community' && c.status === 'fail'));
 });
@@ -532,7 +551,7 @@ test('verification checks the real bot integration role, permissions, assignment
 });
 
 test('update applies safe drift only and never deletes or changes types', async () => {
-  const transport = await fullyProvisioned();
+  const transport = await fullyProvisioned({}, allConfig);
   const general = transport.channels.find((c) => c.name === 'general');
   const oldTopic = general.topic;
   general.topic = 'stale topic';
@@ -541,22 +560,22 @@ test('update applies safe drift only and never deletes or changes types', async 
   const overwrite = welcome.permission_overwrites.find((o) => o.id === engineer.id);
   overwrite.allow = '0';
   const beforeCount = transport.channels.length;
-  const dry = await runProvisioning({ transport, config, guildId: GUILD_ID, mode: 'update', dryRun: true, logger });
+  const dry = await runProvisioning({ transport, config: allConfig, guildId: GUILD_ID, mode: 'update', dryRun: true, logger });
   assert.equal(dry.stage, 'ready');
   assert.equal(dry.ok, true);
   assert.equal(dry.summary.channelsToUpdate, 1);
   assert.ok(dry.summary.overwritesToUpdate >= 1);
-  const applied = await runProvisioning({ transport, config, guildId: GUILD_ID, mode: 'update', logger });
+  const applied = await runProvisioning({ transport, config: allConfig, guildId: GUILD_ID, mode: 'update', logger });
   assert.equal(applied.ok, true);
   assert.equal(applied.stage, 'ready');
   assert.equal(general.topic, oldTopic);
   assert.equal(transport.channels.length, beforeCount, 'no channels deleted or created');
-  const report = verifyGuild(config, snapshotOf(transport));
+  const report = verifyGuild(allConfig, snapshotOf(transport));
   assert.equal(report.ok, true, JSON.stringify(report.checks.filter((c) => c.status === 'fail')));
 });
 
 test('update mode with hierarchy drift stops before any role, topic or overwrite write', async () => {
-  const transport = await fullyProvisioned();
+  const transport = await fullyProvisioned({}, allConfig);
   const general = transport.channels.find((c) => c.name === 'general');
   general.topic = 'stale topic';
   const welcome = transport.channels.find((c) => c.name === 'welcome');
@@ -570,7 +589,7 @@ test('update mode with hierarchy drift stops before any role, topic or overwrite
   founder.position = 20;
 
   const callsBefore = transport.calls.length;
-  const blocked = await runProvisioning({ transport, config, guildId: GUILD_ID, mode: 'update', logger });
+  const blocked = await runProvisioning({ transport, config: allConfig, guildId: GUILD_ID, mode: 'update', logger });
   assert.equal(blocked.ok, false);
   assert.equal(blocked.stage, 'hierarchy_required');
   assert.equal(blocked.applied.rolesUpdated, 0);
@@ -581,10 +600,10 @@ test('update mode with hierarchy drift stops before any role, topic or overwrite
 
   // Restore the hierarchy. Update then applies the safe drift.
   transport.moveIntegrationRoleToTop();
-  const applied = await runProvisioning({ transport, config, guildId: GUILD_ID, mode: 'update', logger });
+  const applied = await runProvisioning({ transport, config: allConfig, guildId: GUILD_ID, mode: 'update', logger });
   assert.equal(applied.ok, true, JSON.stringify(applied.errors));
   assert.equal(applied.stage, 'ready');
-  assert.equal(general.topic, config.channels.find((channel) => channel.name === 'general').topic);
+  assert.equal(general.topic, allConfig.channels.find((channel) => channel.name === 'general').topic);
   assert.ok((BigInt(overwrite.allow) & PERMISSION_BITS.ViewChannel) !== 0n);
 });
 
@@ -630,20 +649,59 @@ test('unmanaged role positions are not displaced and collisions are avoided', as
 });
 
 test('API failure during provisioning is isolated, reported and recoverable on retry', async () => {
-  const transport = await readyForFull({ failCreateChannel: 'research-library' });
+  const transport = await readyForFull({ failCreateChannel: 'mit-eecs' });
   const first = await runSetup(transport);
   assert.equal(first.ok, false);
   assert.equal(first.stage, 'blocked');
   assert.equal(first.applied.errors, 1);
-  assert.ok(first.errors.some((e) => e.includes('research-library')));
+  assert.ok(first.errors.some((e) => e.includes('mit-eecs')));
   assert.equal(first.applied.channelsCreated, config.channels.length - 1);
-  assert.ok(transport.channels.some((c) => c.name === 'general'), 'other channels were still created');
+  assert.ok(transport.channels.some((c) => c.name === 'computer-science'), 'other channels were still created');
   const retry = await runSetup(transport);
   assert.equal(retry.ok, true);
   assert.equal(retry.stage, 'ready');
   assert.equal(retry.applied.channelsCreated, 1);
   const report = verifyGuild(config, snapshotOf(transport));
   assert.equal(report.ok, true, JSON.stringify(report.checks.filter((c) => c.status === 'fail')));
+});
+
+test('activation: activating a configured inactive category later adds it without code changes', async () => {
+  const transport = await fullyProvisioned();
+  const report = verifyGuild(config, snapshotOf(transport), 'KHAOS GROUP');
+  assert.equal(report.ok, true);
+  assert.equal(report.inventory.expectedCategories, 5);
+  assert.equal(report.inventory.expectedChannels, 15);
+  for (const cat of config.inactiveCategories) {
+    assert.ok(!report.checks.some((c) => c.id === `category.${cat.name}`), `inactive category must not be checked: ${cat.name}`);
+  }
+  for (const ch of config.inactiveChannels) {
+    assert.ok(!report.checks.some((c) => c.resource === `${ch.category} / ${ch.name}`), `inactive channel must not be checked: ${ch.name}`);
+  }
+  // Inactive resources that already exist on the server are not reported as unmanaged.
+  const snapshotWithInactive = snapshotOf(transport);
+  snapshotWithInactive.channels.push({ id: '666666666666666666', type: 4, name: '00 — EXECUTIVE OFFICE', parent_id: null, topic: '', position: 99, permission_overwrites: [] });
+  const quiet = verifyGuild(config, snapshotWithInactive);
+  assert.ok(!quiet.checks.some((c) => c.id === 'category.unmanaged.00 — EXECUTIVE OFFICE'));
+
+  const dir = mkdtempSync(join(tmpdir(), 'khaos-activate-'));
+  let activated;
+  try {
+    cpSync(configDir(), dir, { recursive: true });
+    const path = join(dir, 'categories.json');
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    data.categories.find((c) => c.name === '15 — KHAOS ACADEMY').active = true;
+    writeFileSync(path, JSON.stringify(data));
+    activated = loadConfig(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  assert.equal(activated.categories.length, 6);
+  const planned = buildPlan(activated, snapshotOf(transport));
+  assert.ok(planned.categoryCreates.some((c) => c.name === '15 — KHAOS ACADEMY'));
+  assert.equal(planned.channelCreates.length, activated.channels.length - 15);
+  const activatedReport = verifyGuild(activated, snapshotOf(transport));
+  assert.ok(activatedReport.checks.some((c) => c.id === 'category.15 — KHAOS ACADEMY' && c.status === 'fail'));
+  assert.equal(activatedReport.inventory.expectedCategories, 6);
 });
 
 test('transport handles 429 rate limits and 5xx retries safely', async () => {

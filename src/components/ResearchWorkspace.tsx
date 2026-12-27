@@ -84,7 +84,7 @@ export default function ResearchWorkspace({ record, task }: Props) {
         activityId,
         title: `${record.title} — research record`,
         kind: 'writeup',
-        markdown: `## Research question\n\n${record.question}\n\n## Objectives\n\n${record.objectives.map((o) => `- ${o}`).join('\n')}\n\n## Notes and derivation\n\n\n\n## Findings\n\n\n\n## Limitations\n\n\n\n## References\n\n`,
+        markdown: `## Research question\n\n${record.question}\n\n## Purpose and significance\n\n${record.plans.map((p) => p.motivation).join('\n\n')}\n\n## Learning objectives\n\n${record.plans.flatMap((p) => p.objectives).map((o) => `- ${o}`).join('\n')}\n\n## Advanced project\n\n${record.plans.flatMap((p) => p.projects).map((p) => `### ${p.title}\n${p.objective}\n\nDeliverables:\n${p.deliverables.map((d) => `- ${d}`).join('\n')}`).join('\n\n')}\n\n## Notes and derivation\n\n\n\n## Findings\n\n\n\n## Limitations\n\n\n\n## References\n\n`,
         attribution: 'Original work by Francis Nyoro',
         sourceUrl: record.resources[0]?.url,
       });
@@ -150,6 +150,97 @@ export default function ResearchWorkspace({ record, task }: Props) {
         {record.criteria && <p className="tiny faint" style={{ marginTop: '0.3rem' }}><strong>Programme completion criteria:</strong> {record.criteria}</p>}
       </div>
 
+      {record.plans.map((plan) => (
+        <section key={`${plan.discipline}-${plan.week}`} className="panel" style={{ padding: '1.1rem 1.4rem', marginTop: '1rem' }}>
+          <p className="card-kicker">Research learning plan · Week {plan.week} · {plan.discipline === "quant" ? "Quantitative Research" : "Security Research"}</p>
+          <h3 style={{ margin: '0.25rem 0 0.5rem', fontSize: '1.1rem' }}>{plan.title}</h3>
+          <p className="small" style={{ margin: '0 0 0.6rem' }}><strong>Research question:</strong> {plan.question}</p>
+
+          <h4 className="ws-h3">Purpose and significance</h4>
+          <p className="small muted">{plan.motivation}</p>
+
+          <h4 className="ws-h3">Learning objectives</h4>
+          <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+            {plan.objectives.map((o, i) => <li key={i}>{o}</li>)}
+          </ul>
+
+          <div className="ws-doc-cards" style={{ marginTop: '0.8rem' }}>
+            <article className="ws-doc-card">
+              <p className="card-kicker">Prerequisite knowledge</p>
+              <p className="tiny faint"><strong>Essential:</strong> {plan.prerequisites.essential.join("; ") || "None recorded."}</p>
+              <p className="tiny faint"><strong>Helpful background:</strong> {plan.prerequisites.helpful.join("; ")}</p>
+              <p className="tiny faint"><strong>Advanced (learn during the investigation):</strong> {plan.prerequisites.advanced.join("; ")}</p>
+            </article>
+            <article className="ws-doc-card">
+              <p className="card-kicker">Expected competencies</p>
+              <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+                {plan.competencies.map((c, i) => <li key={i}>{c}</li>)}
+              </ul>
+            </article>
+            <article className="ws-doc-card">
+              <p className="card-kicker">Research connections</p>
+              <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+                {plan.connections.map((c, i) => <li key={i}>{c}</li>)}
+              </ul>
+            </article>
+            <article className="ws-doc-card">
+              <p className="card-kicker">Required deliverables</p>
+              <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+                {plan.deliverables.map((d, i) => <li key={i}>{d}</li>)}
+              </ul>
+            </article>
+          </div>
+
+          <h4 className="ws-h3" style={{ marginTop: '1rem' }}>Advanced project{plan.projects.length > 1 ? "s" : ""}</h4>
+          {plan.projects.map((project) => (
+            <article key={project.title} className="panel" style={{ padding: '0.9rem 1rem', marginTop: '0.5rem', background: 'rgba(127,127,127,0.06)' }}>
+              <p className="card-kicker">Project specification</p>
+              <h5 style={{ margin: '0.2rem 0 0.4rem', fontSize: '1rem' }}>{project.title}</h5>
+              <p className="small"><strong>Research connection:</strong> {project.researchConnection}</p>
+              <p className="small"><strong>Objective:</strong> {project.objective}</p>
+              <p className="small"><strong>Expected complexity:</strong> {project.expectedComplexity}</p>
+              <p className="small"><strong>Required knowledge:</strong> {project.requiredKnowledge.join(", ")}</p>
+              <p className="tiny faint"><strong>Technical requirements:</strong></p>
+              <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                {project.technicalRequirements.map((r, i) => <li key={i}>{r}</li>)}
+              </ul>
+              <p className="tiny faint"><strong>Deliverables:</strong></p>
+              <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                {project.deliverables.map((d, i) => <li key={i}>{d}</li>)}
+              </ul>
+              <p className="tiny faint"><strong>Success criteria:</strong></p>
+              <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                {project.successCriteria.map((s, i) => <li key={i}>{s}</li>)}
+              </ul>
+              <p className="tiny faint"><strong>Progressive stages:</strong></p>
+              <ol className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.2rem' }}>
+                {project.stages.map((stage) => (
+                  <li key={stage.name}><strong>{stage.name}:</strong> {stage.requirements.join(" ")}</li>
+                ))}
+              </ol>
+              <p className="tiny faint"><strong>Extension opportunities:</strong> {project.extensions.join(" ")}</p>
+            </article>
+          ))}
+
+          <h4 className="ws-h3" style={{ marginTop: '1rem' }}>Assessment rubric</h4>
+          <div className="stack" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            {plan.rubric.dimensions.map((d) => (
+              <div key={d.dimension} className="small" style={{ borderLeft: '2px solid var(--gold, #d9a441)', paddingLeft: '0.6rem' }}>
+                <strong>{d.dimension}:</strong> {d.criteria} <span className="faint">Evidence: {d.evidence} Standard: {d.standard}</span>
+              </div>
+            ))}
+          </div>
+          <dl className="detail-list" style={{ marginTop: '0.6rem' }}>
+            <div><dt>Partial mastery</dt><dd>{plan.rubric.partialMastery}</dd></div>
+            <div><dt>Mastery</dt><dd>{plan.rubric.mastery}</dd></div>
+            <div><dt>Not yet</dt><dd>{plan.rubric.notYet}</dd></div>
+            <div><dt>If mastery is not shown</dt><dd>{plan.rubric.nextSteps}</dd></div>
+          </dl>
+          <p className="tiny faint" style={{ marginTop: '0.4rem' }}><strong>Common mistakes:</strong> {plan.rubric.commonMistakes.join(" ")}</p>
+          <p className="tiny faint" style={{ marginTop: '0.4rem' }}>{plan.sourceNote}</p>
+        </section>
+      ))}
+
       <div className="ws-doc-cards" style={{ marginTop: '1rem' }}>
         <article className="ws-doc-card">
           <p className="card-kicker">Objectives</p>
@@ -168,12 +259,12 @@ export default function ResearchWorkspace({ record, task }: Props) {
           {record.allocation && <p className="tiny faint">{record.allocation}</p>}
         </article>
         <article className="ws-doc-card">
-          <p className="card-kicker">Resources and references ({record.resources.length})</p>
-          {record.resources.length === 0 ? (
+          <p className="card-kicker">Resources and references ({record.resources.length || record.plans[0]?.references.length || 0})</p>
+          {(record.resources.length > 0 ? record.resources : record.plans[0]?.references ?? []).length === 0 ? (
             <p className="tiny faint">No resource links were recorded for this session.</p>
           ) : (
             <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
-              {record.resources.map((r) => (
+              {(record.resources.length > 0 ? record.resources : record.plans[0]?.references ?? []).map((r) => (
                 <li key={`${r.label}-${r.url}`}>
                   <a className="text-link" href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
                 </li>

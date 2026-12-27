@@ -745,6 +745,74 @@ export function performanceStats(tasks: AcademicTask[], state: TaskEngineState, 
   };
 }
 
+export type MasteryLevel = 'not-started' | 'in-progress' | 'submitted' | 'partial' | 'needs-improvement' | 'completed' | 'mastered';
+
+/**
+ * Evidence-based mastery indicator. It uses the existing task status and the
+ * latest rule-check report. Opening a task never counts as mastery. Reading or
+ * submitting an empty/incomplete attempt is not mastery; a high passing rule
+ * check (>=90%) on a completed task is shown as mastered, with a clear caveat
+ * that this is a deterministic rule check and not human review.
+ */
+export function masteryLevel(task: AcademicTask, state: TaskEngineState, now = new Date()): MasteryLevel {
+  const status = effectiveStatus(task, state, now);
+  if (status === 'completed') {
+    const last = latestSubmission(state, task.id);
+    return last && last.report.passed && last.report.score >= 90 ? 'mastered' : 'completed';
+  }
+  if (status === 'revision-required' || status === 'overdue') return 'needs-improvement';
+  if (status === 'submitted' || status === 'under-assessment' || status === 'awaiting-review') return 'submitted';
+  if (status === 'in-progress') return 'in-progress';
+  if (status === 'excused' || status === 'cancelled') return 'not-started';
+  return 'not-started';
+}
+
+export interface WeakArea {
+  criterion: string;
+  count: number;
+}
+
+export interface AcademicReview {
+  masteryCounts: Record<MasteryLevel, number>;
+  overdue: TaskView[];
+  needsRevision: TaskView[];
+  incompleteResearch: TaskView[];
+  weakAreas: WeakArea[];
+  recommendations: string[];
+}
+
+/** Weekly academic review built only from scheduled tasks and saved submissions. */
+export function academicReview(tasks: AcademicTask[], state: TaskEngineState, now = new Date()): AcademicReview {
+  const views = tasks.map((t) => taskView(t, state, now));
+  const masteryCounts: Record<MasteryLevel, number> = {
+    'not-started': 0, 'in-progress': 0, submitted: 0, partial: 0, 'needs-improvement': 0, completed: 0, mastered: 0,
+  };
+  for (const task of tasks) masteryCounts[masteryLevel(task, state, now)] += 1;
+  const overdue = views.filter((v) => v.status === 'overdue').sort((a, b) => b.overdueMs - a.overdueMs);
+  const needsRevision = views.filter((v) => v.status === 'revision-required').sort((a, b) => a.task.deadline.localeCompare(b.task.deadline));
+  const incompleteResearch = views
+    .filter((v) => v.task.source === 'research-programme' && v.task.kind === 'research' && !['completed', 'excused', 'cancelled'].includes(v.status))
+    .sort((a, b) => a.task.start.localeCompare(b.task.start));
+  const failed = new Map<string, number>();
+  for (const sub of state.submissions) {
+    if (sub.report.passed) continue;
+    for (const c of sub.report.criteria) {
+      if (!c.satisfied) failed.set(c.label, (failed.get(c.label) ?? 0) + 1);
+    }
+  }
+  const weakAreas = [...failed.entries()].map(([criterion, count]) => ({ criterion, count })).sort((a, b) => b.count - a.count).slice(0, 6);
+  const recommendations: string[] = [];
+  if (needsRevision.length > 0) recommendations.push(`Revise ${needsRevision.length} submission(s) that failed rubric checks: start with “${needsRevision[0].task.title}”.`);
+  if (overdue.length > 0) recommendations.push(`Resolve or formally reschedule ${overdue.length} overdue task(s); oldest is “${overdue[0].task.title}”.`);
+  const researchTasks = tasks.filter((t) => t.source === 'research-programme').length;
+  const researchDone = views.filter((v) => v.task.source === 'research-programme' && ['completed', 'excused', 'cancelled'].includes(v.status)).length;
+  if (researchTasks > 0 && researchDone < researchTasks) recommendations.push(`Complete the next research deliverable; ${researchDone}/${researchTasks} research sessions are closed.`);
+  if (weakAreas.length > 0) recommendations.push(`Weak rubric criterion: “${weakAreas[0].criterion}”. Add the missing evidence in the next submission.`);
+  const unsubmitted = views.filter((v) => v.task.kind === 'lecture' && v.status === 'available').slice(0, 3);
+  if (unsubmitted.length > 0) recommendations.push(`Start or submit notes for ${unsubmitted.length} available lecture task(s), beginning with “${unsubmitted[0].task.title}”.`);
+  return { masteryCounts, overdue, needsRevision, incompleteResearch, weakAreas, recommendations };
+}
+
 export function dayKey(date: Date): string {
   const d = new Date(date);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

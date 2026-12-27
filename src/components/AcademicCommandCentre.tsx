@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { withBase } from '../lib/url';
 import {
   emptyTaskState,
   exemptTask,
@@ -15,6 +16,7 @@ import {
   taskNotifications,
   taskView,
   transitionStatus,
+  academicReview,
   verifiedDays,
   weeklySummary,
   currentStreak,
@@ -68,7 +70,7 @@ export default function AcademicCommandCentre() {
     window.addEventListener('storage', refresh);
     window.addEventListener('tasks-changed', refresh);
     const timer = window.setInterval(() => setNow(new Date()), 60000);
-    fetch('/academic-tasks.json', { headers: { Accept: 'application/json' } })
+    fetch(withBase('/academic-tasks.json'), { headers: { Accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Tasks request failed (${r.status})`))))
       .then((data: { tasks?: AcademicTask[] }) => setTasks(Array.isArray(data.tasks) ? data.tasks : []))
       .catch((err) => setLoadError(err instanceof Error ? err.message : 'Could not load tasks.'));
@@ -91,6 +93,7 @@ export default function AcademicCommandCentre() {
     [outstanding, courseFilter, kindFilter, statusFilter, minOverdue],
   );
   const week = useMemo(() => (tasks ? weeklySummary(tasks, engine, now) : null), [tasks, engine, now]);
+  const review = useMemo(() => (tasks ? academicReview(tasks, engine, now) : null), [tasks, engine, now]);
 
   if (loadError) return <div className="panel"><p className="ws-error">{loadError}</p></div>;
   if (!tasks || !stats) return <div className="panel"><p className="tiny faint">Loading academic tasks…</p></div>;
@@ -197,7 +200,7 @@ export default function AcademicCommandCentre() {
                     <span className={`ws-pill ${v.status === 'completed' ? 'ws-pill-ok' : v.status === 'overdue' ? 'ws-pill-gold' : ''}`}>{STATUS_LABEL[v.status]}</span>
                   </div>
                   <p className="tiny faint" style={{ margin: '0.25rem 0' }}>{fmt(v.task.start)} → deadline {fmt(v.task.deadline)} · {v.task.kind}</p>
-                  <a className="ws-btn btn-sm" href={v.task.workspaceUrl}>Open workspace</a>
+                  <a className="ws-btn btn-sm" href={withBase(v.task.workspaceUrl)}>Open workspace</a>
                 </li>
               ))}
             </ul>
@@ -216,7 +219,7 @@ export default function AcademicCommandCentre() {
           <h3 className="ws-h3" style={{ marginTop: '1rem' }}>In progress</h3>
           {inProgress.length === 0 ? <p className="tiny faint">No tasks are marked in progress.</p> : (
             <ul className="small" style={{ margin: 0, paddingLeft: '1.1rem' }}>
-              {inProgress.map((v) => <li key={v.task.id}><a className="text-link" href={v.task.workspaceUrl}>{v.task.course} — {v.task.title}</a></li>)}
+              {inProgress.map((v) => <li key={v.task.id}><a className="text-link" href={withBase(v.task.workspaceUrl)}>{v.task.course} — {v.task.title}</a></li>)}
             </ul>
           )}
         </section>
@@ -244,11 +247,47 @@ export default function AcademicCommandCentre() {
           <h3 className="ws-h3" style={{ marginTop: '1rem' }}>Upcoming deadlines (14 days)</h3>
           {upcomingDeadlines.length === 0 ? <p className="tiny faint">No deadlines in the next 14 days.</p> : (
             <ul className="small" style={{ margin: 0, paddingLeft: '1.1rem' }}>
-              {upcomingDeadlines.map((v) => <li key={v.task.id}>{fmt(v.task.deadline)} — <a className="text-link" href={v.task.workspaceUrl}>{v.task.course}: {v.task.title}</a></li>)}
+              {upcomingDeadlines.map((v) => <li key={v.task.id}>{fmt(v.task.deadline)} — <a className="text-link" href={withBase(v.task.workspaceUrl)}>{v.task.course}: {v.task.title}</a></li>)}
             </ul>
           )}
         </section>
       </div>
+
+      {review && (
+        <section className="panel" style={{ padding: '1rem 1.2rem', marginTop: '1rem' }}>
+          <h3 className="ws-h3">Mastery assessment and evidence</h3>
+          <p className="tiny faint">Derived from the existing task status model and saved rubric reports. A task is mastered only after a passing rule-check score of at least 90%. This is deterministic evidence, not an AI or human academic review.</p>
+          <div className="chip-row" style={{ gap: '0.4rem', marginTop: '0.5rem' }}>
+            <span className="ws-pill">Not started: {review.masteryCounts['not-started']}</span>
+            <span className="ws-pill">In progress: {review.masteryCounts['in-progress']}</span>
+            <span className="ws-pill">Submitted / awaiting: {review.masteryCounts.submitted}</span>
+            <span className="ws-pill ws-pill-gold">Needs improvement: {review.masteryCounts['needs-improvement']}</span>
+            <span className="ws-pill ws-pill-ok">Completed: {review.masteryCounts.completed}</span>
+            <span className="ws-pill ws-pill-ok">Mastered: {review.masteryCounts.mastered}</span>
+          </div>
+          <div className="ws-two-col" style={{ marginTop: '0.8rem' }}>
+            <div>
+              <h4 className="ws-h3">Research deliverables requiring work ({review.incompleteResearch.length})</h4>
+              {review.incompleteResearch.length === 0 ? <p className="tiny faint">Every scheduled research session is completed or exempted.</p> : (
+                <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+                  {review.incompleteResearch.slice(0, 10).map((v) => (
+                    <li key={v.task.id}><a className="text-link" href={withBase(v.task.workspaceUrl)}>{v.task.title}</a> <span className="faint">— {STATUS_LABEL[v.status] ?? v.status}</span></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              <h4 className="ws-h3">Weekly academic review</h4>
+              <ul className="small" style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+                {review.recommendations.length === 0 ? <li>No overdue work, failed checks or open research deliverables. Continue the next scheduled task.</li> : review.recommendations.map((r, i) => <li key={i}>{r}</li>)}
+              </ul>
+              {review.weakAreas.length > 0 && (
+                <p className="tiny faint" style={{ marginTop: '0.4rem' }}><strong>Weak areas:</strong> {review.weakAreas.map((w) => `${w.criterion} (${w.count})`).join('; ')}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="panel" style={{ padding: '1rem 1.2rem', marginTop: '1rem' }}>
         <h3 className="ws-h3">Outstanding academic obligations ({outstanding.length})</h3>
@@ -291,7 +330,7 @@ export default function AcademicCommandCentre() {
                       <p className="tiny faint" style={{ margin: '0.2rem 0 0' }}>Scheduled {fmt(t.start)} · {t.rubricId} rubric · {last ? `last attempt ${last.attempt}: ${last.report.score}% (${last.report.passed ? 'passed' : 'failed'})` : 'no submission yet'}</p>
                     </div>
                     <div className="ws-doc-actions" style={{ marginTop: 0 }}>
-                      <a className="ws-btn" href={t.workspaceUrl}>Open workspace</a>
+                      <a className="ws-btn" href={withBase(t.workspaceUrl)}>Open workspace</a>
                       <button type="button" className="ws-btn" onClick={() => startTask(t)}>{v.status === 'revision-required' ? 'Revise' : 'Start'}</button>
                       <button type="button" className="ws-btn" onClick={() => { setOpenTask(open ? null : t.id); setDraft(''); setLastReport(null); setError(''); }}>{open ? 'Close submit' : 'Submit evidence'}</button>
                       <button type="button" className="ws-btn" onClick={() => exempt(t)}>Exempt / reschedule</button>
