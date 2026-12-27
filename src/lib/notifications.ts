@@ -14,7 +14,7 @@ import { getSemester } from './site';
  * browser knows the reader's current time.
  */
 
-export type NotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study';
+export type NotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review';
 
 export interface ReminderItem {
   id: string;
@@ -133,6 +133,9 @@ function objectiveOf(description: string): string | null {
 }
 
 function kindOf(summary: string, course: string | null, rest: string, isRegistrar: boolean): NotificationKind {
+  if (/^Quant Research\b/.test(summary)) return 'quant';
+  if (/^Security Research\b/.test(summary)) return 'security';
+  if (/^Weekly Research Review\b/.test(summary)) return 'review';
   if (isStudySummary(summary)) return 'study';
   if (isRegistrar || !course) return 'deadline';
   if (/\bdue\b/i.test(summary)) return 'due';
@@ -180,7 +183,8 @@ export async function getNotifications(): Promise<NotificationsData> {
       if (!summary) continue;
       const { course, rest } = courseOf(summary, codes);
       const kind = kindOf(summary, course, rest, isRegistrar);
-      const objective = kind === 'study' ? objectiveOf(event.description) : undefined;
+      const isResearchKind = kind === 'study' || kind === 'quant' || kind === 'security' || kind === 'review';
+      const objective = isResearchKind ? objectiveOf(event.description) : undefined;
       const date = event.start.slice(0, 10);
       // Skip an all-day calendar due date when the class file already lists the same due item that day.
       if (kind === 'due' && event.allDay && course && yamlDueKeys.has(`${course.toLowerCase()}|${date}`)) continue;

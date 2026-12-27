@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { parseIcs } from '../src/lib/ics.ts';
+import { researchSpecsForDay, QUANT_WEEKS, SECURITY_WEEKS } from './research-programme.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLASS_DIR = path.join(ROOT, 'content', 'classes');
@@ -32,9 +33,10 @@ const TERM = 'Early Spring 2027';
 const OFF = 3 * 60 * 60 * 1000;
 const TERM_START_UTC = Date.UTC(2026, 11, 28); // local calendar date
 const DAYS = 105; // Dec 28 2026 .. Apr 11 2027 = 15 weeks
-const MIN_PER_DAY = 14 * 60;
-const WINDOW_START = 7 * 60; // 07:00 local
-const WINDOW_END = 23 * 60; // 23:00 local
+const MIN_PER_DAY = 16 * 60; // 14 h academic programme + 2 h daily research
+const RESEARCH_PER_DAY = 120;
+const WINDOW_START = 6 * 60; // 06:00 local
+const WINDOW_END = 24 * 60; // 24:00 local
 const GAP_MIN = 10; // break between generated sessions
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const AMP = 1.2; // course load = 120% of MIT unit hours (deeper self-study)
@@ -388,14 +390,15 @@ for (const d of dayData) {
     classMinByCourseWeek.set(key, (classMinByCourseWeek.get(key) || 0) + Math.max(0, m.endMin - m.startMin));
   }
 }
+// The dedicated 2 h/day research is scheduled separately from researchSpecsForDay().
+// Enrichment no longer carries a generic 'research' share, so research time is never counted twice.
 const ENRICH_SHARES = {
-  review: 0.18,
-  research: 0.18,
-  supplementary: 0.18,
-  leetcode: 0.16,
-  project: 0.14,
+  review: 0.20,
+  supplementary: 0.20,
+  leetcode: 0.18,
+  project: 0.18,
   planning: 0.06,
-  spaced: 0.10,
+  spaced: 0.18,
 };
 const weeklyBudget = new Map();
 for (let wk = 1; wk <= 15; wk++) {
@@ -956,7 +959,7 @@ function weeklyPlanningSpec(wk, info, dur) {
   lines.push('- Review last week’s error log and unfinished items; list the three highest-value repairs.');
   lines.push('- Read this week’s objectives event and place every lecture, problem set, and exam prep block into the week.');
   lines.push('- For each course write one mastery target: what you must be able to derive/solve/implement by Sunday.');
-  lines.push('- Protect the daily 14-hour academic plan and mark one recovery period per day.');
+  lines.push('- Protect the daily 16-hour academic plan, including the two daily research blocks (quantitative and security).');
   lines.push('Resources:');
   lines.push('- content/classes/*.yaml weekly schedules and the Weekly Objectives calendar event.');
   lines.push('Deliverable: A one-page weekly plan with 3 priority tasks and measurable mastery targets.');
@@ -1176,6 +1179,7 @@ function addTimed(dayIdx, startMs, endMs, spec, code) {
     category: spec.category || 'Independent study',
     kind: spec.kind || 'study',
     code: code || null,
+    research: spec.research || null,
   });
 }
 
@@ -1399,6 +1403,23 @@ function buildDaySpecs(day) {
     };
   });
   const infoByCode = new Map(coursesInfo.map((x) => [x.course.code, x]));
+
+  // --- Dedicated daily research: 120 min (quantitative + security), priority 5 = never trimmed ---
+  const weekTopics = {};
+  for (const course of courses) {
+    if (!isActive(course, wk)) continue;
+    const ctx = ctxFor(course, wk);
+    weekTopics[course.code] = topicTitles(ctx.effectiveTopics, 6, 180) || ctx.priorText || '';
+  }
+  const researchSpecs = researchSpecsForDay({
+    week: wk,
+    weekday: day.weekday,
+    meetings: day.meetings.map((m) => ({ code: m.code, kind: m.kind })),
+    weekTopics,
+  });
+  for (const rs of researchSpecs) {
+    specs.push({ ...rs, priority: 5, course: null });
+  }
 
   // --- Pre-class preparation and post-class consolidation for fixed meetings ---
   const prepEntries = []; // {course, meeting, topics, note}
@@ -1734,6 +1755,11 @@ for (const ev of events) {
   lines.push(`CATEGORIES:${ICAL_ESC(ev.category)}`);
   lines.push(`X-STUDY-KIND:${ev.kind}`);
   lines.push(`X-COURSE:${ev.code || ''}`);
+  if (ev.research) {
+    lines.push(`X-RESEARCH-DISCIPLINE:${ev.research.discipline}`);
+    lines.push(`X-RESEARCH-PROJECT:${ICAL_ESC(ev.research.project)}`);
+    lines.push(`X-RESEARCH-STEP:${ICAL_ESC(ev.research.step)}`);
+  }
   lines.push('X-STUDY-PLAN:early-spring-2027');
   lines.push('TRANSP:OPAQUE');
   lines.push('END:VEVENT');
@@ -1797,8 +1823,73 @@ function addMinutesToDays(ev, bucket) {
 for (let i = 0; i < DAYS; i++) perDay.get(i).fixed = dayData[i].busyMin;
 for (const ev of genTimed) addMinutesToDays(ev, 'study');
 for (const [di, d] of perDay) {
-  if (Math.abs(d.fixed + d.study - 840) > 0.5) {
-    issues.push(`Day ${dayIso(di)}: fixed ${d.fixed} + study ${d.study} = ${d.fixed + d.study} != 840`);
+  if (Math.abs(d.fixed + d.study - MIN_PER_DAY) > 0.5) {
+    issues.push(`Day ${dayIso(di)}: fixed ${d.fixed} + study ${d.study} = ${d.fixed + d.study} != ${MIN_PER_DAY}`);
+  }
+}
+// Research programme validation: exactly 120 min every day, all required fields, both disciplines weekly, weekends included.
+const researchByDay = new Map();
+for (let i = 0; i < DAYS; i++) researchByDay.set(i, { quant: 0, security: 0, count: 0 });
+const REQUIRED_RESEARCH_FIELDS = [
+  'Objective:',
+  'Research discipline:',
+  'Research topic:',
+  'Connection to coursework:',
+  'Prerequisites:',
+  'Research question:',
+  'Activities:',
+  'Resources:',
+  'Deliverable:',
+  'Completion criteria:',
+  'Continuation:',
+];
+let researchEventCount = 0;
+let researchMissingFields = 0;
+let researchCtfCount = 0;
+let researchLabCount = 0;
+for (const ev of events) {
+  if (!ev.research) continue;
+  researchEventCount += 1;
+  const minutes = (ev.endMs - ev.startMs) / 60000;
+  const bucket = researchByDay.get(ev.day);
+  if (bucket) {
+    bucket[ev.research.discipline] += minutes;
+    bucket.count += 1;
+  }
+  for (const f of REQUIRED_RESEARCH_FIELDS) {
+    if (!ev.description.includes(f)) {
+      researchMissingFields += 1;
+      issues.push(`Research event missing "${f}": ${ev.summary}`);
+    }
+  }
+  if (ev.description.includes('CTF challenge:')) researchCtfCount += 1;
+  if (ev.description.includes('Lab resource:') || ev.description.includes('pwn.college')) researchLabCount += 1;
+}
+let researchDayFailures = 0;
+for (const [di, b] of researchByDay) {
+  const total = b.quant + b.security;
+  if (Math.abs(total - RESEARCH_PER_DAY) > 0.5) {
+    researchDayFailures += 1;
+    issues.push(`Day ${dayIso(di)}: research ${total} min != ${RESEARCH_PER_DAY}`);
+  }
+}
+const weekDisciplineCheck = [];
+for (let wk = 1; wk <= 15; wk++) {
+  let q = 0;
+  let s = 0;
+  for (let i = (wk - 1) * 7; i < wk * 7; i++) {
+    q += researchByDay.get(i).quant;
+    s += researchByDay.get(i).security;
+  }
+  weekDisciplineCheck.push({ wk, q, s });
+  if (q <= 0 || s <= 0) issues.push(`Week ${wk}: missing one research discipline (quant ${q}, security ${s})`);
+}
+let weekendResearchMissing = 0;
+for (let i = 0; i < DAYS; i++) {
+  const wd = dayData[i].weekday;
+  if ((wd === 'Sat' || wd === 'Sun') && researchByDay.get(i).quant + researchByDay.get(i).security < RESEARCH_PER_DAY - 0.5) {
+    weekendResearchMissing += 1;
+    issues.push(`Weekend day ${dayIso(i)} has no full research allocation`);
   }
 }
 // Count pairs of original fixed events that overlap each other (preserved as is).
@@ -1850,7 +1941,7 @@ reportLines.push('');
 reportLines.push('## Schedule');
 reportLines.push('');
 reportLines.push(`- Term: ${dayIso(0)} to ${dayIso(DAYS - 1)} (${DAYS} days, 15 weeks), local time Africa/Nairobi (UTC+3).`);
-reportLines.push(`- Target: ${MIN_PER_DAY / 60} h of planned academic activity per day (fixed classes + generated study).`);
+reportLines.push(`- Target: ${MIN_PER_DAY / 60} h of planned academic activity per day (fixed classes + coursework study + 2 h dedicated quantitative/security research).`);
 reportLines.push(`- Generated timed sessions: ${genTimed.length}; all-day weekly objectives: ${objectives.length}.`);
 reportLines.push(`- Fixed timed hours in term: ${(fixedTotal / 60).toFixed(1)} h; generated study hours: ${(totalStudy / 60).toFixed(1)} h.`);
 reportLines.push('');
@@ -1870,13 +1961,42 @@ for (const [cat, mins] of [...byCategory.entries()].sort((a, b) => b[1] - a[1]))
   reportLines.push(`| ${cat} | ${(mins / 60).toFixed(1)} |`);
 }
 reportLines.push('');
+reportLines.push('## Research programme (2 h/day)');
+reportLines.push('');
+reportLines.push(`- Research sessions: ${researchEventCount} timed events, ${RESEARCH_PER_DAY} min per day for all ${DAYS} days; weekends included.`);
+const researchByDiscipline = { quant: 0, security: 0 };
+for (const ev of events) {
+  if (!ev.research) continue;
+  researchByDiscipline[ev.research.discipline] += (ev.endMs - ev.startMs) / 60000;
+}
+reportLines.push(`- Quantitative research: ${(researchByDiscipline.quant / 60).toFixed(1)} h; security research: ${(researchByDiscipline.security / 60).toFixed(1)} h.`);
+const splitCounts = new Map();
+for (let i = 0; i < DAYS; i++) {
+  const b = researchByDay.get(i);
+  const key = `${b.quant} min quant + ${b.security} min security`;
+  splitCounts.set(key, (splitCounts.get(key) || 0) + 1);
+}
+reportLines.push('- Daily allocations: ' + [...splitCounts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n} days)`).join('; ') + '.');
+reportLines.push(`- Sessions listing a named CTF challenge: ${researchCtfCount}; sessions with a named lab/platform exercise: ${researchLabCount}.`);
+reportLines.push('');
+reportLines.push('| Week | Quantitative project and topic | Security project and topic | Quant min | Security min |');
+reportLines.push('| ---: | --- | --- | ---: | ---: |');
+for (const { wk, q, s } of weekDisciplineCheck) {
+  const qw = QUANT_WEEKS[wk - 1];
+  const sw = SECURITY_WEEKS[wk - 1];
+  reportLines.push(`| ${wk} | ${qw.project} — ${qw.title} | ${sw.project} — ${sw.title} | ${q} | ${s} |`);
+}
+reportLines.push('');
+reportLines.push('Sources: peer-reviewed papers and textbooks (ACM, SIAM, IEEE, Springer, USENIX, AMS), MIT OCW courses, CS:APP, and educational platforms (pwn.college, picoCTF, Cryptopals, CTFtime). Each research event carries discipline, topic, coursework connection, prerequisites, research question, activities, resource links, deliverable, completion criteria and continuation. Weekly reviews run every Sunday (quantitative and security portfolio reviews).');
+reportLines.push('');
 reportLines.push('## Validation checks');
 reportLines.push('');
 reportLines.push(`- Fixed events preserved: yes (original file untouched).`);
 reportLines.push(`- Generated events overlapping fixed events: ${issues.filter((x) => x.startsWith('Overlap')).length}.`);
 reportLines.push(`- Generated events overlapping each other: ${issues.filter((x) => x.startsWith('Generated overlap')).length}.`);
-reportLines.push(`- Days where fixed + generated academic time != 14 h: ${issues.filter((x) => x.startsWith('Day ')).length}.`);
-reportLines.push(`- Days with fixed time above 14 h (overload): ${[...perDay.values()].filter((d) => d.fixed > 840).length}.`);
+reportLines.push(`- Days where fixed + study (incl. research) != ${MIN_PER_DAY / 60} h: ${issues.filter((x) => x.startsWith('Day ')).length}.`);
+reportLines.push(`- Days with fixed time above ${MIN_PER_DAY / 60} h (overload): ${[...perDay.values()].filter((d) => d.fixed > MIN_PER_DAY).length}.`);
+reportLines.push(`- Research days with != 120 min: ${researchDayFailures}; research events missing a required field: ${researchMissingFields}; weeks missing a discipline: ${weekDisciplineCheck.filter((w) => w.q <= 0 || w.s <= 0).length}; weekend days without research: ${weekendResearchMissing}.`);
 reportLines.push(`- Pairs of original fixed events that overlap each other (left unchanged): ${fixedOverlapPairs}.`);
 if (fixedOverlapExamples.length) {
   reportLines.push('  - Examples: ' + fixedOverlapExamples.join('; ') + '.');
@@ -1891,6 +2011,7 @@ reportLines.push('');
 reportLines.push('## Workload design');
 reportLines.push('');
 reportLines.push('- Fixed classes are never moved, shortened or duplicated.');
+reportLines.push('- Daily research: 120 min per day (15 weeks, 105 days, weekends included), split dynamically between quantitative and security research by the day\'s courses and weekly topics; Sunday is the weekly research review.');
 reportLines.push('- Course self-study budget = 120% of MIT unit hours (12 units = 14.4 h/week total including class time), minus that week\'s fixed class hours.');
 reportLines.push('- The remaining time is enrichment: weekly mastery review and error analysis, weekly planning, independent research, official supplementary resources, topic-driven LeetCode practice, an independent project studio, and spaced retrieval.');
 reportLines.push('- Each generated event has an objective, concrete activities, resources, a deliverable and completion criteria in its description.');
@@ -1902,7 +2023,8 @@ reportLines.push('- Weekly topics come from the official course schedules alread
 reportLines.push('- Some official course schedules use different calendar dates than the recurring meetings in the fixed ICS. The plan follows the fixed ICS for meeting times and uses each course\'s official topic order/week blocks for content.');
 reportLines.push('- Official exam dates come from the class YAML files. The study plan adds independent timed self-assessment sessions on those dates; these are clearly labelled as independent simulations, not official exams.');
 reportLines.push('- LeetCode problem numbers/names are real, well-known problems used as topic-linked practice; they are independent practice, not official course assignments.');
-reportLines.push('- The 14-hour day is a planned target and leaves only short breaks (10 minutes between blocks) plus time outside 07:00–23:00. Sleep and recovery remain a real constraint, especially on days with late fixed classes (fixed times are in US time zones, which fall late evening/night in EAT).');
+reportLines.push('- The 16-hour day is a planned target (14 h academic programme + 2 h dedicated research). The daily window was widened to 06:00–24:00 local time to fit it around fixed classes, so only short breaks remain. Sleep and recovery are a real constraint, especially on days with late fixed classes (fixed times are in US time zones, which fall late evening/night in EAT). If you cannot sustain 16 h, cut enrichment first, never fixed classes; the calendar reports this rather than silently moving events.');
+reportLines.push('- The two research hours are scheduled daily before all other study blocks, are never trimmed, and are not counted in the enrichment budget.');
 reportLines.push('');
 reportLines.push('## Remaining limitations');
 reportLines.push('');

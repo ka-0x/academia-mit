@@ -65,6 +65,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     exam: 'Exam',
     deadline: 'Deadline',
     study: 'Study',
+    quant: 'Quant research',
+    security: 'Security research',
+    review: 'Research review',
   };
 
   const READ_KEY = 'fn-notif-read-v1';
@@ -306,8 +309,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         for (const item of items) {
           if (!isActive(item, now) || sent.has(item.id)) continue;
           try {
+            const shortTitle = ['quant', 'security', 'review'].includes(item.kind)
+              ? item.title.replace(/^(Quant Research|Security Research|Weekly Research Review)\s+—\s+/, '')
+              : item.title;
             const notification = new Notification(
-              `${KIND_LABEL[item.kind] ?? 'Reminder'}: ${item.course ? `${item.course} — ` : ''}${item.title}`,
+              `${KIND_LABEL[item.kind] ?? 'Reminder'}: ${item.course ? `${item.course} — ` : ''}${shortTitle}`,
               {
                 body: [formatWhen(item, now), item.objective, item.location].filter(Boolean).join(' · '),
                 tag: item.id,

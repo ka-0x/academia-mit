@@ -42,6 +42,9 @@ const KINDS: Record<string, { label: string; tone: Tone }> = {
   error: { label: 'Error review', tone: 'purple' },
   spaced: { label: 'Spaced review', tone: 'purple' },
   research: { label: 'Research', tone: 'gold' },
+  quant: { label: 'Quant research', tone: 'gold' },
+  security: { label: 'Security research', tone: 'blue' },
+  review: { label: 'Research review', tone: 'purple' },
   supplementary: { label: 'Supplementary', tone: 'gold' },
   leetcode: { label: 'LeetCode', tone: 'gold' },
   project: { label: 'Project', tone: 'gold' },
@@ -141,15 +144,18 @@ function kindFromFixed(summary: string): string {
 
 interface ParsedText {
   objective: string | null;
+  extras: { label: string; text: string }[];
   activities: string[];
   deliverable: string | null;
   criteria: string | null;
   body: string;
 }
 
+const EXTRA_LABELS = /^(Research discipline|Research topic|Project|Connection to coursework|Prerequisites|Research question|Continuation):\s*(.*)$/i;
+
 function parseDescription(description: string, isStudy: boolean): ParsedText {
   const text = description.trim();
-  const result: ParsedText = { objective: null, activities: [], deliverable: null, criteria: null, body: '' };
+  const result: ParsedText = { objective: null, extras: [], activities: [], deliverable: null, criteria: null, body: '' };
   if (!text) return result;
 
   if (!isStudy) {
@@ -164,6 +170,12 @@ function parseDescription(description: string, isStudy: boolean): ParsedText {
     const objective = /^Objective:\s*(.*)$/i.exec(line);
     if (objective) {
       result.objective = objective[1].trim() || null;
+      section = '';
+      continue;
+    }
+    const extra = EXTRA_LABELS.exec(line);
+    if (extra && section !== 'activities') {
+      result.extras.push({ label: extra[1].replace(/^Connection to coursework$/i, 'Coursework connection'), text: extra[2].trim() });
       section = '';
       continue;
     }
@@ -214,13 +226,19 @@ function toDayItem(event: IcsEvent, index: number): DayItem {
   const isStudy = summary.includes(' — ');
   const startMs = new Date(event.start).getTime();
   const endMs = new Date(event.end).getTime();
-  const course = courseFromSummary(summary);
+  let course = courseFromSummary(summary);
+  const researchMatch = /^(Quant Research|Security Research|Weekly Research Review) — (.+)$/.exec(summary);
 
   let activity = '';
   let title = summary;
   let kind: string;
 
-  if (isStudy) {
+  if (researchMatch) {
+    course = null;
+    activity = '';
+    title = researchMatch[2].replace(/\s*\(cont\.\)\s*$/i, '');
+    kind = researchMatch[1] === 'Quant Research' ? 'quant' : researchMatch[1] === 'Security Research' ? 'security' : 'review';
+  } else if (isStudy) {
     const right = summary.split(' — ').slice(1).join(' — ').trim();
     const colon = right.indexOf(':');
     if (colon > 0) {
@@ -272,10 +290,16 @@ interface DayData {
 
 function ActivityRow({ item, compact, nowMs, status }: { item: DayItem; compact: boolean; nowMs: number; status?: string }) {
   const isCurrent = !item.allDay && item.startMs <= nowMs && nowMs < item.endMs;
-  const hasDetails = Boolean(item.objective || item.details.activities.length > 0 || item.details.deliverable || item.details.criteria || item.details.body);
+  const hasDetails = Boolean(item.objective || item.details.extras.length > 0 || item.details.activities.length > 0 || item.details.deliverable || item.details.criteria || item.details.body);
   const body: ReactNode = (
     <>
       {item.objective && <span className="tp-objective">{item.objective}</span>}
+      {item.details.extras.map((extra, index) => (
+        <span className="tp-detail-block" key={index}>
+          <span className="tp-detail-label">{extra.label}</span>
+          <span className="tp-detail-text">{extra.text}</span>
+        </span>
+      ))}
       {item.details.activities.length > 0 && (
         <span className="tp-detail-block">
           <span className="tp-detail-label">Activities</span>
