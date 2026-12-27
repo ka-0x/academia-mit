@@ -7,6 +7,9 @@ import Icon from '../../components/Icon.astro';
 import { getClass, getClassSlugs, type ClassEntry } from '../../lib/classes';
 import { formatDate } from '../../lib/format';
 import { withBase } from '../../lib/url';
+import CourseWorkspace from '../../components/CourseWorkspace.tsx';
+import { isPublicPortfolio, makeActivityId, parsePortfolioFile, type ActivityInfo } from '../../lib/workspace';
+import '../../styles/workspace.css';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const slugs = await getClassSlugs();
@@ -51,6 +54,27 @@ const jsonLd = {
   description: data.description,
   provider: { '@type': 'Organization', name: 'MIT (official class site, independent self-study)' },
 };
+
+// One shared activity list feeds the workspace for every subject.
+const activities: ActivityInfo[] = data.weeks.flatMap((week) =>
+  week.entries.map((entry, index) => ({
+    id: makeActivityId(week.number, index, entry.kind, entry.title || entry.label || entry.kind),
+    week: week.number,
+    kind: entry.kind,
+    date: entry.date,
+    number: entry.number,
+    title: entry.title || entry.label || `${kindLabel[entry.kind]} ${entry.number ?? ''}`.trim(),
+    readings: entry.readings || entry.coverage || null,
+    links: entry.links ?? null,
+  })),
+);
+
+// Public portfolio items for this course come only from published Markdown files.
+const portfolioFiles = import.meta.glob('../../../content/portfolio/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const publicWork = Object.entries(portfolioFiles)
+  .map(([file, raw]) => ({ slug: file.replace(/^.*\//, '').replace(/\.md$/, ''), ...parsePortfolioFile(raw) }))
+  .filter((item) => isPublicPortfolio(item.meta) && item.meta.courseSlug === data.slug)
+  .sort((a, b) => (b.meta.publishedAt || '').localeCompare(a.meta.publishedAt || ''));
 ---
 
 <BaseLayout
@@ -101,6 +125,55 @@ const jsonLd = {
       </div>
     </div>
   </header>
+
+  <div class="container-page section-tight">
+    <nav class="chip-row" aria-label="Page sections" style="gap: 0.4rem;">
+      <a class="btn btn-ghost btn-sm" href="#academic-workspace">Workspace</a>
+      <a class="btn btn-ghost btn-sm" href="#public-portfolio">Public portfolio ({publicWork.length})</a>
+      <a class="btn btn-ghost btn-sm" href="#resources-title">Resources</a>
+      <a class="btn btn-ghost btn-sm" href={`#week-${data.weeks[0]?.number ?? 1}-title`}>Weeks</a>
+      <a class="btn btn-ghost btn-sm" href="/portfolio">Semester portfolio</a>
+    </nav>
+  </div>
+
+  <div class="container-page section-tight">
+    <CourseWorkspace
+      client:only="react"
+      courseSlug={data.slug}
+      courseCode={data.code}
+      courseTitle={data.title}
+      term={data.term}
+      description={data.description}
+      overview={data.overview}
+      officialUrl={data.officialUrl}
+      activities={activities}
+    />
+  </div>
+
+  <div class="container-page section-tight" id="public-portfolio">
+    <SectionHeader eyebrow="Public portfolio" title={`${data.code} — published work`} id="public-portfolio-title" />
+    {publicWork.length === 0 ? (
+      <div class="panel" style="margin-top: 1rem; padding: 1.2rem 1.4rem;">
+        <p class="list-row-title">No work published for this course yet.</p>
+        <p class="small muted" style="margin-top: 0.5rem; max-width: 62ch;">
+          Open the workspace above, write your notes or solutions, then publish them. Published work appears here and in the semester portfolio. Private drafts stay in your browser and are never shown here.
+        </p>
+      </div>
+    ) : (
+      <div class="stack" style="--stack-gap: 0.75rem; margin-top: 1rem;">
+        {publicWork.map((item) => (
+          <article class="panel" style="padding: 1rem 1.2rem;">
+            <p class="card-kicker">{item.meta.kind} · {item.meta.activity}</p>
+            <h3 style="font-size: 1.05rem; margin: 0.25rem 0;">
+              <a class="text-link" href={`/portfolio/${item.slug}`}>{item.meta.title}</a>
+            </h3>
+            <p class="tiny faint">{new Date(item.meta.publishedAt).toLocaleDateString()} · {item.meta.attribution}</p>
+            <a class="btn btn-secondary btn-sm" style="margin-top: 0.5rem;" href={`/portfolio/${item.slug}`}>Read work</a>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
 
   <div class="container-page section-tight">
     <section aria-labelledby="resources-title">
