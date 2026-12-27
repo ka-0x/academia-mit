@@ -6,7 +6,6 @@ import SectionHeader from '../components/SectionHeader.astro';
 import SampleFlag from '../components/SampleFlag.astro';
 import EmptyState from '../components/EmptyState.astro';
 import ArrowLink from '../components/ArrowLink.astro';
-import NavigationHub from '../components/NavigationHub.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import Icon from '../components/Icon.astro';
 import { getKhaos, getNow, getSite } from '../lib/site';
@@ -323,8 +322,6 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
     </div>
     <a class="hero-scroll" href="#now">Now</a>
   </section>
-
-  <NavigationHub />
 
   <section class="now-strip" id="now" aria-label="Now">
     <div class="container-page now-grid">
