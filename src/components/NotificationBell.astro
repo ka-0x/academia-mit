@@ -46,6 +46,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </div>
 
 <script>
+  import { loadCustomEvents, reminderKey, reminderTriggers, type ActivityEvent } from '../lib/activities';
+
+  interface ExtraReminder {
+    key: string;
+    event: ActivityEvent;
+    hours: number;
+    triggerMs: number;
+    due: boolean;
+  }
+
   interface Item {
     id: string;
     kind: string;
@@ -72,6 +82,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   const READ_KEY = 'fn-notif-read-v1';
   const SENT_KEY = 'fn-notif-sent-v1';
+  const EXT_READ_KEY = 'fn-ext-rem-read-v1';
+  const EXT_SENT_KEY = 'fn-ext-rem-sent-v1';
   const ALERTS_KEY = 'fn-notif-alerts-v1';
   const WINDOW_MS = 24 * 60 * 60 * 1000;
   const UPCOMING_MS = 7 * 24 * 60 * 60 * 1000;
@@ -90,6 +102,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     if (toggle && panel && body && badge && closeBtn && alertsBtn && alertsNote) {
       let items: Item[] = [];
+      let extraReminders: ExtraReminder[] = [];
       let loaded = false;
       let isOpen = false;
 
@@ -142,15 +155,41 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         return `${label}${time}`;
       };
 
+      const refreshExtraReminders = (now: number) => {
+        const list: ExtraReminder[] = [];
+        for (const ev of loadCustomEvents()) {
+          if (ev.status === 'cancelled' || ev.source === 'academic') continue;
+          const start = Date.parse(ev.start);
+          if (!Number.isFinite(start) || start <= now) continue;
+          const triggers = reminderTriggers(ev).filter((t) => t.triggerMs > (ev.createdAt || 0));
+          const suffix = `|${ev.start}`;
+          const due = triggers.filter((t) => t.triggerMs <= now && now - t.triggerMs <= 24 * 60 * 60 * 1000);
+          if (due.length > 0) {
+            const last = due[due.length - 1];
+            list.push({ key: `${reminderKey(ev.id, last.hours)}${suffix}`, event: ev, hours: last.hours, triggerMs: last.triggerMs, due: true });
+          } else {
+            const next = triggers.find((t) => t.triggerMs > now);
+            if (next && next.triggerMs - now <= 72 * 60 * 60 * 1000) {
+              list.push({ key: `${reminderKey(ev.id, next.hours)}${suffix}`, event: ev, hours: next.hours, triggerMs: next.triggerMs, due: false });
+            }
+          }
+        }
+        list.sort((a, b) => a.triggerMs - b.triggerMs);
+        extraReminders = list;
+      };
+
       const refreshBadge = () => {
         const now = Date.now();
         const read = readSet(READ_KEY);
-        const unread = items.filter((item) => isActive(item, now) && !read.has(item.id));
-        badge.hidden = unread.length === 0;
-        badge.textContent = unread.length > 9 ? '9+' : String(unread.length);
+        refreshExtraReminders(now);
+        const extRead = readSet(EXT_READ_KEY);
+        const extraUnread = extraReminders.filter((r) => r.due && !extRead.has(r.key)).length;
+        const unreadCount = items.filter((item) => isActive(item, now) && !read.has(item.id)).length + extraUnread;
+        badge.hidden = unreadCount === 0;
+        badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
         toggle.setAttribute(
           'aria-label',
-          unread.length > 0 ? `Notifications, ${unread.length} new` : 'Notifications',
+          unreadCount > 0 ? `Notifications, ${unreadCount} new` : 'Notifications',
         );
       };
 
@@ -253,6 +292,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           body.appendChild(loading);
           return;
         }
+        refreshExtraReminders(now);
         const active = items
           .filter((item) => isActive(item, now))
           .sort((a, b) => startMs(a) - startMs(b));
@@ -262,8 +302,73 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           .slice(0, 8);
 
         body.appendChild(renderList('Next 24 hours', active, now, read, 'Nothing due or scheduled in the next 24 hours.'));
+        if (extraReminders.length > 0) body.appendChild(renderExtraReminders(now));
         body.appendChild(renderList('Coming up this week', upcoming, now, read, 'Nothing else in the next 7 days.'));
         refreshBadge();
+      };
+
+      const renderExtraReminders = (now: number): HTMLElement => {
+        const section = document.createElement('section');
+        section.className = 'notif-section';
+        const title = document.createElement('p');
+        title.className = 'notif-section-title';
+        title.textContent = 'Extracurricular reminders';
+        section.appendChild(title);
+        const ul = document.createElement('ul');
+        ul.className = 'notif-list';
+        for (const r of extraReminders) {
+          const li = document.createElement('li');
+          li.className = 'notif-item';
+          li.dataset.kind = 'extracurricular';
+          const box = document.createElement('div');
+          box.className = 'notif-link';
+          const top = document.createElement('span');
+          top.className = 'notif-item-top';
+          const kind = document.createElement('span');
+          kind.className = 'notif-kind';
+          kind.textContent = r.due ? `Reminder · ${r.hours} h` : `Next reminder · ${r.hours} h`;
+          top.appendChild(kind);
+          const when = document.createElement('span');
+          when.className = 'notif-when';
+          const start = new Date(r.event.start);
+          when.textContent = start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+          top.appendChild(when);
+          box.appendChild(top);
+          const name = document.createElement('span');
+          name.className = 'notif-item-title';
+          name.textContent = r.event.title;
+          box.appendChild(name);
+          const metaBits = [r.event.organizer, r.event.location].filter(Boolean);
+          if (r.due) metaBits.push(`${r.hours} h reminder`);
+          else metaBits.push(`Starts in ${Math.max(0, Math.round((start.getTime() - now) / 60000))} min`);
+          const meta = document.createElement('span');
+          meta.className = 'notif-item-meta';
+          meta.textContent = metaBits.join(' · ');
+          box.appendChild(meta);
+          const links: [string, string][] = [];
+          if (r.event.meetingUrl) links.push(['Meeting link', r.event.meetingUrl]);
+          if (r.event.registrationUrl) links.push(['Register', r.event.registrationUrl]);
+          if (r.event.websiteUrl) links.push(['Event website', r.event.websiteUrl]);
+          links.push(['Open events', '/curriculum#extracurricular']);
+          for (const [text, href] of links) {
+            const a = document.createElement('a');
+            a.className = 'notif-item-meta';
+            a.href = /^https?:/i.test(href) ? href : `${base}${href}`;
+            if (/^https?:/i.test(href)) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            a.textContent = `${text} ↗`;
+            a.style.display = 'inline-block';
+            a.style.marginRight = '0.6rem';
+            a.style.textDecoration = 'underline';
+            box.appendChild(a);
+          }
+          li.appendChild(box);
+          ul.appendChild(li);
+        }
+        section.appendChild(ul);
+        return section;
       };
 
       const markRead = () => {
@@ -277,6 +382,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           }
         }
         if (changed) writeSet(READ_KEY, read);
+        refreshExtraReminders(now);
+        const extRead = readSet(EXT_READ_KEY);
+        let extChanged = false;
+        for (const r of extraReminders) {
+          if (r.due && !extRead.has(r.key)) {
+            extRead.add(r.key);
+            extChanged = true;
+          }
+        }
+        if (extChanged) writeSet(EXT_READ_KEY, extRead);
       };
 
       const updateAlertButton = () => {
@@ -299,6 +414,35 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           alertsBtn.textContent = 'Turn on browser alerts';
           alertsNote.textContent = 'Get a system alert 24 hours before each item.';
         }
+      };
+
+      const fireExtraAlerts = (now: number, base: string) => {
+        if (!alertsOn() || !('Notification' in window) || Notification.permission !== 'granted') return;
+        const sent = readSet(EXT_SENT_KEY);
+        let changed = false;
+        refreshExtraReminders(now);
+        for (const r of extraReminders) {
+          if (!r.due || sent.has(r.key)) continue;
+          const start = new Date(r.event.start);
+          const when = start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+          const parts = [r.event.organizer, when, r.event.location, r.event.meetingUrl ? `Meeting: ${r.event.meetingUrl}` : null, r.event.registrationUrl ? `Register: ${r.event.registrationUrl}` : null].filter(Boolean);
+          try {
+            const notification = new Notification(`Reminder (${r.hours} h): ${r.event.title}`, {
+              body: parts.join(' · '),
+              tag: r.key,
+              icon: `${base}/icon-192.png`,
+            });
+            notification.onclick = () => {
+              window.focus();
+              window.location.assign(`${base}/curriculum#extracurricular`);
+            };
+            sent.add(r.key);
+            changed = true;
+          } catch {
+            // The panel list still shows the reminder.
+          }
+        }
+        if (changed) writeSet(EXT_SENT_KEY, sent);
       };
 
       const fireAlerts = () => {
@@ -331,6 +475,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           }
         }
         if (changed) writeSet(SENT_KEY, sent);
+        fireExtraAlerts(now, base);
       };
 
       const setOpen = (open: boolean) => {
@@ -397,6 +542,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       updateAlertButton();
       void load();
+      window.addEventListener('activities-changed', () => {
+        refreshBadge();
+        if (isOpen) render();
+        fireAlerts();
+      });
+      window.addEventListener('storage', () => {
+        refreshBadge();
+        if (isOpen) render();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          refreshBadge();
+          if (isOpen) render();
+          fireAlerts();
+        }
+      });
       window.setInterval(() => {
         refreshBadge();
         if (isOpen) render();

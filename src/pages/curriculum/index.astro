@@ -4,6 +4,7 @@ import SectionHeader from '../../components/SectionHeader.astro';
 import SemesterTimetable from '../../components/SemesterTimetable';
 import AcademicCalendar from '../../components/AcademicCalendar';
 import TodayPlan from '../../components/TodayPlan';
+import ExtracurricularEvents from '../../components/ExtracurricularEvents';
 import { getSemester } from '../../lib/site';
 import { getCampus } from '../../lib/campus';
 import { getTracks, flattenCourses } from '../../lib/curriculum';
@@ -160,6 +161,7 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
           <a class="btn btn-secondary btn-sm" href="#class-history">Class history</a>
           <a class="btn btn-secondary btn-sm" href="#schedule">Schedule</a>
           <a class="btn btn-secondary btn-sm" href="#calendar">Calendar</a>
+          <a class="btn btn-secondary btn-sm" href="#extracurricular">Events</a>
         </div>
       </div>
       <div class="page-hero-aside">
@@ -172,6 +174,18 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
   <div class="container-page section-tight">
     <section id="today-plan" aria-label="Today and tomorrow plan">
       <TodayPlan client:load initialSources={calendarSources} />
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="extracurricular" aria-labelledby="extracurricular-title">
+      <SectionHeader
+        id="extracurricular-title"
+        eyebrow="Extracurricular"
+        title="Events and opportunities"
+        lede="Add hackathons, competitions, conferences, workshops and seminars. They share the activity panel and reminders with your academic calendar."
+      />
+      <ExtracurricularEvents client:load />
     </section>
   </div>
 
@@ -970,5 +984,3 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
     }
   }
 </style>
-EOF
-echo "written"
