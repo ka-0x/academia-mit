@@ -1,0 +1,48 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ResearchWorkspace from '../../../components/ResearchWorkspace.tsx';
+import { getAcademicData } from '../../../lib/academic-data';
+import { formatDate } from '../../../lib/format';
+import '../../../styles/workspace.css';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const { research, tasks } = await getAcademicData();
+  return research.map((record) => {
+    const task = tasks.find((t) => t.id === `research:${record.uid}`);
+    if (!task) throw new Error(`Missing task for research record ${record.id}`);
+    return { params: { id: record.id }, props: { record, task } };
+  });
+};
+
+const { record, task } = Astro.props as { record: Awaited<ReturnType<typeof getAcademicData>>['research'][number]; task: Awaited<ReturnType<typeof getAcademicData>>['tasks'][number] };
+---
+
+<BaseLayout
+  title={`${record.title} — Research workspace`}
+  description={`Research workspace for ${record.title}: ${record.question}`}
+>
+  <header class="page-hero">
+    <div class="container-page">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Research', href: '/research' },
+          { label: record.title },
+        ]}
+      />
+      <div style="margin-top: 1.4rem;">
+        <p class="eyebrow">Research workspace · {record.category}</p>
+        <h1 style="max-width: 30ch; font-size: clamp(1.7rem, 4vw, 3rem);">{record.title}</h1>
+        <p class="small muted" style="margin-top: 0.6rem;">
+          {formatDate(record.date)} · {record.pathway} · <a class="text-link" href="/research#research-programme">All research records</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-page section-tight">
+    <ResearchWorkspace client:only="react" record={record} task={task} />
+  </div>
+</BaseLayout>

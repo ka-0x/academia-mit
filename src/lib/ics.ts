@@ -17,6 +17,8 @@ export interface IcsEvent {
   /** End instant, ISO 8601 UTC, exclusive. */
   end: string;
   allDay: boolean;
+  /** Custom X- properties (for example X-STUDY-KIND, X-RESEARCH-PROJECT). */
+  xProps?: Record<string, string>;
 }
 
 export interface ParsedCalendar {
@@ -337,6 +339,7 @@ interface RawEvent {
   rdates: DateValue[];
   exdates: Set<number>;
   recurrenceId: number | null;
+  xProps: Record<string, string>;
 }
 
 function newRawEvent(): RawEvent {
@@ -353,6 +356,7 @@ function newRawEvent(): RawEvent {
     rdates: [],
     exdates: new Set<number>(),
     recurrenceId: null,
+    xProps: {},
   };
 }
 
@@ -391,6 +395,7 @@ function makeEvent(raw: RawEvent, uid: string, startMs: number, duration: number
     start: new Date(startMs).toISOString(),
     end: new Date(startMs + duration).toISOString(),
     allDay: Boolean(raw.start?.allDay),
+    ...(Object.keys(raw.xProps).length > 0 ? { xProps: raw.xProps } : {}),
   };
 }
 
@@ -618,6 +623,9 @@ export function parseIcs(text: string, options: ParseIcsOptions = {}): ParsedCal
         break;
       }
       default:
+        if (parsed.name.startsWith('X-') && parsed.name !== 'X-WR-CALNAME') {
+          current.xProps[parsed.name] = unescapeText(parsed.value).trim();
+        }
         break;
     }
   }

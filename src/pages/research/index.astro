@@ -7,7 +7,14 @@ import PdfPreview from '../../components/PdfPreview.astro';
 import Icon from '../../components/Icon.astro';
 import { formatDate } from '../../lib/format';
 import { withBase } from '../../lib/url';
+import { getAcademicData } from '../../lib/academic-data';
+import { researchGroups } from '../../lib/research';
 
+const programme = (await getAcademicData()).research;
+const programmeGroups = researchGroups(programme);
+const quantCount = programme.filter((r) => r.discipline === 'quant').length;
+const securityCount = programme.filter((r) => r.discipline === 'security').length;
+const reviewCount = programme.filter((r) => r.discipline === 'review').length;
 const research = await getCollection('research');
 const sorted = [...research].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const realCount = sorted.filter((item) => !item.data.sample).length;
@@ -35,7 +42,68 @@ const statusOrder = ['published', 'preprint', 'draft'];
     </div>
   </header>
 
+  <div class="container-page section-tight" id="research-programme">
+    <div class="section-head" style="margin-bottom: 1rem;">
+      <div>
+        <p class="eyebrow">Scheduled research programme</p>
+        <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem);">Research questions from the calendar</h2>
+        <p class="small muted" style="max-width: 66ch; margin-top: 0.4rem;">
+          Every research question scheduled in the Early Spring 2027 study plan has a record here, with the same UID as its calendar entry and task. Each opens a workspace with objectives, resources, references and assessment.
+        </p>
+      </div>
+      <div class="chip-row">
+        <span class="badge">{programme.length} scheduled sessions</span>
+        <span class="badge">{quantCount} quant</span>
+        <span class="badge">{securityCount} security</span>
+        <span class="badge">{reviewCount} reviews</span>
+      </div>
+    </div>
+
+    {programme.length === 0 ? (
+      <EmptyState title="No scheduled research records" text="Research sessions from the study-plan calendar appear here automatically." />
+    ) : (
+      programmeGroups.map((group) => (
+        <section class="research-group" style="margin: 1.5rem 0 2rem;">
+          <div class="card-kicker">{group.discipline}</div>
+          <h3 style="font-size: 1.1rem; margin: 0.25rem 0 0.8rem;">{group.label}</h3>
+          <div class="grid grid-2 ws-doc-cards">
+            {group.records.map((r) => (
+              <article class="card" style="gap: 0.5rem;" data-research-id={r.id}>
+                <div class="card-kicker" style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <span>{r.category}</span>
+                  <span>{formatDate(r.date)} · {r.durationMin} min</span>
+                </div>
+                <h4 style="font-size: 1rem; margin: 0;">
+                  <a href={withBase(r.url)} style="color: inherit; text-decoration: none;">{r.title}</a>
+                </h4>
+                <p class="small" style="margin: 0;"><strong>Question:</strong> {r.question}</p>
+                <p class="tiny faint" style="margin: 0;"><strong>Step:</strong> {r.step}</p>
+                {r.deliverables && <p class="tiny faint" style="margin: 0;"><strong>Deliverable:</strong> {r.deliverables}</p>}
+                {r.resources.length > 0 && (
+                  <p class="tiny faint" style="margin: 0;">
+                    <strong>Resources:</strong> {r.resources.slice(0, 2).map((res, i) => (
+                      <>{i > 0 ? ' · ' : ''}<a class="text-link" href={res.url} target="_blank" rel="noopener noreferrer">{res.label}</a></>
+                    ))}
+                  </p>
+                )}
+                <div class="chip-row" style="margin-top: 0.4rem;">
+                  <a class="btn btn-primary btn-sm" href={withBase(r.url)}>Open research workspace</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    )}
+  </div>
+
   <div class="container-page section-tight">
+    <div class="section-head" style="margin-bottom: 1rem;">
+      <div>
+        <p class="eyebrow">Published research entries</p>
+        <h2 style="font-size: clamp(1.4rem, 2.4vw, 1.9rem);">Papers, preprints and notes</h2>
+      </div>
+    </div>
     {
       sorted.length === 0 ? (
         <EmptyState

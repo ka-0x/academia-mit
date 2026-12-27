@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AcademicCommandCentre from '../components/AcademicCommandCentre.tsx';
+import '../styles/workspace.css';
+---
+
+<BaseLayout
+  title="Academic Command Centre"
+  description="One honest view of your Early Spring 2027 schedule, submissions, rule-check results, outstanding academic obligations and verified-work consistency."
+>
+  <header class="page-hero">
+    <div class="container-page">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Campus', href: '/curriculum' }, { label: 'Command Centre' }]} />
+      <div style="margin-top: 1.4rem;">
+        <p class="eyebrow">Academic accountability</p>
+        <h1 style="max-width: 22ch; font-size: clamp(2rem, 5vw, 3.8rem);">Academic Command Centre</h1>
+        <p class="lede" style="max-width: 64ch; margin-top: 1rem;">
+          What is scheduled, what is done, what failed review, what is overdue and what evidence exists. Incomplete work stays visible until it is resolved or formally exempted.
+        </p>
+      </div>
+    </div>
+  </header>
+  <div class="container-page section-tight">
+    <AcademicCommandCentre client:only="react" />
+  </div>
+</BaseLayout>

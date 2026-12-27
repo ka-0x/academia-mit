@@ -47,6 +47,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <script>
   import { loadCustomEvents, reminderKey, reminderTriggers, type ActivityEvent } from '../lib/activities';
+  import {
+    TASK_NOTIFICATION_READ_KEY,
+    TASK_NOTIFICATION_SENT_KEY,
+    loadTaskState,
+    taskNotifications,
+    type AcademicTask,
+    type TaskNotification,
+  } from '../lib/tasks';
 
   interface ExtraReminder {
     key: string;
@@ -103,6 +111,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (toggle && panel && body && badge && closeBtn && alertsBtn && alertsNote) {
       let items: Item[] = [];
       let extraReminders: ExtraReminder[] = [];
+      let taskList: AcademicTask[] = [];
+      let taskNotifs: TaskNotification[] = [];
       let loaded = false;
       let isOpen = false;
 
@@ -184,7 +194,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         refreshExtraReminders(now);
         const extRead = readSet(EXT_READ_KEY);
         const extraUnread = extraReminders.filter((r) => r.due && !extRead.has(r.key)).length;
-        const unreadCount = items.filter((item) => isActive(item, now) && !read.has(item.id)).length + extraUnread;
+        taskNotifs = taskNotifications(taskList, loadTaskState(), new Date(now));
+        const taskRead = readSet(TASK_NOTIFICATION_READ_KEY);
+        const taskUnread = taskNotifs.filter((n) => !taskRead.has(n.id)).length;
+        const unreadCount = items.filter((item) => isActive(item, now) && !read.has(item.id)).length + extraUnread + taskUnread;
         badge.hidden = unreadCount === 0;
         badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
         toggle.setAttribute(
@@ -303,8 +316,67 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         body.appendChild(renderList('Next 24 hours', active, now, read, 'Nothing due or scheduled in the next 24 hours.'));
         if (extraReminders.length > 0) body.appendChild(renderExtraReminders(now));
+        taskNotifs = taskNotifications(taskList, loadTaskState(), new Date(now));
+        if (taskNotifs.length > 0) body.appendChild(renderTaskNotifs(taskNotifs));
         body.appendChild(renderList('Coming up this week', upcoming, now, read, 'Nothing else in the next 7 days.'));
         refreshBadge();
+      };
+
+      const renderTaskNotifs = (list: TaskNotification[]): HTMLElement => {
+        const section = document.createElement('section');
+        section.className = 'notif-section';
+        const title = document.createElement('p');
+        title.className = 'notif-section-title';
+        title.textContent = 'Academic tasks';
+        section.appendChild(title);
+        const taskRead = readSet(TASK_NOTIFICATION_READ_KEY);
+        const ul = document.createElement('ul');
+        ul.className = 'notif-list';
+        for (const n of list) {
+          const li = document.createElement('li');
+          li.className = 'notif-item';
+          li.dataset.kind = n.kind;
+          const link = document.createElement('a');
+          link.className = 'notif-link';
+          link.href = `${base}${n.url}`;
+          const top = document.createElement('span');
+          top.className = 'notif-item-top';
+          const kind = document.createElement('span');
+          kind.className = 'notif-kind';
+          kind.textContent = n.kind === 'revision' ? 'Revision required' : n.kind === 'overdue' ? 'Overdue' : n.kind === 'due-soon' ? 'Due soon' : n.kind === 'awaiting-review' ? 'Awaiting review' : 'Task ready';
+          top.appendChild(kind);
+          if (n.course) {
+            const code = document.createElement('span');
+            code.className = 'notif-code';
+            code.textContent = n.course;
+            top.appendChild(code);
+          }
+          if (!taskRead.has(n.id)) {
+            const fresh = document.createElement('span');
+            fresh.className = 'notif-new';
+            fresh.textContent = 'New';
+            top.appendChild(fresh);
+          }
+          link.appendChild(top);
+          const name = document.createElement('span');
+          name.className = 'notif-item-title';
+          name.textContent = n.title;
+          link.appendChild(name);
+          const meta = document.createElement('span');
+          meta.className = 'notif-item-meta';
+          meta.textContent = `${n.message} · Open workspace ↗`;
+          link.appendChild(meta);
+          link.addEventListener('click', () => {
+            const set = readSet(TASK_NOTIFICATION_READ_KEY);
+            set.add(n.id);
+            writeSet(TASK_NOTIFICATION_READ_KEY, set);
+            refreshBadge();
+          });
+          li.appendChild(link);
+          ul.appendChild(li);
+        }
+        section.appendChild(ul);
+        return section;
       };
 
       const renderExtraReminders = (now: number): HTMLElement => {
@@ -475,7 +547,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           }
         }
         if (changed) writeSet(SENT_KEY, sent);
+        fireTaskAlerts(now, base);
         fireExtraAlerts(now, base);
+      };
+
+      const fireTaskAlerts = (now: number, baseUrl: string) => {
+        if (!alertsOn() || !('Notification' in window) || Notification.permission !== 'granted') return;
+        const sent = readSet(TASK_NOTIFICATION_SENT_KEY);
+        let changed = false;
+        taskNotifs = taskNotifications(taskList, loadTaskState(), new Date(now));
+        for (const n of taskNotifs) {
+          if (sent.has(n.id)) continue;
+          try {
+            const notification = new Notification(n.title, {
+              body: [n.course, n.message].filter(Boolean).join(' · '),
+              tag: n.id,
+              icon: `${baseUrl}/icon-192.png`,
+            });
+            notification.onclick = () => {
+              window.focus();
+              window.location.assign(`${baseUrl}${n.url}`);
+            };
+            sent.add(n.id);
+            changed = true;
+          } catch {
+            // The bell list still shows the task notification.
+          }
+        }
+        if (changed) writeSet(TASK_NOTIFICATION_SENT_KEY, sent);
       };
 
       const setOpen = (open: boolean) => {
@@ -534,6 +633,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         } catch {
           // Keep an empty list; the panel says there is nothing.
         }
+        try {
+          const taskRes = await fetch(`${base}/academic-tasks.json`, { headers: { Accept: 'application/json' } });
+          if (taskRes.ok) {
+            const data = (await taskRes.json()) as { tasks?: AcademicTask[] };
+            if (Array.isArray(data.tasks)) taskList = data.tasks;
+          }
+        } catch {
+          // Task notifications stay empty; existing reminders still work.
+        }
         loaded = true;
         refreshBadge();
         if (isOpen) render();
@@ -547,9 +655,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         if (isOpen) render();
         fireAlerts();
       });
+      window.addEventListener('tasks-changed', () => {
+        refreshBadge();
+        if (isOpen) render();
+        fireAlerts();
+      });
       window.addEventListener('storage', () => {
         refreshBadge();
         if (isOpen) render();
+        fireAlerts();
       });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {

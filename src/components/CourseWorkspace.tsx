@@ -112,6 +112,21 @@ export default function CourseWorkspace(props: Props) {
     return () => window.removeEventListener('storage', refresh);
   }, []);
 
+  // Deep links such as /classes/6-100a#activity-<id> open the exact activity.
+  useEffect(() => {
+    const openFromHash = () => {
+      const match = /^#activity-(.+)$/.exec(window.location.hash || '');
+      if (!match) return;
+      const id = decodeURIComponent(match[1]);
+      if (!activities.some((a) => a.id === id)) return;
+      setOpenActivity(id);
+      window.setTimeout(() => document.getElementById(`activity-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, [activities]);
+
   const commit = (next: WorkspaceState) => {
     setWs(next);
     saveWorkspace(next);
@@ -334,7 +349,7 @@ export default function CourseWorkspace(props: Props) {
                   const reflection = reflections.find((r) => r.activityId === a.id);
                   const links = Object.entries(a.links ?? {}).filter(([, url]) => Boolean(url)) as [string, string][];
                   return (
-                    <article key={a.id} className={`ws-activity ${open ? 'is-open' : ''} status-${status}`}>
+                    <article key={a.id} id={`activity-${a.id}`} className={`ws-activity ${open ? 'is-open' : ''} status-${status}`}>
                       <div className="ws-activity-head">
                         <div className="ws-activity-title">
                           <div className="ws-activity-meta">

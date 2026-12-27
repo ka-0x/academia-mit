@@ -2,6 +2,8 @@ import { getCalendarSources } from './calendar';
 import { getClasses, type ClassData } from './classes';
 import { parseIcs } from './ics';
 import { getSemester } from './site';
+import { makeActivityId } from './workspace';
+import { researchIdFromUid, researchUrl } from './research';
 
 /**
  * Builds the reminder list for the notification bell in the header.
@@ -82,7 +84,7 @@ function yamlReminders(classes: ClassData[]): PendingYaml[] {
   const out: PendingYaml[] = [];
   for (const klass of classes) {
     for (const week of klass.weeks) {
-      for (const entry of week.entries) {
+      for (const [entryIndex, entry] of week.entries.entries()) {
         const text = (entry.label ?? entry.title ?? '').trim();
         if (!text || !entry.date) continue;
         let kind: NotificationKind | null = null;
@@ -91,6 +93,7 @@ function yamlReminders(classes: ClassData[]): PendingYaml[] {
         if (!kind) continue;
         const hint = timeHint(text);
         const time = hint ?? (kind === 'exam' ? '09:00' : '23:59');
+        const activityId = makeActivityId(week.number, entryIndex, entry.kind, entry.title || entry.label || entry.kind);
         const item: ReminderItem = {
           id: `y-${hash(`${klass.slug}|${entry.date}|${text}`)}`,
           kind,
@@ -98,7 +101,7 @@ function yamlReminders(classes: ClassData[]): PendingYaml[] {
           course: klass.code || null,
           start: `${entry.date}T${time}:00`,
           allDay: hint === null,
-          url: `/classes/${klass.slug}`,
+          url: `/classes/${klass.slug}#activity-${activityId}`,
         };
         out.push({ item, date: entry.date });
       }
@@ -167,6 +170,7 @@ export async function getNotifications(): Promise<NotificationsData> {
   );
 
   const items: ReminderItem[] = yaml.map(({ item }) => item);
+  const slugByCode = new Map(classes.map((klass) => [(klass.code || '').toLowerCase(), klass.slug]));
 
   for (const source of getCalendarSources()) {
     let events;
@@ -189,6 +193,15 @@ export async function getNotifications(): Promise<NotificationsData> {
       // Skip an all-day calendar due date when the class file already lists the same due item that day.
       if (kind === 'due' && event.allDay && course && yamlDueKeys.has(`${course.toLowerCase()}|${date}`)) continue;
 
+      // Direct destinations: research notifications open the exact research workspace;
+      // class reminders open the matching course workspace or calendar fallback.
+      let url = '/curriculum#calendar';
+      if (isResearchKind) {
+        url = researchUrl(researchIdFromUid(event.uid));
+      } else if (course) {
+        const slug = slugByCode.get(course.toLowerCase());
+        if (slug) url = `/classes/${slug}#academic-workspace`;
+      }
       const item: ReminderItem = {
         id: `c-${hash(`${source.id}|${event.uid}|${event.start}|${summary}`)}`,
         kind,
@@ -199,7 +212,7 @@ export async function getNotifications(): Promise<NotificationsData> {
         allDay: event.allDay,
         location: event.location || null,
         objective,
-        url: '/curriculum#calendar',
+        url,
       };
       items.push(item);
     }
