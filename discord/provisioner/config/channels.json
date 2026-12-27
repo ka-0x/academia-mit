@@ -1,0 +1,769 @@
+{
+  "version": 1,
+  "types": {
+    "forum": {
+      "discordType": 15,
+      "instructions": "Use one post per item. Put the status (draft, active, review, closed) and topic in the post title. Keep discussion inside the post. Do not post confidential material in shared forums."
+    },
+    "announcement": {
+      "discordType": 5,
+      "instructions": "Important announcements only. Keep each post short and factual. Use the linked discussion channel for replies."
+    },
+    "voice": {
+      "discordType": 2,
+      "instructions": "Voice room for live meetings or study sessions. Follow the same confidentiality rules as the channel category."
+    },
+    "text": {
+      "discordType": 0,
+      "instructions": "Use this channel for its stated purpose. Keep confidential material in the correct restricted channel."
+    }
+  },
+  "channels": {
+    "00 — EXECUTIVE OFFICE": [
+      {
+        "name": "executive-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "group-strategy",
+        "description": "Long-term group strategy, strategic options and planning assumptions."
+      },
+      {
+        "name": "corporate-development",
+        "description": "Corporate structure, partnerships and new business development."
+      },
+      {
+        "name": "executive-meetings",
+        "description": "Agenda, preparation and notes for executive meetings."
+      },
+      {
+        "name": "capital-allocation",
+        "description": "Confidential capital allocation decisions across the eight businesses."
+      },
+      {
+        "name": "management-decisions",
+        "description": "Formal management decisions and the reasons behind them."
+      },
+      {
+        "name": "board-and-advisory",
+        "description": "Board and advisory matters. Restricted to the Founder / CEO and Executive Leadership."
+      },
+      {
+        "name": "confidential-executive",
+        "description": "Most restricted executive channel. Founder / CEO and Executive Leadership only.",
+        "instructions": "Never forward or repost content from this channel."
+      }
+    ],
+    "01 — GROUP HEADQUARTERS": [
+      {
+        "name": "welcome",
+        "description": "Start here. Read the group rules, channel map and role guide."
+      },
+      {
+        "name": "company-announcements",
+        "type": "announcement",
+        "description": "Company-wide announcements from Khaos Group leadership."
+      },
+      {
+        "name": "general",
+        "description": "General coordination and discussion for internal members."
+      },
+      {
+        "name": "daily-briefing",
+        "description": "The daily briefing: priorities, open items and schedule highlights."
+      },
+      {
+        "name": "group-calendar",
+        "description": "Group calendar of events, deadlines and reviews."
+      },
+      {
+        "name": "meetings-and-events",
+        "description": "Meeting planning and event coordination."
+      },
+      {
+        "name": "meeting-summaries",
+        "description": "Written summaries and action items from meetings."
+      },
+      {
+        "name": "questions-and-support",
+        "description": "Ask operational questions and get help from other members."
+      },
+      {
+        "name": "group-achievements",
+        "description": "Record completed work, milestones and group achievements."
+      },
+      {
+        "name": "group-meeting-room",
+        "type": "voice",
+        "description": "Voice room for group meetings."
+      }
+    ],
+    "02 — KHAOS RESEARCH [KR]": [
+      {
+        "name": "kr-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "research-general",
+        "description": "General coordination for Khaos Research."
+      },
+      {
+        "name": "mathematical-research",
+        "description": "Mathematical research, proofs, derivations and open problems."
+      },
+      {
+        "name": "computational-research",
+        "description": "Computational methods, numerical experiments and implementations."
+      },
+      {
+        "name": "probability-and-statistics",
+        "description": "Probability, statistics and uncertainty research."
+      },
+      {
+        "name": "optimisation-and-algorithms",
+        "description": "Optimisation, algorithms and complexity research."
+      },
+      {
+        "name": "research-proposals",
+        "type": "forum",
+        "description": "Proposed research questions, with objectives, method and required evidence."
+      },
+      {
+        "name": "active-research",
+        "type": "forum",
+        "description": "Ongoing research projects and their weekly progress posts."
+      },
+      {
+        "name": "research-papers",
+        "type": "forum",
+        "description": "Research papers and preprints produced by Khaos Research."
+      },
+      {
+        "name": "technical-reports",
+        "type": "forum",
+        "description": "Technical reports, experiment records and reproducibility notes."
+      },
+      {
+        "name": "research-results",
+        "description": "Published results, conclusions and links to papers and reports."
+      }
+    ],
+    "03 — KHAOS TECHNOLOGIES [KT]": [
+      {
+        "name": "kt-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "engineering-general",
+        "description": "General coordination for Khaos Technologies."
+      },
+      {
+        "name": "software-architecture",
+        "description": "Architecture proposals, decisions and reviews."
+      },
+      {
+        "name": "backend-engineering",
+        "description": "Backend services, APIs, data models and reliability."
+      },
+      {
+        "name": "frontend-engineering",
+        "description": "Frontend, accessibility and user experience engineering."
+      },
+      {
+        "name": "data-engineering",
+        "description": "Data pipelines, storage, quality and governance."
+      },
+      {
+        "name": "machine-learning",
+        "description": "Machine learning research and engineering."
+      },
+      {
+        "name": "infrastructure-and-devops",
+        "description": "Deployment, automation, containers and observability."
+      },
+      {
+        "name": "product-development",
+        "type": "forum",
+        "description": "Product proposals, designs, requirements and development threads."
+      },
+      {
+        "name": "code-reviews",
+        "description": "Review requests and decisions for code changes."
+      },
+      {
+        "name": "testing-and-quality",
+        "description": "Test plans, test results and quality standards."
+      },
+      {
+        "name": "releases-and-deployments",
+        "description": "Release notes, deployment records and rollback notes."
+      }
+    ],
+    "04 — KHAOS SECURITY [KS]": [
+      {
+        "name": "ks-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "security-general",
+        "description": "General coordination for Khaos Security."
+      },
+      {
+        "name": "systems-security",
+        "description": "Operating systems, memory safety, isolation and defence."
+      },
+      {
+        "name": "hardware-security",
+        "description": "Hardware, firmware and embedded security research."
+      },
+      {
+        "name": "cryptography",
+        "description": "Cryptographic primitives, protocols and analysis."
+      },
+      {
+        "name": "reverse-engineering",
+        "description": "Reverse engineering notes on authorised local or educational targets."
+      },
+      {
+        "name": "vulnerability-research",
+        "description": "Vulnerability analysis, root cause and defensive fixes. Authorised targets only."
+      },
+      {
+        "name": "penetration-testing",
+        "description": "Authorised penetration testing scope, plans and results only."
+      },
+      {
+        "name": "security-assessments",
+        "description": "Assessment reports and remediation tracking."
+      },
+      {
+        "name": "security-tooling",
+        "description": "Security tools, scripts and lab configuration."
+      },
+      {
+        "name": "security-papers",
+        "description": "Security papers, reading notes and technical write-ups."
+      },
+      {
+        "name": "responsible-disclosure",
+        "description": "Responsible disclosure coordination with vendors. Restricted."
+      },
+      {
+        "name": "security-reports",
+        "description": "Final security reports. Restricted to authorised members."
+      }
+    ],
+    "05 — KHAOS MARKETS [KM]": [
+      {
+        "name": "km-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "markets-general",
+        "description": "General coordination for Khaos Markets."
+      },
+      {
+        "name": "market-microstructure",
+        "description": "Order books, liquidity and market structure research."
+      },
+      {
+        "name": "quantitative-models",
+        "description": "Quantitative models for markets and trading."
+      },
+      {
+        "name": "market-making",
+        "description": "Market making theory, quoting and inventory control."
+      },
+      {
+        "name": "execution-algorithms",
+        "description": "Execution algorithms and transaction cost analysis."
+      },
+      {
+        "name": "order-book-research",
+        "description": "Order book data, events and simulation research."
+      },
+      {
+        "name": "historical-data",
+        "description": "Historical data sources, cleaning and documentation."
+      },
+      {
+        "name": "backtesting",
+        "description": "Backtest methodology, biases and results."
+      },
+      {
+        "name": "simulation-and-paper-trading",
+        "description": "Simulations and paper trading only. No live trading instructions."
+      },
+      {
+        "name": "strategy-reviews",
+        "description": "Review notes and critique of trading strategies."
+      },
+      {
+        "name": "trading-infrastructure",
+        "description": "Simulation and research infrastructure for markets."
+      },
+      {
+        "name": "risk-monitoring",
+        "description": "Risk limits, monitoring and incident notes for simulations."
+      }
+    ],
+    "06 — KHAOS CAPITAL [KC]": [
+      {
+        "name": "kc-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "investment-research",
+        "description": "Investment research and market studies."
+      },
+      {
+        "name": "systematic-strategies",
+        "description": "Systematic strategy design and documentation."
+      },
+      {
+        "name": "portfolio-construction",
+        "description": "Portfolio construction methods and constraints."
+      },
+      {
+        "name": "signal-research",
+        "description": "Signal research, evaluation and robustness checks."
+      },
+      {
+        "name": "risk-models",
+        "description": "Risk models, exposure analysis and stress tests."
+      },
+      {
+        "name": "transaction-cost-research",
+        "description": "Transaction cost models and estimates."
+      },
+      {
+        "name": "paper-portfolios",
+        "description": "Paper portfolios and tracking notes. Simulated only."
+      },
+      {
+        "name": "investment-memoranda",
+        "description": "Internal investment memoranda. Restricted to Khaos Capital and leadership."
+      },
+      {
+        "name": "research-reviews",
+        "description": "Structured reviews of research before it is used."
+      }
+    ],
+    "07 — KHAOS ASSET MANAGEMENT [KAM]": [
+      {
+        "name": "kam-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "institutional-research",
+        "description": "Institutional research and client requirement studies."
+      },
+      {
+        "name": "portfolio-analytics",
+        "description": "Portfolio analytics, attribution and performance measurement."
+      },
+      {
+        "name": "model-portfolios",
+        "description": "Model portfolios and their documented assumptions."
+      },
+      {
+        "name": "investment-products",
+        "description": "Investment product research and design."
+      },
+      {
+        "name": "risk-reporting",
+        "description": "Risk reports and reporting standards."
+      },
+      {
+        "name": "governance-and-compliance",
+        "description": "Governance and compliance notes for asset management."
+      }
+    ],
+    "08 — KHAOS PRIVATE EQUITY [KPE]": [
+      {
+        "name": "kpe-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "acquisition-strategy",
+        "description": "Acquisition strategy and target criteria."
+      },
+      {
+        "name": "deal-sourcing",
+        "description": "Confidential deal sourcing and target pipeline."
+      },
+      {
+        "name": "valuation-and-modelling",
+        "description": "Valuation methods and financial models."
+      },
+      {
+        "name": "due-diligence",
+        "description": "Due diligence plans, findings and checklists. Restricted."
+      },
+      {
+        "name": "investment-memoranda",
+        "description": "Private equity investment memoranda. Restricted."
+      },
+      {
+        "name": "portfolio-operations",
+        "description": "Portfolio company operations and support notes."
+      },
+      {
+        "name": "deal-review",
+        "description": "Deal review decisions and approvals. Restricted."
+      }
+    ],
+    "09 — KHAOS VENTURES [KV]": [
+      {
+        "name": "kv-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "venture-strategy",
+        "description": "Venture strategy and thesis development."
+      },
+      {
+        "name": "startup-research",
+        "description": "Startup, market and founder research."
+      },
+      {
+        "name": "investment-theses",
+        "description": "Written investment theses and evidence."
+      },
+      {
+        "name": "spinout-pipeline",
+        "description": "Internal spinout ideas and pipeline."
+      },
+      {
+        "name": "founder-relations",
+        "description": "Founder meetings and relationship notes."
+      },
+      {
+        "name": "venture-proposals",
+        "description": "Venture proposals for review."
+      },
+      {
+        "name": "portfolio-company-support",
+        "description": "Support notes for portfolio companies."
+      }
+    ],
+    "10 — GROUP RESEARCH & KNOWLEDGE": [
+      {
+        "name": "research-library",
+        "description": "Curated library index and reading paths."
+      },
+      {
+        "name": "academic-papers",
+        "description": "Academic paper notes and discussion."
+      },
+      {
+        "name": "textbooks-and-books",
+        "description": "Textbook notes, errata and reading plans."
+      },
+      {
+        "name": "university-courses",
+        "description": "University course notes and self-study schedules."
+      },
+      {
+        "name": "technical-resources",
+        "description": "Technical references, tools and documentation."
+      },
+      {
+        "name": "research-methodology",
+        "description": "Research methods, evidence standards and reproducibility."
+      },
+      {
+        "name": "internal-seminars",
+        "description": "Internal seminar planning, slides and recordings."
+      },
+      {
+        "name": "research-reading-groups",
+        "description": "Reading group schedules and notes."
+      },
+      {
+        "name": "published-research",
+        "description": "Published research from Khaos Group and links to public pages."
+      }
+    ],
+    "11 — GROUP ENGINEERING & INFRASTRUCTURE": [
+      {
+        "name": "infrastructure-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "data-platform",
+        "description": "Shared data platform design and operations."
+      },
+      {
+        "name": "compute-and-research-infrastructure",
+        "description": "Compute capacity and research infrastructure."
+      },
+      {
+        "name": "internal-systems",
+        "description": "Internal tools and services."
+      },
+      {
+        "name": "deployment-and-monitoring",
+        "description": "Deployment records, monitoring and alerts."
+      },
+      {
+        "name": "infrastructure-requests",
+        "description": "Requests for infrastructure access or resources."
+      },
+      {
+        "name": "engineering-standards",
+        "description": "Shared engineering standards and checklists."
+      },
+      {
+        "name": "architecture-decisions",
+        "description": "Architecture decision records and rationale."
+      }
+    ],
+    "12 — GROUP RISK, LEGAL & GOVERNANCE": [
+      {
+        "name": "governance-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "risk-management",
+        "description": "Group risk register, reviews and mitigation plans."
+      },
+      {
+        "name": "legal-and-contracts",
+        "description": "Legal questions and contract records. Restricted."
+      },
+      {
+        "name": "regulatory-research",
+        "description": "Regulatory research and monitoring."
+      },
+      {
+        "name": "intellectual-property",
+        "description": "IP strategy, disclosures and records. Restricted."
+      },
+      {
+        "name": "information-security",
+        "description": "Information security governance and policies."
+      },
+      {
+        "name": "incident-management",
+        "description": "Incident reports, response and post-incident review. Restricted."
+      },
+      {
+        "name": "policies-and-procedures",
+        "description": "Approved group policies and procedures."
+      },
+      {
+        "name": "audit-and-controls",
+        "description": "Audit findings and internal controls."
+      }
+    ],
+    "13 — GROUP PROJECT MANAGEMENT": [
+      {
+        "name": "project-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "project-proposals",
+        "type": "forum",
+        "description": "Proposed projects, scopes, owners and success criteria."
+      },
+      {
+        "name": "active-projects",
+        "type": "forum",
+        "description": "One post per active project with progress updates."
+      },
+      {
+        "name": "task-assignments",
+        "description": "Assigned tasks, owners and due dates."
+      },
+      {
+        "name": "project-progress",
+        "description": "Weekly progress reports across projects."
+      },
+      {
+        "name": "blockers-and-issues",
+        "description": "Blockers, risks and requests for help."
+      },
+      {
+        "name": "milestone-reviews",
+        "description": "Milestone review notes and decisions."
+      },
+      {
+        "name": "completed-projects",
+        "description": "Completed project records and lessons learned."
+      }
+    ],
+    "14 — PEOPLE & ORGANISATION": [
+      {
+        "name": "recruitment",
+        "description": "Recruitment planning and candidate coordination."
+      },
+      {
+        "name": "onboarding",
+        "description": "Onboarding steps, access requests and first-week guides."
+      },
+      {
+        "name": "team-announcements",
+        "type": "announcement",
+        "description": "People and organisation announcements."
+      },
+      {
+        "name": "employee-development",
+        "description": "Development plans, skills and mentoring."
+      },
+      {
+        "name": "availability-and-scheduling",
+        "description": "Availability and scheduling for internal members."
+      },
+      {
+        "name": "internal-training",
+        "description": "Internal training sessions and materials."
+      },
+      {
+        "name": "organisational-policies",
+        "description": "Organisation policies visible to internal members."
+      },
+      {
+        "name": "private-personnel",
+        "description": "Confidential personnel matters. Founder / CEO and Executive Leadership only."
+      }
+    ],
+    "15 — KHAOS ACADEMY": [
+      {
+        "name": "academy-announcements",
+        "type": "announcement"
+      },
+      {
+        "name": "computer-science",
+        "description": "Computer science study topics, exercises and notes."
+      },
+      {
+        "name": "mathematics",
+        "description": "Mathematics study topics, derivations and problems."
+      },
+      {
+        "name": "quantitative-finance",
+        "description": "Quantitative finance study topics and models."
+      },
+      {
+        "name": "cybersecurity",
+        "description": "Cybersecurity study topics and authorised lab exercises."
+      },
+      {
+        "name": "research-methodology",
+        "description": "Study of research methods and scientific writing."
+      },
+      {
+        "name": "technical-seminars",
+        "description": "Technical seminar schedule and notes."
+      },
+      {
+        "name": "study-groups",
+        "description": "Study group coordination and shared plans."
+      },
+      {
+        "name": "practical-exercises",
+        "description": "Practical exercises and worked solutions."
+      },
+      {
+        "name": "assessments-and-reviews",
+        "description": "Self-assessment schedules, rubrics and review records."
+      },
+      {
+        "name": "academy-study-room",
+        "type": "voice",
+        "description": "Voice room for academy study sessions."
+      }
+    ],
+    "16 — COMMUNITY & EXTERNAL COLLABORATION": [
+      {
+        "name": "community-welcome",
+        "description": "Welcome to the public community. Read the rules and introductions."
+      },
+      {
+        "name": "community-general",
+        "description": "Public discussion for community members."
+      },
+      {
+        "name": "public-events",
+        "description": "Public events and open sessions."
+      },
+      {
+        "name": "quant-community",
+        "description": "Open quantitative research discussion."
+      },
+      {
+        "name": "security-community",
+        "description": "Open security learning discussion. Authorised and lawful topics only."
+      },
+      {
+        "name": "collaboration-opportunities",
+        "description": "Public collaboration requests and open calls."
+      },
+      {
+        "name": "contribute-to-khaos",
+        "description": "How external contributors can propose work or contributions."
+      },
+      {
+        "name": "community-lounge",
+        "type": "voice",
+        "description": "Public voice room for community events."
+      }
+    ],
+    "Engineering": [
+      {
+        "name": "mit-eecs"
+      },
+      {
+        "name": "computer-science"
+      },
+      {
+        "name": "mathematics"
+      },
+      {
+        "name": "engineering-discussions"
+      }
+    ],
+    "Quantitative Research": [
+      {
+        "name": "quant-research"
+      },
+      {
+        "name": "mathematical-finance"
+      },
+      {
+        "name": "trading-systems"
+      }
+    ],
+    "Security Research": [
+      {
+        "name": "security-research"
+      },
+      {
+        "name": "hardware-security"
+      }
+    ],
+    "Research Library": [
+      {
+        "name": "papers-and-publications"
+      },
+      {
+        "name": "research-notes"
+      },
+      {
+        "name": "learning-resources"
+      }
+    ],
+    "Project Management": [
+      {
+        "name": "active-projects"
+      },
+      {
+        "name": "project-updates"
+      },
+      {
+        "name": "ideas-and-proposals"
+      }
+    ]
+  }
+}

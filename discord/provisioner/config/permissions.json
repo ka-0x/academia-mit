@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "communityCategory": "16 — COMMUNITY & EXTERNAL COLLABORATION",
+  "internalRoles": [
+    "Founder / CEO",
+    "Executive Leadership",
+    "Business Director",
+    "Department Manager",
+    "Project Manager",
+    "Senior Researcher",
+    "Research Associate",
+    "Engineer",
+    "Intern"
+  ],
+  "communityRoles": [
+    "Community Member",
+    "External Collaborator"
+  ],
+  "leadershipRoles": [
+    "Founder / CEO",
+    "Executive Leadership"
+  ],
+  "announcementBroadcasters": [
+    "Founder / CEO",
+    "Executive Leadership",
+    "Business Director",
+    "Department Manager"
+  ],
+  "categoryView": {
+    "00 — EXECUTIVE OFFICE": [
+      "Founder / CEO",
+      "Executive Leadership"
+    ],
+    "01 — GROUP HEADQUARTERS": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "02 — KHAOS RESEARCH [KR]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "KR"
+    ],
+    "03 — KHAOS TECHNOLOGIES [KT]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Engineer",
+      "KT"
+    ],
+    "04 — KHAOS SECURITY [KS]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "KS"
+    ],
+    "05 — KHAOS MARKETS [KM]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "KM"
+    ],
+    "06 — KHAOS CAPITAL [KC]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "KC"
+    ],
+    "07 — KHAOS ASSET MANAGEMENT [KAM]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "KAM"
+    ],
+    "08 — KHAOS PRIVATE EQUITY [KPE]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "KPE"
+    ],
+    "09 — KHAOS VENTURES [KV]": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "KV"
+    ],
+    "10 — GROUP RESEARCH & KNOWLEDGE": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern",
+      "KR",
+      "KT",
+      "KS",
+      "KM",
+      "KC",
+      "KAM",
+      "KPE",
+      "KV"
+    ],
+    "11 — GROUP ENGINEERING & INFRASTRUCTURE": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Engineer",
+      "KT"
+    ],
+    "12 — GROUP RISK, LEGAL & GOVERNANCE": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager"
+    ],
+    "13 — GROUP PROJECT MANAGEMENT": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern",
+      "KR",
+      "KT",
+      "KS",
+      "KM",
+      "KC",
+      "KAM",
+      "KPE",
+      "KV"
+    ],
+    "14 — PEOPLE & ORGANISATION": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager"
+    ],
+    "15 — KHAOS ACADEMY": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "16 — COMMUNITY & EXTERNAL COLLABORATION": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern",
+      "External Collaborator",
+      "Community Member",
+      "KR",
+      "KT",
+      "KS",
+      "KM",
+      "KC",
+      "KAM",
+      "KPE",
+      "KV"
+    ],
+    "Engineering": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "Quantitative Research": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "Security Research": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "Research Library": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "Project Management": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ]
+  },
+  "channelView": {
+    "confidential-executive": [
+      "Founder / CEO",
+      "Executive Leadership"
+    ],
+    "board-and-advisory": [
+      "Founder / CEO",
+      "Executive Leadership"
+    ],
+    "capital-allocation": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director"
+    ],
+    "management-decisions": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director"
+    ],
+    "vulnerability-research": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KS"
+    ],
+    "penetration-testing": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KS"
+    ],
+    "responsible-disclosure": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KS"
+    ],
+    "security-reports": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KS"
+    ],
+    "security-assessments": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KS",
+      "Senior Researcher"
+    ],
+    "06 — KHAOS CAPITAL [KC]/investment-memoranda": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KC"
+    ],
+    "08 — KHAOS PRIVATE EQUITY [KPE]/investment-memoranda": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KPE"
+    ],
+    "deal-sourcing": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KPE"
+    ],
+    "due-diligence": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KPE"
+    ],
+    "deal-review": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "KPE"
+    ],
+    "research-proposals": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "KR"
+    ],
+    "legal-and-contracts": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director"
+    ],
+    "intellectual-property": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director"
+    ],
+    "incident-management": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Engineer",
+      "KS"
+    ],
+    "information-security": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Engineer",
+      "KT",
+      "KS"
+    ],
+    "private-personnel": [
+      "Founder / CEO",
+      "Executive Leadership"
+    ],
+    "recruitment": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager"
+    ],
+    "employee-development": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager"
+    ],
+    "availability-and-scheduling": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager"
+    ],
+    "internal-training": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ],
+    "organisational-policies": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern"
+    ]
+  },
+  "confidentialChannels": [
+    "confidential-executive",
+    "board-and-advisory",
+    "capital-allocation",
+    "management-decisions",
+    "vulnerability-research",
+    "penetration-testing",
+    "responsible-disclosure",
+    "security-reports",
+    "security-assessments",
+    "investment-memoranda",
+    "deal-sourcing",
+    "due-diligence",
+    "deal-review",
+    "legal-and-contracts",
+    "intellectual-property",
+    "incident-management",
+    "information-security",
+    "private-personnel"
+  ],
+  "announcementAffiliation": {
+    "02 — KHAOS RESEARCH [KR]": "KR",
+    "03 — KHAOS TECHNOLOGIES [KT]": "KT",
+    "04 — KHAOS SECURITY [KS]": "KS",
+    "05 — KHAOS MARKETS [KM]": "KM",
+    "06 — KHAOS CAPITAL [KC]": "KC",
+    "07 — KHAOS ASSET MANAGEMENT [KAM]": "KAM",
+    "08 — KHAOS PRIVATE EQUITY [KPE]": "KPE",
+    "09 — KHAOS VENTURES [KV]": "KV"
+  },
+  "readOnlyChannels": {
+    "welcome": [
+      "Founder / CEO",
+      "Executive Leadership",
+      "Business Director",
+      "Department Manager",
+      "Project Manager",
+      "Senior Researcher",
+      "Research Associate",
+      "Engineer",
+      "Intern",
+      "External Collaborator",
+      "Community Member",
+      "KR",
+      "KT",
+      "KS",
+      "KM",
+      "KC",
+      "KAM",
+      "KPE",
+      "KV"
+    ],
+    "community-welcome": [
+      "@everyone"
+    ]
+  },
+  "botRole": "Khaos Operations Bot",
+  "botRestrictedReadChannels": "confidential"
+}

@@ -1,0 +1,45 @@
+services:
+  discord-bot:
+    build: .
+    image: khaos-discord:latest
+    container_name: khaos-discord-bot
+    env_file:
+      - .env
+    environment:
+      BOT_HEALTH_HOST: 0.0.0.0
+      BOT_HEALTH_PORT: "3001"
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - discord-data:/app/data
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # Optional: run provisioning or verification from the same image.
+  #   docker compose run --rm provisioner --dry-run
+  #   docker compose run --rm provisioner --yes
+  provisioner:
+    profiles: ["tools"]
+    build: .
+    image: khaos-discord:latest
+    env_file:
+      - .env
+    entrypoint: ["node", "dist/provisioner/scripts/setup.js"]
+    volumes:
+      - ./reports:/app/reports
+      - discord-data:/app/data
+
+volumes:
+  discord-data:

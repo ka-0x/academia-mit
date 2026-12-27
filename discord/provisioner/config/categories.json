@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "00 — EXECUTIVE OFFICE",
+      "description": "Board, strategy and confidential executive matters. Restricted to the Founder / CEO and Executive Leadership.",
+      "active": false
+    },
+    {
+      "name": "01 — GROUP HEADQUARTERS",
+      "description": "Company-wide announcements, general coordination, calendar, meetings and support for all Khaos Group members.",
+      "active": false
+    },
+    {
+      "name": "02 — KHAOS RESEARCH [KR]",
+      "description": "Khaos Research: mathematical, computational, statistical and algorithmic research.",
+      "active": false
+    },
+    {
+      "name": "03 — KHAOS TECHNOLOGIES [KT]",
+      "description": "Khaos Technologies: software engineering, data, ML, product and platform work.",
+      "active": false
+    },
+    {
+      "name": "04 — KHAOS SECURITY [KS]",
+      "description": "Khaos Security: systems and hardware security, cryptography, vulnerability research and authorised testing.",
+      "active": false
+    },
+    {
+      "name": "05 — KHAOS MARKETS [KM]",
+      "description": "Khaos Markets: market microstructure, quantitative models, execution, backtesting and trading infrastructure.",
+      "active": false
+    },
+    {
+      "name": "06 — KHAOS CAPITAL [KC]",
+      "description": "Khaos Capital: systematic investment research, portfolio construction, signals and risk models.",
+      "active": false
+    },
+    {
+      "name": "07 — KHAOS ASSET MANAGEMENT [KAM]",
+      "description": "Khaos Asset Management: institutional research, portfolio analytics, model portfolios and risk reporting.",
+      "active": false
+    },
+    {
+      "name": "08 — KHAOS PRIVATE EQUITY [KPE]",
+      "description": "Khaos Private Equity: acquisition strategy, deal sourcing, valuation, due diligence and portfolio operations.",
+      "active": false
+    },
+    {
+      "name": "09 — KHAOS VENTURES [KV]",
+      "description": "Khaos Ventures: venture strategy, startup research, theses, spinouts and portfolio company support.",
+      "active": false
+    },
+    {
+      "name": "10 — GROUP RESEARCH & KNOWLEDGE",
+      "description": "Shared research library, papers, books, courses, methodology, seminars and reading groups.",
+      "active": false
+    },
+    {
+      "name": "11 — GROUP ENGINEERING & INFRASTRUCTURE",
+      "description": "Shared data platform, compute, internal systems, deployment, monitoring and engineering standards.",
+      "active": false
+    },
+    {
+      "name": "12 — GROUP RISK, LEGAL & GOVERNANCE",
+      "description": "Risk, legal, regulatory research, intellectual property, information security, incidents, policies and audit.",
+      "active": false
+    },
+    {
+      "name": "13 — GROUP PROJECT MANAGEMENT",
+      "description": "Project proposals, active projects, task assignments, progress, blockers, milestones and completed work.",
+      "active": false
+    },
+    {
+      "name": "14 — PEOPLE & ORGANISATION",
+      "description": "Recruitment, onboarding, training, scheduling, policies and confidential personnel matters.",
+      "active": false
+    },
+    {
+      "name": "15 — KHAOS ACADEMY",
+      "description": "Khaos Academy: computer science, mathematics, quantitative finance, cybersecurity, seminars, study groups and assessments.",
+      "active": false
+    },
+    {
+      "name": "16 — COMMUNITY & EXTERNAL COLLABORATION",
+      "description": "Public community and external collaboration. Community members and external collaborators access only this category.",
+      "active": false
+    },
+    {
+      "name": "Engineering",
+      "description": "MIT EECS self-study and independent engineering work: computer science, mathematics and engineering discussions.",
+      "active": true
+    },
+    {
+      "name": "Quantitative Research",
+      "description": "Quantitative research, mathematical finance and trading systems research.",
+      "active": true
+    },
+    {
+      "name": "Security Research",
+      "description": "Security research, including systems and hardware security.",
+      "active": true
+    },
+    {
+      "name": "Research Library",
+      "description": "Shared research library: papers, research notes and learning resources.",
+      "active": true
+    },
+    {
+      "name": "Project Management",
+      "description": "Project proposals, active projects and project updates.",
+      "active": true
+    }
+  ]
+}
