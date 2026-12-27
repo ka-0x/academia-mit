@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { parseIcs, type IcsEvent } from '../lib/ics';
+import { buildExportEvents, isResearchEvent, splitIcsCalendar } from '../lib/ics-export';
 
 export interface CalendarSourceInput {
   id: string;
@@ -284,66 +285,45 @@ export default function AcademicCalendar({ initialSources, initialDate, registra
     void addFiles(Array.from(event.dataTransfer?.files ?? []));
   };
 
-  const escapeIcsText = (value: string): string =>
-    value
-      .replace(/\\/g, '\\\\')
-      .replace(/;/g, '\\;')
-      .replace(/,/g, '\\,')
-      .replace(/\r?\n/g, '\\n');
+  const exportEvents = useMemo(
+    () => parsedSources.flatMap((source) => buildExportEvents(source.id, source.label, source.events)),
+    [parsedSources],
+  );
+  const researchExportCount = useMemo(() => exportEvents.filter(isResearchEvent).length, [exportEvents]);
 
-  const formatIcsDate = (iso: string, allDay: boolean): string => {
-    const date = new Date(iso);
-    if (allDay) {
-      const y = date.getUTCFullYear();
-      const m = String(date.getUTCMonth() + 1).padStart(2, '0');
-      const d = String(date.getUTCDate()).padStart(2, '0');
-      return `${y}${m}${d}`;
-    }
-    return `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}T${String(date.getUTCHours()).padStart(2, '0')}${String(date.getUTCMinutes()).padStart(2, '0')}${String(date.getUTCSeconds()).padStart(2, '0')}Z`;
-  };
-
-  const exportCalendar = () => {
-    const lines: string[] = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Francis Nyoro//Academic Calendar//EN',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      'X-WR-CALNAME:Academic calendar',
-    ];
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    let count = 0;
-    for (const source of parsedSources) {
-      for (const event of source.events) {
-        lines.push('BEGIN:VEVENT');
-        lines.push(`UID:${escapeIcsText(`${source.id}-${event.uid}`)}`);
-        lines.push(`DTSTAMP:${stamp}`);
-        if (event.allDay) {
-          lines.push(`DTSTART;VALUE=DATE:${formatIcsDate(event.start, true)}`);
-          lines.push(`DTEND;VALUE=DATE:${formatIcsDate(event.end, true)}`);
-        } else {
-          lines.push(`DTSTART:${formatIcsDate(event.start, false)}`);
-          lines.push(`DTEND:${formatIcsDate(event.end, false)}`);
-        }
-        lines.push(`SUMMARY:${escapeIcsText(event.summary)}`);
-        if (event.description) lines.push(`DESCRIPTION:${escapeIcsText(event.description)}`);
-        if (event.location) lines.push(`LOCATION:${escapeIcsText(event.location)}`);
-        lines.push(`X-SOURCE:${escapeIcsText(source.label)}`);
-        lines.push('END:VEVENT');
-        count += 1;
-      }
-    }
-    lines.push('END:VCALENDAR');
-    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+  const downloadFile = (name: string, content: string) => {
+    const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'academic-calendar.ics';
+    link.download = name;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    setStatus(`Exported ${count} ${count === 1 ? 'event' : 'events'} to academic-calendar.ics.`);
+  };
+
+  const exportCalendar = (scope: 'all' | 'research') => {
+    const selected = scope === 'research' ? exportEvents.filter(isResearchEvent) : exportEvents;
+    if (selected.length === 0) {
+      setStatus('');
+      setError('There are no research sessions to export.');
+      return;
+    }
+    const files = splitIcsCalendar(selected, {
+      calendarName: scope === 'research' ? 'Research programme' : 'Academic calendar',
+      fileNamePrefix: scope === 'research' ? 'research-sessions' : 'academic-calendar',
+    });
+    files.forEach((file, index) => {
+      window.setTimeout(() => downloadFile(file.name, file.content), index * 250);
+    });
+    if (files.length === 1) {
+      setStatus(`Exported ${selected.length} ${scope === 'research' ? 'research ' : ''}${selected.length === 1 ? 'event' : 'events'} to ${files[0].name}.`);
+    } else {
+      setStatus(
+        `Exported ${selected.length} events in ${files.length} files under 1 MB (${files.map((file) => file.name).join(', ')}). Import each file into Google Calendar.`,
+      );
+    }
     setError('');
   };
 
@@ -391,9 +371,24 @@ export default function AcademicCalendar({ initialSources, initialDate, registra
           <input ref={fileInput} className="sr-only" type="file" accept=".ics,text/calendar" multiple onChange={onPick} />
           Import .ics file
         </label>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={exportCalendar}>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => exportCalendar('all')}
+          title="Files are split under 1 MB so Google Calendar can import them"
+        >
           Export .ics
         </button>
+        {researchExportCount > 0 && (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => exportCalendar('research')}
+            title="Research sessions only, under 1 MB"
+          >
+            Export research .ics
+          </button>
+        )}
         <span className="cal-drop-hint tiny">or drop .ics files anywhere on the calendar</span>
         <span className="cal-total tiny">
           {totalEvents} {totalEvents === 1 ? 'event' : 'events'}
@@ -518,7 +513,8 @@ export default function AcademicCalendar({ initialSources, initialDate, registra
           <li>
             <strong>Google Calendar:</strong> on a computer, open <em>Settings</em> → <em>Import &amp; export</em> → <em>Export</em> (a
             .zip that contains .ics files). For one calendar: <em>Settings and sharing</em> → <em>Export calendar</em>. Import the
-            .ics file here.
+            .ics file here. Google Calendar accepts files up to 1 MB: <em>Export .ics</em> splits a large calendar into parts,
+            and <em>Export research .ics</em> downloads all research sessions in one file.
           </li>
           <li>
             <strong>MIT Registrar:</strong> the official academic calendar is loaded from{' '}
