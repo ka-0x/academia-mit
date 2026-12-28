@@ -2,22 +2,29 @@
 title: "Integrated Systems and Numerical Reliability Portfolio"
 summary: "A flagship integration project evaluating how numerical representation, memory safety and measurement reliability interact."
 tags: ["project", "integration", "reliability", "numerical", "systems"]
-date: 2027-06-15
+date: 2028-09-06
 status: "Upcoming"
 level: "Undergraduate, Level 4-5"
 category: "Flagship integration"
-priority: "flagship"
-academicPeriod: "Spring 2028 capstone (after all prerequisites)"
+priority: flagship
+academicPeriod: "Junior Fall 2028 (after all prerequisites)"
 discipline: "Systems and numerical reliability"
 subdiscipline: "Integrated evaluation"
 duration: "12-16 weeks"
-scheduledPeriod: "Spring 2028, flagship"
+scheduledPeriod: "2028-09-06 to 2028-12-15 (Junior Fall 2028)"
 realWorldRelevance: "Reliability emerges from interactions between components."
 tech: ["C", "Python", "pytest", "documentation"]
 progress: 0
-eecsSubjects: ["6.1903", "6.1910", "6.100"]
-mathSubjects: ["18.01", "18.02", "18.05"]
+eecsSubjects: ['6.1903', '6.1910', '6.100']
+mathSubjects: ['Math 1A/1B', '18.01', '18.02', '18.05']
 prerequisites: ["number-system-toolkit", "c-memory-safety-lab", "cache-microbenchmark", "model-fitting-toolkit", "reproducible-experiment-harness", "hardware-measurement-lab"]
+deliverables:
+  - "Unified system architecture document"
+  - "Integrated components and interfaces"
+  - "Cross-component test suite"
+  - "Integrated experiment report with metrics"
+  - "Reproducibility package"
+  - "Final research report"
 relatedProjects: []
 researchQuestion: "How do numerical representation, memory safety and measurement reliability interact in a computational system, and how can these properties be evaluated together?"
 resources:
@@ -151,31 +158,69 @@ Reliability emerges from interactions, not isolated components.
 
 ## 7. Technical specification
 
-Integrate components, build cross-component tests, run experiments and report.
+Build a small, well-defined computational system that combines three components drawn from earlier projects:
+
+1. **Numerical core** (from `number-system-toolkit` and `model-fitting-toolkit`): a set of numerical routines operating on binary64 values, with documented rounding behaviour and a known error budget.
+2. **Memory-safe C component** (from `c-memory-safety-lab`): a C module that processes the numerical data, compiled with sanitizers and a threat model.
+3. **Measurement layer** (from `cache-microbenchmark` and `hardware-measurement-lab`): a harness that times and samples the numerical and C components under controlled conditions.
+
+The system must expose a single reproducible entry point (a script or Make target) that runs the whole pipeline end to end and writes all artefacts to a results directory.
+
+Component interfaces:
+- Numerical core: functions `f(x) -> y` with documented pre/post-conditions and error bounds.
+- C component: a function `process(buffer, n) -> status` with input validation, bounds checks and a documented failure mode.
+- Measurement layer: a harness that records wall-clock time, CPU cycles (where available) and memory usage for each run.
+
+Cross-component tests:
+- Unit tests for each component in isolation.
+- Integration tests that feed numerical output into the C component and check invariants.
+- Property-based tests for numerical routines (monotonicity, symmetry, known values).
+- Fault-injection tests for the C component (out-of-range inputs, null pointers, oversized buffers).
 
 ## 8. Research methodology
 
-Define architecture, integrate, test interactions, measure and report.
+Research question: how do numerical representation, memory safety and measurement reliability interact in a computational system, and how can these properties be evaluated together?
+
+Method:
+- Define the architecture and interfaces first; freeze them before integration.
+- Establish a baseline: measure each component alone (numerical error, runtime, memory).
+- Integrate and measure the combined system; compare combined behaviour with the sum of baselines.
+- Vary one factor at a time: input distribution, input size, compiler optimisation level, sanitizer on/off.
+- Run each configuration at least 30 times; report median and inter-quartile range.
+- Record all raw measurements and the exact environment (compiler version, flags, CPU, seed).
+- Analyse interactions: does numerical error grow when the C component reorders operations? Does enabling sanitizers change timing enough to mask a regression?
+- State limitations: single machine, single compiler, small input sizes, no production load.
+
+Reproducibility: a single command rebuilds and reruns everything; all random inputs are seeded; all artefacts are versioned.
 
 ## 9. Milestones
 
-- Spring 2028 capstone.
+- Milestone 1 (weeks 1-3): Architecture and interfaces frozen; component stubs compile and pass smoke tests.
+- Milestone 2 (weeks 4-6): Numerical core and C component implemented with unit tests.
+- Milestone 3 (weeks 7-9): Measurement layer and integration tests; first end-to-end run.
+- Milestone 4 (weeks 10-12): Controlled experiments and interaction analysis.
+- Milestone 5 (weeks 13-14): Reproducibility verification and final report draft.
+- Milestone 6 (weeks 15-16): Final report, review and submission.
 
 ## 10. Deliverables
 
-- Integrated system.
-- Cross-component tests.
-- Report.
-- README.
+- Unified system architecture document.
+- Integrated components and interfaces.
+- Cross-component test suite.
+- Integrated experiment report with metrics.
+- Reproducibility package.
+- Final research report.
 
 ## 11. Assessment rubric
 
-- Integration.
-- Evaluation.
-- Documentation.
-- Tests.
-- Limitations.
+- Architecture clarity and interface design.
+- Integration test coverage and fault injection.
+- Quality of controlled experiments and metrics.
+- Quantitative analysis of interactions.
+- Reproducibility of results.
+- Clarity and defensibility of the final report.
+- Honest statement of limitations.
 
 ## 12. Status note
 
-Catalogued only. No progress or mastery is claimed.
+Catalogued only. No progress or mastery is claimed. Scheduled for Junior Fall 2028, after all prerequisite projects are complete.

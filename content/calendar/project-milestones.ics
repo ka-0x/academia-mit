@@ -1,0 +1,248 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Francis Nyoro//Project Milestones//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Project Milestones
+X-WR-TIMEZONE:Africa/Nairobi
+BEGIN:VEVENT
+UID:project-authorized-timing-measurement-framework@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20280904
+DTEND;VALUE=DATE:20280905
+SUMMARY:Authorized Timing-Measurement and Analysis Framework
+DESCRIPTION:Project milestone for Authorized Timing-Measurement and Analysis Framework.\\nprojectId: authorized-timing-measurement-framework\\nStatus: Upcoming\\nPeriod: 4 Sep 2028 – 12 Nov 2028 (Junior Fall 2028\, weeks 1–10)
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:authorized-timing-measurement-framework
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-c-memory-safety-lab@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Authorized C Memory-Safety Laboratory and Mitigation Guide
+DESCRIPTION:Project milestone for Authorized C Memory-Safety Laboratory and Mitigation Guide.\\nprojectId: c-memory-safety-lab\\nStatus: Upcoming\\nPeriod: Fall 2027\, 6 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:c-memory-safety-lab
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-cache-aware-matrix-kernel@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20280522
+DTEND;VALUE=DATE:20280523
+SUMMARY:Cache-Aware Matrix Kernel Benchmark with Roofline Model
+DESCRIPTION:Project milestone for Cache-Aware Matrix Kernel Benchmark with Roofline Model.\\nprojectId: cache-aware-matrix-kernel\\nStatus: Upcoming\\nPeriod: 22 May 2028 – 16 Jul 2028 (Summer 2028\, weeks 1–8)
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:cache-aware-matrix-kernel
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-cache-microbenchmark@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Cache and Memory Hierarchy Microbenchmark in C
+DESCRIPTION:Project milestone for Cache and Memory Hierarchy Microbenchmark in C.\\nprojectId: cache-microbenchmark\\nStatus: Upcoming\\nPeriod: Summer 2028\, 6 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:cache-microbenchmark
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-cross-language-numerical-audit@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:Cross-Language Numerical Representation Audit
+DESCRIPTION:Project milestone for Cross-Language Numerical Representation Audit.\\nprojectId: cross-language-numerical-audit\\nStatus: Upcoming\\nPeriod: Fall 2027\, deferred until prerequisites
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:cross-language-numerical-audit
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-digital-logic-toolkit@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Digital Logic and Boolean Function Toolkit
+DESCRIPTION:Project milestone for Digital Logic and Boolean Function Toolkit.\\nprojectId: digital-logic-toolkit\\nStatus: Upcoming\\nPeriod: Weeks 6-8 of Early Spring 2027
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:digital-logic-toolkit
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-ds-algo-harness@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Data Structure and Algorithm Performance Comparison Harness
+DESCRIPTION:Project milestone for Data Structure and Algorithm Performance Comparison Harness.\\nprojectId: ds-algo-harness\\nStatus: Upcoming\\nPeriod: Spring 2028\, 4 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:ds-algo-harness
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-graph-network-analysis-tool@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Graph Algorithms and Network Analysis Tool
+DESCRIPTION:Project milestone for Graph Algorithms and Network Analysis Tool.\\nprojectId: graph-network-analysis-tool\\nStatus: Upcoming\\nPeriod: Summer 2027\, recommended
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:graph-network-analysis-tool
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-hardware-measurement-lab@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Hardware Measurement and Data Acquisition Lab
+DESCRIPTION:Project milestone for Hardware Measurement and Data Acquisition Lab.\\nprojectId: hardware-measurement-lab\\nStatus: Upcoming\\nPeriod: Summer 2027\, deferred
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:hardware-measurement-lab
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-integrated-reliability-portfolio@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20280906
+DTEND;VALUE=DATE:20280907
+SUMMARY:Integrated Systems and Numerical Reliability Portfolio
+DESCRIPTION:Project milestone for Integrated Systems and Numerical Reliability Portfolio.\\nprojectId: integrated-reliability-portfolio\\nStatus: Upcoming\\nPeriod: 2028-09-06 to 2028-12-15 (Junior Fall 2028)
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:integrated-reliability-portfolio
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-materials-property-calculator@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Materials Property and Crystal Structure Calculator
+DESCRIPTION:Project milestone for Materials Property and Crystal Structure Calculator.\\nprojectId: materials-property-calculator\\nStatus: Upcoming\\nPeriod: Spring 2028\, 2 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:materials-property-calculator
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-mechanics-trajectory-simulator@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Classical Mechanics Trajectory and Energy Simulator
+DESCRIPTION:Project milestone for Classical Mechanics Trajectory and Energy Simulator.\\nprojectId: mechanics-trajectory-simulator\\nStatus: Upcoming\\nPeriod: Spring 2028\, 4 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:mechanics-trajectory-simulator
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-memory-safety-research-instrument@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:Memory-Safety Research Instrument for C Programs
+DESCRIPTION:Project milestone for Memory-Safety Research Instrument for C Programs.\\nprojectId: memory-safety-research-instrument\\nStatus: Upcoming\\nPeriod: Spring 2028\, 6 weeks
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:memory-safety-research-instrument
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-model-fitting-toolkit@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Numerical Model Fitting and Validation Toolkit
+DESCRIPTION:Project milestone for Numerical Model Fitting and Validation Toolkit.\\nprojectId: model-fitting-toolkit\\nStatus: Upcoming\\nPeriod: Summer 2027\, core quantitative project
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:model-fitting-toolkit
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-monte-carlo-simulation-toolkit@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Python Monte Carlo and Statistical Simulation Toolkit
+DESCRIPTION:Project milestone for Python Monte Carlo and Statistical Simulation Toolkit.\\nprojectId: monte-carlo-simulation-toolkit\\nStatus: Upcoming\\nPeriod: Summer 2027\, core quantitative project
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:monte-carlo-simulation-toolkit
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-number-system-toolkit@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Number-System and Numerical-Diagnostics Toolkit
+DESCRIPTION:Project milestone for Number-System and Numerical-Diagnostics Toolkit.\\nprojectId: number-system-toolkit\\nStatus: Upcoming\\nPeriod: 26 Apr 2027 – 16 May 2027 (inter-semester break + first 3 weeks of IAP 2027)
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:number-system-toolkit
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-reproducible-experiment-harness@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Reproducible Experiment and Backtest Harness
+DESCRIPTION:Project milestone for Reproducible Experiment and Backtest Harness.\\nprojectId: reproducible-experiment-harness\\nStatus: Upcoming\\nPeriod: Summer 2027\, core research project
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:reproducible-experiment-harness
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-secure-c-scanner@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Secure Coding Pattern Scanner for C Source
+DESCRIPTION:Project milestone for Secure Coding Pattern Scanner for C Source.\\nprojectId: secure-c-scanner\\nStatus: Upcoming\\nPeriod: IAP 2027\, weeks 1-4
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:secure-c-scanner
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-small-interpreter@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+SUMMARY:Small Interpreter with a Documented Memory Model
+DESCRIPTION:Project milestone for Small Interpreter with a Documented Memory Model.\\nprojectId: small-interpreter\\nStatus: Upcoming\\nPeriod: 4 Jan 2028 – 14 Feb 2028 (IAP 2028 + first 2 weeks of Spring 2028)
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:small-interpreter
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:project-tiny-language-evaluator@francis-nyoro
+DTSTAMP:20261228T062544Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Tiny Language Evaluator with Environment Model
+DESCRIPTION:Project milestone for Tiny Language Evaluator with Environment Model.\\nprojectId: tiny-language-evaluator\\nStatus: Upcoming\\nPeriod: Weeks 8-13 of Early Spring 2027
+CATEGORIES:Project
+X-STUDY-KIND:project
+X-PROJECT-ID:tiny-language-evaluator
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
