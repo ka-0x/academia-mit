@@ -263,6 +263,35 @@ const paletteSocials = links.socials.filter((social) => social.url).map((social)
           });
         }
 
+        /* Repair reveal for content rendered after first paint --------------
+           Astro client islands (React components with client:load) hydrate
+           after this script runs. Their [data-reveal] wrapper is empty at
+           first paint, so the IntersectionObserver above never fires and the
+           content stays at opacity 0. Re-check wrappers when the DOM changes. */
+        function revealElement(el) {
+          if (!el || el.classList.contains('is-revealed')) return false;
+          var rect = el.getBoundingClientRect();
+          if (rect.height <= 0) return false;
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight) return false;
+          el.classList.add('is-revealed');
+          if (el.hasAttribute('data-progress')) el.classList.add('is-filled');
+          if (el.hasAttribute('data-counter')) animateCounter(el);
+          try { if (typeof observer !== 'undefined' && observer) observer.unobserve(el); } catch (e) {}
+          return true;
+        }
+
+        function revealPending() {
+          var pending = document.querySelectorAll('[data-reveal]:not(.is-revealed), [data-progress]:not(.is-revealed), [data-counter]:not(.is-revealed)');
+          pending.forEach(revealElement);
+        }
+
+        if ('MutationObserver' in window) {
+          var revealMo = new MutationObserver(function () { revealPending(); });
+          revealMo.observe(document.body, { childList: true, subtree: true });
+        }
+
+        revealPending();
+
         /* Magnetic buttons ----------------------------------------------- */
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
           var magnets = document.querySelectorAll('.magnetic');
