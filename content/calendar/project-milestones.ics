@@ -20,8 +20,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:project-c-memory-safety-lab@francis-nyoro
 DTSTAMP:20261228T062544Z
-DTSTART;VALUE=DATE:20270405
-DTEND;VALUE=DATE:20270406
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
 SUMMARY:Authorized C Memory-Safety Laboratory and Mitigation Guide
 DESCRIPTION:Project milestone for Authorized C Memory-Safety Laboratory and Mitigation Guide.\\nprojectId: c-memory-safety-lab\\nStatus: Upcoming\\nPeriod: Fall 2027\, 6 weeks
 CATEGORIES:Project
@@ -44,8 +44,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:project-cache-microbenchmark@francis-nyoro
 DTSTAMP:20261228T062544Z
-DTSTART;VALUE=DATE:20270412
-DTEND;VALUE=DATE:20270413
+DTSTART;VALUE=DATE:20280522
+DTEND;VALUE=DATE:20280523
 SUMMARY:Cache and Memory Hierarchy Microbenchmark in C
 DESCRIPTION:Project milestone for Cache and Memory Hierarchy Microbenchmark in C.\\nprojectId: cache-microbenchmark\\nStatus: Upcoming\\nPeriod: Summer 2028\, 6 weeks
 CATEGORIES:Project
@@ -128,8 +128,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:project-materials-property-calculator@francis-nyoro
 DTSTAMP:20261228T062544Z
-DTSTART;VALUE=DATE:20270329
-DTEND;VALUE=DATE:20270330
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
 SUMMARY:Materials Property and Crystal Structure Calculator
 DESCRIPTION:Project milestone for Materials Property and Crystal Structure Calculator.\\nprojectId: materials-property-calculator\\nStatus: Upcoming\\nPeriod: Spring 2028\, 2 weeks
 CATEGORIES:Project
@@ -140,10 +140,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:project-mechanics-trajectory-simulator@francis-nyoro
 DTSTAMP:20261228T062544Z
-DTSTART;VALUE=DATE:20270315
-DTEND;VALUE=DATE:20270316
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
 SUMMARY:Classical Mechanics Trajectory and Energy Simulator
-DESCRIPTION:Project milestone for Classical Mechanics Trajectory and Energy Simulator.\\nprojectId: mechanics-trajectory-simulator\\nStatus: Upcoming\\nPeriod: Spring 2028\, 4 weeks
+DESCRIPTION:Project milestone for Classical Mechanics Trajectory and Energy Simulator.\\nprojectId: mechanics-trajectory-simulator\\nStatus: Upcoming\\nPeriod: Spring 2028\, 6 weeks
 CATEGORIES:Project
 X-STUDY-KIND:project
 X-PROJECT-ID:mechanics-trajectory-simulator
@@ -152,8 +152,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:project-memory-safety-research-instrument@francis-nyoro
 DTSTAMP:20261228T062544Z
-DTSTART;VALUE=DATE:20270608
-DTEND;VALUE=DATE:20270609
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
 SUMMARY:Memory-Safety Research Instrument for C Programs
 DESCRIPTION:Project milestone for Memory-Safety Research Instrument for C Programs.\\nprojectId: memory-safety-research-instrument\\nStatus: Upcoming\\nPeriod: Spring 2028\, 6 weeks
 CATEGORIES:Project
