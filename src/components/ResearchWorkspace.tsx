@@ -238,6 +238,70 @@ export default function ResearchWorkspace({ record, task }: Props) {
           </dl>
           <p className="tiny faint" style={{ marginTop: '0.4rem' }}><strong>Common mistakes:</strong> {plan.rubric.commonMistakes.join(" ")}</p>
           <p className="tiny faint" style={{ marginTop: '0.4rem' }}>{plan.sourceNote}</p>
+
+          {plan.realWorldProjects && plan.realWorldProjects.length > 0 && (
+            <div style={{ marginTop: '1rem' }}>
+              <h4 className="ws-h3">Real-world research and engineering applications</h4>
+              {plan.realWorldProjects.map((p) => (
+                <article key={p.title} className="panel" style={{ padding: '0.9rem 1rem', marginTop: '0.5rem', background: 'rgba(127,127,127,0.06)' }}>
+                  <p className="card-kicker">{p.category} · {p.difficulty} · {p.readiness}</p>
+                  <h5 style={{ margin: '0.2rem 0 0.4rem', fontSize: '1rem' }}>{p.title}</h5>
+                  <p className="small"><strong>Real-world motivation:</strong> {p.motivation}</p>
+                  <p className="small"><strong>Research or technical reference:</strong> {p.reference}</p>
+                  <p className="small"><strong>Knowledge applied:</strong> {p.knowledgeApplied.join(', ')}</p>
+                  <p className="tiny faint"><strong>Prerequisites:</strong> {p.prerequisites.join('; ')}</p>
+                  <p className="tiny faint"><strong>Research objectives:</strong></p>
+                  <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                    {p.objectives.map((o, i) => <li key={i}>{o}</li>)}
+                  </ul>
+                  <p className="tiny faint"><strong>Implementation or investigation plan:</strong></p>
+                  <ol className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.2rem' }}>
+                    {p.plan.map((s, i) => <li key={i}>{s}</li>)}
+                  </ol>
+                  <p className="tiny faint"><strong>Expected deliverables:</strong></p>
+                  <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                    {p.deliverables.map((d, i) => <li key={i}>{d}</li>)}
+                  </ul>
+                  <p className="tiny faint"><strong>Validation criteria:</strong></p>
+                  <ul className="small" style={{ margin: '0.2rem 0 0.4rem', paddingLeft: '1.1rem' }}>
+                    {p.validation.map((v, i) => <li key={i}>{v}</li>)}
+                  </ul>
+                  <p className="small"><strong>Research value:</strong> {p.researchValue}</p>
+                  <p className="small"><strong>Portfolio value:</strong> {p.portfolioValue}</p>
+                  <p className="tiny faint"><strong>Further research:</strong> {p.furtherResearch.join(' ')}</p>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {plan.resourceLibrary && plan.resourceLibrary.length > 0 && (
+            <div style={{ marginTop: '1rem' }}>
+              <h4 className="ws-h3">Research and learning resources</h4>
+              {(['Essential Foundations','Core Academic References','Peer-Reviewed Research','Practical Implementation','Research Case Studies','Advanced and Further Reading'] as const).map((group) => {
+                const items = plan.resourceLibrary.filter((r) => r.group === group);
+                if (items.length === 0) return null;
+                return (
+                  <div key={group} style={{ marginTop: '0.6rem' }}>
+                    <p className="card-kicker">{group}</p>
+                    {items.map((r) => (
+                      <article key={`${r.title}-${r.url}`} className="panel" style={{ padding: '0.7rem 0.9rem', marginTop: '0.4rem', background: 'rgba(127,127,127,0.04)' }}>
+                        <p className="small" style={{ margin: 0 }}>
+                          <a className="text-link" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a>
+                          {r.author && <span className="faint"> — {r.author}{r.year ? `, ${r.year}` : ''}</span>}
+                        </p>
+                        <p className="tiny faint" style={{ margin: '0.2rem 0' }}>{r.type}{r.venue ? ` · ${r.venue}` : ''} · <strong>{r.priority}</strong></p>
+                        <p className="tiny" style={{ margin: '0.2rem 0' }}><strong>Teaches:</strong> {r.teaches}</p>
+                        <p className="tiny" style={{ margin: '0.2rem 0' }}><strong>Relevance:</strong> {r.relevance}</p>
+                        {r.chapters && r.chapters !== '—' && <p className="tiny faint" style={{ margin: '0.2rem 0' }}><strong>Chapters/sections:</strong> {r.chapters}</p>}
+                        {r.objectives.length > 0 && <p className="tiny faint" style={{ margin: '0.2rem 0' }}><strong>Supports objectives:</strong> {r.objectives.join('; ')}</p>}
+                        {r.connectionToProjects && <p className="tiny faint" style={{ margin: '0.2rem 0' }}><strong>Connection to projects:</strong> {r.connectionToProjects}</p>}
+                      </article>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
       ))}
 

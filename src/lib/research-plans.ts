@@ -15,6 +15,8 @@ export interface ResearchProjectStage {
   requirements: string[];
 }
 
+import { extrasFor, type RealWorldProject, type LibraryResource } from './research-extras.ts';
+
 export interface ResearchProjectSpec {
   title: string;
   researchConnection: string;
@@ -27,6 +29,7 @@ export interface ResearchProjectSpec {
   extensions: string[];
   stages: ResearchProjectStage[];
 }
+
 
 export interface ResearchRubricDimension {
   dimension: string;
@@ -48,6 +51,8 @@ export interface ResearchPlan {
   references: { label: string; url: string }[];
   deliverables: string[];
   projects: ResearchProjectSpec[];
+  realWorldProjects: RealWorldProject[];
+  resourceLibrary: LibraryResource[];
   rubric: {
     dimensions: ResearchRubricDimension[];
     partialMastery: string;
@@ -87,6 +92,8 @@ export interface PlanSeed {
   connections?: string[];
   commonMistakes?: string[];
   project: SeedProject;
+  realWorldProjects?: RealWorldProject[];
+  resourceLibrary?: LibraryResource[];
 }
 
 function splitList(value: string): string[] {
@@ -103,6 +110,9 @@ export function buildResearchPlan(seed: PlanSeed, allSeeds: PlanSeed[], resource
   const next = allSeeds.find((s) => s.discipline === discipline && s.week === week + 1);
   const p = seed.project;
   const essential = splitList(seed.prereq);
+  const extras = extrasFor(seed.discipline, seed.week);
+  const realWorldProjects = seed.realWorldProjects ?? extras.realWorldProjects;
+  const resourceLibrary = seed.resourceLibrary ?? extras.resourceLibrary;
 
   const connections = [
     `Builds on ${seed.projectPathway}.`,
@@ -192,6 +202,8 @@ export function buildResearchPlan(seed: PlanSeed, allSeeds: PlanSeed[], resource
     references: resources.length > 0 ? resources : seed.resources.map(([label, url]) => ({ label, url })),
     deliverables,
     projects: [project],
+    realWorldProjects,
+    resourceLibrary,
     rubric: {
       dimensions,
       notYet: 'The core question is not answered and no reproducible evidence exists. Re-read the primary source, restate the definitions, and complete the core implementation first.',
