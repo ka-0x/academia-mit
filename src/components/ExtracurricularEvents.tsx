@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { withBase } from '../lib/url';
 import {
   CATEGORY_LABELS,
   EXTRACURRICULAR_CATEGORIES,
@@ -83,7 +84,7 @@ export default function ExtracurricularEvents() {
     const onChange = () => refresh();
     window.addEventListener('activities-changed', onChange);
     window.addEventListener('storage', onChange);
-    fetch('/activity-events.json')
+    fetch(withBase('/activity-events.json'))
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && Array.isArray(data.events)) setAcademic(data.events);

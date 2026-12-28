@@ -1,9 +1,10 @@
 ---
 // Global floating activity panel. Included once in BaseLayout, so every page
 // has the same NOW / UP NEXT / COMING UP cards from the shared event model.
+import { withBase } from '../lib/url';
 ---
 
-<aside class="ap" data-ap aria-label="Current and upcoming activities">
+<aside class="ap" data-ap data-src={withBase('/activity-events.json')} aria-label="Current and upcoming activities">
   <button class="ap-fab" type="button" data-ap-toggle aria-expanded="false" aria-controls="activity-panel-body">
     <span class="ap-fab-dot" data-ap-dot aria-hidden="true"></span>
     <span class="ap-fab-label"><span data-ap-fab-label>Activity</span></span>
@@ -21,8 +22,8 @@
       <p class="ap-empty">Loading activities…</p>
     </div>
     <footer class="ap-foot">
-      <a href="/curriculum#calendar" class="ap-foot-link">Open calendar</a>
-      <a href="/curriculum#extracurricular" class="ap-foot-link">Manage events</a>
+      <a href={withBase('/curriculum#calendar')} class="ap-foot-link">Open calendar</a>
+      <a href={withBase('/curriculum#extracurricular')} class="ap-foot-link">Manage events</a>
     </footer>
   </section>
 </aside>
@@ -300,6 +301,7 @@
     pickActivities,
     type ActivityEvent,
   } from '../lib/activities';
+  import { withBase } from '../lib/url';
 
   const root = document.querySelector<HTMLElement>('[data-ap]');
   if (root) {
@@ -337,15 +339,16 @@
       toggle.setAttribute('aria-expanded', String(!min));
     };
 
+    const TZ = 'Africa/Nairobi';
     const fmtTime = (ms: number) =>
-      new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      new Date(ms).toLocaleTimeString([], { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
+    const dayKey = (ms: number) =>
+      new Date(ms).toLocaleDateString('en-CA', { timeZone: TZ });
     const fmtWhen = (ms: number) => {
-      const d = new Date(ms);
-      const today = new Date();
-      const sameDay = d.toDateString() === today.toDateString();
-      const tomorrow = new Date(today);
-      tomorrow.setDate(today.getDate() + 1);
-      const day = sameDay ? 'Today' : d.toDateString() === tomorrow.toDateString() ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+      const dKey = dayKey(ms);
+      const todayKey = dayKey(Date.now());
+      const tomorrowKey = dayKey(Date.now() + 86400000);
+      const day = dKey === todayKey ? 'Today' : dKey === tomorrowKey ? 'Tomorrow' : new Date(ms).toLocaleDateString([], { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' });
       return `${day} ${fmtTime(ms)}`;
     };
     const esc = (s: string) =>
@@ -354,7 +357,7 @@
     const allEvents = () => mergeEvents(academic, loadCustomEvents());
     const eventLinks = (ev: ActivityEvent) => {
       const links: [string, string][] = [];
-      if (ev.source === 'academic') return [['Calendar', '/curriculum#calendar']] as [string, string][];
+      if (ev.source === 'academic') return [['Calendar', withBase('/curriculum#calendar')]] as [string, string][];
       if (ev.meetingUrl) links.push(['Meeting link', ev.meetingUrl]);
       if (ev.registrationUrl) links.push(['Register', ev.registrationUrl]);
       if (ev.websiteUrl) links.push(['Event website', ev.websiteUrl]);
@@ -397,7 +400,7 @@
       const now = Date.now();
       const events = allEvents();
       const state = pickActivities(events, now);
-      clock.textContent = `${new Date(now).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })} · ${fmtTime(now)}`;
+      clock.textContent = `${new Date(now).toLocaleDateString([], { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' })} · ${fmtTime(now)}`;
       const current = state.now[0] ?? null;
       let html = cardHtml('Now', current, 'now', now);
       if (state.now.length > 1) {
@@ -424,7 +427,8 @@
 
     const loadAcademic = async () => {
       try {
-        const res = await fetch('/activity-events.json', { headers: { Accept: 'application/json' } });
+        const src = root.dataset.src || withBase('/activity-events.json');
+        const res = await fetch(src, { headers: { Accept: 'application/json' } });
         if (res.ok) {
           const data = (await res.json()) as { events?: ActivityEvent[] };
           if (Array.isArray(data.events)) academic = data.events;
