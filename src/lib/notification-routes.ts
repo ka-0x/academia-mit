@@ -1,4 +1,4 @@
-export type RoutableNotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review';
+export type RoutableNotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project';
 
 /** Whether a summary is a generated study-plan block ("Course — Activity"). */
 export function isStudySummary(summary: string): boolean {
@@ -10,7 +10,9 @@ export function notificationKindFor(
   summary: string,
   course: string | null,
   isRegistrar: boolean,
+  projectSlug: string | null = null,
 ): RoutableNotificationKind {
+  if (projectSlug) return 'project';
   const s = String(summary || '').trim();
   if (/^Quant Research\b/.test(s)) return 'quant';
   if (/^Security Research\b/.test(s)) return 'security';
@@ -27,9 +29,13 @@ export function notificationKindFor(
 export interface NotificationRouteContext {
   courseSlug?: string | null;
   researchId?: string | null;
+  projectSlug?: string | null;
 }
 
 export function notificationUrlFor(kind: RoutableNotificationKind, ctx: NotificationRouteContext): string {
+  if (kind === 'project') {
+    return ctx.projectSlug ? `/projects/${ctx.projectSlug}` : '/projects';
+  }
   if (kind === 'quant' || kind === 'security' || kind === 'review') {
     return ctx.researchId ? `/research/programme/${ctx.researchId}` : '/research#research-programme';
   }

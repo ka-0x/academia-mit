@@ -5,6 +5,7 @@ import { getSemester } from './site';
 import { makeActivityId } from './workspace';
 import { researchIdFromUid } from './research';
 import { notificationKindFor, notificationUrlFor } from './notification-routes';
+import { projectSlugFromSummary, projectSlugFromId } from './project-registry';
 
 /**
  * Builds the reminder list for the notification bell in the header.
@@ -17,7 +18,7 @@ import { notificationKindFor, notificationUrlFor } from './notification-routes';
  * browser knows the reader's current time.
  */
 
-export type NotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review';
+export type NotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project';
 
 export interface ReminderItem {
   id: string;
@@ -33,6 +34,8 @@ export interface ReminderItem {
   location?: string | null;
   /** First objective line of a generated study-plan event. */
   objective?: string | null;
+  /** Stable slug of an associated capstone project, when present. */
+  projectSlug?: string | null;
   /** Path without the site base, for example /classes/6-100a. */
   url: string;
 }
@@ -170,7 +173,12 @@ export async function getNotifications(): Promise<NotificationsData> {
       const summary = event.summary.trim();
       if (!summary) continue;
       const { course } = courseOf(summary, codes);
-      const kind = notificationKindFor(summary, course, isRegistrar);
+      // Resolve an explicit project reference from the event summary or a
+      // "projectId:" line in the description, falling back to the registered
+      // capstone titles.
+      const explicitProject = /(?:^|\n)\s*projectId\s*:\s*([a-z0-9-]+)/i.exec(event.description || '')?.[1];
+      const projectSlug = projectSlugFromSummary(summary) ?? (explicitProject ? projectSlugFromId(explicitProject) ?? explicitProject : null);
+      const kind = notificationKindFor(summary, course, isRegistrar, projectSlug);
       const isResearchKind = kind === 'quant' || kind === 'security' || kind === 'review';
       const isStudyKind = kind === 'study';
       const objective = isResearchKind || isStudyKind ? objectiveOf(event.description) : undefined;
@@ -182,7 +190,7 @@ export async function getNotifications(): Promise<NotificationsData> {
       // and class reminders open the matching course page. Never route a class
       // study event to a research page that does not exist.
       const courseSlug = course ? slugByCode.get(course.toLowerCase()) ?? null : null;
-      const url = notificationUrlFor(kind, { courseSlug, researchId: researchIdFromUid(event.uid) });
+      const url = notificationUrlFor(kind, { courseSlug, researchId: researchIdFromUid(event.uid), projectSlug });
       const item: ReminderItem = {
         id: `c-${hash(`${source.id}|${event.uid}|${event.start}|${summary}`)}`,
         kind,
@@ -193,6 +201,7 @@ export async function getNotifications(): Promise<NotificationsData> {
         allDay: event.allDay,
         location: event.location || null,
         objective,
+        projectSlug,
         url,
       };
       items.push(item);

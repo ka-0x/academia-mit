@@ -1,0 +1,160 @@
+---
+title: "Authorized Timing-Measurement and Analysis Framework"
+summary: "A reusable, reproducible measurement harness and statistical analysis tool for timing and side-effect leakage on the student's own code, with a threat model, methodology, results and a defensive mitigation evaluation."
+tags: ["capstone", "security", "timing", "side-channel", "statistics", "measurement"]
+date: 2028-09-04
+status: "Upcoming"
+level: "Level 4 (Research-grade integration)"
+category: "Research-grade integration (security + statistics)"
+eecsSubjects: ["6.1903", "6.1910", "6.5900", "6.1800", "6.1810", "6.1400"]
+mathSubjects: ["18.600", "18.650", "6.437"]
+duration: "10 weeks, ~12 h/week (≈ 120 h)"
+scheduledPeriod: "4 Sep 2028 – 12 Nov 2028 (Junior Fall 2028, weeks 1–10)"
+realWorldRelevance: "Security research and defensive engineering need rigorous, reproducible measurement of timing and side effects, on code you own, to understand and mitigate information leakage. The project builds measurement discipline and statistical analysis, not an attack."
+deliverables:
+  - "Measurement harness timing a provided function under controlled conditions"
+  - "At least two statistical tests (e.g., t-test and a non-parametric test)"
+  - "Leakage measurement on a self-owned example with effect size and confidence"
+  - "Evaluation of one mitigation with quantified cost"
+  - "6–8 page report: threat model, methodology, results, limitations, defensive recommendation"
+  - "README"
+progress: 0
+tech: ["C/C++", "Python (scipy optional)", "perf (optional)"]
+sample: false
+featured: false
+---
+
+## Project overview
+
+Authorized Timing-Measurement and Analysis Framework is a Level 4 research-grade integration capstone. It builds a measurement harness that times a provided function under controlled conditions, implements at least two statistical tests to decide whether two timing distributions differ, measures leakage on a small self-owned example, evaluates one mitigation and quantifies its cost, and writes a 6–8 page report. Scope guard: all measurements are performed on the student's own code or on provided, isolated lab binaries. No live systems, no unauthorized targets.
+
+## Research and engineering motivation
+
+Real-world problem: security research and defensive engineering need rigorous, reproducible measurement of timing and side effects, on code you own, to understand and mitigate information leakage. The project builds measurement discipline and statistical analysis, not an attack. It complements the security research programme (S1–S4) by providing a reusable measurement tool and a defensible methodology; it does not duplicate CTF work or vulnerability reproduction on systems not owned.
+
+## Real-world problem and relevance
+
+Defensive security engineering requires measuring and mitigating information leakage without overclaiming. The project builds a reusable measurement tool and a defensible methodology, complementing the security research programme without duplicating it.
+
+## Academic objectives
+
+1. Build a measurement harness that times a provided function under controlled conditions (fixed inputs, warm-up, repeated trials, pinned core where possible).
+2. Implement at least two statistical tests (e.g., t-test and a non-parametric test) to decide whether two timing distributions differ.
+3. Measure leakage on a small, self-owned example (e.g., a table lookup vs a constant-time comparison) and report effect size and confidence.
+4. Evaluate one mitigation (e.g., constant-time rewrite) and quantify its cost.
+5. Write a 6–8 page report: threat model, methodology, results, limitations, defensive recommendation.
+
+## Knowledge applied
+
+Previously covered (by placement, Junior Fall 2028):
+
+- 6.1903, 6.1910 — C, assembly, architecture, memory hierarchy.
+- 6.5900 — microarchitecture, caches.
+- 6.1800/6.1810 — OS, processes, scheduling (if available).
+- 18.600/18.650 — probability, statistics, inference.
+- 6.437 — inference and information (if taken).
+- 6.1400 — computability/complexity (for reasoning about leakage).
+- Security research S1–S4 — threat modelling, local labs.
+
+Knowledge requiring further mastery: statistical experimental design, timing-measurement pitfalls (warm-up, noise, core migration), responsible disclosure.
+
+New knowledge introduced: high-resolution timing, experimental design for side channels, statistical distinguishability tests, leakage metrics, mitigation evaluation. Introduced via authorized academic material and a reading list.
+
+## EECS subject connections
+
+- 6.1903 — Introduction to Low-Level Programming in C and Assembly.
+- 6.1910 — Computation Structures.
+- 6.5900 — Computer System Architecture.
+- 6.1800 / 6.1810 — Computer Systems Engineering / Operating System Engineering.
+- 6.1400 — Foundations of Computer Science (computability/complexity).
+- Security research S1–S4 — threat modelling, local labs.
+
+## Mathematics subject connections
+
+- 18.600 — Probability and Random Variables.
+- 18.650 — Statistics for Applications.
+- 6.437 — Inference and Information.
+
+## Previous knowledge and prerequisites
+
+Prerequisites complete by placement: 6.1903, 6.1910, 6.5900, 6.1800/6.1810, 18.600/18.650, 6.437, 6.1400, security research S1–S4. Level 4, intentionally placed late; a Level 5 (independent research) capstone is left as a future opportunity.
+
+## Knowledge to be acquired
+
+- High-resolution timing.
+- Experimental design for side channels.
+- Statistical distinguishability tests.
+- Leakage metrics.
+- Mitigation evaluation and cost quantification.
+
+## Interdisciplinary integration
+
+EECS: microarchitecture, OS scheduling, measurement, tooling. Mathematics: probability, statistics, hypothesis testing, information-theoretic leakage metrics. The statistics decide whether an observed timing difference is real or noise; the architecture explains where it comes from.
+
+## Technical scope and proposed architecture
+
+- Components: harness, statistical module, experiment scripts, raw data, report.
+- Tools: C/C++, Python (scipy optional; if unavailable, implement tests by hand), perf (optional).
+- Leave open: which mitigation, which statistical tests, whether to add a visualization.
+
+## Research methodology
+
+- Literature review: authorized academic papers on timing channels and constant-time programming (introduced); CS:APP; 6.5900 notes.
+- Hypothesis: the vulnerable version leaks timing information distinguishable by the tests; the mitigated version does not (at a chosen threshold).
+- Baseline: a non-leaking reference implementation.
+- Metrics: p-value, effect size, number of trials to distinguish, overhead of mitigation.
+- Limitations: results are environment-specific; no claim about real systems; measurement noise.
+
+## Implementation plan
+
+1. Read authorized material on timing channels and constant-time programming.
+2. Build the measurement harness with controlled conditions.
+3. Implement at least two statistical tests.
+4. Measure leakage on a self-owned example.
+5. Evaluate one mitigation and quantify its cost.
+6. Write the report with threat model, methodology, results, limitations, recommendation.
+7. Verify reproducibility on the author's machine.
+
+## Deliverables
+
+Harness, statistical module, raw data, report, README. Success = reproducible on the author's machine, report defends the leakage/mitigation claim with numbers and states limitations.
+
+## Assessment and grading rubric
+
+- Mathematical correctness (statistics, metrics) — 25
+- Technical correctness (measurement, harness) — 20
+- Engineering quality (reproducibility, README) — 15
+- Depth of understanding (live explanation) — 15
+- Research methodology (threat model, baseline, limitations) — 15
+- Documentation/report — 10
+- Penalties: any scope beyond authorized local code caps at 0 and is a failure; a project that claims a real-system vulnerability without authorization fails.
+
+## Research and learning resources
+
+- Authorized academic papers on timing channels and constant-time programming (introduced with a reading list).
+- CS:APP memory and performance material.
+- 6.5900 architecture notes.
+- Grinstead & Snell / MIT 18.600-style statistics material.
+
+## Related projects and future extensions
+
+- Extend to cache or power side channels (requires more advanced hardware access — future).
+- Contribute measurement methodology to the security research programme's lab template.
+- Formal verification of constant-time code (Level 5).
+
+## Professional and research value
+
+Demonstrates: security research discipline, statistical reasoning, defensive engineering, responsible scope. Evidence: threat model, raw data, reproducible harness, defended mitigation with cost.
+
+## Calendar placement and milestones
+
+- Placement: 4 Sep 2028 – 12 Nov 2028 (Junior Fall 2028, weeks 1–10), or later.
+- Milestones (within the 10 weeks): threat model and literature review; harness; statistical module; leakage measurement; mitigation evaluation; report.
+
+## Status note
+
+No calendar activity or task record exists for this capstone yet, so its status is "Upcoming".
+
+## Scope guard
+
+All measurements are performed on the student's own code or on provided, isolated lab binaries. No live systems, no unauthorized targets. Any scope beyond authorized local code caps the project at 0 and is a failure.

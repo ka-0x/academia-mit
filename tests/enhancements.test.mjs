@@ -65,6 +65,7 @@ test('every notification kind resolves to its correct route family', () => {
     ['quant', { researchId: 'study-2027-01-04-2' }],
     ['security', { researchId: 'study-2027-01-04-3' }],
     ['review', { researchId: 'study-2027-01-10-89' }],
+    ['project', { projectSlug: 'cache-aware-matrix-kernel' }],
   ];
   for (const [kind, ctx] of cases) {
     const url = notificationUrlFor(kind, ctx);
@@ -74,6 +75,8 @@ test('every notification kind resolves to its correct route family', () => {
       assert.ok(recordIds.has(path.slice('/research/programme/'.length)), `missing research page for ${url}`);
     } else if (['class', 'due', 'exam', 'study'].includes(kind)) {
       assert.ok(classSlugs.has(path.slice('/classes/'.length)), `missing class page for ${url}`);
+    } else if (kind === 'project') {
+      assert.ok(path.startsWith('/projects/'), `${kind} -> ${url}`);
     } else {
       assert.equal(url, '/curriculum#calendar');
     }

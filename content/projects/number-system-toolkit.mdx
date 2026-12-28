@@ -1,0 +1,156 @@
+---
+title: "Number-System and Numerical-Diagnostics Toolkit"
+summary: "A small, tested, documented tool that converts between decimal, binary, two's-complement and IEEE 754 binary64 representations and diagnoses floating-point error, built to make representation failure modes visible and measurable."
+tags: ["capstone", "number-systems", "numerical-reliability", "c", "python"]
+date: 2027-04-26
+status: "Upcoming"
+level: "Undergraduate, Level 1 (Foundational integration)"
+category: "Foundational integration (engineering + mathematical reasoning)"
+eecsSubjects: ["6.100", "6.1903", "6.001", "CS106B"]
+mathSubjects: ["Math 1A/1B", "8.012"]
+duration: "3 weeks, ~12–15 h/week (≈ 40 h total)"
+scheduledPeriod: "26 Apr 2027 – 16 May 2027 (inter-semester break + first 3 weeks of IAP 2027)"
+realWorldRelevance: "Software that handles money, counts, indices or sensor readings silently produces wrong answers because of integer overflow, two's-complement wrap-around or floating-point non-exactness. This affects financial systems, embedded controllers and data pipelines. The errors are invisible until they cause a failure."
+deliverables:
+  - "Working C and Python code (convert + diag)"
+  - "Test suite (C and Python), ≥ 10 cases including boundaries and 0.1"
+  - "README with build/run instructions"
+  - "2-page technical note: where representation silently changes a value"
+  - "One table and one diagram"
+progress: 0
+tech: ["C", "Python", "gcc", "pytest/unittest"]
+sample: false
+featured: false
+---
+
+## Project overview
+
+Number-System and Numerical-Diagnostics Toolkit is a Level 1 foundational integration capstone. It is a small, verifiable, documented tool that makes integer and floating-point representation failure modes visible and measurable. It produces a working C and Python implementation, a test suite, a README and a short technical note defending a 0.5-ulp claim with evidence.
+
+## Research and engineering motivation
+
+Real-world problem: software that handles money, counts, indices or sensor readings silently produces wrong answers because of integer overflow, two's-complement wrap-around, or floating-point non-exactness. This affects financial systems, embedded controllers and data pipelines. The problem matters because the errors are invisible until they cause a failure. It is technically interesting because representation, precision and rounding interact in non-obvious ways. It is appropriate at this stage because it uses only Python, C, precalculus algebra and classical mechanics vectors, all of which are in progress or completed by the end of Early Spring 2027. It is more valuable than a coursework assignment because it requires a working, tested, documented tool plus a written analysis, not just exercises.
+
+## Real-world problem and relevance
+
+The toolkit targets the silent failure mode of numerical representation: a value that changes on round-trip through a different representation, or a computation whose error exceeds the representable spacing. Financial systems, embedded controllers and data pipelines are affected because they routinely mix integer counts with floating-point measurements. The tool makes these changes observable, testable and explainable.
+
+## Academic objectives
+
+1. Implement a converter that, given a decimal input, prints its binary, two's-complement (8/16/32/64-bit) and IEEE 754 binary64 representations, and converts back.
+2. Implement a diagnostic that reports absolute and relative error of a computation versus an exact (Fraction/Decimal) reference, and ulp spacing at a given magnitude.
+3. Produce a test suite with at least 10 cases including boundary values, negative numbers, and a known non-exact value (0.1).
+4. Write a 2-page technical note "Where integer and floating-point representation silently changes a value," with one table and one diagram.
+5. Build and run cleanly with `gcc -Wall -Wextra -Wconversion -fsanitize=undefined` and a Python test command.
+
+## Knowledge applied
+
+Previously covered (by end of Early Spring 2027):
+
+- 6.100 — Python variables, arithmetic, functions, lists, loops; used to build the Python side and the test harness.
+- 6.1903 — C programming, pointers, memory representation, stack/heap, assembly, machine-level instructions; used for the C side and for explaining representation in memory.
+- 6.001 — abstraction, data, procedures, interpreters; used to structure the converter as composable functions.
+- CS106B — abstractions, data structures; used for the CLI and test organization.
+- Math 1A/1B — algebra, functions, number systems; used for conversion formulas and error bounds.
+- 8.012 — vectors, coordinates; used lightly for the "magnitude/ulp spacing" view.
+- ENGR 40M — binary numbers and codes; used for the bit-level explanation.
+
+Previously practised: none verified at the checkpoint; treat all as "to be practised during the capstone."
+
+Knowledge requiring further mastery: C undefined behaviour, compiler warnings, reproducible builds.
+
+New knowledge introduced by the project: IEEE 754 binary64 layout (sign/exponent/significand/bias), ulp spacing, two's complement, integer conversion rules, a minimal CLI and test harness. These are introduced with a learning pathway (CS:APP Ch. 2, Python docs) rather than assumed.
+
+## EECS subject connections
+
+- 6.100 — Introduction to Computer Science Programming in Python (Python side, test harness).
+- 6.1903 — Introduction to Low-Level Programming in C and Assembly (C side, memory representation).
+- 6.001 — Structure and Interpretation of Computer Programs (composable converter structure).
+- CS106B — Programming Abstractions (CLI and test organization).
+
+## Mathematics subject connections
+
+- Math 1A/1B — Precalculus (conversion formulas, error bounds).
+- 8.012 — Classical Mechanics (vectors, coordinates, magnitude view).
+
+## Previous knowledge and prerequisites
+
+Prerequisites are fully satisfied by the end of Early Spring 2027: Python (6.100), C/assembly (6.1903), SICP-style abstraction (6.001), C++ abstractions (CS106B), precalculus (Math 1A/1B), classical mechanics vectors (8.012), electronics binary codes (ENGR 40M). No calculus, linear algebra or probability is required.
+
+## Knowledge to be acquired
+
+- IEEE 754 binary64 layout (sign, exponent, significand, bias).
+- Ulp spacing and its dependence on magnitude.
+- Two's complement and integer conversion rules.
+- A minimal CLI and test harness in C and Python.
+- C undefined behaviour, compiler warnings, reproducible builds.
+
+## Interdisciplinary integration
+
+EECS side: C and Python implementation, memory representation, compilation with sanitizers, CLI design. Mathematics side: algebraic conversion between bases, exact versus approximate values, error magnitude. The two interact: the mathematical conversion formulas are implemented and then checked against the actual bit patterns produced by the compiler, so a mismatch reveals an implementation or assumption error.
+
+## Technical scope and proposed architecture
+
+- Components: `convert` (C, representation), `diag` (Python, error/ulp), `tests/` (C and Python), `README.md` (build/run).
+- Math formulation: binary64 = sign · 2^(e-1023) · 1.mantissa; two's complement = 2^n + x for negative x; ulp at magnitude m = 2^(floor(log2|m|)-52).
+- Tools: gcc, Python 3, pytest or unittest. No external libraries.
+- Design choices left open: CLI shape, output format, whether to add a small web/REPL front-end.
+
+## Research methodology
+
+- Literature review: CS:APP Ch. 2 (representation, two's complement, IEEE 754, conversions); Python floating-point tutorial; Goldberg (1991) (skim).
+- Hypothesis: for inputs in a given range, the round-trip conversion is exact iff the value is representable; otherwise error ≤ 0.5 ulp.
+- Baseline: Python's `float` and `struct` module behaviour.
+- Metrics: number of failing round-trips, max relative error, ulp distance.
+- Limitations: only binary64; no decimal floating point; no extended precision.
+
+## Implementation plan
+
+1. Read CS:APP Ch. 2 and the Python floating-point tutorial.
+2. Implement `convert` in C with representation printing and round-trip.
+3. Implement `diag` in Python with exact reference and ulp reporting.
+4. Write the test suite (≥ 10 cases).
+5. Build with sanitizers and fix warnings.
+6. Write the 2-page technical note with table and diagram.
+7. Review and final clean-clone verification.
+
+## Deliverables
+
+Working C and Python code, test suite, README, technical note (PDF/MD), one diagram. Success = all tests pass from a clean clone and the note defends the 0.5-ulp claim with evidence.
+
+## Assessment and grading rubric
+
+- Mathematical correctness (representation formulas, ulp) — 25
+- Technical correctness (round-trips, edge cases) — 20
+- Engineering quality (build, sanitizers, tests, README) — 20
+- Depth of understanding (can explain a failing case live) — 15
+- Research methodology (hypothesis, baseline, metrics, limitations) — 10
+- Documentation (note, diagram, citations) — 10
+- Penalties: a project that runs but cannot explain a failing case caps at 60.
+
+## Research and learning resources
+
+- CS:APP, Chapter 2 (Bryant & O'Hallaron) — representation, two's complement, IEEE 754, conversions.
+- Python floating-point tutorial (docs.python.org) — `float`, `struct`, `Fraction`, `Decimal`.
+- Goldberg (1991), "What Every Computer Scientist Should Know About Floating-Point Arithmetic" (skim).
+- MIT OCW 6.001 / 6.100 style material for abstraction and testing discipline.
+
+## Related projects and future extensions
+
+- Extended precision and decimal floating point (IEEE 754 decimal).
+- Formal verification of conversion routines (move toward Level 3/4).
+- Apply the toolkit to audit a real small financial calculation (supports Q1 research).
+
+## Professional and research value
+
+Demonstrates: C and Python competence, understanding of number representation, testing discipline, technical writing. Evidence: clean build with sanitizers, reproducible tests, a defended technical note. Does not claim employment or admission.
+
+## Calendar placement and milestones
+
+- Placement: 26 Apr 2027 – 16 May 2027 (inter-semester break + first 3 weeks of IAP 2027), or alternatively the first 3 weeks of Summer 2027 at reduced load.
+- Prerequisites complete by end of Early Spring 2027.
+- Milestones (within the 3 weeks): proposal/literature review; design; implementation; testing; report and demonstration.
+
+## Status note
+
+No calendar activity or task record exists for this capstone yet, so its status is "Upcoming". It is not derived from an assumption about progress; no subject is marked completed at the checkpoint and no mastery is verified.

@@ -9,6 +9,7 @@
 import { parseIcs } from './ics.ts';
 import { researchIdFromUid } from './research.ts';
 import { notificationKindFor, notificationUrlFor } from './notification-routes.ts';
+import { projectSlugFromSummary, projectSlugFromId } from './project-registry.ts';
 
 export type EventSource = 'academic' | 'manual' | 'ics';
 
@@ -29,6 +30,8 @@ export interface ActivityEvent {
   registrationUrl?: string;
   websiteUrl?: string;
   notes?: string;
+  /** Stable slug of an associated capstone project, when one exists. */
+  projectId?: string;
   /** Resolved internal/external destination, when one exists. */
   url?: string;
   source: EventSource;
@@ -197,11 +200,15 @@ export function eventFromIcsCalendar(
     }
   }
   const isRegistrar = /registrar/i.test(sourceId);
-  const kind = notificationKindFor(summary.trim(), courseCode, isRegistrar);
+  const explicitProject = /(?:^|\n)\s*projectId\s*:\s*([a-z0-9-]+)/i.exec(description || '')?.[1];
+  const projectSlug =
+    projectSlugFromSummary(summary.trim()) ??
+    (explicitProject ? projectSlugFromId(explicitProject) ?? explicitProject : null);
+  const kind = notificationKindFor(summary.trim(), courseCode, isRegistrar, projectSlug);
   const researchId =
     kind === 'quant' || kind === 'security' || kind === 'review' ? researchIdFromUid(uid) : null;
   const courseSlug = courseCode ? (courseSlugsByCode[courseCode] ?? null) : null;
-  const url = notificationUrlFor(kind, { courseSlug, researchId });
+  const url = notificationUrlFor(kind, { courseSlug, researchId, projectSlug });
   return {
     id: `academic:${sourceId}:${uid}:${startIso}`,
     uid: `${sourceId}:${uid}`,
@@ -217,6 +224,7 @@ export function eventFromIcsCalendar(
     sourceId,
     createdAt: 0,
     status: 'confirmed',
+    projectId: projectSlug ?? undefined,
     url,
   };
 }

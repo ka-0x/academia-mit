@@ -1,0 +1,152 @@
+---
+title: "Small Interpreter with a Documented Memory Model"
+summary: "A small language with a written grammar, a parser and interpreter, lexical scope with environment frames, one memory-management strategy and a documented operational semantics, demonstrating the step from writing programs to defining systems."
+tags: ["capstone", "interpreter", "language-implementation", "systems", "semantics"]
+date: 2028-01-04
+status: "Upcoming"
+level: "Level 2 (Intermediate engineering)"
+category: "Intermediate engineering (systems + abstraction)"
+eecsSubjects: ["6.001", "6.100", "6.1010", "6.1903", "6.1200", "CS106B"]
+mathSubjects: ["18.01", "18.02"]
+duration: "6 weeks, ~15 h/week (≈ 90 h)"
+scheduledPeriod: "4 Jan 2028 – 14 Feb 2028 (IAP 2028 + first 2 weeks of Spring 2028)"
+realWorldRelevance: "Understanding how a language actually executes (environments, evaluation, memory) is the foundation of compiler, OS and security work. Most students use languages without knowing their execution model. The project forces explicit design decisions about scope, evaluation order and memory."
+deliverables:
+  - "Lexer, parser, AST, evaluator, environment, memory manager"
+  - "Test suite of ≥ 20 programs including recursion, shadowing, closures"
+  - "3–5 page 'Language definition and operational semantics' note"
+  - "Memory-model note"
+  - "README"
+progress: 0
+tech: ["Python or C", "gcc", "pytest/unittest"]
+sample: false
+featured: false
+---
+
+## Project overview
+
+Small Interpreter with a Documented Memory Model is a Level 2 intermediate engineering capstone. It defines a small language, implements a parser and an interpreter producing an AST, implements lexical scope with environment frames and closures, implements one memory-management strategy, and writes a 3–5 page language definition and operational semantics note. It produces code, a test suite, a semantics note, a memory-model note and a README.
+
+## Research and engineering motivation
+
+Real-world problem: understanding how a language actually executes (environments, evaluation, memory) is the foundation of compiler, OS and security work. Most students use languages without knowing their execution model. The project forces explicit design decisions about scope, evaluation order and memory. It prepares for 6.1810 (OS), 6.1910 (architecture) and the security research programme, without duplicating them.
+
+## Real-world problem and relevance
+
+Language execution models underpin compilers, operating systems and security tooling. The project makes the execution model explicit and documented rather than implicit, which is the step from writing programs to defining systems.
+
+## Academic objectives
+
+1. Define a small language (arithmetic, conditionals, functions, let-bindings, lists) with a written grammar.
+2. Implement a parser and an interpreter in Python (or C) producing an AST.
+3. Implement lexical scope with environment frames and closures.
+4. Implement one memory-management strategy (reference counting or mark-and-sweep) and document it.
+5. Write a 3–5 page "Language definition and operational semantics" note.
+6. Pass a test suite of at least 20 programs including edge cases (recursion, shadowing, closures).
+
+## Knowledge applied
+
+Previously covered (by the placement window, assuming Summer 2027 complete):
+
+- 6.100, 6.1010 — programming abstractions, data structures, recursion.
+- 6.001 — SICP: substitution model, environments, metacircular evaluator, lazy evaluation.
+- 6.1903 — C memory model, stack/heap, pointers (for the "documented memory model" part).
+- 6.1200 — discrete math, logic, proofs (for the small formal semantics section).
+- CS106B — abstractions, recursion, collections.
+- 18.01/18.02 — for any numeric built-ins and complexity discussion.
+
+Knowledge requiring further mastery: parsing, AST design, garbage collection basics.
+
+New knowledge introduced: lexical analysis, recursive-descent parsing, AST, environment frames, a mark-and-sweep or reference-counting allocator, and a short operational-semantics note. Introduced via SICP and a standard text (introduced with a reading list).
+
+## EECS subject connections
+
+- 6.001 — Structure and Interpretation of Computer Programs (evaluator, environments).
+- 6.100 / 6.1010 — Introduction to CS Programming / Fundamentals of Programming (abstractions, data structures, recursion).
+- 6.1903 — Low-Level Programming in C and Assembly (memory model, stack/heap, pointers).
+- 6.1200 — Discrete Math and Probability (logic, proofs for semantics).
+- CS106B — Programming Abstractions (abstractions, recursion, collections).
+
+## Mathematics subject connections
+
+- 18.01 — Single Variable Calculus (numeric built-ins, complexity discussion).
+- 18.02 — Multivariable Calculus (numeric built-ins, complexity discussion).
+
+## Previous knowledge and prerequisites
+
+Prerequisites complete by the placement window: 6.100, 6.1010, 6.001, 6.1903, 6.1200, CS106B, 18.01/18.02. Capstone 2 must not be placed in Fall 2027 at full load; that term already has 78 units (~73 h/week). The January 2028 window is preferred.
+
+## Knowledge to be acquired
+
+- Lexical analysis and recursive-descent parsing.
+- AST design.
+- Environment frames and closures.
+- One memory-management strategy (reference counting or mark-and-sweep).
+- Small-step operational semantics.
+
+## Interdisciplinary integration
+
+EECS: parsing, AST, evaluation, memory management, C/Python implementation. Mathematics: formal rules for evaluation (small-step operational semantics), complexity of environment lookup. The semantics document makes the math explicit and checkable.
+
+## Technical scope and proposed architecture
+
+- Components: lexer, parser, AST, evaluator, environment, memory manager, test runner, semantics note.
+- Leave open: language choice (Python host vs C host), GC strategy, whether to add a REPL.
+
+## Research methodology
+
+- Literature review: SICP (evaluator chapters), a standard parsing reference (introduced).
+- Hypothesis: the interpreter agrees with the written semantics on all test programs.
+- Baseline: Python's own eval on equivalent expressions (where comparable).
+- Metrics: number of passing tests, memory usage on a recursive program, time to evaluate.
+- Limitations: no type system, no optimization, no concurrency.
+
+## Implementation plan
+
+1. Write the grammar and language definition.
+2. Implement the lexer and recursive-descent parser.
+3. Implement the AST and evaluator with environment frames.
+4. Implement closures and recursion.
+5. Implement one memory-management strategy and document it.
+6. Write the operational-semantics note.
+7. Build the test suite (≥ 20 programs) and verify.
+
+## Deliverables
+
+Code, test suite, semantics note, memory-model note, README. Success = all tests pass from clean clone and the semantics note is internally consistent with the implementation (checked by spot review).
+
+## Assessment and grading rubric
+
+- Mathematical correctness (semantics, scope rules) — 20
+- Technical correctness (evaluation, closures, recursion) — 25
+- Engineering quality (parser robustness, tests, README) — 20
+- Depth of understanding (live modification of the language) — 15
+- Research methodology (semantics note, limitations, baseline) — 10
+- Documentation — 10
+- Penalties: interpreter that runs but cannot explain closure capture caps at 60.
+
+## Research and learning resources
+
+- SICP, evaluator chapters (Abelson & Sussman) — substitution model, environments, metacircular evaluator.
+- A standard parsing reference (introduced with a reading list).
+- CS:APP memory-model material for the documented memory model.
+- MIT 6.001 / 6.100 style material.
+
+## Related projects and future extensions
+
+- Add a type checker (Level 3).
+- Compile to a small bytecode VM (Level 4).
+- Connect to 6.1810 OS project (implement a tiny OS syscall interface).
+
+## Professional and research value
+
+Demonstrates: language implementation, formal reasoning, memory management, testing. Evidence: semantics note, test suite, live demo of adding a feature.
+
+## Calendar placement and milestones
+
+- Placement: 4 Jan 2028 – 14 Feb 2028 (IAP 2028 + first 2 weeks of Spring 2028).
+- Milestones (within the 6 weeks): language definition and grammar; parser and AST; evaluator and environments; memory management; semantics note; testing and demonstration.
+
+## Status note
+
+No calendar activity or task record exists for this capstone yet, so its status is "Upcoming".

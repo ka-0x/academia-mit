@@ -24,6 +24,15 @@ const cards: ProjectCardData[] = sorted.map((project) => ({
   cover: project.data.cover,
   repo: project.data.repo,
   demo: project.data.demo,
+  level: project.data.level ?? null,
+  category: project.data.category ?? null,
+  eecsSubjects: project.data.eecsSubjects ?? [],
+  mathSubjects: project.data.mathSubjects ?? [],
+  duration: project.data.duration ?? null,
+  scheduledPeriod: project.data.scheduledPeriod ?? null,
+  deliverables: project.data.deliverables ?? [],
+  realWorldRelevance: project.data.realWorldRelevance ?? null,
+  progress: project.data.progress ?? 0,
 }));
 ---
 

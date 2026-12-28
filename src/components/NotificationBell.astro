@@ -86,6 +86,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     quant: 'Quant research',
     security: 'Security research',
     review: 'Research review',
+    project: 'Capstone project',
   };
 
   const READ_KEY = 'fn-notif-read-v1';
@@ -286,6 +287,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             place.textContent = item.location;
             link.appendChild(place);
           }
+
+          link.addEventListener('click', () => {
+            const set = readSet(READ_KEY);
+            if (!set.has(item.id)) {
+              set.add(item.id);
+              writeSet(READ_KEY, set);
+              refreshBadge();
+            }
+          });
 
           li.appendChild(link);
           ul.appendChild(li);

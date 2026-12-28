@@ -106,9 +106,24 @@ const jsonLd = {
           <dl class="detail-list" style="margin-top: 0; padding-top: 0; border-top: 0;">
             <div><dt>Status</dt><dd>{data.status}</dd></div>
             <div><dt>Date</dt><dd>{formatDate(data.date)}</dd></div>
+            {data.level && <div><dt>Level</dt><dd>{data.level}</dd></div>}
+            {data.category && <div><dt>Category</dt><dd>{data.category}</dd></div>}
+            {data.eecsSubjects && data.eecsSubjects.length > 0 && <div><dt>EECS subjects</dt><dd>{data.eecsSubjects.join(', ')}</dd></div>}
+            {data.mathSubjects && data.mathSubjects.length > 0 && <div><dt>Math subjects</dt><dd>{data.mathSubjects.join(', ')}</dd></div>}
+            {data.duration && <div><dt>Duration</dt><dd>{data.duration}</dd></div>}
+            {data.scheduledPeriod && <div><dt>Scheduled period</dt><dd>{data.scheduledPeriod}</dd></div>}
             <div><dt>Stack</dt><dd>{data.tech.length > 0 ? data.tech.join(', ') : 'Not listed'}</dd></div>
             <div><dt>Tags</dt><dd>{data.tags.join(', ')}</dd></div>
+            {typeof data.progress === 'number' && <div><dt>Progress</dt><dd>{data.progress}%</dd></div>}
           </dl>
+          {data.deliverables && data.deliverables.length > 0 && (
+            <div class="panel-flat" style="padding: 1.1rem; margin-top: 0.8rem;">
+              <p class="card-kicker" style="margin-bottom: 0.5rem;">Main deliverables</p>
+              <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.85rem;">
+                {data.deliverables.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          )}
           {!data.repo && !data.demo && <p class="tiny faint" style="margin-top: 0.75rem;">No repository or demo link is attached yet.</p>}
         </div>
       </aside>
