@@ -25,11 +25,11 @@ academicDates:
   - session: "Fall Transition"
     level: "Sophomore"
     start: "September 6, 2027"
-    end: "September 14, 2027"
-    duration: "9 days"
+    end: "September 8, 2027"
+    duration: "3 days"
   - session: "Fall 2027"
     level: "Sophomore"
-    start: "September 15, 2027"
+    start: "September 9, 2027"
     end: "—"
     duration: "Classes begin"
   - session: "IAP 2028"
@@ -254,7 +254,7 @@ terms:
   - label: "Fall 2027"
     level: "Sophomore"
     status: current
-    note: "Classes begin September 15, 2027. Fall transition September 6 – September 14, 2027. Sophomore term. 7 subjects, 78 units."
+    note: "Classes begin September 9, 2027. Fall transition September 6 – September 8, 2027. Sophomore term. 7 subjects, 78 units."
     subjects:
       - code: "18.02"
         title: "Multivariable Calculus"
