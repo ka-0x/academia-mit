@@ -7,6 +7,8 @@
  * provider so Google Calendar sync can be added later.
  */
 import { parseIcs } from './ics.ts';
+import { researchIdFromUid } from './research.ts';
+import { notificationKindFor, notificationUrlFor } from './notification-routes.ts';
 
 export type EventSource = 'academic' | 'manual' | 'ics';
 
@@ -27,6 +29,8 @@ export interface ActivityEvent {
   registrationUrl?: string;
   websiteUrl?: string;
   notes?: string;
+  /** Resolved internal/external destination, when one exists. */
+  url?: string;
   source: EventSource;
   sourceId?: string;
   /** ms timestamp when the event was created/imported locally. */
@@ -177,9 +181,27 @@ export function eventFromIcsCalendar(
   allDay: boolean,
   description: string,
   uid: string,
+  courseSlugsByCode: Record<string, string> = {},
 ): ActivityEvent {
   const category = classifyAcademic(summary, description);
   const course = /^([^—]+?)\s+—\s+/.exec(summary.trim())?.[1]?.trim();
+  // Resolve a destination using the same conventions as the notification bell.
+  const codes = Object.keys(courseSlugsByCode).sort((a, b) => b.length - a.length);
+  const lowerSummary = summary.trim().toLowerCase();
+  let courseCode: string | null = null;
+  for (const code of codes) {
+    const prefix = code.toLowerCase();
+    if (lowerSummary === prefix || lowerSummary.startsWith(`${prefix} `)) {
+      courseCode = code;
+      break;
+    }
+  }
+  const isRegistrar = /registrar/i.test(sourceId);
+  const kind = notificationKindFor(summary.trim(), courseCode, isRegistrar);
+  const researchId =
+    kind === 'quant' || kind === 'security' || kind === 'review' ? researchIdFromUid(uid) : null;
+  const courseSlug = courseCode ? (courseSlugsByCode[courseCode] ?? null) : null;
+  const url = notificationUrlFor(kind, { courseSlug, researchId });
   return {
     id: `academic:${sourceId}:${uid}:${startIso}`,
     uid: `${sourceId}:${uid}`,
@@ -195,6 +217,7 @@ export function eventFromIcsCalendar(
     sourceId,
     createdAt: 0,
     status: 'confirmed',
+    url,
   };
 }
 
@@ -202,6 +225,7 @@ export function academicEventsFromSources(
   sources: { id: string; ics: string }[],
   fromMs: number,
   toMs: number,
+  courseSlugsByCode: Record<string, string> = {},
 ): ActivityEvent[] {
   const out: ActivityEvent[] = [];
   for (const source of sources) {
@@ -213,7 +237,9 @@ export function academicEventsFromSources(
     }
     for (const ev of parsed.events) {
       if (ev.allDay) continue;
-      out.push(eventFromIcsCalendar(source.id, ev.summary, ev.start, ev.end, false, ev.description, ev.uid));
+      out.push(
+        eventFromIcsCalendar(source.id, ev.summary, ev.start, ev.end, false, ev.description, ev.uid, courseSlugsByCode),
+      );
     }
   }
   return out;

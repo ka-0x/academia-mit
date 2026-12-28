@@ -203,6 +203,19 @@ import { withBase } from '../lib/url';
     line-height: 1.3;
     word-break: break-word;
   }
+  .ap-card-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ap-card-title-link:hover {
+    color: var(--gold);
+    text-decoration: underline;
+  }
+  .ap-card-title-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
   .ap-card-meta {
     margin: 3px 0 0;
     color: var(--muted);
@@ -364,6 +377,16 @@ import { withBase } from '../lib/url';
       return links;
     };
 
+    const activityDestination = (ev: ActivityEvent): { href: string; external: boolean } | null => {
+      if (ev.source === 'academic') {
+        if (!ev.url) return null;
+        return { href: withBase(ev.url), external: false };
+      }
+      const href = ev.websiteUrl || ev.registrationUrl || ev.meetingUrl;
+      if (href) return { href, external: true };
+      return { href: withBase('/curriculum#extracurricular'), external: false };
+    };
+
     const cardHtml = (label: string, ev: ActivityEvent | null, kind: 'now' | 'next' | 'coming', now: number) => {
       if (!ev) {
         const message = kind === 'now' ? 'FREE TIME — no scheduled activity right now.' : kind === 'next' ? 'Nothing else scheduled.' : '';
@@ -386,7 +409,11 @@ import { withBase } from '../lib/url';
       const liveBadge = kind === 'now' ? '<span class="ap-live">LIVE</span>' : '';
       return `<article class="ap-card ${kind === 'now' ? 'is-now' : kind === 'next' ? 'is-next' : ''}">
         <div class="ap-card-top"><span class="ap-kicker">${label} ${liveBadge}</span><span class="ap-time">${esc(timeLine)}</span></div>
-        <p class="ap-card-title">${esc(ev.title)}</p>
+        ${(() => {
+          const dest = ev ? activityDestination(ev) : null;
+          if (!dest) return `<p class="ap-card-title">${esc(ev!.title)}</p>`;
+          return `<p class="ap-card-title"><a class="ap-card-title-link" href="${esc(dest.href)}" target="${dest.external ? '_blank' : '_self'}" rel="noopener noreferrer">${esc(ev!.title)}</a></p>`;
+        })()}
         ${metaParts ? `<p class="ap-card-meta">${esc(metaParts)}</p>` : ''}
         ${ev.description ? `<p class="ap-card-desc">${esc(clipText(ev.description, 180))}</p>` : ''}
         <span class="ap-tag ${extra ? 'is-extra' : ''}">${esc(ev.course ?? category)}</span>
