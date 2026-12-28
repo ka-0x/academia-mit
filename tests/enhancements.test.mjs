@@ -62,9 +62,9 @@ test('every notification kind resolves to its correct route family', () => {
     ['exam', { courseSlug: '6-1903' }],
     ['study', { courseSlug: '6-100a' }],
     ['deadline', {}],
-    ['quant', { researchId: 'study-2026-12-28-2' }],
-    ['security', { researchId: 'study-2026-12-28-3' }],
-    ['review', { researchId: 'study-2027-01-03-89' }],
+    ['quant', { researchId: 'study-2027-01-04-2' }],
+    ['security', { researchId: 'study-2027-01-04-3' }],
+    ['review', { researchId: 'study-2027-01-10-89' }],
   ];
   for (const [kind, ctx] of cases) {
     const url = notificationUrlFor(kind, ctx);

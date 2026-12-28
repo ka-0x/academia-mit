@@ -279,7 +279,7 @@ test('performance stats, on-time rate, streak and heatmap use real logs only', (
 });
 
 test('filters and weekly summary use saved records', () => {
-  const now = new Date('2027-01-02T12:00:00Z');
+  const now = new Date('2027-01-05T12:00:00Z');
   const out = outstandingTasks(allTasks, emptyTaskState(), now);
   const onlyMath = filterTaskViews(out, { kind: 'research' });
   assert.ok(onlyMath.length > 0 && onlyMath.every((v) => v.task.kind === 'research'));

@@ -8,7 +8,7 @@
  *
  * The study plan fills the free time around the fixed events to reach 14 hours
  * of planned academic activity every day of the 15-week term
- * (Dec 28 2026 - Apr 11 2027, Africa/Nairobi local time).
+ * (Jan 4 2027 - Apr 18 2027, Africa/Nairobi local time).
  *
  * Nothing in early-spring-2027.ics is changed. The generated study events are
  * marked with X-STUDY-PLAN:early-spring-2027 and UIDs starting with "study-".
@@ -31,8 +31,8 @@ const REPORT = path.join(ROOT, 'docs', 'study-plan-report.md');
 // ---------------------------------------------------------------------------
 const TERM = 'Early Spring 2027';
 const OFF = 3 * 60 * 60 * 1000;
-const TERM_START_UTC = Date.UTC(2026, 11, 28); // local calendar date
-const DAYS = 105; // Dec 28 2026 .. Apr 11 2027 = 15 weeks
+const TERM_START_UTC = Date.UTC(2027, 0, 4); // local calendar date
+const DAYS = 105; // Jan 4 2027 .. Apr 18 2027 = 15 weeks
 const MIN_PER_DAY = 16 * 60; // 14 h academic programme + 2 h daily research
 const RESEARCH_PER_DAY = 120;
 const WINDOW_START = 6 * 60; // 06:00 local

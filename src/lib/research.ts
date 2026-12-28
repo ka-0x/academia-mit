@@ -115,7 +115,7 @@ export function researchRecordFromEvent(event: IcsEvent): ResearchRecord | null 
   const resources = parseResources(listBlock(description, 'Resources', 'Deliverable'));
   const references = resources.filter((r) => /paper|textbook|course|article|book|reference/i.test(r.label));
   const date = event.start.slice(0, 10);
-  const week = Math.min(15, Math.max(1, Math.floor((Date.parse(date) - Date.parse('2026-12-28')) / (7 * 86400000)) + 1));
+  const week = Math.min(15, Math.max(1, Math.floor((Date.parse(date) - Date.parse('2027-01-04')) / (7 * 86400000)) + 1));
   const planDisciplines: ('quant' | 'security')[] = discipline === 'review' ? ['quant', 'security'] : [discipline];
   const plans = planDisciplines
     .map((d) => PLAN_SEEDS.find((seed) => seed.discipline === d && seed.week === week))
