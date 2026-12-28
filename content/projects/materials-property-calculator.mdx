@@ -1,0 +1,188 @@
+---
+title: "Materials Property and Crystal Structure Calculator"
+summary: "A scientific calculator for crystal structures, unit cells, density, atomic packing and property relationships with validation."
+tags: ["project", "materials-science", "crystallography", "python", "scientific-computing"]
+date: 2027-03-29
+status: "Upcoming"
+level: "Undergraduate, Level 2"
+category: "Materials science"
+priority: "optional"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Materials science"
+subdiscipline: "Crystallography"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 11-16, optional"
+realWorldRelevance: "Materials properties emerge from structure; computation makes those relationships explicit."
+tech: ["Python", "NumPy", "pytest"]
+progress: 0
+eecsSubjects: ["6.100"]
+mathSubjects: ["18.01", "18.02"]
+prerequisites: []
+relatedProjects: ["model-fitting-toolkit", "integrated-reliability-portfolio"]
+researchQuestion: "How can crystal structure parameters be converted into density, packing and property estimates with controlled numerical error?"
+resources:
+  - title: "3.091 Introduction to Solid State Chemistry"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/"
+    year: 2018
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Crystal structures", "Unit cells", "Bonding", "Materials properties"]
+    relevance: "Core materials course."
+    priority: "foundations"
+    milestone: "Milestone 1: Crystal model"
+  - title: "Materials Science and Engineering: An Introduction"
+    author: "William D. Callister Jr. and David G. Rethwisch"
+    type: "Textbook"
+    url: "https://www.wiley.com/en-us/Materials+Science+and+Engineering%3A+An+Introduction%2C+10th+Edition-p-9781119405498"
+    year: 2018
+    venue: "Wiley"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Crystal structures", "Density", "Properties", "Materials"]
+    relevance: "Standard materials textbook."
+    priority: "foundations"
+    milestone: "Milestone 1: Crystal model"
+  - title: "Introduction to Materials Science"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/3-012-fundamentals-of-materials-science-fall-2005/"
+    year: 2005
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Crystallography", "Structure", "Properties"]
+    relevance: "University materials science."
+    priority: "foundations"
+    milestone: "Milestone 1: Crystal model"
+  - title: "International Tables for Crystallography"
+    author: "International Union of Crystallography"
+    type: "Authoritative reference"
+    url: "https://it.iucr.org/"
+    year: 2024
+    venue: "IUCr"
+    peerReviewed: true
+    access: "restricted"
+    topics: ["Crystallographic notation", "Symmetry", "Unit cells"]
+    relevance: "Crystallographic standard."
+    priority: "research"
+    milestone: "Milestone 3: Validation"
+  - title: "NIST Materials Data Repository"
+    author: "NIST"
+    type: "Research data"
+    url: "https://materialsdata.nist.gov/"
+    year: 2024
+    venue: "NIST"
+    peerReviewed: false
+    access: "free"
+    topics: ["Materials data", "Properties", "Datasets"]
+    relevance: "Validation data source."
+    priority: "implementation"
+    milestone: "Milestone 3: Validation"
+  - title: "Crystallography and Crystal Chemistry"
+    author: "D. E. Sands"
+    type: "Textbook"
+    url: "https://www.doverpublications.com/048667351X.html"
+    year: 1993
+    venue: "Dover"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Crystallography", "Lattices", "Notation"]
+    relevance: "Crystallographic details."
+    priority: "advanced"
+    milestone: "Milestone 4: Advanced extensions"
+  - title: "Python numerical stability notes"
+    author: "NumPy developers"
+    type: "Official documentation"
+    url: "https://numpy.org/doc/stable/reference/routines.math.html"
+    year: 2024
+    venue: "NumPy"
+    peerReviewed: false
+    access: "free"
+    topics: ["Numerical computation", "Trigonometry", "Floating point"]
+    relevance: "Implementation numerical details."
+    priority: "implementation"
+    milestone: "Milestone 2: Calculations"
+  - title: "Structure-property relationships in materials"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1016/j.actamat.2005.02.001"
+    year: 2005
+    venue: "Acta Materialia"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Materials properties", "Structure", "Modelling"]
+    relevance: "Research context for property relationships."
+    priority: "research"
+    milestone: "Milestone 4: Advanced extensions"
+---
+
+# Materials Property and Crystal Structure Calculator
+
+## 1. Overview
+
+Compute crystal-structure quantities and relate them to material properties with validation and uncertainty notes.
+
+## 2. Research question
+
+How can crystal structure parameters be converted into density, packing and property estimates with controlled numerical error?
+
+## 3. Real-world motivation
+
+Materials design depends on linking atomic structure to macroscopic properties.
+
+## 4. Learning objectives
+
+- Model unit cells and lattices.
+- Compute density and packing fraction.
+- Validate against known materials.
+- Report numerical uncertainty.
+- Understand materials data sources.
+
+## 5. Knowledge applied
+
+- Basic chemistry.
+- Algebra and trigonometry.
+- Python.
+
+## 6. Knowledge to be acquired
+
+- Crystallography.
+- Materials property relationships.
+- Scientific data validation.
+
+## 7. Technical specification
+
+Implement lattice models, calculators, validators, CLI, tests and documentation.
+
+## 8. Research methodology
+
+Define structure model, derive formulas, validate against known data, test edge cases, and report limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 11-12: Crystal model.
+- Milestone 2, Week 13: Calculations.
+- Milestone 3, Week 14: Validation.
+- Milestone 4, Weeks 15-16: Extensions.
+
+## 10. Deliverables
+
+- Calculator source.
+- Validation report.
+- Tests.
+- README.
+
+## 11. Assessment rubric
+
+- Correctness.
+- Validation.
+- Documentation.
+- Tests.
+- Extensions.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

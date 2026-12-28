@@ -1,0 +1,189 @@
+---
+title: "Numerical Model Fitting and Validation Toolkit"
+summary: "A toolkit for regression, nonlinear fitting, residual analysis, validation and uncertainty quantification."
+tags: ["project", "numerical", "optimization", "statistics", "python"]
+date: 2027-05-10
+status: "Upcoming"
+level: "Undergraduate, Level 3"
+category: "Scientific computing"
+priority: "core"
+academicPeriod: "Summer 2027 (after Early Spring)"
+discipline: "Mathematics and statistics"
+subdiscipline: "Numerical optimization"
+duration: "8-10 weeks"
+scheduledPeriod: "Summer 2027, core quantitative project"
+realWorldRelevance: "Model fitting must be validated, not just optimized."
+tech: ["Python", "NumPy", "SciPy", "pandas", "pytest"]
+progress: 0
+eecsSubjects: ["6.100"]
+mathSubjects: ["18.01", "18.02", "18.06", "18.05"]
+prerequisites: ["monte-carlo-simulation-toolkit"]
+relatedProjects: ["mechanics-trajectory-simulator", "integrated-reliability-portfolio"]
+researchQuestion: "How do fitting method, numerical conditioning and validation strategy affect model reliability?"
+resources:
+  - title: "18.06 Linear Algebra"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    year: 2010
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Linear algebra", "Least squares", "Conditioning", "SVD"]
+    relevance: "Linear algebra foundations."
+    priority: "foundations"
+    milestone: "Milestone 1: Linear algebra model"
+  - title: "Numerical Linear Algebra"
+    author: "Lloyd N. Trefethen and David Bau III"
+    type: "Textbook"
+    url: "https://epubs.siam.org/doi/book/10.1137/1.9780898719574"
+    year: 1997
+    venue: "SIAM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Least squares", "Conditioning", "SVD", "Numerical stability"]
+    relevance: "Numerical linear algebra."
+    priority: "foundations"
+    milestone: "Milestone 1: Linear algebra model"
+  - title: "SciPy optimize documentation"
+    author: "SciPy developers"
+    type: "Official documentation"
+    url: "https://docs.scipy.org/doc/scipy/reference/optimize.html"
+    year: 2024
+    venue: "SciPy"
+    peerReviewed: false
+    access: "free"
+    topics: ["Optimization", "Least squares", "Curve fitting", "Minimization"]
+    relevance: "Implementation reference."
+    priority: "implementation"
+    milestone: "Milestone 2: Fitting engine"
+  - title: "Elements of Statistical Learning"
+    author: "Trevor Hastie, Robert Tibshirani, Jerome Friedman"
+    type: "Textbook"
+    url: "https://hastie.su.domains/ElemStatLearn/"
+    year: 2009
+    venue: "Springer"
+    peerReviewed: true
+    access: "free"
+    topics: ["Regression", "Model selection", "Overfitting", "Cross-validation"]
+    relevance: "Statistical learning."
+    priority: "research"
+    milestone: "Milestone 3: Validation"
+  - title: "Pattern Recognition and Machine Learning"
+    author: "Christopher M. Bishop"
+    type: "Textbook"
+    url: "https://www.springer.com/gp/book/9780387310732"
+    year: 2006
+    venue: "Springer"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Bayesian inference", "Model comparison", "Uncertainty"]
+    relevance: "Advanced probabilistic modelling."
+    priority: "advanced"
+    milestone: "Milestone 5: Extensions"
+  - title: "Nonlinear Regression"
+    author: "G. A. F. Seber and C. J. Wild"
+    type: "Textbook"
+    url: "https://onlinelibrary.wiley.com/doi/book/10.1002/0471725359"
+    year: 2003
+    venue: "Wiley"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Nonlinear least squares", "Residuals", "Inference"]
+    relevance: "Nonlinear fitting theory."
+    priority: "research"
+    milestone: "Milestone 3: Validation"
+  - title: "A survey of cross-validation procedures for model selection"
+    author: "Sylvain Arlot and Alain Celisse"
+    type: "Peer-reviewed article"
+    url: "https://projecteuclid.org/journals/statistics-surveys/volume-4/issue-none/A-survey-of-cross-validation-procedures-for-model-selection/10.1214/09-SS054"
+    year: 2004
+    venue: "Journal of the American Statistical Association"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Cross-validation", "Model selection", "Prediction error"]
+    relevance: "Validation research."
+    priority: "research"
+    milestone: "Milestone 4: Uncertainty"
+  - title: "NumPy linalg documentation"
+    author: "NumPy developers"
+    type: "Official documentation"
+    url: "https://numpy.org/doc/stable/reference/routines.linalg.html"
+    year: 2024
+    venue: "NumPy"
+    peerReviewed: false
+    access: "free"
+    topics: ["Linear algebra", "SVD", "Condition number", "Solve"]
+    relevance: "Implementation numerical details."
+    priority: "implementation"
+    milestone: "Milestone 2: Fitting engine"
+---
+
+# Numerical Model Fitting and Validation Toolkit
+
+## 1. Overview
+
+Build a toolkit for fitting models, analysing residuals, validating predictions and quantifying uncertainty.
+
+## 2. Research question
+
+How do fitting method, numerical conditioning and validation strategy affect model reliability?
+
+## 3. Real-world motivation
+
+Fitting without validation produces overconfident models.
+
+## 4. Learning objectives
+
+- Derive least squares.
+- Implement optimization.
+- Analyse residuals.
+- Validate models.
+- Quantify uncertainty.
+
+## 5. Knowledge applied
+
+- Calculus.
+- Linear algebra.
+- Python.
+
+## 6. Knowledge to be acquired
+
+- Numerical optimization.
+- Statistical inference.
+- Model selection.
+
+## 7. Technical specification
+
+Implement fitting engine, validators, uncertainty tools, CLI, tests and report.
+
+## 8. Research methodology
+
+Define model, derive objective, implement baseline, validate with cross-validation, analyse residuals and report limitations.
+
+## 9. Milestones
+
+- Milestone 1, Summer Week 1-2: Linear algebra.
+- Milestone 2, Week 3-4: Fitting engine.
+- Milestone 3, Week 5-6: Validation.
+- Milestone 4, Week 7-8: Uncertainty.
+- Milestone 5, Week 9-10: Extensions.
+
+## 10. Deliverables
+
+- Toolkit.
+- Validation report.
+- Tests.
+- README.
+
+## 11. Assessment rubric
+
+- Mathematical correctness.
+- Validation.
+- Uncertainty.
+- Tests.
+- Documentation.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

@@ -1,0 +1,201 @@
+---
+title: "Cache and Memory Hierarchy Microbenchmark in C"
+summary: "A careful C microbenchmark for cache-line, stride, working-set and timing behaviour with controlled measurement conditions."
+tags: ["project", "c", "cache", "performance", "benchmarking"]
+date: 2027-04-12
+status: "Upcoming"
+level: "Undergraduate, Level 3"
+category: "Computer architecture"
+priority: "recommended"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Computer systems"
+subdiscipline: "Memory hierarchy"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 13-18, optional advanced"
+realWorldRelevance: "Performance claims require controlled measurement."
+tech: ["C", "gcc", "clang", "perf", "Python analysis"]
+progress: 0
+eecsSubjects: ["6.1903", "6.1910"]
+mathSubjects: ["18.01"]
+prerequisites: ["c-memory-safety-lab"]
+relatedProjects: ["cache-aware-matrix-kernel", "hardware-measurement-lab", "integrated-reliability-portfolio"]
+researchQuestion: "What can controlled microbenchmarks reveal about cache-line size, stride effects and working-set behaviour, and what remains uncertain?"
+resources:
+  - title: "Computer Architecture: A Quantitative Approach"
+    author: "John L. Hennessy and David A. Patterson"
+    type: "Textbook"
+    url: "https://www.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1"
+    year: 2017
+    venue: "Elsevier"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Cache", "Memory hierarchy", "Locality", "Performance"]
+    relevance: "Core architecture textbook."
+    priority: "foundations"
+    milestone: "Milestone 1: Measurement model"
+  - title: "Computer Systems: A Programmer's Perspective, Chapter 6"
+    author: "Randal E. Bryant and David R. O'Hallaron"
+    type: "Textbook chapter"
+    url: "https://csapp.cs.cmu.edu/"
+    year: 2015
+    venue: "Pearson / Carnegie Mellon University"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Memory hierarchy", "Cache memories", "Locality", "Optimization"]
+    relevance: "Memory hierarchy chapter."
+    priority: "foundations"
+    milestone: "Milestone 1: Measurement model"
+  - title: "6.1910 Computer Systems Engineering"
+    author: "MIT"
+    type: "University course"
+    url: "https://ocw.mit.edu/search/?q=6.1910"
+    year: 2027
+    venue: "MIT"
+    peerReviewed: false
+    access: "unknown"
+    topics: ["Systems", "Performance", "Memory", "Measurement"]
+    relevance: "Systems course connection."
+    priority: "foundations"
+    milestone: "Milestone 1: Measurement model"
+  - title: "perf: Linux profiling with performance counters"
+    author: "Linux kernel community"
+    type: "Official documentation"
+    url: "https://perf.wiki.kernel.org/index.php/Main_Page"
+    year: 2024
+    venue: "Linux"
+    peerReviewed: false
+    access: "free"
+    topics: ["Performance counters", "CPU events", "Measurement", "Profiling"]
+    relevance: "Hardware counter measurement."
+    priority: "implementation"
+    milestone: "Milestone 2: Controlled benchmark"
+  - title: "Systems Benchmarking Crimes"
+    author: "Gernot Heiser"
+    type: "Technical report"
+    url: "https://cs.uwaterloo.ca/~brecht/courses/Perf-Eval-Shared/readings/f20/benchmarking-crimes.pdf"
+    year: 2020
+    venue: "UNSW"
+    peerReviewed: false
+    access: "free"
+    topics: ["Benchmarking", "Measurement", "Validity", "Systems"]
+    relevance: "Measurement methodology."
+    priority: "research"
+    milestone: "Milestone 3: Statistical analysis"
+  - title: "Producing wrong data without doing anything obviously wrong!"
+    author: "Todd Mytkowicz, Amer Diwan, Matthias Hauswirth, Peter F. Sweeney"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/1508244.1508275"
+    year: 2009
+    venue: "ASPLOS"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Microbenchmarks", "Measurement error", "Experimental validity"]
+    relevance: "Microbenchmark validity warnings."
+    priority: "research"
+    milestone: "Milestone 3: Statistical analysis"
+  - title: "GCC optimization documentation"
+    author: "GNU"
+    type: "Official documentation"
+    url: "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html"
+    year: 2024
+    venue: "GNU"
+    peerReviewed: false
+    access: "free"
+    topics: ["Compiler optimization", "Flags", "Inlining", "Vectorization"]
+    relevance: "Controlling compiler effects."
+    priority: "implementation"
+    milestone: "Milestone 2: Controlled benchmark"
+  - title: "CPU frequency scaling and measurement"
+    author: "Linux kernel community"
+    type: "Official documentation"
+    url: "https://www.kernel.org/doc/html/latest/admin-guide/pm/cpufreq.html"
+    year: 2024
+    venue: "Linux"
+    peerReviewed: false
+    access: "free"
+    topics: ["CPU frequency", "Power management", "Measurement", "Noise"]
+    relevance: "Controlling frequency scaling."
+    priority: "implementation"
+    milestone: "Milestone 2: Controlled benchmark"
+  - title: "Advanced Computer Architecture"
+    author: "Kai Hwang and Naresh Jotwani"
+    type: "Textbook"
+    url: "https://www.mheducation.com/highered/product/advanced-computer-architecture-hwang-jotwani/M9780070572915.html"
+    year: 2018
+    venue: "McGraw-Hill"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Cache", "Associativity", "Replacement", "Memory"]
+    relevance: "Advanced cache architecture."
+    priority: "advanced"
+    milestone: "Milestone 4: Advanced extensions"
+---
+
+# Cache and Memory Hierarchy Microbenchmark in C
+
+## 1. Overview
+
+Measure cache and memory behaviour with controlled C experiments and honest statistical reporting.
+
+## 2. Research question
+
+What can controlled microbenchmarks reveal about cache-line size, stride effects and working-set behaviour, and what remains uncertain?
+
+## 3. Real-world motivation
+
+Performance claims require controlled measurement; timing alone cannot prove every cache property.
+
+## 4. Learning objectives
+
+- Design microbenchmarks.
+- Control compiler and CPU effects.
+- Measure distributions.
+- Analyse uncertainty.
+- Avoid overclaiming.
+
+## 5. Knowledge applied
+
+- C programming.
+- Memory hierarchy.
+- Basic statistics.
+
+## 6. Knowledge to be acquired
+
+- Benchmark design.
+- Hardware performance counters.
+- Statistical treatment of timings.
+- Measurement limitations.
+
+## 7. Technical specification
+
+Implement benchmark kernels, timing harness, environment logging, analysis scripts, tests and report.
+
+## 8. Research methodology
+
+Define measurement question, control variables, repeat trials, record configuration, analyse distributions, and state uncertainty.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 13-14: Measurement model.
+- Milestone 2, Week 15: Controlled benchmark.
+- Milestone 3, Week 16: Statistical analysis.
+- Milestone 4, Weeks 17-18: Extensions.
+
+## 10. Deliverables
+
+- Benchmark source.
+- Results dataset.
+- Analysis report.
+- README.
+
+## 11. Assessment rubric
+
+- Measurement validity.
+- Statistical quality.
+- Documentation.
+- Tests.
+- Limitations.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

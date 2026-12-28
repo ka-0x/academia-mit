@@ -20,6 +20,13 @@ export interface ProjectCardData {
   scheduledPeriod: string | null;
   deliverables: string[];
   realWorldRelevance: string | null;
+  priority?: string;
+  academicPeriod?: string;
+  discipline?: string;
+  researchQuestion?: string;
+  prerequisites: string[];
+  relatedProjects: string[];
+  resourceCount: number;
   progress: number;
 }
 
@@ -30,6 +37,11 @@ interface Props {
 
 export default function ProjectFilter({ projects, base }: Props) {
   const [activeTag, setActiveTag] = useState('all');
+  const [activeLevel, setActiveLevel] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [activePriority, setActivePriority] = useState('all');
+  const [activePeriod, setActivePeriod] = useState('all');
+  const [activeStatus, setActiveStatus] = useState('all');
   const [query, setQuery] = useState('');
   const [ready, setReady] = useState(false);
 
@@ -38,6 +50,12 @@ export default function ProjectFilter({ projects, base }: Props) {
     for (const project of projects) for (const tag of project.tags) set.add(tag);
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [projects]);
+
+  const levels = useMemo(() => Array.from(new Set(projects.map((p) => p.level).filter((v): v is string => Boolean(v)))).sort(), [projects]);
+  const categories = useMemo(() => Array.from(new Set(projects.map((p) => p.category).filter((v): v is string => Boolean(v)))).sort(), [projects]);
+  const priorities = useMemo(() => Array.from(new Set(projects.map((p) => p.priority).filter((v): v is string => Boolean(v)))).sort(), [projects]);
+  const periods = useMemo(() => Array.from(new Set(projects.map((p) => p.academicPeriod).filter((v): v is string => Boolean(v)))).sort(), [projects]);
+  const statuses = useMemo(() => Array.from(new Set(projects.map((p) => p.status).filter((v): v is string => Boolean(v)))).sort(), [projects]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -60,8 +78,13 @@ export default function ProjectFilter({ projects, base }: Props) {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return projects.filter((project) => {
       if (activeTag !== 'all' && !project.tags.includes(activeTag)) return false;
+      if (activeLevel !== 'all' && project.level !== activeLevel) return false;
+      if (activeCategory !== 'all' && project.category !== activeCategory) return false;
+      if (activePriority !== 'all' && project.priority !== activePriority) return false;
+      if (activePeriod !== 'all' && project.academicPeriod !== activePeriod) return false;
+      if (activeStatus !== 'all' && project.status !== activeStatus) return false;
       if (terms.length === 0) return true;
-      const haystack = `${project.title} ${project.summary} ${project.tags.join(' ')} ${project.tech.join(' ')} ${project.status}`.toLowerCase();
+      const haystack = `${project.title} ${project.summary} ${project.tags.join(' ')} ${project.tech.join(' ')} ${project.status} ${project.level ?? ''} ${project.category ?? ''} ${project.priority ?? ''} ${project.academicPeriod ?? ''} ${project.discipline ?? ''} ${project.researchQuestion ?? ''} ${project.prerequisites.join(' ')} ${project.relatedProjects.join(' ')}`.toLowerCase();
       return terms.every((term) => haystack.includes(term));
     });
   }, [projects, activeTag, query]);
@@ -99,6 +122,29 @@ export default function ProjectFilter({ projects, base }: Props) {
         </div>
       </div>
 
+      <div className="chip-row" style={{ marginTop: '0.8rem', flexWrap: 'wrap' }} role="group" aria-label="Filter projects by academic metadata">
+        <select className="input" value={activeLevel} onChange={(e) => setActiveLevel(e.target.value)} aria-label="Filter by level">
+          <option value="all">All levels</option>
+          {levels.map((v) => <option value={v} key={v}>{v}</option>)}
+        </select>
+        <select className="input" value={activeCategory} onChange={(e) => setActiveCategory(e.target.value)} aria-label="Filter by category">
+          <option value="all">All categories</option>
+          {categories.map((v) => <option value={v} key={v}>{v}</option>)}
+        </select>
+        <select className="input" value={activePriority} onChange={(e) => setActivePriority(e.target.value)} aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          {priorities.map((v) => <option value={v} key={v}>{v}</option>)}
+        </select>
+        <select className="input" value={activePeriod} onChange={(e) => setActivePeriod(e.target.value)} aria-label="Filter by academic period">
+          <option value="all">All periods</option>
+          {periods.map((v) => <option value={v} key={v}>{v}</option>)}
+        </select>
+        <select className="input" value={activeStatus} onChange={(e) => setActiveStatus(e.target.value)} aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          {statuses.map((v) => <option value={v} key={v}>{v}</option>)}
+        </select>
+      </div>
+
       <p className="tiny faint" style={{ marginTop: '0.9rem' }} aria-live="polite">
         Showing {filtered.length} of {projects.length} project{projects.length === 1 ? '' : 's'}
         {activeTag !== 'all' ? ` tagged “${activeTag}”` : ''}.
@@ -113,6 +159,11 @@ export default function ProjectFilter({ projects, base }: Props) {
             type="button"
             onClick={() => {
               setActiveTag('all');
+              setActiveLevel('all');
+              setActiveCategory('all');
+              setActivePriority('all');
+              setActivePeriod('all');
+              setActiveStatus('all');
               setQuery('');
             }}
           >
@@ -162,6 +213,13 @@ export default function ProjectFilter({ projects, base }: Props) {
                 <div style={{ marginTop: '0.5rem', fontSize: '0.8rem' }}>
                   {project.duration && <p style={{ margin: '0.15rem 0' }}><strong>Duration:</strong> {project.duration}</p>}
                   {project.scheduledPeriod && <p style={{ margin: '0.15rem 0' }}><strong>Scheduled:</strong> {project.scheduledPeriod}</p>}
+                </div>
+              )}
+              {(project.priority || project.academicPeriod) && (
+                <div style={{ marginTop: '0.5rem', fontSize: '0.8rem' }}>
+                  {project.priority && <p style={{ margin: '0.15rem 0' }}><strong>Priority:</strong> {project.priority}</p>}
+                  {project.academicPeriod && <p style={{ margin: '0.15rem 0' }}><strong>Period:</strong> {project.academicPeriod}</p>}
+                  {project.resourceCount > 0 && <p style={{ margin: '0.15rem 0' }}><strong>Resources:</strong> {project.resourceCount}</p>}
                 </div>
               )}
               {project.deliverables.length > 0 && (

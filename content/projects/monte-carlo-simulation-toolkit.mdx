@@ -1,0 +1,219 @@
+---
+title: "Python Monte Carlo and Statistical Simulation Toolkit"
+summary: "A tested, documented Python toolkit for random-variable simulation, Monte Carlo estimation, convergence diagnosis and honest error reporting, built to make sampling error visible and measurable."
+tags: ["project", "monte-carlo", "probability", "simulation", "python", "statistics"]
+date: 2027-02-15
+status: "Upcoming"
+level: "Undergraduate, Level 1-2 (Foundational integration)"
+category: "Quantitative Research"
+priority: "core"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Probability and statistics"
+subdiscipline: "Monte Carlo methods"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 5-10 of Early Spring 2027"
+realWorldRelevance: "Makes sampling uncertainty visible in experiments, estimates and backtests rather than hiding it behind a single number."
+tech: ["Python", "NumPy", "pandas", "matplotlib", "pytest", "SciPy"]
+progress: 0
+eecsSubjects: ["6.100 Introduction to Computer Science and Programming in Python"]
+mathSubjects: ["18.01 Single Variable Calculus", "18.02 Multivariable Calculus (planned)", "18.05 Introduction to Probability and Statistics"]
+prerequisites: []
+relatedProjects: ["model-fitting-toolkit", "reproducible-experiment-harness", "integrated-reliability-portfolio"]
+researchQuestion: "How does Monte Carlo estimate variance and convergence behaviour change with sample size, estimator design and variance reduction?"
+resources:
+  - title: "Introduction to Probability"
+    author: "Charles M. Grinstead and J. Laurie Snell"
+    type: "Textbook"
+    url: "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    year: 1997
+    venue: "Dartmouth College"
+    peerReviewed: false
+    access: "free"
+    topics: ["Probability", "Random variables", "Expectation", "Variance", "Law of large numbers", "Central limit theorem"]
+    relevance: "Core probability foundations for random-variable simulation and estimator derivation."
+    priority: "foundations"
+    milestone: "Milestone 1: Derive estimator and error model"
+  - title: "18.05 Introduction to Probability and Statistics"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    year: 2022
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Probability", "Distributions", "Expectation", "Variance", "Confidence intervals", "Monte Carlo intuition"]
+    relevance: "University-level probability and statistics treatment for estimator validity."
+    priority: "foundations"
+    milestone: "Milestone 1: Derive estimator and error model"
+  - title: "6.041 Probabilistic Systems Analysis and Applied Probability"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/"
+    year: 2010
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Random variables", "Conditional probability", "Expectation", "Variance", "Limit theorems"]
+    relevance: "Deeper systems-oriented probability and conditioning."
+    priority: "foundations"
+    milestone: "Milestone 2: Implement simulation engine"
+  - title: "NumPy random sampling documentation"
+    author: "NumPy developers"
+    type: "Official documentation"
+    url: "https://numpy.org/doc/stable/reference/random/index.html"
+    year: 2024
+    venue: "NumPy"
+    peerReviewed: false
+    access: "free"
+    topics: ["Random number generation", "Distributions", "Reproducibility", "Seeds"]
+    relevance: "Implementation reference for generators, distributions and seeded reproducibility."
+    priority: "implementation"
+    milestone: "Milestone 2: Implement simulation engine"
+  - title: "Python statistics module documentation"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/library/statistics.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Descriptive statistics", "Variance", "Standard deviation", "Confidence-related helpers"]
+    relevance: "Baseline standard-library statistical checks."
+    priority: "implementation"
+    milestone: "Milestone 3: Validate convergence"
+  - title: "NIST/SEMATECH e-Handbook of Statistical Methods"
+    author: "NIST"
+    type: "Authoritative engineering reference"
+    url: "https://www.itl.nist.gov/div898/handbook/"
+    year: 2012
+    venue: "NIST"
+    peerReviewed: false
+    access: "free"
+    topics: ["Statistical methods", "Uncertainty", "Confidence intervals", "Experimental design"]
+    relevance: "Measurement and uncertainty treatment for simulation results."
+    priority: "implementation"
+    milestone: "Milestone 3: Validate convergence"
+  - title: "Monte Carlo Methods in Financial Engineering"
+    author: "Paul Glasserman"
+    type: "Graduate textbook"
+    url: "https://link.springer.com/book/10.1007/978-0-387-21617-1"
+    year: 2003
+    venue: "Springer"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Monte Carlo estimation", "Variance reduction", "Convergence", "Sampling"]
+    relevance: "Advanced variance reduction and estimator design; use library access."
+    priority: "advanced"
+    milestone: "Milestone 4: Add variance reduction"
+  - title: "Options, Futures, and Other Derivatives"
+    author: "John C. Hull"
+    type: "Textbook"
+    url: "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005936"
+    year: 2021
+    venue: "Pearson"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Simulation examples", "Risk-neutral valuation", "Confidence intervals"]
+    relevance: "Applied simulation examples; optional, not required."
+    priority: "advanced"
+    milestone: "Milestone 5: Report limitations"
+  - title: "Options: A Monte Carlo approach"
+    author: "Phelim P. Boyle"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1016/0304-405X(77)90005-8"
+    year: 1977
+    venue: "Journal of Financial Economics"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Monte Carlo estimation", "Option pricing", "Simulation"]
+    relevance: "Foundational Monte Carlo application paper."
+    priority: "research"
+    milestone: "Milestone 4: Add variance reduction"
+  - title: "Monte Carlo Statistical Methods"
+    author: "Christian P. Robert and George Casella"
+    type: "Graduate textbook"
+    url: "https://link.springer.com/book/10.1007/978-1-4757-4145-2"
+    year: 2004
+    venue: "Springer"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["MCMC", "Sampling", "Variance reduction", "Convergence"]
+    relevance: "Advanced sampling and MCMC context."
+    priority: "advanced"
+    milestone: "Milestone 5: Report limitations"
+---
+
+# Python Monte Carlo and Statistical Simulation Toolkit
+
+## 1. Overview
+
+Build a tested Python toolkit that estimates quantities by simulation, reports sampling error honestly, and makes convergence visible. The toolkit should support common distributions, custom random variables, variance-reduction experiments, reproducible seeds, and confidence intervals.
+
+## 2. Research question
+
+How does Monte Carlo estimate variance and convergence behaviour change with sample size, estimator design and variance reduction?
+
+## 3. Real-world motivation
+
+Simulation is used throughout quantitative research, engineering and finance. A result without an error estimate is not a result. This project trains the habit of reporting distributions and uncertainty.
+
+## 4. Learning objectives
+
+- Derive estimators for expectation, variance and probability.
+- Explain the law of large numbers and central limit theorem in implementation terms.
+- Implement seeded reproducible simulation.
+- Compare empirical error with theoretical standard errors.
+- Add and evaluate variance-reduction methods.
+- Present convergence plots and confidence intervals.
+
+## 5. Knowledge applied
+
+- Python programming and testing.
+- Probability, expectation and variance.
+- Random variables and distributions.
+- Basic statistical inference.
+
+## 6. Knowledge to be acquired
+
+- Monte Carlo error analysis.
+- Variance reduction.
+- Random-number generator behaviour.
+- Reproducible computational experiments.
+
+## 7. Technical specification
+
+Implement modules for distributions, sampling, estimators, confidence intervals, variance reduction, experiment logging, plotting and a command-line interface. Include unit tests for statistical properties and reproducibility.
+
+## 8. Research methodology
+
+State the estimator, derive its expectation and variance where possible, define sample sizes, use fixed seeds, repeat trials, report confidence intervals, compare empirical and theoretical error, and document limitations.
+
+## 9. Milestones and calendar placement
+
+- Milestone 1, Weeks 5-6: Derive estimator and error model.
+- Milestone 2, Week 7: Implement simulation engine.
+- Milestone 3, Week 8: Validate convergence.
+- Milestone 4, Week 9: Add variance reduction.
+- Milestone 5, Week 10: Report limitations and final comparison.
+
+## 10. Deliverables
+
+- Python package with tests.
+- Convergence and error report.
+- Reproducible experiment scripts.
+- README with mathematical notes.
+
+## 11. Assessment rubric
+
+- Correctness of estimator implementation.
+- Quality of uncertainty reporting.
+- Reproducibility.
+- Clarity of mathematical explanation.
+- Test coverage.
+
+## 12. Status note
+
+This project is catalogued only. No implementation, milestones, readings, or mastery evidence are complete.
+---
+
+This page is generated from the project record. The curated resource library is displayed from structured front matter.

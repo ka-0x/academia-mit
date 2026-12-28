@@ -17,6 +17,109 @@ deliverables:
   - "README with build/run instructions"
   - "2-page technical note: where representation silently changes a value"
   - "One table and one diagram"
+priority: "core"
+academicPeriod: "IAP 2027 (26 Apr 2027 - 23 May 2027)"
+discipline: "Computer systems and numerical representation"
+researchQuestion: "When does conversion between integer, two's-complement and IEEE 754 binary64 representations silently change a value, and how can that change be detected and bounded?"
+prerequisites: []
+relatedProjects: ["cross-language-numerical-audit", "integrated-reliability-portfolio"]
+resources:
+  - title: "Computer Systems: A Programmer's Perspective, Chapter 2"
+    author: "Randal E. Bryant and David R. O'Hallaron"
+    type: "Textbook chapter"
+    url: "https://csapp.cs.cmu.edu/"
+    year: 2015
+    venue: "Pearson / Carnegie Mellon University"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Integer representation", "Two's complement", "IEEE 754", "Floating point", "Conversion"]
+    relevance: "Primary reference for integer and floating-point representation."
+    priority: "foundations"
+    milestone: "Milestone: Literature review"
+  - title: "Floating Point Arithmetic: Issues and Limitations"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/tutorial/floatingpoint.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Floating point", "Decimal", "Binary representation", "Rounding"]
+    relevance: "Accessible explanation of binary floating point and Decimal alternatives."
+    priority: "start-here"
+    milestone: "Milestone: Design"
+  - title: "struct module documentation"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/library/struct.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Binary data", "IEEE 754", "Byte order", "Packing"]
+    relevance: "Implementation reference for inspecting raw floating-point bytes."
+    priority: "implementation"
+    milestone: "Milestone: Implementation"
+  - title: "What Every Computer Scientist Should Know About Floating-Point Arithmetic"
+    author: "David Goldberg"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/103162.103163"
+    year: 1991
+    venue: "ACM Computing Surveys"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Floating point", "Rounding", "Error analysis", "IEEE 754"]
+    relevance: "Foundational floating-point error analysis."
+    priority: "research"
+    milestone: "Milestone: Testing"
+  - title: "IEEE Standard 754-2019 for Floating-Point Arithmetic"
+    author: "IEEE"
+    type: "Technical standard"
+    url: "https://standards.ieee.org/ieee/754/6210/"
+    year: 2019
+    venue: "IEEE"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["IEEE 754", "Binary formats", "Rounding modes", "Exceptions"]
+    relevance: "Authoritative standard for binary64 behaviour."
+    priority: "research"
+    milestone: "Milestone: Testing"
+  - title: "C floating-point environment and conversion rules"
+    author: "ISO C standard reference"
+    type: "Language standard reference"
+    url: "https://en.cppreference.com/w/c/numeric/fenv"
+    year: 2024
+    venue: "cppreference"
+    peerReviewed: false
+    access: "free"
+    topics: ["C", "Floating point", "Rounding", "Conversion"]
+    relevance: "C-side conversion and floating environment details."
+    priority: "implementation"
+    milestone: "Milestone: Implementation"
+  - title: "6.1903 Introduction to Low-Level Programming in C and Assembly"
+    author: "MIT"
+    type: "University course"
+    url: "https://ocw.mit.edu/search/?q=6.1903"
+    year: 2027
+    venue: "MIT"
+    peerReviewed: false
+    access: "unknown"
+    topics: ["C", "Memory representation", "Assembly", "Machine level"]
+    relevance: "Course connection for C implementation."
+    priority: "foundations"
+    milestone: "Milestone: Literature review"
+  - title: "Numerical Computing with IEEE Floating Point Arithmetic"
+    author: "Michael L. Overton"
+    type: "Textbook"
+    url: "https://epubs.siam.org/doi/book/10.1137/1.9780898718072"
+    year: 2001
+    venue: "SIAM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["IEEE floating point", "Rounding", "Conditioning", "Error"]
+    relevance: "Advanced numerical representation theory."
+    priority: "advanced"
+    milestone: "Milestone: Report"
 progress: 0
 tech: ["C", "Python", "gcc", "pytest/unittest"]
 sample: false

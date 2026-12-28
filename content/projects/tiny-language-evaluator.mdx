@@ -1,0 +1,191 @@
+---
+title: "Tiny Language Evaluator with Environment Model"
+summary: "A small interpreter for a documented expression language, with parsing, evaluation, environments, closures and tests that expose scope and binding behaviour."
+tags: ["project", "interpreters", "programming-languages", "parsing", "python"]
+date: 2027-03-08
+status: "Upcoming"
+level: "Undergraduate, Level 2"
+category: "Programming languages"
+priority: "recommended"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Computer science"
+subdiscipline: "Language implementation"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 8-13 of Early Spring 2027"
+realWorldRelevance: "Interpreters make evaluation semantics explicit and testable."
+tech: ["Python", "pytest", "lark or hand-written parser"]
+progress: 0
+eecsSubjects: ["6.001", "6.100"]
+mathSubjects: ["18.01"]
+prerequisites: []
+relatedProjects: ["small-interpreter", "integrated-reliability-portfolio"]
+researchQuestion: "How do environment and scope rules determine the meaning of programs, and how can those rules be implemented and tested explicitly?"
+resources:
+  - title: "Structure and Interpretation of Computer Programs"
+    author: "Harold Abelson and Gerald Jay Sussman"
+    type: "Textbook"
+    url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html"
+    year: 1996
+    venue: "MIT Press"
+    peerReviewed: false
+    access: "free"
+    topics: ["Evaluation", "Environments", "Procedures", "Interpreters", "Scope"]
+    relevance: "Foundational environment-model interpreter."
+    priority: "foundations"
+    milestone: "Milestone 1: Language specification"
+  - title: "Crafting Interpreters"
+    author: "Robert Nystrom"
+    type: "Textbook"
+    url: "https://craftinginterpreters.com/"
+    year: 2021
+    venue: "Genever Benning"
+    peerReviewed: false
+    access: "free"
+    topics: ["Parsing", "ASTs", "Evaluation", "Environments", "Closures"]
+    relevance: "Practical interpreter construction."
+    priority: "implementation"
+    milestone: "Milestone 2: Parser and AST"
+  - title: "6.035 Computer Language Engineering"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/"
+    year: 2010
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Parsing", "Semantics", "Compilers", "Interpreters"]
+    relevance: "University language-engineering context."
+    priority: "foundations"
+    milestone: "Milestone 1: Language specification"
+  - title: "Types and Programming Languages"
+    author: "Benjamin C. Pierce"
+    type: "Graduate textbook"
+    url: "https://www.cis.upenn.edu/~bcpierce/tapl/"
+    year: 2002
+    venue: "MIT Press"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Type systems", "Semantics", "Lambda calculus", "Formal reasoning"]
+    relevance: "Advanced type-system extension."
+    priority: "advanced"
+    milestone: "Milestone 5: Advanced extensions"
+  - title: "Python ast module documentation"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/library/ast.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["AST", "Parsing", "Compilation", "Inspection"]
+    relevance: "Implementation reference for AST manipulation."
+    priority: "implementation"
+    milestone: "Milestone 2: Parser and AST"
+  - title: "Definitional Interpreters for Higher-Order Programming Languages"
+    author: "John C. Reynolds"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/800194.805852"
+    year: 1972
+    venue: "ACM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Interpreters", "Higher-order functions", "Semantics", "Environments"]
+    relevance: "Classic environment-model paper."
+    priority: "research"
+    milestone: "Milestone 4: Semantics tests"
+  - title: "Lambda Calculus"
+    author: "Stanford Encyclopedia of Philosophy"
+    type: "Reference"
+    url: "https://plato.stanford.edu/entries/lambda-calculus/"
+    year: 2022
+    venue: "Stanford University"
+    peerReviewed: true
+    access: "free"
+    topics: ["Lambda calculus", "Functions", "Reduction", "Formal semantics"]
+    relevance: "Theoretical basis for functions and closures."
+    priority: "research"
+    milestone: "Milestone 4: Semantics tests"
+  - title: "Engineering a Compiler, 3rd edition"
+    author: "Keith D. Cooper and Linda Torczon"
+    type: "Textbook"
+    url: "https://www.elsevier.com/books/engineering-a-compiler/cooper/978-0-12-815412-0"
+    year: 2022
+    venue: "Elsevier"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Parsing", "IR", "Optimization", "Code generation"]
+    relevance: "Advanced compiler context."
+    priority: "advanced"
+    milestone: "Milestone 5: Advanced extensions"
+---
+
+# Tiny Language Evaluator with Environment Model
+
+## 1. Overview
+
+Implement a small interpreter with explicit syntax, AST, environment model, evaluation rules and tests for scope, binding and error cases.
+
+## 2. Research question
+
+How do environment and scope rules determine the meaning of programs, and how can those rules be implemented and tested explicitly?
+
+## 3. Real-world motivation
+
+Language semantics are usually implicit. Making them explicit improves debugging, static analysis and reasoning about programs.
+
+## 4. Learning objectives
+
+- Design a grammar and AST.
+- Implement parsing and evaluation.
+- Model environments and closures.
+- Test scope and binding edge cases.
+- Document semantic decisions.
+
+## 5. Knowledge applied
+
+- Abstraction and data.
+- Python functions and dictionaries.
+- Recursion.
+- Testing.
+
+## 6. Knowledge to be acquired
+
+- Formal syntax.
+- Evaluation semantics.
+- Environment models.
+- Interpreter architecture.
+
+## 7. Technical specification
+
+Implement lexer, parser, AST, evaluator, environment, builtins, error reporting, CLI and tests. Include a language specification document.
+
+## 8. Research methodology
+
+Define syntax and semantics, implement reference evaluator, create conformance tests, compare with expected semantics, and document limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 8-9: Language specification.
+- Milestone 2, Week 10: Parser and AST.
+- Milestone 3, Week 11: Evaluator and environments.
+- Milestone 4, Week 12: Semantics tests.
+- Milestone 5, Week 13: Extensions and report.
+
+## 10. Deliverables
+
+- Interpreter source.
+- Language specification.
+- Test suite.
+- README.
+
+## 11. Assessment rubric
+
+- Correctness.
+- Semantic clarity.
+- Test coverage.
+- Documentation.
+- Advanced extensions.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

@@ -1,0 +1,189 @@
+---
+title: "Classical Mechanics Trajectory and Energy Simulator"
+summary: "A numerical simulator for particle motion under forces, with integration methods, energy checks, validation experiments and error analysis."
+tags: ["project", "physics", "mechanics", "numerical-integration", "python"]
+date: 2027-03-15
+status: "Upcoming"
+level: "Undergraduate, Level 2"
+category: "Scientific computing"
+priority: "recommended"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Physics and mathematics"
+subdiscipline: "Numerical simulation"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 9-14 of Early Spring 2027"
+realWorldRelevance: "Simulation turns physical laws into testable computational experiments."
+tech: ["Python", "NumPy", "SciPy", "matplotlib", "pytest"]
+progress: 0
+eecsSubjects: ["6.100"]
+mathSubjects: ["18.01", "18.02", "8.012"]
+prerequisites: []
+relatedProjects: ["model-fitting-toolkit", "integrated-reliability-portfolio"]
+researchQuestion: "How do numerical integration method, step size and force model affect trajectory accuracy and energy conservation?"
+resources:
+  - title: "8.012 Physics I: Classical Mechanics"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/"
+    year: 2008
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Newtonian mechanics", "Energy", "Momentum", "Differential equations"]
+    relevance: "Physics foundations for forces and energy."
+    priority: "foundations"
+    milestone: "Milestone 1: Physical model"
+  - title: "Classical Mechanics"
+    author: "John R. Taylor"
+    type: "Textbook"
+    url: "https://search.worldcat.org/search?q=Classical+Mechanics+John+Taylor"
+    year: 2005
+    venue: "University Science Books"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Newton's laws", "Energy", "Oscillations", "Central forces"]
+    relevance: "Core mechanics textbook."
+    priority: "foundations"
+    milestone: "Milestone 1: Physical model"
+  - title: "18.03 Differential Equations"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/"
+    year: 2010
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["ODEs", "Initial value problems", "Numerical methods", "Stability"]
+    relevance: "Differential equations and numerical solution."
+    priority: "foundations"
+    milestone: "Milestone 2: Integrators"
+  - title: "Numerical Recipes, 3rd edition"
+    author: "William H. Press et al."
+    type: "Textbook"
+    url: "https://numerical.recipes/"
+    year: 2007
+    venue: "Cambridge University Press"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["ODE integration", "Runge-Kutta", "Error control", "Numerical methods"]
+    relevance: "Implementation reference for integrators."
+    priority: "implementation"
+    milestone: "Milestone 2: Integrators"
+  - title: "SciPy integrate documentation"
+    author: "SciPy developers"
+    type: "Official documentation"
+    url: "https://docs.scipy.org/doc/scipy/reference/integrate.html"
+    year: 2024
+    venue: "SciPy"
+    peerReviewed: false
+    access: "free"
+    topics: ["ODE solvers", "RK45", "DOP853", "Events"]
+    relevance: "Independent numerical baseline."
+    priority: "implementation"
+    milestone: "Milestone 3: Validation"
+  - title: "Solving Ordinary Differential Equations I"
+    author: "Ernst Hairer, Syvert P. Norsett, Gerhard Wanner"
+    type: "Graduate textbook"
+    url: "https://link.springer.com/book/10.1007/978-3-540-78862-1"
+    year: 1993
+    venue: "Springer"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["ODE methods", "Runge-Kutta", "Stability", "Error analysis"]
+    relevance: "Rigorous integrator theory."
+    priority: "research"
+    milestone: "Milestone 4: Error analysis"
+  - title: "A Comparison of Numerical Integrators"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1016/j.cam.2004.09.009"
+    year: 2005
+    venue: "Journal of Computational and Applied Mathematics"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Numerical integration", "Error", "Stability"]
+    relevance: "Comparative integrator research."
+    priority: "research"
+    milestone: "Milestone 4: Error analysis"
+  - title: "Matplotlib documentation"
+    author: "Matplotlib developers"
+    type: "Official documentation"
+    url: "https://matplotlib.org/stable/"
+    year: 2024
+    venue: "Matplotlib"
+    peerReviewed: false
+    access: "free"
+    topics: ["Plotting", "Trajectories", "Energy plots"]
+    relevance: "Visualization of trajectories and invariants."
+    priority: "implementation"
+    milestone: "Milestone 3: Validation"
+---
+
+# Classical Mechanics Trajectory and Energy Simulator
+
+## 1. Overview
+
+Simulate particle motion under conservative and non-conservative forces, compare integrators, and check energy conservation and convergence.
+
+## 2. Research question
+
+How do numerical integration method, step size and force model affect trajectory accuracy and energy conservation?
+
+## 3. Real-world motivation
+
+Physical simulation is central to engineering and scientific computing; numerical error must be measured against invariants.
+
+## 4. Learning objectives
+
+- Translate Newtonian dynamics into ODEs.
+- Implement Euler and Runge-Kutta methods.
+- Measure energy drift.
+- Validate against analytical solutions.
+- Report convergence and uncertainty.
+
+## 5. Knowledge applied
+
+- Vectors and calculus.
+- Python arrays.
+- Basic physics.
+
+## 6. Knowledge to be acquired
+
+- Numerical integration.
+- Stability and stiffness.
+- Error analysis.
+- Scientific validation.
+
+## 7. Technical specification
+
+Implement force models, integrators, simulation loop, invariants, plotting, tests and experiment scripts.
+
+## 8. Research methodology
+
+Define physical model, derive ODEs, implement baseline analytical cases, compare integrators, vary step size, measure error and energy drift, and report limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 9-10: Physical model.
+- Milestone 2, Week 11: Integrators.
+- Milestone 3, Week 12: Validation.
+- Milestone 4, Weeks 13-14: Error analysis and report.
+
+## 10. Deliverables
+
+- Simulator package.
+- Validation report.
+- Plots.
+- README.
+
+## 11. Assessment rubric
+
+- Physical correctness.
+- Numerical analysis.
+- Validation.
+- Tests.
+- Documentation.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

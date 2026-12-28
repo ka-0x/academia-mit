@@ -1,0 +1,190 @@
+---
+title: "Digital Logic and Boolean Function Toolkit"
+summary: "A toolkit for truth tables, Boolean expressions, Karnaugh-style simplification, combinational circuits and small state machines."
+tags: ["project", "digital-logic", "boolean-algebra", "circuits", "python"]
+date: 2027-03-22
+status: "Upcoming"
+level: "Undergraduate, Level 2"
+category: "Computer engineering"
+priority: "recommended"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Electrical and computer engineering"
+subdiscipline: "Digital systems"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 10-15 of Early Spring 2027"
+realWorldRelevance: "Digital logic underlies every computing system."
+tech: ["Python", "pytest", "optional HDL export"]
+progress: 0
+eecsSubjects: ["6.004", "ENGR 40M"]
+mathSubjects: ["Math 1A/1B"]
+prerequisites: []
+relatedProjects: ["hardware-measurement-lab", "integrated-reliability-portfolio"]
+researchQuestion: "How can Boolean functions be represented, minimized and validated across truth tables, expressions and circuit structures?"
+resources:
+  - title: "6.004 Computation Structures"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    year: 2017
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Boolean algebra", "Combinational logic", "Sequential logic", "Digital design"]
+    relevance: "Core digital systems course."
+    priority: "foundations"
+    milestone: "Milestone 1: Boolean model"
+  - title: "Digital Design and Computer Architecture"
+    author: "David Money Harris and Sarah L. Harris"
+    type: "Textbook"
+    url: "https://www.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-394424-5"
+    year: 2012
+    venue: "Elsevier"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Logic gates", "Truth tables", "Finite state machines", "HDL"]
+    relevance: "Digital design textbook."
+    priority: "foundations"
+    milestone: "Milestone 1: Boolean model"
+  - title: "ENGR 40M Electronics and Electrical Engineering"
+    author: "MIT"
+    type: "University course"
+    url: "https://ocw.mit.edu/search/?q=ENGR+40M"
+    year: 2027
+    venue: "MIT"
+    peerReviewed: false
+    access: "unknown"
+    topics: ["Binary codes", "Logic", "Circuits", "Electronics"]
+    relevance: "Electronics and binary codes foundation."
+    priority: "foundations"
+    milestone: "Milestone 1: Boolean model"
+  - title: "Logic and Computer Design Fundamentals"
+    author: "M. Morris Mano and Charles R. Kime"
+    type: "Textbook"
+    url: "https://www.pearson.com/en-us/subject-catalog/p/logic-and-computer-design-fundamentals/P200000006068"
+    year: 2015
+    venue: "Pearson"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Boolean algebra", "Karnaugh maps", "Combinational design", "Sequential circuits"]
+    relevance: "Logic simplification and circuit design."
+    priority: "implementation"
+    milestone: "Milestone 2: Simplification"
+  - title: "Quine-McCluskey method overview"
+    author: "Various"
+    type: "Technical reference"
+    url: "https://en.wikipedia.org/wiki/Quine%E2%80%93McCluskey_algorithm"
+    year: 2024
+    venue: "Wikipedia"
+    peerReviewed: false
+    access: "free"
+    topics: ["Boolean minimization", "Quine-McCluskey", "Karnaugh maps"]
+    relevance: "Algorithm reference for minimization."
+    priority: "implementation"
+    milestone: "Milestone 2: Simplification"
+  - title: "Finite State Machines"
+    author: "MIT OpenCourseWare"
+    type: "University lecture notes"
+    url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    year: 2017
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["State machines", "Sequential logic", "Registers", "Clocking"]
+    relevance: "Sequential logic foundations."
+    priority: "implementation"
+    milestone: "Milestone 3: State machines"
+  - title: "HDL and digital design verification"
+    author: "IEEE"
+    type: "Technical standard"
+    url: "https://standards.ieee.org/ieee/1364/3537/"
+    year: 2005
+    venue: "IEEE"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Verilog", "HDL", "Digital verification"]
+    relevance: "Advanced HDL extension."
+    priority: "advanced"
+    milestone: "Milestone 5: Advanced extensions"
+  - title: "Boolean satisfiability problem"
+    author: "Wikipedia contributors"
+    type: "Technical reference"
+    url: "https://en.wikipedia.org/wiki/Boolean_satisfiability_problem"
+    year: 2024
+    venue: "Wikipedia"
+    peerReviewed: false
+    access: "free"
+    topics: ["SAT", "Logic synthesis", "Computational complexity"]
+    relevance: "Advanced optimization research."
+    priority: "research"
+    milestone: "Milestone 4: Validation"
+---
+
+# Digital Logic and Boolean Function Toolkit
+
+## 1. Overview
+
+Build tools for truth tables, Boolean expressions, minimization, combinational circuits and small finite state machines.
+
+## 2. Research question
+
+How can Boolean functions be represented, minimized and validated across truth tables, expressions and circuit structures?
+
+## 3. Real-world motivation
+
+Digital logic underlies processors, controllers and hardware verification; correctness requires multiple representations.
+
+## 4. Learning objectives
+
+- Manipulate Boolean algebra.
+- Build truth tables and expressions.
+- Implement minimization.
+- Model sequential state.
+- Validate equivalence.
+
+## 5. Knowledge applied
+
+- Binary numbers.
+- Basic electronics.
+- Python data structures.
+
+## 6. Knowledge to be acquired
+
+- Digital design.
+- Combinational and sequential logic.
+- Minimization algorithms.
+- Hardware verification basics.
+
+## 7. Technical specification
+
+Implement expression parser, truth-table generator, minimizer, circuit simulator, FSM engine, tests and documentation.
+
+## 8. Research methodology
+
+Define Boolean model, implement transformations, test equivalence, benchmark minimization, and document limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 10-11: Boolean model.
+- Milestone 2, Week 12: Simplification.
+- Milestone 3, Week 13: State machines.
+- Milestone 4, Week 14: Validation.
+- Milestone 5, Week 15: Advanced extensions.
+
+## 10. Deliverables
+
+- Toolkit source.
+- Tests.
+- Documentation.
+- Example circuits.
+
+## 11. Assessment rubric
+
+- Correctness.
+- Representation clarity.
+- Tests.
+- Documentation.
+- Extensions.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

@@ -23,6 +23,22 @@ const data = entry.data;
 const { Content, headings } = await render(entry);
 const all = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const index = all.findIndex((item) => item.id === entry.id);
+const projectById = new Map(all.map((item) => [item.id, item]));
+const relatedEntries = (data.relatedProjects ?? []).map((slug) => projectById.get(slug)).filter((project): project is NonNullable<typeof project> => Boolean(project));
+const prerequisiteEntries = (data.prerequisites ?? []).map((slug) => projectById.get(slug)).filter((project): project is NonNullable<typeof project> => Boolean(project));
+
+const RESOURCE_PRIORITY_ORDER = ['start-here', 'foundations', 'implementation', 'research', 'advanced'];
+const resourceGroups = new Map<string, typeof data.resources>();
+for (const resource of data.resources ?? []) {
+  const key = resource.priority ?? 'other';
+  if (!resourceGroups.has(key)) resourceGroups.set(key, []);
+  resourceGroups.get(key)!.push(resource);
+}
+const orderedResourceGroups = [...resourceGroups.entries()].sort((a, b) => {
+  const ai = RESOURCE_PRIORITY_ORDER.indexOf(a[0]);
+  const bi = RESOURCE_PRIORITY_ORDER.indexOf(b[0]);
+  return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+});
 const newer = index > 0 ? all[index - 1] : null;
 const older = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
 const coverSrc = data.cover ? (/^https?:\/\//i.test(data.cover) ? data.cover : withBase(data.cover)) : null;
@@ -83,6 +99,41 @@ const jsonLd = {
           <Content />
         </div>
 
+        {(data.resources?.length ?? 0) > 0 && (
+          <section id="resources" style="margin-top: 2.5rem;">
+            <h2>Learning and research resources</h2>
+            <p class="tiny faint" style="margin-top: 0.5rem;">
+              Curated for this project. Read in the order shown; open the resource, then return to the milestone it supports.
+            </p>
+            {orderedResourceGroups.map(([priority, resources]) => (
+              <div style="margin-top: 1.25rem;">
+                <h3 style="margin-bottom: 0.5rem; text-transform: capitalize;">{priority.replace(/-/g, ' ')}</h3>
+                <ul style="padding-left: 1.1rem;">
+                  {resources.map((resource) => (
+                    <li style="margin-bottom: 0.9rem;">
+                      <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}</a>
+                      <span class="tiny faint" style="display: block;">
+                        {resource.author ? `${resource.author} · ` : ''}
+                        {resource.type}
+                        {resource.year ? ` · ${resource.year}` : ''}
+                        {resource.venue ? ` · ${resource.venue}` : ''}
+                        {resource.peerReviewed === true ? ' · peer-reviewed' : resource.peerReviewed === false ? ' · not peer-reviewed' : ''}
+                        {resource.access && resource.access !== 'unknown' ? ` · ${resource.access}` : ''}
+                      </span>
+                      {resource.relevance && <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">{resource.relevance}</p>}
+                      {resource.topics && resource.topics.length > 0 && (
+                        <p class="tiny faint" style="margin: 0.2rem 0 0;">Topics: {resource.topics.join(', ')}</p>
+                      )}
+                      {resource.milestone && <p class="tiny faint" style="margin: 0.2rem 0 0;">Supports: {resource.milestone}</p>}
+                      {resource.doi && <p class="tiny faint" style="margin: 0.2rem 0 0;">DOI: {resource.doi}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
+
         <nav class="pagination-row" aria-label="Projects">
           {newer ? (
             <a class="pagination-card" href={withBase(`/projects/${newer.id}`)}>
@@ -108,6 +159,10 @@ const jsonLd = {
             <div><dt>Date</dt><dd>{formatDate(data.date)}</dd></div>
             {data.level && <div><dt>Level</dt><dd>{data.level}</dd></div>}
             {data.category && <div><dt>Category</dt><dd>{data.category}</dd></div>}
+            {data.priority && <div><dt>Priority</dt><dd>{data.priority}</dd></div>}
+            {data.academicPeriod && <div><dt>Academic period</dt><dd>{data.academicPeriod}</dd></div>}
+            {data.discipline && <div><dt>Discipline</dt><dd>{data.discipline}</dd></div>}
+            {data.researchQuestion && <div><dt>Research question</dt><dd>{data.researchQuestion}</dd></div>}
             {data.eecsSubjects && data.eecsSubjects.length > 0 && <div><dt>EECS subjects</dt><dd>{data.eecsSubjects.join(', ')}</dd></div>}
             {data.mathSubjects && data.mathSubjects.length > 0 && <div><dt>Math subjects</dt><dd>{data.mathSubjects.join(', ')}</dd></div>}
             {data.duration && <div><dt>Duration</dt><dd>{data.duration}</dd></div>}
@@ -116,6 +171,32 @@ const jsonLd = {
             <div><dt>Tags</dt><dd>{data.tags.join(', ')}</dd></div>
             {typeof data.progress === 'number' && <div><dt>Progress</dt><dd>{data.progress}%</dd></div>}
           </dl>
+          {prerequisiteEntries.length > 0 && (
+            <div class="panel-flat" style="padding: 1.1rem; margin-top: 0.8rem;">
+              <p class="card-kicker" style="margin-bottom: 0.5rem;">Prerequisite projects</p>
+              <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.85rem;">
+                {prerequisiteEntries.map((project) => (
+                  <li><a href={withBase(`/projects/${project.id}`)}>{project.data.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {relatedEntries.length > 0 && (
+            <div class="panel-flat" style="padding: 1.1rem; margin-top: 0.8rem;">
+              <p class="card-kicker" style="margin-bottom: 0.5rem;">Related projects</p>
+              <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.85rem;">
+                {relatedEntries.map((project) => (
+                  <li><a href={withBase(`/projects/${project.id}`)}>{project.data.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {(data.resources?.length ?? 0) > 0 && (
+            <div class="panel-flat" style="padding: 1.1rem; margin-top: 0.8rem;">
+              <p class="card-kicker" style="margin-bottom: 0.5rem;">Resource library</p>
+              <p style="margin: 0; font-size: 0.85rem;">{data.resources.length} curated resources, ordered for study.</p>
+            </div>
+          )}
           {data.deliverables && data.deliverables.length > 0 && (
             <div class="panel-flat" style="padding: 1.1rem; margin-top: 0.8rem;">
               <p class="card-kicker" style="margin-bottom: 0.5rem;">Main deliverables</p>

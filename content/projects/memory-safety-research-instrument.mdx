@@ -1,0 +1,185 @@
+---
+title: "Memory-Safety Research Instrument for C Programs"
+summary: "A research instrument that instruments C programs, measures memory-safety behaviour and compares against sanitizer baselines."
+tags: ["project", "memory-safety", "research", "instrumentation", "c"]
+date: 2027-06-08
+status: "Upcoming"
+level: "Undergraduate, Level 4"
+category: "Security research"
+priority: "advanced"
+academicPeriod: "Fall 2027 (after Summer)"
+discipline: "Computer systems and security"
+subdiscipline: "Memory-safety research"
+duration: "10-12 weeks"
+scheduledPeriod: "Fall 2027, advanced"
+realWorldRelevance: "Research instruments must demonstrate measurable contribution."
+tech: ["C", "Python", "LLVM optional", "pytest"]
+progress: 0
+eecsSubjects: ["6.1903", "6.1910"]
+mathSubjects: ["18.01"]
+prerequisites: ["c-memory-safety-lab", "secure-c-scanner"]
+relatedProjects: ["integrated-reliability-portfolio"]
+researchQuestion: "Can a lightweight memory-safety instrument detect a defined class of errors with measurable accuracy and overhead compared with existing sanitizers?"
+resources:
+  - title: "AddressSanitizer: A Fast Address Sanity Checker"
+    author: "Konstantin Serebryany et al."
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/2254064.2254087"
+    year: 2012
+    venue: "USENIX ATC"
+    peerReviewed: true
+    access: "free"
+    topics: ["AddressSanitizer", "Instrumentation", "Memory safety", "Overhead"]
+    relevance: "Baseline sanitizer research."
+    priority: "foundations"
+    milestone: "Milestone 1: Research question"
+  - title: "MemorySanitizer"
+    author: "Evgeniy Stepanov and Konstantin Serebryany"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1109/CGO.2015.7054186"
+    year: 2015
+    venue: "CGO"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Uninitialized memory", "Instrumentation", "Detection"]
+    relevance: "Sanitizer research."
+    priority: "research"
+    milestone: "Milestone 3: Evaluation"
+  - title: "SoftBound and CETS"
+    author: "Santosh Nagarakatte et al."
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/1542476.1542504"
+    year: 2009
+    venue: "PLDI"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Spatial safety", "Temporal safety", "Instrumentation", "C"]
+    relevance: "Memory-safety instrumentation research."
+    priority: "research"
+    milestone: "Milestone 2: Instrument design"
+  - title: "Low-Fat Pointers"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/2491956.2462187"
+    year: 2013
+    venue: "PLDI"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Memory safety", "Pointers", "Performance"]
+    relevance: "Advanced mitigation research."
+    priority: "advanced"
+    milestone: "Milestone 4: Extensions"
+  - title: "LLVM documentation"
+    author: "LLVM"
+    type: "Official documentation"
+    url: "https://llvm.org/docs/"
+    year: 2024
+    venue: "LLVM"
+    peerReviewed: false
+    access: "free"
+    topics: ["Compiler infrastructure", "Instrumentation", "Passes"]
+    relevance: "Implementation platform."
+    priority: "implementation"
+    milestone: "Milestone 2: Instrument design"
+  - title: "Valgrind and Memcheck"
+    author: "Valgrind developers"
+    type: "Official documentation"
+    url: "https://valgrind.org/docs/manual/mc-manual.html"
+    year: 2024
+    venue: "Valgrind"
+    peerReviewed: false
+    access: "free"
+    topics: ["Dynamic analysis", "Memory checking", "Shadow values"]
+    relevance: "Dynamic analysis baseline."
+    priority: "implementation"
+    milestone: "Milestone 3: Evaluation"
+  - title: "Experimental Computer Science"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/1516507.1516509"
+    year: 2009
+    venue: "Communications of the ACM"
+    peerReviewed: true
+    access: "free"
+    topics: ["Experimental methods", "Systems research", "Reproducibility"]
+    relevance: "Research methodology."
+    priority: "research"
+    milestone: "Milestone 1: Research question"
+  - title: "Statistical methods for computer science"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/356622.356624"
+    year: 1977
+    venue: "ACM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Statistics", "Performance", "Evaluation"]
+    relevance: "Evaluation statistics."
+    priority: "advanced"
+    milestone: "Milestone 4: Extensions"
+---
+
+# Memory-Safety Research Instrument for C Programs
+
+## 1. Overview
+
+Build a research instrument for C memory safety with a measurable question and baseline comparison.
+
+## 2. Research question
+
+Can a lightweight memory-safety instrument detect a defined class of errors with measurable accuracy and overhead compared with existing sanitizers?
+
+## 3. Real-world motivation
+
+Research must demonstrate contribution beyond wrapping existing tools.
+
+## 4. Learning objectives
+
+- Define research question.
+- Design instrumentation.
+- Establish baseline.
+- Evaluate accuracy and overhead.
+- Report limitations.
+
+## 5. Knowledge applied
+
+- C.
+- Sanitizers.
+- Static analysis.
+
+## 6. Knowledge to be acquired
+
+- Research design.
+- Program instrumentation.
+- Evaluation metrics.
+
+## 7. Technical specification
+
+Implement instrument, baseline comparison, experiments, metrics and report.
+
+## 8. Research methodology
+
+Define question, establish baseline, implement instrument, evaluate, and report.
+
+## 9. Milestones
+
+- Deferred/advanced; milestones in Fall 2027.
+
+## 10. Deliverables
+
+- Instrument.
+- Evaluation.
+- Report.
+- README.
+
+## 11. Assessment rubric
+
+- Research question.
+- Baseline comparison.
+- Metrics.
+- Documentation.
+- Limitations.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

@@ -1,0 +1,184 @@
+---
+title: "Cross-Language Numerical Representation Audit"
+summary: "An audit comparing integer and floating-point behaviour across Python, C and JavaScript, with documented edge cases."
+tags: ["project", "numerical", "languages", "audit", "c", "python", "javascript"]
+date: 2027-05-24
+status: "Upcoming"
+level: "Undergraduate, Level 3"
+category: "Numerical reliability"
+priority: "deferred"
+academicPeriod: "Fall 2027 (after Summer)"
+discipline: "Computer systems"
+subdiscipline: "Language semantics"
+duration: "8-10 weeks"
+scheduledPeriod: "Fall 2027, deferred until prerequisites"
+realWorldRelevance: "Cross-language numerical differences cause subtle bugs."
+tech: ["C", "Python", "JavaScript/Node", "pytest"]
+progress: 0
+eecsSubjects: ["6.100", "6.1903"]
+mathSubjects: ["Math 1A/1B"]
+prerequisites: ["number-system-toolkit", "c-memory-safety-lab"]
+relatedProjects: ["integrated-reliability-portfolio"]
+researchQuestion: "How do integer and floating-point semantics differ across languages and compilers, and how can those differences be audited?"
+resources:
+  - title: "IEEE Standard 754-2019"
+    author: "IEEE"
+    type: "Technical standard"
+    url: "https://standards.ieee.org/ieee/754/6210/"
+    year: 2019
+    venue: "IEEE"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["IEEE 754", "Floating point", "Rounding", "Formats"]
+    relevance: "Floating-point standard."
+    priority: "foundations"
+    milestone: "Milestone 1: Representation matrix"
+  - title: "C standard integer and floating semantics"
+    author: "ISO C"
+    type: "Language standard"
+    url: "https://en.cppreference.com/w/c/language"
+    year: 2024
+    venue: "cppreference"
+    peerReviewed: false
+    access: "free"
+    topics: ["C", "Integer conversion", "Floating point", "Undefined behaviour"]
+    relevance: "C semantics."
+    priority: "foundations"
+    milestone: "Milestone 1: Representation matrix"
+  - title: "Python numeric types"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Python int", "float", "Arithmetic", "Conversion"]
+    relevance: "Python semantics."
+    priority: "implementation"
+    milestone: "Milestone 2: Audit tool"
+  - title: "JavaScript Number and BigInt"
+    author: "MDN"
+    type: "Official documentation"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+    year: 2024
+    venue: "MDN"
+    peerReviewed: false
+    access: "free"
+    topics: ["JavaScript numbers", "BigInt", "Precision", "IEEE 754"]
+    relevance: "JavaScript semantics."
+    priority: "implementation"
+    milestone: "Milestone 2: Audit tool"
+  - title: "ECMAScript language specification"
+    author: "ECMA"
+    type: "Language standard"
+    url: "https://tc39.es/ecma262/"
+    year: 2024
+    venue: "ECMA"
+    peerReviewed: false
+    access: "free"
+    topics: ["JavaScript", "Number", "Arithmetic", "Semantics"]
+    relevance: "JavaScript standard."
+    priority: "research"
+    milestone: "Milestone 3: Cross-platform tests"
+  - title: "What Every Computer Scientist Should Know About Floating-Point Arithmetic"
+    author: "David Goldberg"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/103162.103163"
+    year: 1991
+    venue: "ACM Computing Surveys"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Floating point", "Rounding", "Error", "Representation"]
+    relevance: "Floating-point foundations."
+    priority: "foundations"
+    milestone: "Milestone 1: Representation matrix"
+  - title: "How Java's Floating-Point Hurts Everyone Everywhere"
+    author: "W. Kahan and Joseph D. Darcy"
+    type: "Technical report"
+    url: "http://people.eecs.berkeley.edu/~wkahan/JAVAhurt.pdf"
+    year: 2004
+    venue: "UC Berkeley"
+    peerReviewed: false
+    access: "free"
+    topics: ["Floating point", "Java", "Reproducibility", "IEEE 754"]
+    relevance: "Cross-platform numerical portability."
+    priority: "research"
+    milestone: "Milestone 3: Cross-platform tests"
+  - title: "Numerical Computing with IEEE Floating Point Arithmetic"
+    author: "Michael L. Overton"
+    type: "Textbook"
+    url: "https://epubs.siam.org/doi/book/10.1137/1.9780898718072"
+    year: 2001
+    venue: "SIAM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["IEEE floating point", "Rounding", "Error"]
+    relevance: "Advanced numerical representation."
+    priority: "advanced"
+    milestone: "Milestone 4: Report"
+---
+
+# Cross-Language Numerical Representation Audit
+
+## 1. Overview
+
+Audit numerical behaviour across languages and document differences.
+
+## 2. Research question
+
+How do integer and floating-point semantics differ across languages and compilers, and how can those differences be audited?
+
+## 3. Real-world motivation
+
+Cross-language systems accumulate subtle numerical mismatches.
+
+## 4. Learning objectives
+
+- Compare language semantics.
+- Build audit tooling.
+- Document edge cases.
+- Test cross-platform behaviour.
+
+## 5. Knowledge applied
+
+- C.
+- Python.
+- JavaScript.
+
+## 6. Knowledge to be acquired
+
+- Language standards.
+- Numerical portability.
+- Audit methodology.
+
+## 7. Technical specification
+
+Implement audit matrix, test harness, reporting and documentation.
+
+## 8. Research methodology
+
+Define semantic questions, implement tests, compare outputs, and report differences.
+
+## 9. Milestones
+
+- Deferred until prerequisites complete.
+
+## 10. Deliverables
+
+- Audit tool.
+- Report.
+- Tests.
+- README.
+
+## 11. Assessment rubric
+
+- Coverage.
+- Accuracy.
+- Documentation.
+- Tests.
+- Limitations.
+
+## 12. Status note
+
+Catalogued only; deferred. No progress or mastery is claimed.

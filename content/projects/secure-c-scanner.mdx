@@ -1,0 +1,188 @@
+---
+title: "Secure Coding Pattern Scanner for C Source"
+summary: "A static-analysis-style scanner for risky C patterns, with a labelled test corpus, metrics and documented limitations."
+tags: ["project", "static-analysis", "c", "security", "tooling"]
+date: 2027-04-19
+status: "Upcoming"
+level: "Undergraduate, Level 3"
+category: "Software security"
+priority: "recommended"
+academicPeriod: "IAP 2027 (26 Apr 2027 - 23 May 2027)"
+discipline: "Computer systems and security"
+subdiscipline: "Static analysis"
+duration: "6-8 weeks"
+scheduledPeriod: "IAP 2027, weeks 1-4"
+realWorldRelevance: "Static analysis scales code review but has false positives and negatives."
+tech: ["C", "Python", "clang libTooling optional", "pytest"]
+progress: 0
+eecsSubjects: ["6.1903", "6.1910"]
+mathSubjects: ["18.01"]
+prerequisites: ["c-memory-safety-lab"]
+relatedProjects: ["memory-safety-research-instrument", "integrated-reliability-portfolio"]
+researchQuestion: "How much can pattern-based static scanning detect, and what are its false-positive and false-negative limits?"
+resources:
+  - title: "CERT C Coding Standard"
+    author: "SEI CERT"
+    type: "Coding standard"
+    url: "https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard"
+    year: 2024
+    venue: "Carnegie Mellon University"
+    peerReviewed: false
+    access: "free"
+    topics: ["Secure C", "Vulnerabilities", "Rules", "Mitigations"]
+    relevance: "Pattern source and standard."
+    priority: "foundations"
+    milestone: "Milestone 1: Pattern catalogue"
+  - title: "A Few Billion Lines of Code Later"
+    author: "Al Bessey et al."
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/1646353.1646374"
+    year: 2010
+    venue: "Communications of the ACM"
+    peerReviewed: true
+    access: "free"
+    topics: ["Static analysis", "Scale", "False positives", "Engineering"]
+    relevance: "Practical static analysis experience."
+    priority: "research"
+    milestone: "Milestone 4: Evaluation"
+  - title: "Static Analysis for Security"
+    author: "Brian Chess and Jacob West"
+    type: "Textbook"
+    url: "https://www.pearson.com/en-us/subject-catalog/p/static-analysis-for-security/P200000005941"
+    year: 2007
+    venue: "Pearson"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Static analysis", "Security", "Vulnerabilities", "Tools"]
+    relevance: "Security static analysis."
+    priority: "foundations"
+    milestone: "Milestone 1: Pattern catalogue"
+  - title: "Clang Static Analyzer documentation"
+    author: "LLVM"
+    type: "Official documentation"
+    url: "https://clang-analyzer.llvm.org/"
+    year: 2024
+    venue: "LLVM"
+    peerReviewed: false
+    access: "free"
+    topics: ["Static analysis", "Path-sensitive", "Clang", "Bug finding"]
+    relevance: "Advanced analysis comparison."
+    priority: "implementation"
+    milestone: "Milestone 3: Evaluation harness"
+  - title: "Compilers: Principles, Techniques, and Tools"
+    author: "Alfred V. Aho et al."
+    type: "Textbook"
+    url: "https://www.pearson.com/en-us/subject-catalog/p/compilers-principles-techniques-and-tools/P200000006220"
+    year: 2006
+    venue: "Pearson"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Parsing", "AST", "Data flow", "Compilers"]
+    relevance: "Compiler foundations."
+    priority: "foundations"
+    milestone: "Milestone 2: Scanner implementation"
+  - title: "Data-flow analysis and compiler optimizations"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/356622.356624"
+    year: 1977
+    venue: "ACM"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Data flow", "Program analysis", "Optimization"]
+    relevance: "Data-flow theory."
+    priority: "research"
+    milestone: "Milestone 4: Evaluation"
+  - title: "Python re module documentation"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/library/re.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Regex", "Pattern matching", "Text processing"]
+    relevance: "Simple scanner implementation."
+    priority: "implementation"
+    milestone: "Milestone 2: Scanner implementation"
+  - title: "NIST Software Assurance Metrics"
+    author: "NIST"
+    type: "Government guideline"
+    url: "https://www.nist.gov/itl/ssd/software-quality-group"
+    year: 2024
+    venue: "NIST"
+    peerReviewed: false
+    access: "free"
+    topics: ["Software assurance", "Metrics", "Quality"]
+    relevance: "Evaluation metrics context."
+    priority: "research"
+    milestone: "Milestone 4: Evaluation"
+---
+
+# Secure Coding Pattern Scanner for C Source
+
+## 1. Overview
+
+Build a scanner that identifies risky C patterns, evaluates against a labelled corpus and documents false positives and negatives.
+
+## 2. Research question
+
+How much can pattern-based static scanning detect, and what are its false-positive and false-negative limits?
+
+## 3. Real-world motivation
+
+Security review needs scalable tooling, but tools must be evaluated honestly.
+
+## 4. Learning objectives
+
+- Define vulnerability patterns.
+- Implement AST or regex scanning.
+- Build test corpus.
+- Measure precision and recall.
+- Compare with established tools.
+
+## 5. Knowledge applied
+
+- C syntax.
+- Security patterns.
+- Python.
+
+## 6. Knowledge to be acquired
+
+- Static analysis.
+- Program analysis limitations.
+- Evaluation methodology.
+
+## 7. Technical specification
+
+Implement scanner, corpus, metrics, comparison scripts, tests and documentation.
+
+## 8. Research methodology
+
+Define patterns, build labelled corpus, run scanner, compute metrics, compare with clang analyzer where possible, and report limitations.
+
+## 9. Milestones
+
+- Milestone 1, IAP Week 1: Pattern catalogue.
+- Milestone 2, Week 2: Scanner.
+- Milestone 3, Week 3: Evaluation harness.
+- Milestone 4, Week 4: Report.
+
+## 10. Deliverables
+
+- Scanner source.
+- Corpus.
+- Metrics report.
+- README.
+
+## 11. Assessment rubric
+
+- Detection quality.
+- Evaluation rigor.
+- Documentation.
+- Tests.
+- Limitations.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

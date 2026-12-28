@@ -5,8 +5,21 @@ const LEVELS = ['E', 'C', 'A', 'S', 'O'] as const;
 const STATUSES = ['not-started', 'in-progress', 'completed', 'paused'] as const;
 
 const resourceSchema = z.object({
+  title: z.string().min(1).optional(),
+  author: z.string().min(1).optional(),
   type: z.string().min(1),
   url: z.string().url(),
+  year: z.union([z.number().int(), z.string()]).optional(),
+  venue: z.string().min(1).optional(),
+  peerReviewed: z.boolean().optional(),
+  access: z.enum(['free', 'paywalled', 'restricted', 'unknown']).default('unknown'),
+  topics: z.array(z.string()).default([]),
+  relevance: z.string().min(1).optional(),
+  priority: z.enum(['start-here', 'foundations', 'implementation', 'research', 'advanced']).optional(),
+  milestone: z.string().min(1).optional(),
+  doi: z.string().min(1).optional(),
+  citation: z.string().min(1).optional(),
+  notes: z.string().min(1).optional(),
   label: z.string().min(1).optional(),
 });
 
@@ -179,6 +192,14 @@ const projects = defineCollection({
     scheduledPeriod: z.string().min(1).optional(),
     deliverables: z.array(z.string()).default([]),
     realWorldRelevance: z.string().min(1).optional(),
+    priority: z.enum(['core', 'recommended', 'optional', 'advanced', 'deferred', 'flagship']).optional(),
+    academicPeriod: z.string().min(1).optional(),
+    discipline: z.string().min(1).optional(),
+    subdiscipline: z.string().min(1).optional(),
+    researchQuestion: z.string().min(1).optional(),
+    prerequisites: z.array(z.string()).default([]),
+    relatedProjects: z.array(z.string()).default([]),
+    resources: z.array(resourceSchema).default([]),
     progress: z.number().int().min(0).max(100).default(0),
     repo: z.string().url().nullable().default(null),
     demo: z.string().url().nullable().default(null),

@@ -1,0 +1,203 @@
+---
+title: "Graph Algorithms and Network Analysis Tool"
+summary: "A tested Python tool for graph construction, traversal, shortest paths, connectivity, network metrics and reproducible graph experiments."
+tags: ["project", "graphs", "algorithms", "networks", "python"]
+date: 2027-03-01
+status: "Upcoming"
+level: "Undergraduate, Level 2"
+category: "Algorithms and data structures"
+priority: "recommended"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Computer science"
+subdiscipline: "Graph algorithms"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 7-12 of Early Spring 2027, optional second project"
+realWorldRelevance: "Graphs model dependencies, networks, routing, social systems and computational workflows."
+tech: ["Python", "pytest", "NetworkX for comparison only"]
+progress: 0
+eecsSubjects: ["CS106B", "6.1200"]
+mathSubjects: ["18.01", "18.06 (planned)"]
+prerequisites: []
+relatedProjects: ["ds-algo-harness", "integrated-reliability-portfolio"]
+researchQuestion: "How do graph representation choices and algorithmic assumptions affect runtime, memory and correctness on structured and random graphs?"
+resources:
+  - title: "Introduction to Algorithms, 4th edition"
+    author: "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein"
+    type: "Textbook"
+    url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
+    year: 2022
+    venue: "MIT Press"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["Graphs", "BFS", "DFS", "Shortest paths", "MST", "Network flow"]
+    relevance: "Canonical algorithms reference."
+    priority: "foundations"
+    milestone: "Milestone 1: Formal graph model"
+  - title: "6.006 Introduction to Algorithms"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+    year: 2011
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Graph algorithms", "Complexity", "Shortest paths", "Dynamic programming"]
+    relevance: "University-level algorithm analysis."
+    priority: "foundations"
+    milestone: "Milestone 1: Formal graph model"
+  - title: "6.046J Design and Analysis of Algorithms"
+    author: "MIT OpenCourseWare"
+    type: "University course"
+    url: "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/"
+    year: 2015
+    venue: "MIT OpenCourseWare"
+    peerReviewed: false
+    access: "free"
+    topics: ["Advanced graph algorithms", "Network flow", "Randomized algorithms"]
+    relevance: "Advanced algorithm design and analysis."
+    priority: "advanced"
+    milestone: "Milestone 4: Advanced extensions"
+  - title: "Algorithms, 4th Edition"
+    author: "Robert Sedgewick and Kevin Wayne"
+    type: "Textbook"
+    url: "https://algs4.cs.princeton.edu/home/"
+    year: 2011
+    venue: "Princeton University"
+    peerReviewed: false
+    access: "free"
+    topics: ["Graphs", "DFS", "BFS", "Shortest paths", "MST", "Java/Python concepts"]
+    relevance: "Implementation-oriented graph algorithms."
+    priority: "implementation"
+    milestone: "Milestone 2: Implement core algorithms"
+  - title: "NetworkX documentation"
+    author: "NetworkX developers"
+    type: "Official documentation"
+    url: "https://networkx.org/documentation/stable/"
+    year: 2024
+    venue: "NetworkX"
+    peerReviewed: false
+    access: "free"
+    topics: ["Graph representation", "Algorithms", "Generators", "Metrics"]
+    relevance: "Reference and independent comparison baseline."
+    priority: "implementation"
+    milestone: "Milestone 3: Validate against baseline"
+  - title: "Random graphs and complex networks"
+    author: "Remco van der Hofstad"
+    type: "Graduate textbook"
+    url: "https://search.worldcat.org/search?q=Random+Graphs+and+Complex+Networks+van+der+Hofstad"
+    year: 2017
+    venue: "Cambridge University Press"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Random graphs", "Degree distributions", "Connectivity", "Network structure"]
+    relevance: "Network science foundations; use library access."
+    priority: "research"
+    milestone: "Milestone 4: Advanced extensions"
+  - title: "The Structure and Function of Complex Networks"
+    author: "M. E. J. Newman"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1137/S003614450342480"
+    year: 2003
+    venue: "SIAM Review"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Network structure", "Random graphs", "Centrality", "Clustering"]
+    relevance: "Foundational network science paper."
+    priority: "research"
+    milestone: "Milestone 3: Validate against baseline"
+  - title: "Graph Theory"
+    author: "Reinhard Diestel"
+    type: "Textbook"
+    url: "https://diestel-graph-theory.com/"
+    year: 2017
+    venue: "Springer"
+    peerReviewed: true
+    access: "free"
+    topics: ["Graph theory", "Connectivity", "Planarity", "Flows"]
+    relevance: "Mathematical graph theory foundations."
+    priority: "foundations"
+    milestone: "Milestone 1: Formal graph model"
+  - title: "Python data model and complexity notes"
+    author: "Python Software Foundation"
+    type: "Official documentation"
+    url: "https://docs.python.org/3/tutorial/datastructures.html"
+    year: 2024
+    venue: "Python"
+    peerReviewed: false
+    access: "free"
+    topics: ["Lists", "Dictionaries", "Adjacency representations", "Complexity"]
+    relevance: "Implementation details for adjacency structures."
+    priority: "implementation"
+    milestone: "Milestone 2: Implement core algorithms"
+---
+
+# Graph Algorithms and Network Analysis Tool
+
+## 1. Overview
+
+Build a tested graph library and experiment harness that constructs graphs, runs core algorithms, reports metrics, and compares implementation behaviour against an independent reference.
+
+## 2. Research question
+
+How do graph representation choices and algorithmic assumptions affect runtime, memory and correctness on structured and random graphs?
+
+## 3. Real-world motivation
+
+Graphs model dependencies, networks, routing, scheduling and knowledge structures. Correctness and performance depend on representation and assumptions.
+
+## 4. Learning objectives
+
+- Define graphs formally and implement adjacency representations.
+- Implement traversal, shortest paths, MST and connectivity.
+- Analyse worst-case and average-case complexity.
+- Design benchmark workloads.
+- Compare results with NetworkX.
+- Report uncertainty in timing experiments.
+
+## 5. Knowledge applied
+
+- Data structures and abstractions.
+- Recursion and iteration.
+- Algorithm analysis.
+- Python testing.
+
+## 6. Knowledge to be acquired
+
+- Graph theory and random graphs.
+- Algorithm engineering.
+- Experimental algorithm analysis.
+- Network metrics.
+
+## 7. Technical specification
+
+Implement graph classes, algorithm modules, metrics, generators, CLI, tests and experiment scripts. Include complexity notes and benchmark reports.
+
+## 8. Research methodology
+
+Formalise the graph model, define algorithms, establish NetworkX baseline, generate controlled workloads, measure runtime and memory, repeat trials, report distributions, and state limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 7-8: Formal graph model and tests.
+- Milestone 2, Week 9: Core algorithms.
+- Milestone 3, Week 10: Validation and benchmarks.
+- Milestone 4, Weeks 11-12: Advanced extensions and report.
+
+## 10. Deliverables
+
+- Tested Python package.
+- Benchmark report.
+- Complexity documentation.
+- README.
+
+## 11. Assessment rubric
+
+- Correctness.
+- Algorithmic analysis.
+- Benchmark quality.
+- Test coverage.
+- Documentation.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.

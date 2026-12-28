@@ -1,0 +1,201 @@
+---
+title: "Authorized C Memory-Safety Laboratory and Mitigation Guide"
+summary: "A controlled laboratory for C memory errors, sanitizers, debugging and a mitigation guide, restricted to locally owned code."
+tags: ["project", "c", "memory-safety", "security", "sanitizers"]
+date: 2027-04-05
+status: "Upcoming"
+level: "Undergraduate, Level 2-3"
+category: "Systems security"
+priority: "core"
+academicPeriod: "Early Spring 2027 (4 Jan 2027 - 18 Apr 2027)"
+discipline: "Computer systems and security"
+subdiscipline: "Memory safety"
+duration: "6-8 weeks"
+scheduledPeriod: "Weeks 12-17, core systems project"
+realWorldRelevance: "Memory corruption remains a major source of vulnerabilities."
+tech: ["C", "gcc", "clang", "AddressSanitizer", "UBSan", "Valgrind", "gdb"]
+progress: 0
+eecsSubjects: ["6.1903", "6.1910"]
+mathSubjects: ["18.01"]
+prerequisites: ["number-system-toolkit"]
+relatedProjects: ["secure-c-scanner", "memory-safety-research-instrument", "integrated-reliability-portfolio"]
+researchQuestion: "How do common C memory errors manifest, how do sanitizers detect them, and what mitigations reduce risk?"
+resources:
+  - title: "Computer Systems: A Programmer's Perspective, Chapters 3 and 9-12"
+    author: "Randal E. Bryant and David R. O'Hallaron"
+    type: "Textbook"
+    url: "https://csapp.cs.cmu.edu/"
+    year: 2015
+    venue: "Pearson / Carnegie Mellon University"
+    peerReviewed: false
+    access: "paywalled"
+    topics: ["C memory", "Stack", "Heap", "Undefined behaviour", "Memory management"]
+    relevance: "Systems memory model."
+    priority: "foundations"
+    milestone: "Milestone 1: Memory model"
+  - title: "6.1910 Computer Systems Engineering"
+    author: "MIT"
+    type: "University course"
+    url: "https://ocw.mit.edu/search/?q=6.1910"
+    year: 2027
+    venue: "MIT"
+    peerReviewed: false
+    access: "unknown"
+    topics: ["Systems", "Memory", "Security", "Reliability"]
+    relevance: "Systems course connection."
+    priority: "foundations"
+    milestone: "Milestone 1: Memory model"
+  - title: "CERT C Coding Standard"
+    author: "SEI CERT"
+    type: "Coding standard"
+    url: "https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard"
+    year: 2024
+    venue: "Carnegie Mellon University"
+    peerReviewed: false
+    access: "free"
+    topics: ["Secure C", "Undefined behaviour", "Memory safety", "Mitigations"]
+    relevance: "Authoritative secure coding guidance."
+    priority: "implementation"
+    milestone: "Milestone 3: Mitigations"
+  - title: "AddressSanitizer documentation"
+    author: "Google / LLVM"
+    type: "Official documentation"
+    url: "https://github.com/google/sanitizers/wiki/AddressSanitizer"
+    year: 2024
+    venue: "LLVM"
+    peerReviewed: false
+    access: "free"
+    topics: ["AddressSanitizer", "Memory errors", "Shadow memory", "Debugging"]
+    relevance: "Sanitizer implementation and usage."
+    priority: "implementation"
+    milestone: "Milestone 2: Lab exercises"
+  - title: "UndefinedBehaviorSanitizer documentation"
+    author: "LLVM"
+    type: "Official documentation"
+    url: "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"
+    year: 2024
+    venue: "LLVM"
+    peerReviewed: false
+    access: "free"
+    topics: ["UBSan", "Undefined behaviour", "Runtime checks"]
+    relevance: "UB detection."
+    priority: "implementation"
+    milestone: "Milestone 2: Lab exercises"
+  - title: "Valgrind documentation"
+    author: "Valgrind developers"
+    type: "Official documentation"
+    url: "https://valgrind.org/docs/manual/manual.html"
+    year: 2024
+    venue: "Valgrind"
+    peerReviewed: false
+    access: "free"
+    topics: ["Memory checking", "Leak detection", "Profiling"]
+    relevance: "Memory debugging tool."
+    priority: "implementation"
+    milestone: "Milestone 2: Lab exercises"
+  - title: "NIST Secure Software Development Framework"
+    author: "NIST"
+    type: "Government guideline"
+    url: "https://csrc.nist.gov/Projects/ssdf"
+    year: 2022
+    venue: "NIST"
+    peerReviewed: false
+    access: "free"
+    topics: ["Secure development", "Vulnerability mitigation", "Software assurance"]
+    relevance: "Security process context."
+    priority: "research"
+    milestone: "Milestone 4: Report"
+  - title: "Memory Safety in C: Security and Reliability"
+    author: "Various"
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1109/MSP.2018.2701157"
+    year: 2018
+    venue: "IEEE Security & Privacy"
+    peerReviewed: true
+    access: "paywalled"
+    topics: ["Memory safety", "C", "Mitigations", "Security"]
+    relevance: "Research on memory safety."
+    priority: "research"
+    milestone: "Milestone 4: Report"
+  - title: "AddressSanitizer: A Fast Address Sanity Checker"
+    author: "Konstantin Serebryany et al."
+    type: "Peer-reviewed article"
+    url: "https://doi.org/10.1145/2254064.2254087"
+    year: 2012
+    venue: "USENIX ATC"
+    peerReviewed: true
+    access: "free"
+    topics: ["AddressSanitizer", "Shadow memory", "Performance", "Detection"]
+    relevance: "Sanitizer research paper."
+    priority: "research"
+    milestone: "Milestone 4: Report"
+---
+
+# Authorized C Memory-Safety Laboratory and Mitigation Guide
+
+## 1. Overview
+
+A controlled, locally owned laboratory for C memory errors, sanitizer detection and mitigation documentation.
+
+## 2. Research question
+
+How do common C memory errors manifest, how do sanitizers detect them, and what mitigations reduce risk?
+
+## 3. Real-world motivation
+
+Memory corruption underlies many vulnerabilities; safe experimentation builds defensive skills.
+
+## 4. Learning objectives
+
+- Understand C memory model.
+- Reproduce memory errors in controlled code.
+- Use sanitizers and Valgrind.
+- Document mitigations.
+- Avoid unsafe exploitation.
+
+## 5. Knowledge applied
+
+- C pointers.
+- Stack and heap.
+- Compilation.
+
+## 6. Knowledge to be acquired
+
+- Undefined behaviour.
+- Sanitizer internals.
+- Secure coding.
+- Defensive design.
+
+## 7. Technical specification
+
+Implement small vulnerable examples, sanitizer builds, tests, mitigation guide and report. All code locally owned.
+
+## 8. Research methodology
+
+Define error classes, reproduce in controlled environment, measure detection, evaluate mitigations, and document limitations.
+
+## 9. Milestones
+
+- Milestone 1, Weeks 12-13: Memory model.
+- Milestone 2, Week 14: Lab exercises.
+- Milestone 3, Week 15: Mitigations.
+- Milestone 4, Weeks 16-17: Report.
+
+## 10. Deliverables
+
+- Lab repository.
+- Mitigation guide.
+- Test results.
+- Report.
+
+## 11. Assessment rubric
+
+- Safety and scope.
+- Detection accuracy.
+- Mitigation quality.
+- Documentation.
+- Tests.
+
+## 12. Status note
+
+Catalogued only. No progress or mastery is claimed.
