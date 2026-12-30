@@ -1,6 +1,6 @@
 # Class: 24.00 Problems of Philosophy (MIT)
 # Source: https://catalog.mit.edu/subjects/24/ (MIT catalog) and https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/ (MIT OCW, Fall 2019). Independent self-study; not MIT enrollment.
-# Note: Web access was unavailable during integration, so lecture topics, readings and essay schedule below are a proposed 15-week study plan aligned with the standard MIT 24.00 scope. Items marked "(proposed)" are not verified against an official syllabus.
+# Verified: unit count (3-0-9 = 12 units), lecture topics, and readings verified against the MIT catalog (24.00) and MIT OCW Fall 2019 (Prof. Miriam Schoenfield). Self-study spread over 15 weeks (Jan 4 - Apr 18, 2027).
 slug: 24-00
 code: "24.00"
 title: "Problems of Philosophy"
@@ -10,15 +10,15 @@ units: 12
 officialUrl: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/"
 canvasUrl: null
 announcementsUrl: null
-description: "An introduction to philosophy through a selection of central problems: knowledge and skepticism, mind and body, free will and determinism, personal identity, ethics and political philosophy. Develops skills in argument reconstruction, conceptual analysis and philosophical writing. (MIT 24.00, independent self-study.)"
+description: "Introduction to the problems of philosophy - in particular, to problems in ethics, metaphysics, theory of knowledge, and philosophy of logic, language, and science. A systematic rather than historical approach. Readings from classical and contemporary sources, but emphasis is on examination and evaluation of proposed solutions to the problems. (MIT 24.00, independent self-study.)"
 overview: |
-  MIT 24.00 introduces philosophy through its central problems rather than through a single historical narrative. Students learn to reconstruct arguments, identify hidden assumptions, evaluate evidence and objections, and write clear philosophical essays. This self-study plan spreads the course across the 15 weeks of Early Spring 2027 (January 4 – April 18, 2027) with one lecture and one seminar/argument session per week, plus three short papers and a final essay. Unverified items are marked (proposed).
+  MIT 24.00 introduces philosophy through its central problems rather than through a single historical narrative. Students learn to reconstruct arguments, identify hidden assumptions, evaluate evidence and objections, and write clear philosophical essays. This self-study plan follows the MIT OCW Fall 2019 lecture sequence (25 sessions) spread across the 15 weeks of Early Spring 2027 (January 4 - April 18, 2027), with one recitation per week, three short papers (with one rewrite), and a final paper. CI-H subject: at least 5,000 words of writing.
 variants: "Independent self-study of MIT 24.00. Not MIT enrollment."
 contact: []
 textbook: null
 textbooks: []
 readingMaterials: []
-readingsNote: "Readings are drawn from freely available sources (Stanford Encyclopedia of Philosophy, Project Gutenberg, MIT OCW) and standard textbooks. Verify editions before citing."
+readingsNote: "Readings follow the MIT OCW Fall 2019 24.00 syllabus (verified). Some are textbook chapters (Norton Introduction to Philosophy, etc.); verify editions before citing. Optional readings listed where the syllabus marks them optional."
 schedule: null
 assignments: null
 policies: null
@@ -28,11 +28,11 @@ references:
   - label: "MIT catalog, Course 24"
     title: "MIT Course 24 (Philosophy) subject list"
     url: "https://catalog.mit.edu/subjects/24/"
-    note: "Official course list and descriptions."
+    note: "Official course list and descriptions; 24.00 is 3-0-9 units, HASS-H, CI-H, prereq None."
   - label: "MIT OCW 24.00 (Fall 2019)"
     title: "Problems of Philosophy"
     url: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/"
-    note: "Historical course materials; verify against current offering."
+    note: "Historical course materials (instructor Prof. Miriam Schoenfield); verified source for topics and readings."
 resources:
   - label: "MIT catalog, Course 24"
     url: "https://catalog.mit.edu/subjects/24/"
@@ -49,194 +49,284 @@ weeks:
       - date: "2027-01-04"
         kind: lecture
         number: 1
-        title: "What is philosophy? Arguments, validity and soundness"
-        readings: "SEP: 'Arguments' (https://plato.stanford.edu/entries/arguments/). (proposed) MIT OCW 24.00 lecture notes week 1."
-        coverage: "Distinguish arguments from explanations; validity vs soundness; reconstructing arguments in standard form."
+        title: "Introductions / Proving the Existence (or Nonexistence) of God"
+        readings: "No readings."
+        coverage: "Course goals; analytic philosophy basics; arguments for and against God's existence."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout1/"
       - date: "2027-01-06"
+        kind: lecture
+        number: 2
+        title: "God Exists: Old and New Arguments from Design"
+        readings: "Paley, William. 'State of the Argument.' and 'State of the Argument Continued.' Chapters 1-2 in Natural Theology. Oxford University Press, 2008. White, Roger. 'The Argument from Cosmological Fine-Tuning.' (PDF)."
+        coverage: "Old and new design arguments; fine-tuning."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout2/"
+      - date: "2027-01-08"
         kind: recitation
-        title: "Seminar 1: Argument reconstruction practice"
-        coverage: "Reconstruct two short arguments; identify premises, conclusions and hidden assumptions."
+        title: "Seminar 1: Argument reconstruction and design arguments"
+        coverage: "Reconstruct Paley's design argument; evaluate fine-tuning."
   - number: 2
     entries:
       - date: "2027-01-11"
         kind: lecture
-        number: 2
-        title: "Knowledge and skepticism: Descartes"
-        readings: "Descartes, Meditations on First Philosophy, Meditations I–II (Project Gutenberg). SEP: 'Descartes' Epistemology' (https://plato.stanford.edu/entries/descartes-epistemology/)."
-        coverage: "Method of doubt; the evil demon; cogito; foundationalism."
+        number: 3
+        title: "God Does Not Exist: The Problem of Evil"
+        readings: "Mackie, J.L. 'Evil and Omnipotence.' Mind 64, no. 254 (1955): 200-212. Schlesinger, George. 'The Problem of Evil and the Problem of Suffering.' American Philosophical Quarterly 1, no. 3 (1964): 244-47."
+        coverage: "Logical problem of evil; free will defense; suffering."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout3/"
       - date: "2027-01-13"
+        kind: lecture
+        number: 4
+        title: "Faith / Metaethics"
+        readings: "Buchak, Lara. 'When is Faith Rational?' In The Norton Introduction to Philosophy, 2nd ed. (Norton, 2018)."
+        coverage: "Rationality of faith; introduction to metaethics."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout4/"
+      - date: "2027-01-15"
         kind: recitation
-        title: "Seminar 2: Skeptical scenarios"
-        coverage: "Brain-in-a-vat and dream arguments; assess whether skepticism is self-undermining."
+        title: "Seminar 2: Faith and the problem of evil"
+        coverage: "Assess whether faith can be rational in light of evil."
   - number: 3
     entries:
       - date: "2027-01-18"
         kind: lecture
-        number: 3
-        title: "Theories of knowledge: Gettier and beyond"
-        readings: "Gettier, 'Is Justified True Belief Knowledge?' (1963). SEP: 'Epistemology' (https://plato.stanford.edu/entries/epistemology/)."
-        coverage: "JTB analysis; Gettier cases; reliabilism and virtue epistemology (overview)."
+        number: 5
+        title: "Ethics and God"
+        readings: "Plato. 'The Euthyphro.' In Five Dialogues (Hackett, 2002)."
+        coverage: "Euthyphro dilemma; divine command theory."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout5/"
       - date: "2027-01-20"
+        kind: lecture
+        number: 6
+        title: "Subjectivism"
+        readings: "Mackie, J.L. 'The Subjectivity of Values.' Chapter 1 in Ethics: Inventing Right and Wrong (Penguin, 1991)."
+        coverage: "Moral subjectivism; error theory."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout6/"
+      - date: "2027-01-22"
         kind: recitation
-        title: "Seminar 3: Construct a Gettier case"
-        coverage: "Build and explain a Gettier-style counterexample; propose a repair."
+        title: "Seminar 3: Is morality objective?"
+        coverage: "Defend or reject moral realism with reasons."
   - number: 4
     entries:
       - date: "2027-01-25"
         kind: lecture
-        number: 4
-        title: "Mind and body: dualism vs physicalism"
-        readings: "SEP: 'Dualism' (https://plato.stanford.edu/entries/dualism/) and 'Physicalism' (https://plato.stanford.edu/entries/physicalism/)."
-        coverage: "Substance dualism, property dualism, type/functional physicalism; qualia and the knowledge argument."
+        number: 7
+        title: "Objectivism / Consciousness"
+        readings: "Nagel, Thomas. 'Ethics.' Chapter 6 in The Last Word (Oxford, 2001)."
+        coverage: "Moral objectivism; transition to consciousness."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout7/"
       - date: "2027-01-27"
+        kind: lecture
+        number: 8
+        title: "Dualist Accounts of How Things Feel"
+        readings: "Jackson, Frank. 'Epiphenomenal Qualia.' Philosophical Quarterly 32, no. 127 (1982): 127-36. (PDF)."
+        coverage: "Substance/property dualism; qualia; knowledge argument."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout8/"
+      - date: "2027-01-27"
+        kind: note
+        label: "Paper 1 due (ethics or epistemology topic)"
+        coverage: "1,000-1,200 words; reconstruct an argument and evaluate it."
+      - date: "2027-01-29"
         kind: recitation
         title: "Seminar 4: Qualia and the knowledge argument"
-        coverage: "Mary's room; evaluate whether physicalism can account for subjective experience."
+        coverage: "Mary's room; evaluate physicalism."
   - number: 5
     entries:
       - date: "2027-02-01"
         kind: lecture
-        number: 5
-        title: "Free will and determinism"
-        readings: "SEP: 'Free Will' (https://plato.stanford.edu/entries/freewill/) and 'Compatibilism' (https://plato.stanford.edu/entries/compatibilism/)."
-        coverage: "Hard determinism, libertarianism, compatibilism; Frankfurt cases."
+        number: 9
+        title: "Materialist Accounts of How Things Feel"
+        readings: "Churchland, Patricia Smith. 'Are Mental States Irreducible to Neurobiological States?' Chapter 8 in Neurophilosophy: Toward a Unified Science of the Mind-Brain (MIT Press, 1986)."
+        coverage: "Type/functional physicalism; eliminativism."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout9/"
       - date: "2027-02-03"
+        kind: lecture
+        number: 10
+        title: "Panpsychism / Free Will"
+        readings: "Hassel-Morch, Hedda. 'Is Matter Conscious?' Nautilus, April 6, 2017."
+        coverage: "Panpsychism and dual-aspect monism; introduction to free will."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout10/"
+      - date: "2027-02-05"
         kind: recitation
-        title: "Seminar 5: Moral responsibility under determinism"
-        coverage: "Assess whether compatibilism preserves genuine responsibility."
+        title: "Seminar 5: Panpsychism and consciousness"
+        coverage: "Evaluate panpsychism as a response to the hard problem."
   - number: 6
     entries:
       - date: "2027-02-08"
         kind: lecture
-        number: 6
-        title: "Personal identity"
-        readings: "Locke, An Essay Concerning Human Understanding (Book II, Ch. 27) (Project Gutenberg). SEP: 'Personal Identity' (https://plato.stanford.edu/entries/identity-personal/)."
-        coverage: "Psychological vs bodily continuity; Parfit's reductionism."
+        number: 11
+        title: "Incompatibilism about Free Will and Determinism"
+        readings: "Van Inwagen, Peter. 'The Incompatibility of Free Will and Determinism.' Philosophical Studies 27, no. 3 (1975): 185-99. (PDF)."
+        coverage: "Consequence argument; incompatibilism."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout11/"
       - date: "2027-02-10"
+        kind: lecture
+        number: 12
+        title: "Compatibilist Theories of Free Will"
+        readings: "Frankfurt, Harry G. 'Freedom of the Will and the Concept of a Person.' Journal of Philosophy 68, no. 1 (1971): 5-20. (PDF). Optional: Wolf, Susan. 'Sanity and the Metaphysics of Responsibility.' Chapter 3 in Responsibility, Character and the Emotions (Cambridge, 1988)."
+        coverage: "Compatibilism; Frankfurt cases."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout12/"
+      - date: "2027-02-10"
+        kind: note
+        label: "Paper 1 rewrite due"
+        coverage: "Revised and resubmitted first paper after meeting with recitation instructor."
+      - date: "2027-02-12"
         kind: recitation
-        title: "Seminar 6: Teletransportation cases"
-        coverage: "Evaluate identity in fission/fusion scenarios."
+        title: "Seminar 6: Free will and determinism"
+        coverage: "Compatibilist vs incompatibilist positions."
   - number: 7
     entries:
       - date: "2027-02-15"
         kind: lecture
-        number: 7
-        title: "Ethics: moral relativism and subjectivism"
-        readings: "SEP: 'Moral Relativism' (https://plato.stanford.edu/entries/moral-relativism/) and 'Moral Epistemology' (https://plato.stanford.edu/entries/moral-epistemology/)."
-        coverage: "Cultural relativism, subjectivism, error theory; arguments for and against."
+        number: 13
+        title: "Free Will and Moral Responsibility / Personal Identity"
+        readings: "Strawson, Galen. 'The Impossibility of Moral Responsibility.' Philosophical Studies 75, no. 1/2 (1994): 5-24. (PDF). Optional: Strawson, P. F. 'Freedom and Resentment.' Chapter 1 in Freedom and Resentment and Other Essays (Routledge, 2008)."
+        coverage: "Moral responsibility; introduction to personal identity."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout13/"
       - date: "2027-02-17"
+        kind: lecture
+        number: 14
+        title: "The Psychological Criterion of Personal Identity over Time"
+        readings: "Locke, John. 'Of Identity and Diversity.' Chapter 27 in An Essay Concerning Human Understanding (Hackett, 1996)."
+        coverage: "Psychological continuity; Locke's theory."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout14/"
+      - date: "2027-02-19"
         kind: recitation
-        title: "Seminar 7: Is morality objective?"
-        coverage: "Defend or reject moral realism with reasons."
-      - date: "2027-02-17"
-        kind: note
-        label: "Short Paper 1 due (ethics or epistemology topic)"
-        coverage: "1,000–1,500 words; reconstruct an argument and evaluate it."
+        title: "Seminar 7: Personal identity cases"
+        coverage: "Teletransportation and fission scenarios."
   - number: 8
     entries:
       - date: "2027-02-22"
         kind: lecture
-        number: 8
-        title: "Consequentialism: utilitarianism"
-        readings: "Mill, Utilitarianism, Ch. 2 (Project Gutenberg). SEP: 'Consequentialism' (https://plato.stanford.edu/entries/consequentialism/)."
-        coverage: "Act vs rule utilitarianism; hedonism; objection: demandingness and rights."
+        number: 15
+        title: "Personal Fission"
+        readings: "Parfit, Derek. 'Personal Identity.' Philosophical Review 80, no. 1 (1971): 3-27. (PDF). Optional: Lewis, David. 'Survival and Identity.' Chapter 5 in Philosophical Papers, Volume I (Oxford, 1983)."
+        coverage: "Parfit on fission; reductionism."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout15/"
+      - date: "2027-02-22"
+        kind: note
+        label: "Paper 2 due (mind or free will topic)"
+        coverage: "1,000-1,200 words."
       - date: "2027-02-24"
+        kind: lecture
+        number: 16
+        title: "The Bodily Criterion of Personal Identity over Time"
+        readings: "Williams, Bernard. 'The Self and the Future.' Philosophical Review 79, no. 2 (1970): 161-80. (PDF)."
+        coverage: "Bodily continuity; Williams's cases."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout16/"
+      - date: "2027-02-26"
         kind: recitation
-        title: "Seminar 8: Trolley problems"
-        coverage: "Apply utilitarian and rights-based reasoning to dilemmas."
+        title: "Seminar 8: Bodily vs psychological criteria"
+        coverage: "Compare criteria of personal identity."
   - number: 9
     entries:
       - date: "2027-03-01"
         kind: lecture
-        number: 9
-        title: "Deontology: Kant"
-        readings: "Kant, Groundwork of the Metaphysics of Morals (excerpts). SEP: 'Kant's Moral Philosophy' (https://plato.stanford.edu/entries/kant-moral/)."
-        coverage: "Categorical imperative; universal law and humanity as end; duties."
+        number: 17
+        title: "Is There a Self? / Meaning of Life"
+        readings: "Dennett, Daniel C. 'Where Am I?' Chapter 6 in Science Fiction and Philosophy, 2nd ed. (Wiley-Blackwell, 2016)."
+        coverage: "Self and narrative; introduction to meaning of life."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout17/"
       - date: "2027-03-03"
+        kind: lecture
+        number: 18
+        title: "The Meanings of Lives"
+        readings: "Wolf, Susan. 'The Meanings of Lives.' Chapter 68 in Introduction to Philosophy: Classical and Contemporary Readings, 8th ed. (Oxford, 2018)."
+        coverage: "Meaning in life; objective vs subjective meaning."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout18/"
+      - date: "2027-03-03"
+        kind: note
+        label: "Paper 3 due (epistemology or mind topic)"
+        coverage: "1,000-1,200 words."
+      - date: "2027-03-05"
         kind: recitation
-        title: "Seminar 9: Kantian case analysis"
-        coverage: "Test maxims for universalisability; compare with utilitarian verdicts."
+        title: "Seminar 9: Meaning of life"
+        coverage: "Evaluate Wolf's hybrid view of meaning."
   - number: 10
     entries:
       - date: "2027-03-08"
         kind: lecture
-        number: 10
-        title: "Virtue ethics: Aristotle"
-        readings: "Aristotle, Nicomachean Ethics, Book II (Project Gutenberg). SEP: 'Virtue Ethics' (https://plato.stanford.edu/entries/ethics-virtue/)."
-        coverage: "Eudaimonia; habituation; phronesis; comparison with deontology and consequentialism."
+        number: 19
+        title: "The Absurd / Race and Gender"
+        readings: "Nagel, Thomas. 'The Absurd.' Journal of Philosophy 68, no. 20 (1971): 716-27. (PDF)."
+        coverage: "Absurdity of life; introduction to race and gender."
       - date: "2027-03-10"
+        kind: lecture
+        number: 20
+        title: "Death and the Afterlife"
+        readings: "Scheffler, Samuel. 'Lecture I: The Afterlife (Part I).' In Death and the Afterlife (Oxford, 2016)."
+        coverage: "Collective afterlife; mortality and value."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout19/"
+      - date: "2027-03-12"
         kind: recitation
-        title: "Seminar 10: Character and action"
-        coverage: "Assess whether virtue ethics gives action guidance."
+        title: "Seminar 10: Death and meaning"
+        coverage: "How mortality affects the value of our projects."
   - number: 11
     entries:
       - date: "2027-03-15"
         kind: lecture
-        number: 11
-        title: "Political philosophy: justice"
-        readings: "Rawls, A Theory of Justice (excerpts). SEP: 'Justice' (https://plato.stanford.edu/entries/justice/) and 'Libertarianism' (https://plato.stanford.edu/entries/libertarianism/)."
-        coverage: "Social contract; original position; liberty vs equality; Nozick's entitlement theory."
-      - date: "2027-03-17"
+        number: 21
+        title: "Race"
+        readings: "Appiah, Anthony. 'The Uncompleted Argument: DuBois and the Illusion of Race.' Critical Inquiry 12, no. 1 (1985): 21-37. Spencer, Quayshawn. 'Are Folk Races like Dingoes, Dimes or Dodos?' In The Norton Introduction to Philosophy, 2nd ed. (Norton, 2018)."
+        coverage: "Social construction of race; biological vs social."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout20/"
+      - date: "2027-03-19"
         kind: recitation
-        title: "Seminar 11: Distributive justice"
-        coverage: "Compare Rawls and Nozick on taxation and redistribution."
-      - date: "2027-03-17"
-        kind: note
-        label: "Short Paper 2 due (political philosophy or mind)"
-        coverage: "1,000–1,500 words; compare two positions."
+        title: "Seminar 11: Race and social construction"
+        coverage: "Debate biological vs social accounts of race."
   - number: 12
     entries:
       - date: "2027-03-22"
         kind: lecture
-        number: 12
-        title: "Applied ethics: technology and AI (proposed)"
-        readings: "SEP: 'Ethics of Artificial Intelligence' (https://plato.stanford.edu/entries/ethics-ai/) (proposed supplementary)."
-        coverage: "Applied ethics methods; autonomy, bias, responsibility in technology. (proposed topic; not verified as part of 24.00)"
-      - date: "2027-03-24"
+        number: 22
+        title: "Gender and Social Construction"
+        readings: "Haslanger, Sally. 'Gender and Race: (What) Are They? (What) Do We Want Them to Be?' Nous 34, no. 1 (2000): 31-55. Barnes, Elizabeth. 'The Metaphysics of Gender.' In The Norton Introduction to Philosophy, 2nd ed. (Norton, 2018)."
+        coverage: "Gender as social construct; normative dimensions."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout21/"
+      - date: "2027-03-26"
         kind: recitation
-        title: "Seminar 12: Case study in applied ethics"
-        coverage: "Analyse a technology ethics case using a chosen framework."
+        title: "Seminar 12: Gender and feminism"
+        coverage: "Analyze Haslanger's ameliorative analysis."
   - number: 13
     entries:
       - date: "2027-03-29"
         kind: lecture
-        number: 13
-        title: "Philosophy of science: induction and falsification"
-        readings: "Hume, An Enquiry Concerning Human Understanding, Section IV (Project Gutenberg). SEP: 'Problem of Induction' (https://plato.stanford.edu/entries/induction-problem/)."
-        coverage: "Problem of induction; Popper's falsificationism; underdetermination."
-      - date: "2027-03-31"
+        number: 23
+        title: "Feminist Epistemology"
+        readings: "Mills, Charles W. 'White Ignorance.' Chapter 1 in Race and Epistemologies of Ignorance (SUNY Press, 2007)."
+        coverage: "Epistemologies of ignorance; feminist standpoint theory."
+        link: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout22/"
+      - date: "2027-04-02"
         kind: recitation
-        title: "Seminar 13: Science vs pseudoscience"
-        coverage: "Apply falsification criteria to examples."
+        title: "Seminar 13: Epistemic injustice"
+        coverage: "Apply feminist epistemology to cases."
   - number: 14
     entries:
       - date: "2027-04-05"
         kind: lecture
-        number: 14
-        title: "Metaethics: moral realism and anti-realism"
-        readings: "SEP: 'Moral Realism' (https://plato.stanford.edu/entries/moral-realism/) and 'Moral Anti-Realism' (https://plato.stanford.edu/entries/moral-anti-realism/)."
-        coverage: "Naturalism, non-naturalism, expressivism, error theory."
-      - date: "2027-04-07"
+        number: 24
+        title: "Time Travel"
+        readings: "Lewis, David. 'The Paradoxes of Time Travel.' American Philosophical Quarterly 13, no. 2 (1976): 145-52. (PDF)."
+        coverage: "Time travel paradoxes; possible worlds."
+      - date: "2027-04-09"
         kind: recitation
-        title: "Seminar 14: Final essay planning"
-        coverage: "Outline final essay; peer-style self-review of argument."
-      - date: "2027-04-07"
-        kind: note
-        label: "Short Paper 3 due (epistemology or mind)"
-        coverage: "1,000–1,500 words."
+        title: "Seminar 14: Time travel paradoxes"
+        coverage: "Resolve grandfather paradox; personal identity over time."
   - number: 15
     entries:
       - date: "2027-04-12"
         kind: lecture
-        number: 15
-        title: "Review and synthesis"
-        readings: "Course notes review; selected SEP articles by topic."
-        coverage: "Integrate epistemology, mind, free will, ethics and political philosophy."
-      - date: "2027-04-14"
+        number: 25
+        title: "The Non-Identity Problem"
+        readings: "Parfit, Derek. 'The Non-Identity Problem.' Chapter 16 in Reasons and Persons (Oxford, 1986)."
+        coverage: "Non-identity problem; future generations and ethics."
+      - date: "2027-04-12"
         kind: note
-        label: "Final essay due (2,000–2,500 words)"
+        label: "Final paper due (2,000-2,400 words)"
         coverage: "Defend a position on one course problem with objections and replies."
+      - date: "2027-04-14"
+        kind: recitation
+        title: "Seminar 15: Final paper review"
+        coverage: "Outline final paper; peer-style self-review of argument."
       - date: "2027-04-16"
         kind: exam
         title: "Final assessment (self-assessment + essay review)"
-        coverage: "Review all topics; final essay graded by rubric."
+        coverage: "Review all topics; final paper graded by rubric."
