@@ -55,7 +55,7 @@ test('every research record has a complete research-learning plan', () => {
 
 test('every notification kind resolves to its correct route family', () => {
   const recordIds = new Set(records.map((r) => r.id));
-  const classSlugs = new Set(['6-100a', '6-001', '6-1903', '8-012', '3-091', 'engr-40m', 'cs106b', 'esd-051j', 'math-1a1b-precalculus']);
+  const classSlugs = new Set(['6-100a', '6-001', '6-1903', '8-012', '3-091', 'engr-40m', 'cs106b', 'esd-051j', 'math-1a1b-precalculus', '24-00']);
   const cases = [
     ['class', { courseSlug: '6-100a' }],
     ['due', { courseSlug: 'engr-40m' }],

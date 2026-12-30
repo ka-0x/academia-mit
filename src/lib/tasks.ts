@@ -183,6 +183,56 @@ export function uid(prefix: string): string {
 /* -------------------------------------------------------------------------- */
 
 export const RUBRICS: Record<string, Rubric> = {
+  'philosophy-notes': {
+    id: 'philosophy-notes',
+    activityType: 'lecture',
+    passThreshold: 80,
+    verificationNote: 'Rule check on submitted text only. It checks that notes reconstruct arguments and analyse concepts. It does not judge philosophical truth or argument validity. Human review is recommended.',
+    criteria: [
+      { id: 'notes', label: 'Substantive notes present', weight: 30, mandatory: true, check: { kind: 'minLength', value: 200 }, feedback: 'Write substantive notes of at least 200 characters for this session.' },
+      { id: 'reconstruction', label: 'Argument reconstructed (premises and conclusion)', weight: 25, mandatory: true, check: { kind: 'containsAny', value: ['premise', 'conclusion', 'argument', 'reconstruct', 'therefore', 'thus'] }, feedback: 'Reconstruct at least one argument in standard form: premises and conclusion.' },
+      { id: 'concepts', label: 'Concepts analysed, not just listed', weight: 20, mandatory: false, check: { kind: 'containsAny', value: ['concept', 'definition', 'means', 'distinction', 'clarify', 'analyse', 'analyze'] }, feedback: 'Analyse key concepts with definitions and distinctions, not just list them.' },
+      { id: 'critical', label: 'Critical evaluation or objection considered', weight: 15, mandatory: false, check: { kind: 'containsAny', value: ['objection', 'reply', 'counter', 'however', 'critic', 'evaluate', 'assess'] }, feedback: 'Consider at least one objection or critical evaluation, with a reply.' },
+      { id: 'open', label: 'Open question recorded', weight: 10, mandatory: false, check: { kind: 'containsAny', value: ['?', 'unclear', 'question', 'to investigate'] }, feedback: 'Record at least one open question to investigate.' },
+    ],
+  },
+  'philosophy-seminar': {
+    id: 'philosophy-seminar',
+    activityType: 'recitation',
+    passThreshold: 80,
+    verificationNote: 'Rule check on submitted text only. It checks discussion preparation and argument analysis. It does not judge philosophical truth. Human review is recommended.',
+    criteria: [
+      { id: 'preparation', label: 'Seminar preparation present', weight: 30, mandatory: true, check: { kind: 'minLength', value: 150 }, feedback: 'Write preparation notes of at least 150 characters for this seminar.' },
+      { id: 'reconstruction', label: 'Argument reconstructed', weight: 25, mandatory: true, check: { kind: 'containsAny', value: ['premise', 'conclusion', 'argument', 'reconstruct', 'therefore'] }, feedback: 'Reconstruct the argument discussed, with premises and conclusion.' },
+      { id: 'analysis', label: 'Critical analysis of the argument', weight: 25, mandatory: false, check: { kind: 'containsAny', value: ['because', 'however', 'objection', 'reply', 'weakness', 'strength', 'evaluate', 'critic'] }, feedback: 'Analyse strengths and weaknesses, with reasons.' },
+      { id: 'concepts', label: 'Concepts clarified', weight: 20, mandatory: false, check: { kind: 'containsAny', value: ['concept', 'definition', 'means', 'distinction', 'clarify'] }, feedback: 'Clarify at least one key concept.' },
+    ],
+  },
+  'philosophy-essay': {
+    id: 'philosophy-essay',
+    activityType: 'pset',
+    passThreshold: 85,
+    verificationNote: 'Rule check on submitted text only. It checks structure and argumentation. It does not judge philosophical truth, validity or writing quality. Human review is required for a grade.',
+    criteria: [
+      { id: 'thesis', label: 'Clear thesis or position stated', weight: 20, mandatory: true, check: { kind: 'containsAny', value: ['thesis', 'I argue', 'I claim', 'my position', 'I defend', 'the claim'] }, feedback: 'State your thesis or position explicitly.' },
+      { id: 'argument', label: 'Arguments with reasons given', weight: 25, mandatory: true, check: { kind: 'containsAny', value: ['because', 'therefore', 'premise', 'conclusion', 'reason', 'thus', 'since'] }, feedback: 'Give reasons and show how they support your thesis.' },
+      { id: 'objections', label: 'Objection considered and replied to', weight: 20, mandatory: false, check: { kind: 'containsAny', value: ['objection', 'reply', 'counter', 'however', 'critic', 'opponent', 'response'] }, feedback: 'Consider at least one objection and reply to it.' },
+      { id: 'concepts', label: 'Concepts analysed', weight: 15, mandatory: false, check: { kind: 'containsAny', value: ['concept', 'definition', 'distinction', 'means', 'clarify', 'analyse', 'analyze'] }, feedback: 'Analyse key concepts with definitions.' },
+      { id: 'substance', label: 'Substantive written work', weight: 20, mandatory: false, check: { kind: 'minLength', value: 500 }, feedback: 'Write a substantive essay of at least 500 characters.' },
+    ],
+  },
+  'philosophy-mastery': {
+    id: 'philosophy-mastery',
+    activityType: 'exam',
+    passThreshold: 90,
+    verificationNote: 'Rule check on submitted text only. A mastery result here is self-study evidence, not an MIT grade or a proctored assessment.',
+    criteria: [
+      { id: 'work', label: 'Comprehensive written work', weight: 40, mandatory: true, check: { kind: 'minLength', value: 600 }, feedback: 'Write out comprehensive answers with reasoning.' },
+      { id: 'reasoning', label: 'Philosophical reasoning shown', weight: 30, mandatory: false, check: { kind: 'containsAny', value: ['because', 'therefore', 'argument', 'conclusion', 'premise', 'thus'] }, feedback: 'Show philosophical reasoning and arguments.' },
+      { id: 'critical', label: 'Critical analysis included', weight: 30, mandatory: false, check: { kind: 'containsAny', value: ['objection', 'evaluate', 'assess', 'critique', 'compare', 'however'] }, feedback: 'Include critical analysis of positions.' },
+    ],
+  },
+
   'lecture-notes': {
     id: 'lecture-notes',
     activityType: 'lecture',
@@ -262,6 +312,13 @@ export function rubricForTask(task: Pick<AcademicTask, 'kind' | 'rubricId'>): Ru
 }
 
 function rubricIdFor(kind: TaskKind, courseSlug: string | null, title: string): string {
+  if (courseSlug === '24-00') {
+    if (kind === 'lecture') return 'philosophy-notes';
+    if (kind === 'recitation') return 'philosophy-seminar';
+    if (kind === 'pset' || kind === 'project') return 'philosophy-essay';
+    if (kind === 'exam') return 'philosophy-mastery';
+    return 'philosophy-notes';
+  }
   const math = /math|8-012|physics/i.test(`${courseSlug ?? ''} ${title}`);
   if (kind === 'lecture' || kind === 'recitation') return 'lecture-notes';
   if (kind === 'exam') return 'exam-mastery';

@@ -52,6 +52,7 @@ interface Props {
   overview?: string;
   officialUrl: string;
   activities: ActivityInfo[];
+  seedOutcomes?: string[];
 }
 
 const KIND_LABEL: Record<string, string> = {
@@ -88,7 +89,7 @@ function errorText(err: unknown): string {
 }
 
 export default function CourseWorkspace(props: Props) {
-  const { courseSlug, courseCode, term, description, overview, activities } = props;
+  const { courseSlug, courseCode, term, description, overview, activities, seedOutcomes } = props;
   const [ws, setWs] = useState<WorkspaceState | null>(null);
   const [tab, setTab] = useState<'work' | 'portfolio' | 'outcomes' | 'journal' | 'github'>('work');
   const [openActivity, setOpenActivity] = useState<string | null>(activities[0]?.id ?? null);
@@ -106,7 +107,14 @@ export default function CourseWorkspace(props: Props) {
   const [showToken, setShowToken] = useState(false);
 
   useEffect(() => {
-    setWs(loadWorkspace());
+    const loaded = loadWorkspace();
+    let next = loaded;
+    const hasOutcomes = loaded.outcomes.some((o) => o.courseSlug === courseSlug);
+    if (!hasOutcomes && seedOutcomes && seedOutcomes.length > 0) {
+      for (const text of seedOutcomes) next = addOutcome(next, courseSlug, text);
+      saveWorkspace(next);
+    }
+    setWs(next);
     const refresh = () => setWs(loadWorkspace());
     window.addEventListener('storage', refresh);
     return () => window.removeEventListener('storage', refresh);

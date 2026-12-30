@@ -70,6 +70,7 @@ export interface ClassData {
   problemSets: ClassProblemSetGroup[];
   references: ClassReference[];
   papers: { label: string; url: string; note: string }[];
+  learningOutcomes: string[];
   weeks: ClassWeek[];
   resources: ClassResource[];
 }
@@ -145,6 +146,7 @@ function parseFile(raw: string, file: string): ClassData {
       url: String(p.url ?? ''),
       note: String(p.note ?? ''),
     })),
+    learningOutcomes: (parsed.learningOutcomes ?? []).map((o: any) => String(o)),
     problemSets: (parsed.problemSets ?? []).map((g: any) => ({
       source: String(g.source ?? ''),
       url: g.url ? String(g.url) : null,
