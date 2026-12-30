@@ -1,0 +1,242 @@
+# Class: 24.00 Problems of Philosophy (MIT)
+# Source: https://catalog.mit.edu/subjects/24/ (MIT catalog) and https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/ (MIT OCW, Fall 2019). Independent self-study; not MIT enrollment.
+# Note: Web access was unavailable during integration, so lecture topics, readings and essay schedule below are a proposed 15-week study plan aligned with the standard MIT 24.00 scope. Items marked "(proposed)" are not verified against an official syllabus.
+slug: 24-00
+code: "24.00"
+title: "Problems of Philosophy"
+term: "Early Spring 2027"
+school: "MIT"
+units: 12
+officialUrl: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/"
+canvasUrl: null
+announcementsUrl: null
+description: "An introduction to philosophy through a selection of central problems: knowledge and skepticism, mind and body, free will and determinism, personal identity, ethics and political philosophy. Develops skills in argument reconstruction, conceptual analysis and philosophical writing. (MIT 24.00, independent self-study.)"
+overview: |
+  MIT 24.00 introduces philosophy through its central problems rather than through a single historical narrative. Students learn to reconstruct arguments, identify hidden assumptions, evaluate evidence and objections, and write clear philosophical essays. This self-study plan spreads the course across the 15 weeks of Early Spring 2027 (January 4 – April 18, 2027) with one lecture and one seminar/argument session per week, plus three short papers and a final essay. Unverified items are marked (proposed).
+variants: "Independent self-study of MIT 24.00. Not MIT enrollment."
+contact: []
+textbook: null
+textbooks: []
+readingMaterials: []
+readingsNote: "Readings are drawn from freely available sources (Stanford Encyclopedia of Philosophy, Project Gutenberg, MIT OCW) and standard textbooks. Verify editions before citing."
+schedule: null
+assignments: null
+policies: null
+examPractice: []
+problemSets: []
+references:
+  - label: "MIT catalog, Course 24"
+    title: "MIT Course 24 (Philosophy) subject list"
+    url: "https://catalog.mit.edu/subjects/24/"
+    note: "Official course list and descriptions."
+  - label: "MIT OCW 24.00 (Fall 2019)"
+    title: "Problems of Philosophy"
+    url: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/"
+    note: "Historical course materials; verify against current offering."
+resources:
+  - label: "MIT catalog, Course 24"
+    url: "https://catalog.mit.edu/subjects/24/"
+    type: official
+  - label: "MIT OCW 24.00 (Fall 2019)"
+    url: "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/"
+    type: official
+  - label: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/"
+    type: reference
+weeks:
+  - number: 1
+    entries:
+      - date: "2027-01-04"
+        kind: lecture
+        number: 1
+        title: "What is philosophy? Arguments, validity and soundness"
+        readings: "SEP: 'Arguments' (https://plato.stanford.edu/entries/arguments/). (proposed) MIT OCW 24.00 lecture notes week 1."
+        coverage: "Distinguish arguments from explanations; validity vs soundness; reconstructing arguments in standard form."
+      - date: "2027-01-06"
+        kind: recitation
+        title: "Seminar 1: Argument reconstruction practice"
+        coverage: "Reconstruct two short arguments; identify premises, conclusions and hidden assumptions."
+  - number: 2
+    entries:
+      - date: "2027-01-11"
+        kind: lecture
+        number: 2
+        title: "Knowledge and skepticism: Descartes"
+        readings: "Descartes, Meditations on First Philosophy, Meditations I–II (Project Gutenberg). SEP: 'Descartes' Epistemology' (https://plato.stanford.edu/entries/descartes-epistemology/)."
+        coverage: "Method of doubt; the evil demon; cogito; foundationalism."
+      - date: "2027-01-13"
+        kind: recitation
+        title: "Seminar 2: Skeptical scenarios"
+        coverage: "Brain-in-a-vat and dream arguments; assess whether skepticism is self-undermining."
+  - number: 3
+    entries:
+      - date: "2027-01-18"
+        kind: lecture
+        number: 3
+        title: "Theories of knowledge: Gettier and beyond"
+        readings: "Gettier, 'Is Justified True Belief Knowledge?' (1963). SEP: 'Epistemology' (https://plato.stanford.edu/entries/epistemology/)."
+        coverage: "JTB analysis; Gettier cases; reliabilism and virtue epistemology (overview)."
+      - date: "2027-01-20"
+        kind: recitation
+        title: "Seminar 3: Construct a Gettier case"
+        coverage: "Build and explain a Gettier-style counterexample; propose a repair."
+  - number: 4
+    entries:
+      - date: "2027-01-25"
+        kind: lecture
+        number: 4
+        title: "Mind and body: dualism vs physicalism"
+        readings: "SEP: 'Dualism' (https://plato.stanford.edu/entries/dualism/) and 'Physicalism' (https://plato.stanford.edu/entries/physicalism/)."
+        coverage: "Substance dualism, property dualism, type/functional physicalism; qualia and the knowledge argument."
+      - date: "2027-01-27"
+        kind: recitation
+        title: "Seminar 4: Qualia and the knowledge argument"
+        coverage: "Mary's room; evaluate whether physicalism can account for subjective experience."
+  - number: 5
+    entries:
+      - date: "2027-02-01"
+        kind: lecture
+        number: 5
+        title: "Free will and determinism"
+        readings: "SEP: 'Free Will' (https://plato.stanford.edu/entries/freewill/) and 'Compatibilism' (https://plato.stanford.edu/entries/compatibilism/)."
+        coverage: "Hard determinism, libertarianism, compatibilism; Frankfurt cases."
+      - date: "2027-02-03"
+        kind: recitation
+        title: "Seminar 5: Moral responsibility under determinism"
+        coverage: "Assess whether compatibilism preserves genuine responsibility."
+  - number: 6
+    entries:
+      - date: "2027-02-08"
+        kind: lecture
+        number: 6
+        title: "Personal identity"
+        readings: "Locke, An Essay Concerning Human Understanding (Book II, Ch. 27) (Project Gutenberg). SEP: 'Personal Identity' (https://plato.stanford.edu/entries/identity-personal/)."
+        coverage: "Psychological vs bodily continuity; Parfit's reductionism."
+      - date: "2027-02-10"
+        kind: recitation
+        title: "Seminar 6: Teletransportation cases"
+        coverage: "Evaluate identity in fission/fusion scenarios."
+  - number: 7
+    entries:
+      - date: "2027-02-15"
+        kind: lecture
+        number: 7
+        title: "Ethics: moral relativism and subjectivism"
+        readings: "SEP: 'Moral Relativism' (https://plato.stanford.edu/entries/moral-relativism/) and 'Moral Epistemology' (https://plato.stanford.edu/entries/moral-epistemology/)."
+        coverage: "Cultural relativism, subjectivism, error theory; arguments for and against."
+      - date: "2027-02-17"
+        kind: recitation
+        title: "Seminar 7: Is morality objective?"
+        coverage: "Defend or reject moral realism with reasons."
+      - date: "2027-02-17"
+        kind: note
+        label: "Short Paper 1 due (ethics or epistemology topic)"
+        coverage: "1,000–1,500 words; reconstruct an argument and evaluate it."
+  - number: 8
+    entries:
+      - date: "2027-02-22"
+        kind: lecture
+        number: 8
+        title: "Consequentialism: utilitarianism"
+        readings: "Mill, Utilitarianism, Ch. 2 (Project Gutenberg). SEP: 'Consequentialism' (https://plato.stanford.edu/entries/consequentialism/)."
+        coverage: "Act vs rule utilitarianism; hedonism; objection: demandingness and rights."
+      - date: "2027-02-24"
+        kind: recitation
+        title: "Seminar 8: Trolley problems"
+        coverage: "Apply utilitarian and rights-based reasoning to dilemmas."
+  - number: 9
+    entries:
+      - date: "2027-03-01"
+        kind: lecture
+        number: 9
+        title: "Deontology: Kant"
+        readings: "Kant, Groundwork of the Metaphysics of Morals (excerpts). SEP: 'Kant's Moral Philosophy' (https://plato.stanford.edu/entries/kant-moral/)."
+        coverage: "Categorical imperative; universal law and humanity as end; duties."
+      - date: "2027-03-03"
+        kind: recitation
+        title: "Seminar 9: Kantian case analysis"
+        coverage: "Test maxims for universalisability; compare with utilitarian verdicts."
+  - number: 10
+    entries:
+      - date: "2027-03-08"
+        kind: lecture
+        number: 10
+        title: "Virtue ethics: Aristotle"
+        readings: "Aristotle, Nicomachean Ethics, Book II (Project Gutenberg). SEP: 'Virtue Ethics' (https://plato.stanford.edu/entries/ethics-virtue/)."
+        coverage: "Eudaimonia; habituation; phronesis; comparison with deontology and consequentialism."
+      - date: "2027-03-10"
+        kind: recitation
+        title: "Seminar 10: Character and action"
+        coverage: "Assess whether virtue ethics gives action guidance."
+  - number: 11
+    entries:
+      - date: "2027-03-15"
+        kind: lecture
+        number: 11
+        title: "Political philosophy: justice"
+        readings: "Rawls, A Theory of Justice (excerpts). SEP: 'Justice' (https://plato.stanford.edu/entries/justice/) and 'Libertarianism' (https://plato.stanford.edu/entries/libertarianism/)."
+        coverage: "Social contract; original position; liberty vs equality; Nozick's entitlement theory."
+      - date: "2027-03-17"
+        kind: recitation
+        title: "Seminar 11: Distributive justice"
+        coverage: "Compare Rawls and Nozick on taxation and redistribution."
+      - date: "2027-03-17"
+        kind: note
+        label: "Short Paper 2 due (political philosophy or mind)"
+        coverage: "1,000–1,500 words; compare two positions."
+  - number: 12
+    entries:
+      - date: "2027-03-22"
+        kind: lecture
+        number: 12
+        title: "Applied ethics: technology and AI (proposed)"
+        readings: "SEP: 'Ethics of Artificial Intelligence' (https://plato.stanford.edu/entries/ethics-ai/) (proposed supplementary)."
+        coverage: "Applied ethics methods; autonomy, bias, responsibility in technology. (proposed topic; not verified as part of 24.00)"
+      - date: "2027-03-24"
+        kind: recitation
+        title: "Seminar 12: Case study in applied ethics"
+        coverage: "Analyse a technology ethics case using a chosen framework."
+  - number: 13
+    entries:
+      - date: "2027-03-29"
+        kind: lecture
+        number: 13
+        title: "Philosophy of science: induction and falsification"
+        readings: "Hume, An Enquiry Concerning Human Understanding, Section IV (Project Gutenberg). SEP: 'Problem of Induction' (https://plato.stanford.edu/entries/induction-problem/)."
+        coverage: "Problem of induction; Popper's falsificationism; underdetermination."
+      - date: "2027-03-31"
+        kind: recitation
+        title: "Seminar 13: Science vs pseudoscience"
+        coverage: "Apply falsification criteria to examples."
+  - number: 14
+    entries:
+      - date: "2027-04-05"
+        kind: lecture
+        number: 14
+        title: "Metaethics: moral realism and anti-realism"
+        readings: "SEP: 'Moral Realism' (https://plato.stanford.edu/entries/moral-realism/) and 'Moral Anti-Realism' (https://plato.stanford.edu/entries/moral-anti-realism/)."
+        coverage: "Naturalism, non-naturalism, expressivism, error theory."
+      - date: "2027-04-07"
+        kind: recitation
+        title: "Seminar 14: Final essay planning"
+        coverage: "Outline final essay; peer-style self-review of argument."
+      - date: "2027-04-07"
+        kind: note
+        label: "Short Paper 3 due (epistemology or mind)"
+        coverage: "1,000–1,500 words."
+  - number: 15
+    entries:
+      - date: "2027-04-12"
+        kind: lecture
+        number: 15
+        title: "Review and synthesis"
+        readings: "Course notes review; selected SEP articles by topic."
+        coverage: "Integrate epistemology, mind, free will, ethics and political philosophy."
+      - date: "2027-04-14"
+        kind: note
+        label: "Final essay due (2,000–2,500 words)"
+        coverage: "Defend a position on one course problem with objections and replies."
+      - date: "2027-04-16"
+        kind: exam
+        title: "Final assessment (self-assessment + essay review)"
+        coverage: "Review all topics; final essay graded by rubric."

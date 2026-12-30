@@ -66,7 +66,7 @@ terms:
   - label: "Early Spring 2027"
     level: "Freshman"
     status: current
-    note: "January 4, 2027 – April 18, 2027 · 15 weeks. Freshman term. 8 subjects, 75 units."
+    note: "January 4, 2027 – April 18, 2027 · 15 weeks. Freshman term. 9 subjects, 87 units."
     subjects:
       - code: "Math 1A/1B"
         title: "Precalculus"
@@ -130,6 +130,14 @@ terms:
         track: null
         subjectId: null
         classPage: "cs106b"
+        status: "in-progress"
+      - code: "24.00"
+        title: "Problems of Philosophy"
+        school: "MIT"
+        units: 12
+        track: null
+        subjectId: null
+        classPage: "24-00"
         status: "in-progress"
   - label: "IAP 2027"
     kind: iap

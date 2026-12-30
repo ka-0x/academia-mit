@@ -36,5 +36,9 @@ subjects:
     title: "Programming Abstractions"
     school: "Stanford"
     units: 5
+  - code: "24.00"
+    title: "Problems of Philosophy"
+    school: "MIT"
+    units: 12
 weeklyPlan: []
 goals: []
