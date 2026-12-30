@@ -44,6 +44,8 @@ const linkLabels: Record<string, string> = {
   questions: 'Questions',
   solutions: 'Solutions',
   reference: 'Reference',
+  handout: 'Lecture handout (PDF)',
+  assignment: 'Open assignment',
 };
 
 const internalUrl = (url: string) => (url.startsWith('/') ? withBase(url) : url);
@@ -317,6 +319,25 @@ const publicWork = Object.entries(portfolioFiles)
       </section>
     )}
 
+    {data.papers.length > 0 && (
+      <section aria-labelledby="papers-title">
+        <SectionHeader eyebrow="Assignments" title="Written assignments" id="papers-title" />
+        <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
+          Official MIT assignment instructions for the 24.00 written papers. Each paper is 1,000–1,200 words, except the final paper (2,000–2,400 words).
+        </p>
+        <ul class="aside-links" style="margin-top: 1rem;">
+          {data.papers.map((paper) => (
+            <li>
+              <a href={paper.url} target="_blank" rel="noopener noreferrer">
+                {paper.label} <Icon name="external" size={13} />
+              </a>
+              {paper.note && <p class="tiny faint" style="margin-top: 0.25rem;">{paper.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {data.examPractice.length > 0 && (
       <section aria-labelledby="practice-title">
         <SectionHeader eyebrow="Exam practice" title="Practice exams" id="practice-title" />
@@ -456,6 +477,15 @@ const publicWork = Object.entries(portfolioFiles)
                           </a>
                         ) : null,
                       )}
+                    </div>
+                  )}
+                  {entry.readingLinks && entry.readingLinks.length > 0 && (
+                    <div class="chip-row" style="margin-top: 0.5rem; gap: 0.4rem;">
+                      {entry.readingLinks.map((rl) => (
+                        <a class="btn btn-secondary btn-sm" href={rl.url} target="_blank" rel="noopener noreferrer">
+                          {rl.label} <Icon name="external" size={12} />
+                        </a>
+                      ))}
                     </div>
                   )}
                   {entry.link && (

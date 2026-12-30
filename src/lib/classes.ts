@@ -21,6 +21,7 @@ export interface ClassEntry {
   link?: string | null;
   note?: string | null;
   links?: ClassLinkSet | null;
+  readingLinks?: { label: string; url: string }[] | null;
 }
 
 export interface ClassWeek {
@@ -68,6 +69,7 @@ export interface ClassData {
   examPractice: ClassExamPractice[];
   problemSets: ClassProblemSetGroup[];
   references: ClassReference[];
+  papers: { label: string; url: string; note: string }[];
   weeks: ClassWeek[];
   resources: ClassResource[];
 }
@@ -138,6 +140,11 @@ function parseFile(raw: string, file: string): ClassData {
       url: String(r.url ?? ''),
       note: String(r.note ?? ''),
     })),
+    papers: (parsed.papers ?? []).map((p: any) => ({
+      label: String(p.label ?? ''),
+      url: String(p.url ?? ''),
+      note: String(p.note ?? ''),
+    })),
     problemSets: (parsed.problemSets ?? []).map((g: any) => ({
       source: String(g.source ?? ''),
       url: g.url ? String(g.url) : null,
@@ -160,6 +167,7 @@ function parseFile(raw: string, file: string): ClassData {
         link: e.link ? String(e.link) : null,
         note: e.note ? String(e.note) : null,
         links: e.links ? (e.links as ClassLinkSet) : null,
+        readingLinks: (e.readingLinks ?? []).map((r: any) => ({ label: String(r.label ?? ''), url: String(r.url ?? '') })),
       })),
     })),
     resources: (parsed.resources ?? []).map((r: any) => ({
