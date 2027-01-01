@@ -1,0 +1,128 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Francis Nyoro//OST2 Cybersecurity Training//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:OST2 · Cybersecurity Training
+X-WR-TIMEZONE:Africa/Nairobi
+BEGIN:VEVENT
+UID:ost2-20270215-course@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270215T150000Z
+DTEND:20270215T170000Z
+SUMMARY:OST2 — Secure Development 1001 — Course material: Stack buffer overflows and prevention
+DESCRIPTION:Objective: Complete 2 hours of OST2 Secure Development 1001 course material on Stack buffer overflows and prevention.\nOpenSecurityTraining2 Secure Development 1001 (C-Family Implementation Vulnerabilities 1). External complementary cybersecurity training pathway. 2 hours of course material. Topic: Stack buffer overflows and prevention.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270215-practice@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270215T170000Z
+DTEND:20270215T180000Z
+SUMMARY:OST2 — Secure Development 1001 — Practical exercises: Stack buffer overflows and prevention
+DESCRIPTION:Objective: Complete 1 hour of OST2 Secure Development 1001 practical exercises on Stack buffer overflows and prevention.\nOpenSecurityTraining2 Secure Development 1001 practical exercises and application. 1 hour. Topic: Stack buffer overflows and prevention.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270222-course@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270222T150000Z
+DTEND:20270222T170000Z
+SUMMARY:OST2 — Secure Development 1001 — Course material: Heap buffer overflows and detection
+DESCRIPTION:Objective: Complete 2 hours of OST2 Secure Development 1001 course material on Heap buffer overflows and detection.\nOpenSecurityTraining2 Secure Development 1001 (C-Family Implementation Vulnerabilities 1). External complementary cybersecurity training pathway. 2 hours of course material. Topic: Heap buffer overflows and detection.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270222-practice@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270222T170000Z
+DTEND:20270222T180000Z
+SUMMARY:OST2 — Secure Development 1001 — Practical exercises: Heap buffer overflows and detection
+DESCRIPTION:Objective: Complete 1 hour of OST2 Secure Development 1001 practical exercises on Heap buffer overflows and detection.\nOpenSecurityTraining2 Secure Development 1001 practical exercises and application. 1 hour. Topic: Heap buffer overflows and detection.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270301-course@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270301T150000Z
+DTEND:20270301T170000Z
+SUMMARY:OST2 — Secure Development 1001 — Course material: Non-linear out-of-bounds writes and integer issues
+DESCRIPTION:Objective: Complete 2 hours of OST2 Secure Development 1001 course material on Non-linear out-of-bounds writes and integer issues.\nOpenSecurityTraining2 Secure Development 1001 (C-Family Implementation Vulnerabilities 1). External complementary cybersecurity training pathway. 2 hours of course material. Topic: Non-linear out-of-bounds writes and integer issues.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270301-practice@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270301T170000Z
+DTEND:20270301T180000Z
+SUMMARY:OST2 — Secure Development 1001 — Practical exercises: Non-linear out-of-bounds writes and integer issues
+DESCRIPTION:Objective: Complete 1 hour of OST2 Secure Development 1001 practical exercises on Non-linear out-of-bounds writes and integer issues.\nOpenSecurityTraining2 Secure Development 1001 practical exercises and application. 1 hour. Topic: Non-linear out-of-bounds writes and integer issues.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270308-course@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270308T150000Z
+DTEND:20270308T170000Z
+SUMMARY:OST2 — Secure Development 1001 — Course material: Signedness, truncation and sign extension
+DESCRIPTION:Objective: Complete 2 hours of OST2 Secure Development 1001 course material on Signedness, truncation and sign extension.\nOpenSecurityTraining2 Secure Development 1001 (C-Family Implementation Vulnerabilities 1). External complementary cybersecurity training pathway. 2 hours of course material. Topic: Signedness, truncation and sign extension.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270308-practice@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270308T170000Z
+DTEND:20270308T180000Z
+SUMMARY:OST2 — Secure Development 1001 — Practical exercises: Signedness, truncation and sign extension
+DESCRIPTION:Objective: Complete 1 hour of OST2 Secure Development 1001 practical exercises on Signedness, truncation and sign extension.\nOpenSecurityTraining2 Secure Development 1001 practical exercises and application. 1 hour. Topic: Signedness, truncation and sign extension.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270315-course@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270315T150000Z
+DTEND:20270315T170000Z
+SUMMARY:OST2 — Secure Development 1001 — Course material: Mitigation review and practical application
+DESCRIPTION:Objective: Complete 2 hours of OST2 Secure Development 1001 course material on Mitigation review and practical application.\nOpenSecurityTraining2 Secure Development 1001 (C-Family Implementation Vulnerabilities 1). External complementary cybersecurity training pathway. 2 hours of course material. Topic: Mitigation review and practical application.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ost2-20270315-practice@francis-nyoro
+DTSTAMP:20261231T000000Z
+DTSTART:20270315T170000Z
+DTEND:20270315T180000Z
+SUMMARY:OST2 — Secure Development 1001 — Practical exercises: Mitigation review and practical application
+DESCRIPTION:Objective: Complete 1 hour of OST2 Secure Development 1001 practical exercises on Mitigation review and practical application.\nOpenSecurityTraining2 Secure Development 1001 practical exercises and application. 1 hour. Topic: Mitigation review and practical application.
+CATEGORIES:Cybersecurity Training
+X-STUDY-KIND:cybersecurity-training
+X-COURSE:OST2
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

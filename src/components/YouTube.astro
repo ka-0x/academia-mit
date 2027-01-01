@@ -21,6 +21,16 @@ const valid = /^[A-Za-z0-9_-]{6,20}$/.test(id);
         <span class="yt-play" aria-hidden="true">▶</span>
         <span class="yt-label">Play video · youtube-nocookie.com</span>
       </button>
+
+    </div>
+  ) : (
+    <div class="callout video-embed">
+      <p>
+        <strong>Video ID needed.</strong> Add a valid YouTube video ID to render the privacy-friendly player. The video loads from <code>youtube-nocookie.com</code> only after a visitor chooses to play it.
+      </p>
+    </div>
+  )
+}
       <script is:inline>
         (function () {
           if (window.__ytFacadeReady) return;
@@ -46,12 +56,3 @@ const valid = /^[A-Za-z0-9_-]{6,20}$/.test(id);
           });
         })();
       </script>
-    </div>
-  ) : (
-    <div class="callout video-embed">
-      <p>
-        <strong>Video ID needed.</strong> Add a valid YouTube video ID to render the privacy-friendly player. The video loads from <code>youtube-nocookie.com</code> only after a visitor chooses to play it.
-      </p>
-    </div>
-  )
-}

@@ -58,7 +58,11 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
         <div class="nav-more-menu">
           {
             more.map((item) => (
-              <a class="nav-link" href={withBase(item.href)} aria-current={isActivePath(current, item.href) ? 'page' : undefined}>
+              <a
+                class="nav-link"
+                href={withBase(item.href)}
+                aria-current={isActivePath(current, item.href) ? 'page' : undefined}
+              >
                 {item.label}
               </a>
             ))
@@ -75,16 +79,54 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
 
       <NotificationBell />
 
-      <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Search Ctrl K — open the command palette">
+      <button
+        class="cmdk-trigger header-search"
+        type="button"
+        data-cmdk-open
+        aria-label="Search Ctrl K — open the command palette"
+      >
         <Icon name="search" size={16} />
         <span>Search</span>
         <kbd>Ctrl K</kbd>
       </button>
 
-      <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+      <button
+        class="btn btn-icon header-theme"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to light theme"
+        title="Switch theme"
+      >
         <span class="theme-icon theme-icon-sun"><Icon name="sun" size={18} /></span>
         <span class="theme-icon theme-icon-moon"><Icon name="moon" size={18} /></span>
       </button>
+
+      <details class="header-overflow">
+        <summary class="btn btn-icon header-overflow-toggle" aria-label="More actions" title="More actions">
+          <Icon name="filter" size={18} />
+        </summary>
+        <div class="header-overflow-menu">
+          <a class="header-overflow-item" href={withBase('/contact')}>
+            <Icon name="mail" size={16} />
+            <span>Contact</span>
+          </a>
+          <button class="header-overflow-item" type="button" data-cmdk-open>
+            <Icon name="search" size={16} />
+            <span>Search</span>
+          </button>
+          <button
+            class="header-overflow-item"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch theme"
+            title="Switch theme"
+          >
+            <span class="theme-icon theme-icon-sun"><Icon name="sun" size={16} /></span>
+            <span class="theme-icon theme-icon-moon"><Icon name="moon" size={16} /></span>
+            <span>Theme</span>
+          </button>
+        </div>
+      </details>
 
       <button
         class="btn btn-icon mobile-menu-button"
@@ -100,6 +142,35 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
     </div>
   </div>
 </header>
+
+<script>
+  const overflow = document.querySelector('.header-overflow');
+  if (overflow instanceof HTMLDetailsElement) {
+    const summary = overflow.querySelector('summary');
+    const syncExpanded = () => summary?.setAttribute('aria-expanded', String(overflow.open));
+    syncExpanded();
+    overflow.addEventListener('toggle', syncExpanded);
+    overflow.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('.header-overflow-item')) {
+        summary?.focus();
+        overflow.open = false;
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (overflow.open && event.target instanceof Node && !overflow.contains(event.target)) {
+        overflow.open = false;
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overflow.open) {
+        event.preventDefault();
+        overflow.open = false;
+        window.setTimeout(() => summary?.focus(), 0);
+      }
+    });
+  }
+</script>
 
 <div class="mobile-nav" id="mobile-nav" hidden>
   <div class="container-page">
@@ -124,7 +195,13 @@ const moreActive = more.some((item) => isActivePath(current, item.href));
       activeSocials.length > 0 && (
         <div class="social-row" aria-label="Social links">
           {activeSocials.map((social) => (
-            <a class="social-link" href={social.url ?? undefined} rel="me noopener noreferrer" target="_blank" aria-label={social.label}>
+            <a
+              class="social-link"
+              href={social.url ?? undefined}
+              rel="me noopener noreferrer"
+              target="_blank"
+              aria-label={social.label}
+            >
               <Icon name={social.icon} size={17} />
             </a>
           ))}

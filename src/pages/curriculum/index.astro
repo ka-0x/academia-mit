@@ -139,7 +139,6 @@ const statusLabel: Record<string, string> = {
 
 const unitsOf = (term: { subjects: { units: number | null }[] }) =>
   term.subjects.reduce((sum, subject) => sum + (subject.units ?? 0), 0);
-
 ---
 
 <BaseLayout
@@ -166,7 +165,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
       </div>
       <div class="page-hero-aside">
         <strong>Self-study of the MIT curriculum</strong>
-        This campus follows publicly available MIT materials and curriculum structures. It is independent and does not claim MIT enrollment, a degree or a credential.
+        This campus follows publicly available MIT materials and curriculum structures. It is independent and does not claim
+        MIT enrollment, a degree or a credential.
       </div>
     </div>
   </header>
@@ -223,7 +223,9 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                           <span>{row.start}</span>
                           {row.end !== '—' && (
                             <>
-                              <span class="ad-arrow" aria-hidden="true">→</span>
+                              <span class="ad-arrow" aria-hidden="true">
+                                →
+                              </span>
                               <span>{row.end}</span>
                             </>
                           )}
@@ -253,7 +255,9 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
             >
               <header class="campus-iap-head">
                 <p class="eyebrow eyebrow-plain">Special period · {term.dates}</p>
-                <h2 id={`iap-title-${index}`} class="campus-iap-title">{term.title ?? term.label}</h2>
+                <h2 id={`iap-title-${index}`} class="campus-iap-title">
+                  {term.title ?? term.label}
+                </h2>
                 {term.note && <p class="small muted">{term.note}</p>}
                 <dl class="campus-iap-stats">
                   <div>
@@ -285,7 +289,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                     </div>
                     <h3 class="campus-class-title">{subject.title}</h3>
                     <p class="campus-class-meta">
-                      {subject.school}{subject.department ? ` · ${subject.department}` : ''}
+                      {subject.school}
+                      {subject.department ? ` · ${subject.department}` : ''}
                     </p>
                     <dl class="campus-iap-fields">
                       {subject.prerequisite && (
@@ -347,7 +352,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                 </table>
               </div>
               <p class="campus-iap-total">
-                {term.summary ?? `${term.label} | ${unitsOf(term)} Units | ${term.subjects.length} Courses | ${term.duration}`}
+                {term.summary ??
+                  `${term.label} | ${unitsOf(term)} Units | ${term.subjects.length} Courses | ${term.duration}`}
               </p>
             </section>
           ) : (
@@ -362,43 +368,52 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                 title={`${term.level ? `${term.level} — ` : ''}${term.label}`}
                 lede={term.note ?? 'The subjects I am taking right now.'}
               />
-              {
-                term.subjects.length > 0 ? (
-                  <div class="campus-class-grid">
-                    {term.subjects.map((subject) => {
-                      const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
-                      const status = subject.status ?? 'in-progress';
-                      return (
-                        <article class="panel campus-class-card">
-                          <div class="campus-class-top">
-                            <span class="gold mono campus-class-code">{subject.code}</span>
-                            {subject.units !== null && <span class="badge">{subject.units} units</span>}
-                            <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
-                          </div>
-                          <h3 class="campus-class-title">{subject.title}</h3>
-                          <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
-                          <div class="campus-class-actions">
-                            {href ? (
-                              <a class="btn btn-secondary btn-sm" href={href}>
-                                Open class page <span aria-hidden="true">→</span>
-                              </a>
-                            ) : (
-                              <span class="tiny faint">No class page yet.</span>
-                            )}
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <p class="muted">No subjects in this term yet. Add them to <code>content/campus.yaml</code>.</p>
-                )
-              }
+              {term.subjects.length > 0 ? (
+                <div class="campus-class-grid">
+                  {term.subjects.map((subject) => {
+                    const href = subject.classPage
+                      ? withBase(`/classes/${subject.classPage}`)
+                      : subjectHref(subject.code);
+                    const status = subject.status ?? 'in-progress';
+                    return (
+                      <article class="panel campus-class-card">
+                        <div class="campus-class-top">
+                          <span class="gold mono campus-class-code">{subject.code}</span>
+                          {subject.units !== null && <span class="badge">{subject.units} units</span>}
+                          <span class={`badge campus-status campus-status-${status}`}>
+                            {statusLabel[status] ?? status}
+                          </span>
+                        </div>
+                        <h3 class="campus-class-title">{subject.title}</h3>
+                        <p class="campus-class-meta">
+                          {subject.school}
+                          {subject.note ? ` · ${subject.note}` : ''}
+                        </p>
+                        <div class="campus-class-actions">
+                          {href ? (
+                            <a class="btn btn-secondary btn-sm" href={href}>
+                              Open class page <span aria-hidden="true">→</span>
+                            </a>
+                          ) : (
+                            <span class="tiny faint">No class page yet.</span>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="muted">
+                  No subjects in this term yet. Add them to <code>content/campus.yaml</code>.
+                </p>
+              )}
             </section>
           ),
         )
       ) : (
-        <p class="muted">No current subjects. Add them to <code>content/campus.yaml</code>.</p>
+        <p class="muted">
+          No current subjects. Add them to <code>content/campus.yaml</code>.
+        </p>
       )
     }
   </div>
@@ -459,7 +474,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
 
         <article class="panel campus-activity-card">
           <p class="card-kicker" style="margin-bottom: 0.6rem;">Notes</p>
-                      {noteEntries.length > 0 ? (
+          {
+            noteEntries.length > 0 ? (
               <ul class="campus-activity-list">
                 {noteEntries.map((entry) => {
                   const info = subjectLinkMap.get(entry.data.course.toUpperCase().replace(/\s+/g, ''));
@@ -467,9 +483,13 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
                   return (
                     <li>
                       {href ? (
-                        <a class="text-link" href={href}>{entry.data.title}</a>
+                        <a class="text-link" href={href}>
+                          {entry.data.title}
+                        </a>
                       ) : (
-                        <span class="text-link" style="cursor: default;">{entry.data.title}</span>
+                        <span class="text-link" style="cursor: default;">
+                          {entry.data.title}
+                        </span>
                       )}
                       <span class="tiny faint">{entry.data.course}</span>
                     </li>
@@ -488,16 +508,46 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
         <article class="panel campus-activity-card">
           <p class="card-kicker" style="margin-bottom: 0.6rem;">Current topics</p>
           <ul class="campus-activity-list">
-            {currentTerms.flatMap((term) => term.subjects).map((subject) => (
-              <li>
-                <span class="mono gold">{subject.code}</span>
-                <span class="tiny faint">{subject.title}</span>
-              </li>
-            ))}
+            {
+              currentTerms
+                .flatMap((term) => term.subjects)
+                .map((subject) => (
+                  <li>
+                    <span class="mono gold">{subject.code}</span>
+                    <span class="tiny faint">{subject.title}</span>
+                  </li>
+                ))
+            }
           </ul>
           <a class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;" href={withBase('/roadmap')}>
             Full roadmap <span aria-hidden="true">→</span>
           </a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="external-pathways" aria-labelledby="external-pathways-title">
+      <SectionHeader
+        id="external-pathways-title"
+        eyebrow="External pathways"
+        title="Cybersecurity training"
+        lede="External complementary training pathways. These are not MIT subjects."
+      />
+      <div class="campus-class-grid" style="margin-top: 1.25rem;">
+        <article class="panel campus-class-card">
+          <div class="campus-class-top">
+            <span class="gold mono campus-class-code">OST2</span>
+            <span class="badge">Not started</span>
+          </div>
+          <h3 class="campus-class-title">Secure Development 1001</h3>
+          <p class="campus-class-meta">OpenSecurityTraining2 · ~15 hours</p>
+          <div class="campus-class-actions">
+            <a class="btn btn-secondary btn-sm" href={withBase('/pathways/ost2')}>
+              Open pathway <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </article>
       </div>
     </section>
@@ -515,20 +565,31 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
           pastTerms.map((term) => (
             <div class="campus-term-block">
               <h3 class="campus-term-title">{term.label}</h3>
-              {term.note && <p class="tiny faint" style="margin-bottom: 0.8rem;">{term.note}</p>}
+              {term.note && (
+                <p class="tiny faint" style="margin-bottom: 0.8rem;">
+                  {term.note}
+                </p>
+              )}
               <div class="campus-class-grid">
                 {term.subjects.map((subject) => {
-                  const href = subject.classPage ? withBase(`/classes/${subject.classPage}`) : subjectHref(subject.code);
+                  const href = subject.classPage
+                    ? withBase(`/classes/${subject.classPage}`)
+                    : subjectHref(subject.code);
                   const status = subject.status ?? 'completed';
                   return (
                     <article class="panel campus-class-card">
                       <div class="campus-class-top">
                         <span class="gold mono campus-class-code">{subject.code}</span>
                         {subject.units !== null && <span class="badge">{subject.units} units</span>}
-                        <span class={`badge campus-status campus-status-${status}`}>{statusLabel[status] ?? status}</span>
+                        <span class={`badge campus-status campus-status-${status}`}>
+                          {statusLabel[status] ?? status}
+                        </span>
                       </div>
                       <h3 class="campus-class-title">{subject.title}</h3>
-                      <p class="campus-class-meta">{subject.school}{subject.note ? ` · ${subject.note}` : ''}</p>
+                      <p class="campus-class-meta">
+                        {subject.school}
+                        {subject.note ? ` · ${subject.note}` : ''}
+                      </p>
                       <div class="campus-class-actions">
                         {href ? (
                           <a class="btn btn-secondary btn-sm" href={href}>
@@ -548,7 +609,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
           <div class="panel-flat" style="padding: 1.25rem;">
             <p class="muted">No past terms recorded yet.</p>
             <p class="tiny faint" style="margin-top: 0.5rem;">
-              When a semester ends, add a term with <code>status: past</code> to <code>content/campus.yaml</code>. Its subjects become your class history.
+              When a semester ends, add a term with <code>status: past</code> to <code>content/campus.yaml</code>. Its
+              subjects become your class history.
             </p>
           </div>
         )
@@ -564,7 +626,12 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
         title="This semester"
         lede="The subjects, school and units for this term on my custom academic calendar."
       />
-      <SemesterTimetable client:load initialTerm={semester.term ?? 'This semester'} initialSubjects={scheduleSubjects} links={subjectLinks} />
+      <SemesterTimetable
+        client:load
+        initialTerm={semester.term ?? 'This semester'}
+        initialSubjects={scheduleSubjects}
+        links={subjectLinks}
+      />
     </section>
 
     <section id="calendar" aria-labelledby="calendar-title">
@@ -574,7 +641,12 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
         title="Academic calendar"
         lede="Month view fed by .ics files: MIT Registrar academic calendar, Hydrant and Google Calendar imports."
       />
-      <AcademicCalendar client:load initialSources={calendarSources} initialDate={buildDay} registrarUrl={registrarUrl} />
+      <AcademicCalendar
+        client:load
+        initialSources={calendarSources}
+        initialDate={buildDay}
+        registrarUrl={registrarUrl}
+      />
     </section>
   </div>
 </BaseLayout>
@@ -648,7 +720,9 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
     padding: 0.55rem 0.6rem 0.6rem;
     border: 1px solid transparent;
     border-radius: 12px;
-    transition: background var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out);
+    transition:
+      background var(--motion-base) var(--ease-out),
+      border-color var(--motion-base) var(--ease-out);
   }
   .ad-item + .ad-item {
     margin-top: 0.15rem;
@@ -830,10 +904,22 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
     margin-top: auto;
     padding-top: 0.6rem;
   }
-  .campus-status-in-progress { background: var(--status-progress-bg); color: var(--status-progress); }
-  .campus-status-completed { background: var(--status-complete-bg); color: var(--status-complete); }
-  .campus-status-not-started { background: var(--status-idle-bg); color: var(--status-idle); }
-  .campus-status-paused { background: var(--status-paused-bg); color: var(--status-paused); }
+  .campus-status-in-progress {
+    background: var(--status-progress-bg);
+    color: var(--status-progress);
+  }
+  .campus-status-completed {
+    background: var(--status-complete-bg);
+    color: var(--status-complete);
+  }
+  .campus-status-not-started {
+    background: var(--status-idle-bg);
+    color: var(--status-idle);
+  }
+  .campus-status-paused {
+    background: var(--status-paused-bg);
+    color: var(--status-paused);
+  }
   .campus-activity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -869,7 +955,8 @@ const unitsOf = (term: { subjects: { units: number | null }[] }) =>
     border: 1px solid var(--line);
     border-top: 3px solid var(--gold);
     border-radius: 18px;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, transparent), transparent 45%), var(--surface);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, transparent), transparent 45%), var(--surface);
   }
   .campus-iap-head {
     display: grid;

@@ -33,7 +33,7 @@ import { withBase } from '../lib/url';
     position: fixed;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
-    z-index: 70;
+    z-index: 55;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -53,6 +53,7 @@ import { withBase } from '../lib/url';
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     backdrop-filter: blur(10px);
     cursor: pointer;
+    overflow: hidden;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -93,11 +94,17 @@ import { withBase } from '../lib/url';
     font-weight: 700;
     text-align: center;
   }
-  .ap-fab-label {
-    max-width: 190px;
+  .ap-fab-label,
+  .ap-fab-label > span {
+    display: inline-block;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .ap-fab-label {
+    max-width: 190px;
   }
   .ap-panel {
     width: min(360px, calc(100vw - 24px));

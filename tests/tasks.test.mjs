@@ -65,9 +65,9 @@ test('ICS parser keeps custom X- properties', () => {
 });
 
 test('every scheduled research session becomes a research record with real content', () => {
-  assert.equal(records.length, 210);
+  assert.equal(records.length, 195);
   assert.equal(records.filter((r) => r.discipline === 'quant').length, 90);
-  assert.equal(records.filter((r) => r.discipline === 'security').length, 90);
+  assert.equal(records.filter((r) => r.discipline === 'security').length, 75);
   assert.equal(records.filter((r) => r.discipline === 'review').length, 30);
   assert.equal(new Set(records.map((r) => r.id)).size, records.length);
   const first = records[0];
