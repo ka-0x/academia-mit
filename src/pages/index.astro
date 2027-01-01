@@ -5,6 +5,7 @@ import ProgressBar from '../components/ProgressBar.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import SampleFlag from '../components/SampleFlag.astro';
 import EmptyState from '../components/EmptyState.astro';
+import JourneyPreview from '../components/JourneyPreview.tsx';
 import ArrowLink from '../components/ArrowLink.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import Icon from '../components/Icon.astro';
@@ -12,6 +13,7 @@ import { getKhaos, getNow, getSite } from '../lib/site';
 import { buildViewData, flattenCourses, getTracks, progressOf } from '../lib/curriculum';
 import { formatDate, readingTime } from '../lib/format';
 import { withBase } from '../lib/url';
+import '../styles/workspace.css';
 import { khaosMark } from '../lib/brand';
 
 const site = getSite();
@@ -549,6 +551,19 @@ const currentSubjectCodes = now.currentSubjects.join(', ');
         </div>
       )
     }
+  </section>
+
+  <section class="section rule-top container-page" aria-labelledby="journey-preview-title">
+    <SectionHeader
+      eyebrow="Academic Journey"
+      title="Day by day. Evidence by evidence."
+      lede="A chronological record of every study day, its milestones, progress, mastery verification and achievement classification."
+    >
+      <ArrowLink href="/journey">Open the Journey</ArrowLink>
+    </SectionHeader>
+    <div data-reveal>
+      <JourneyPreview client:only="react" />
+    </div>
   </section>
 
   <GitHubActivity />

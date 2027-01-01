@@ -4,7 +4,7 @@ import { parseIcs } from './ics.ts';
 import { getSemester } from './site.ts';
 import { makeActivityId } from './workspace.ts';
 import { researchIdFromUid } from './research.ts';
-import { notificationKindFor, notificationUrlFor } from './notification-routes.ts';
+import { notificationKindFor, notificationTitleFor, notificationUrlFor } from './notification-routes.ts';
 import { projectSlugFromSummary, projectSlugFromId } from './project-registry.ts';
 
 /**
@@ -194,6 +194,7 @@ export async function getNotifications(): Promise<NotificationsData> {
       const isStudyKind = kind === 'study';
       const objective =
         isResearchKind || isStudyKind || kind === 'cybersecurity' ? objectiveOf(event.description) : undefined;
+      const title = kind === 'cybersecurity' ? (notificationTitleFor(summary) ?? summary) : summary;
       const date = event.start.slice(0, 10);
       // Skip an all-day calendar due date when the class file already lists the same due item that day.
       if (kind === 'due' && event.allDay && course && yamlDueKeys.has(`${course.toLowerCase()}|${date}`)) continue;
@@ -206,7 +207,7 @@ export async function getNotifications(): Promise<NotificationsData> {
       const item: ReminderItem = {
         id: `c-${hash(`${source.id}|${event.uid}|${event.start}|${summary}`)}`,
         kind,
-        title: summary,
+        title,
         course,
         start: event.start,
         end: event.end,
