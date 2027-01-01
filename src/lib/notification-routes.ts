@@ -1,6 +1,23 @@
 export type RoutableNotificationKind =
   'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project' | 'cybersecurity';
 
+/** Build a readable title for an OST2 notification from its calendar summary. */
+export function notificationTitleFor(summary: string): string | null {
+  const s = String(summary || '').trim();
+  if (!/^OST2\b/i.test(s)) return null;
+  const courseMatch = /Course material:\s*(.+)$/i.exec(s);
+  if (courseMatch) {
+    const topic = courseMatch[1].trim();
+    return topic ? `OST2 — Secure Development 1001: ${topic}` : 'OST2 — Secure Development 1001';
+  }
+  const practiceMatch = /Practical exercises?:\s*(.+)$/i.exec(s);
+  if (practiceMatch) {
+    const topic = practiceMatch[1].trim();
+    return topic ? `OST2 — Practical Exercise: ${topic}` : 'OST2 — Practical Exercise';
+  }
+  return s;
+}
+
 /** Whether a summary is a generated study-plan block ("Course — Activity"). */
 export function isStudySummary(summary: string): boolean {
   return String(summary || '').includes(' — ');

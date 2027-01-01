@@ -6,45 +6,56 @@ import Icon from '../../components/Icon.astro';
 import { withBase } from '../../lib/url';
 
 const officialUrl = 'https://ost2.fyi/';
+const courseUrl = 'https://ost2.fyi/SecDev1001';
+const platformUrl = 'https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2+SecDev1001_C_vulns+2024_v1/about';
+const courseHomeUrl = 'https://apps.p.ost2.fyi/learning/course/course-v1:OpenSecurityTraining2+SecDev1001_C_vulns+2024_v1/home';
+const videosUrl = 'https://youtube.com/playlist?list=PLUFkSN0XLZ-m3i_FkgTxDZASkwFJJ7MyZ';
 const catalogueUrl = 'https://p.ost2.fyi/';
 const learningPathsUrl = 'https://ost2.fyi/Learning-Paths.html';
 
 const objectives = [
-  'Read and explain short C programs independently.',
-  'Understand signed and unsigned integer types and conversions.',
-  'Explain integer overflow, underflow, truncation and sign extension.',
-  'Use pointers, arrays and pointer arithmetic correctly.',
-  'Understand C strings and null termination.',
-  'Understand and use structures.',
-  'Compile and debug a small C programme independently.',
-  'Identify stack and heap buffer overflows in C code.',
-  'Recognise non-linear out-of-bounds writes.',
-  'Apply prevention, detection and mitigation techniques for C-family vulnerabilities.',
+  'Explain stack and heap buffer overflows.',
+  'Identify non-linear out-of-bounds writes.',
+  'Explain integer overflow and underflow.',
+  'Understand signedness and integer conversion problems.',
+  'Recognise truncation and sign-extension vulnerabilities.',
+  'Analyse small C programs for implementation vulnerabilities.',
+  'Explain appropriate prevention, detection, and mitigation techniques.',
 ];
 
-const topics = [
-  'Stack buffer overflows',
-  'Heap buffer overflows',
-  'Non-linear out-of-bounds writes',
-  'Integer overflow and underflow',
-  'Signedness and integer conversion problems',
-  'Truncation and sign extension',
-  'Prevention, detection and mitigation',
+const prerequisites = [
+  'Reading small C programs independently.',
+  'Signed and unsigned integer types.',
+  'Integer overflow and conversion behaviour.',
+  'Pointers, arrays, and pointer arithmetic.',
+  'C strings and null termination.',
+  'Structures.',
+  'Compiling and debugging programs independently.',
 ];
 
-const exercises = [
-  'Read and explain provided short C programs.',
-  'Identify vulnerability classes in sample code.',
-  'Write small C programs that demonstrate each vulnerability class in a controlled environment.',
-  'Apply compiler and tooling mitigations and observe their effect.',
-  'Complete the OST2 course labs and quizzes.',
+const syllabus = [
+  'Stack buffer overflows.',
+  'Heap buffer overflows.',
+  'Non-linear out-of-bounds writes.',
+  'Integer overflow and underflow.',
+  'Signedness and integer conversion.',
+  'Truncation and sign extension.',
+  'Prevention, detection, and mitigation.',
+];
+
+const schedule = [
+  { date: 'February 15, 2027', focus: 'Stack buffer overflows and prevention' },
+  { date: 'February 22, 2027', focus: 'Heap buffer overflows' },
+  { date: 'March 1, 2027', focus: 'Non-linear out-of-bounds writes' },
+  { date: 'March 8, 2027', focus: 'Integer overflow, underflow and conversion' },
+  { date: 'March 15, 2027', focus: 'Detection, mitigation and review' },
 ];
 
 const futurePathways = [
   {
     name: 'Architecture 1001 — x86-64 Assembly',
     estimate: 'Approximately 28.5 hours',
-    note: 'Requires comfortable C programming. Foundation for reverse engineering, operating systems and exploitation. Preferred next architecture course after the low-level programming foundations.',
+    note: 'Requires comfortable C programming. Foundation for reverse engineering, operating systems and exploitation.',
   },
   {
     name: 'Debuggers 1012 — Introductory GDB',
@@ -54,17 +65,17 @@ const futurePathways = [
   {
     name: 'Secure Development 1002 — C-Family Implementation Vulnerabilities 2',
     estimate: 'Not yet scheduled',
-    note: 'Requires completion of Secure Development 1001. Covers uninitialized data, race conditions, use-after-free, type confusion and information disclosure. Deferred until 1001 is complete.',
+    note: 'Requires completion of Secure Development 1001. Covers uninitialized data, race conditions, use-after-free, type confusion and information disclosure.',
   },
   {
     name: 'Fuzzing 1001 — Introductory White-Box Fuzzing with AFL++',
     estimate: 'No completion-time estimate provided',
-    note: 'Requires basic programming (preferably C/C++), familiarity with compilation, Make/CMake, Linux or a VM, and software-security concepts. Deferred until foundations are established.',
+    note: 'Requires basic programming (preferably C/C++), familiarity with compilation, Make/CMake, Linux or a VM, and software-security concepts.',
   },
   {
     name: 'Architecture 2001 — x86-64 OS Internals',
     estimate: 'Not yet scheduled',
-    note: 'Requires C and x86-64 assembly. Covers operating-system internals, privilege levels, memory, paging, interrupts and kernel/user-space concepts. Deferred until Architecture 1001.',
+    note: 'Requires C and x86-64 assembly. Covers operating-system internals, privilege levels, memory, paging, interrupts and kernel/user-space concepts.',
   },
   {
     name: 'Architecture 1005 — RISC-V Assembly',
@@ -91,7 +102,7 @@ const futurePathways = [
             <span class="gold mono" style="font-size: 0.92rem;">OST2</span>
             <span class="dot">OpenSecurityTraining2</span>
             <span class="dot">~15 hours</span>
-            <span class="dot">Status: not started</span>
+            <span class="dot">Status: Scheduled</span>
           </div>
           <p class="lede" style="margin-top: 1rem; max-width: 60ch;">
             C-Family Implementation Vulnerabilities 1. An external complementary cybersecurity training pathway. This is
@@ -101,8 +112,11 @@ const futurePathways = [
             <a class="btn btn-secondary btn-sm" href={officialUrl} target="_blank" rel="noopener noreferrer">
               OST2 website <Icon name="external" size={14} />
             </a>
-            <a class="btn btn-secondary btn-sm" href={catalogueUrl} target="_blank" rel="noopener noreferrer">
-              Course catalogue <Icon name="external" size={14} />
+            <a class="btn btn-secondary btn-sm" href={courseUrl} target="_blank" rel="noopener noreferrer">
+              Course page <Icon name="external" size={14} />
+            </a>
+            <a class="btn btn-secondary btn-sm" href={platformUrl} target="_blank" rel="noopener noreferrer">
+              Course platform <Icon name="external" size={14} />
             </a>
             <a class="btn btn-ghost btn-sm" href={learningPathsUrl} target="_blank" rel="noopener noreferrer">
               Learning paths <Icon name="external" size={14} />
@@ -111,7 +125,7 @@ const futurePathways = [
         </div>
         <div class="page-hero-aside">
           <strong>External pathway</strong>
-          This pathway is separate from the nine Early Spring 2027 MIT subjects. Its progress, hours and completion are tracked
+          This pathway is separate from the Early Spring 2027 MIT subjects. Its progress, hours and completion are tracked
           independently and do not affect MIT subject completion or mastery.
         </div>
       </div>
@@ -120,156 +134,138 @@ const futurePathways = [
 
   <div class="container-page section-tight">
     <nav class="chip-row" aria-label="Page sections" style="gap: 0.4rem;">
-      <a class="btn btn-ghost btn-sm" href="#record">Record</a>
-      <a class="btn btn-ghost btn-sm" href="#readiness">C-readiness gate</a>
-      <a class="btn btn-ghost btn-sm" href="#schedule">Planned sessions</a>
-      <a class="btn btn-ghost btn-sm" href="#future">Future pathways</a>
+      <a class="btn btn-ghost btn-sm" href="#identity">Course identity</a>
+      <a class="btn btn-ghost btn-sm" href="#description">Description</a>
+      <a class="btn btn-ghost btn-sm" href="#objectives">Objectives</a>
+      <a class="btn btn-ghost btn-sm" href="#prerequisites">Prerequisites</a>
+      <a class="btn btn-ghost btn-sm" href="#syllabus">Syllabus</a>
+      <a class="btn btn-ghost btn-sm" href="#schedule">Schedule</a>
+      <a class="btn btn-ghost btn-sm" href="#resources">Resources</a>
+      <a class="btn btn-ghost btn-sm" href="#connection">Curriculum</a>
+      <a class="btn btn-ghost btn-sm" href="#readiness">C-readiness</a>
     </nav>
   </div>
 
   <div class="container-page section-tight">
-    <section id="record" aria-labelledby="record-title">
-      <SectionHeader eyebrow="Pathway record" title="OST2 course record" id="record-title" />
+    <section id="identity" aria-labelledby="identity-title">
+      <SectionHeader eyebrow="Course identity" title="OST2 course identity" id="identity-title" />
       <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
         <dl class="detail-list">
           <div><dt>Provider</dt><dd>OpenSecurityTraining2 (OST2)</dd></div>
-          <div>
-            <dt>Official course URL</dt><dd>
-              <a class="text-link" href={catalogueUrl} target="_blank" rel="noopener noreferrer"
-                >{catalogueUrl} <Icon name="external" size={12} /></a
-              >
-            </dd>
-          </div>
-          <div><dt>Course title</dt><dd>Secure Development 1001 — C-Family Implementation Vulnerabilities 1</dd></div>
+          <div><dt>Course title</dt><dd>Secure Development 1001</dd></div>
+          <div><dt>Subtitle</dt><dd>C-Family Implementation Vulnerabilities 1</dd></div>
           <div><dt>Course identifier</dt><dd>OST2 Secure Development 1001</dd></div>
-          <div>
-            <dt>Description</dt><dd>
-              Vulnerabilities in C-family implementations: stack buffer overflows, heap buffer overflows, non-linear
-              out-of-bounds writes, integer overflow and underflow, signedness and integer conversion problems,
-              truncation and sign extension, plus prevention, detection and mitigation.
-            </dd>
-          </div>
-          <div>
-            <dt>Prerequisite</dt><dd>
-              Comfortable reading small C programs (fewer than 100 lines). C-readiness gate must be passed before
-              starting.
-            </dd>
-          </div>
-          <div>
-            <dt>Estimated workload</dt><dd>
-              Approximately 15 hours over five weeks (3 hours per week: 2 hours course material, 1 hour practical
-              exercises).
-            </dd>
-          </div>
-          <div>
-            <dt>Start condition</dt><dd>
-              Conditional start on February 15, 2027, only after passing the C-readiness assessment. Do not rush
-              prerequisites to preserve the date.
-            </dd>
-          </div>
-          <div>
-            <dt>Status</dt><dd>
-              Not started. No fake grades, completed modules, assessment results or study hours are recorded.
-            </dd>
-          </div>
-          <div>
-            <dt>Completion criteria</dt><dd>
-              Complete all course material and practical exercises, pass any course assessments, and record the result.
-              Progress is tracked separately from MIT subjects.
-            </dd>
-          </div>
+          <div><dt>Category</dt><dd>Cybersecurity / Secure Software Development</dd></div>
+          <div><dt>Estimated duration</dt><dd>15 hours</dd></div>
+          <div><dt>Status</dt><dd>Scheduled</dd></div>
+          <div><dt>Study period</dt><dd>Early Spring 2027</dd></div>
+          <div><dt>Course schedule</dt><dd>February 15–March 15, 2027</dd></div>
+          <div><dt>MIT credit</dt><dd>None. External complementary training, not an MIT subject.</dd></div>
         </dl>
       </div>
+      <p class="small muted" style="margin-top: 0.75rem; max-width: 60ch;">
+        The external OST2 course (2 hours per week of course material) is distinct from the independent practical work
+        (1 hour per week of practical exercises) and the independent security research (3 hours per week) that accompany it.
+      </p>
+    </section>
+  </div>
 
+  <div class="container-page section-tight">
+    <section id="description" aria-labelledby="description-title">
+      <SectionHeader eyebrow="Description" title="What the course teaches" id="description-title" />
       <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Learning objectives</p>
+        <p class="muted" style="white-space: pre-line; overflow-wrap: anywhere;">
+          OpenSecurityTraining2 Secure Development 1001, C-Family Implementation Vulnerabilities 1, teaches how common
+          implementation vulnerabilities arise in C-family programs. It covers stack and heap buffer overflows, non-linear
+          out-of-bounds writes, integer overflow and underflow, signedness and integer conversion problems, truncation and
+          sign extension, and the prevention, detection and mitigation of these flaws.
+
+          C-family implementation vulnerabilities matter because C and C++ give the programmer direct control over memory
+          and integer representation. Small mistakes in bounds checking, pointer arithmetic, integer conversion, or input
+          handling can become memory-safety bugs and security vulnerabilities. Understanding memory safety, integer
+          representation, pointer arithmetic, and input handling is therefore central to secure software development.
+
+          The course develops practical security-engineering capabilities: reading small C programs, recognising unsafe
+          patterns, analysing how data flows through memory and integers, and applying compiler, tooling and design
+          mitigations. It connects to systems programming, computer architecture, operating systems, and secure software
+          development by showing how low-level implementation details affect system security.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="objectives" aria-labelledby="objectives-title">
+      <SectionHeader eyebrow="Objectives" title="Learning objectives" id="objectives-title" />
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
         <ul class="aside-links">
           {objectives.map((o) => <li>{o}</li>)}
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Course topics</p>
-        <ul class="aside-links">
-          {topics.map((t) => <li>{t}</li>)}
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Practical exercises</p>
-        <ul class="aside-links">
-          {exercises.map((e) => <li>{e}</li>)}
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Resources</p>
-        <ul class="aside-links">
-          <li>
-            <a href={officialUrl} target="_blank" rel="noopener noreferrer"
-              >OST2 main website <Icon name="external" size={13} /></a
-            >
-          </li>
-          <li>
-            <a href={catalogueUrl} target="_blank" rel="noopener noreferrer"
-              >OST2 course catalogue <Icon name="external" size={13} /></a
-            >
-          </li>
-          <li>
-            <a href={learningPathsUrl} target="_blank" rel="noopener noreferrer"
-              >OST2 learning paths <Icon name="external" size={13} /></a
-            >
-          </li>
         </ul>
       </div>
     </section>
   </div>
 
   <div class="container-page section-tight">
-    <section id="readiness" aria-labelledby="readiness-title">
-      <SectionHeader eyebrow="Gate" title="C-readiness assessment" id="readiness-title" />
+    <section id="prerequisites" aria-labelledby="prerequisites-title">
+      <SectionHeader eyebrow="Prerequisites" title="C-readiness requirements" id="prerequisites-title" />
       <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
-        The user must not be treated as ready merely because the relevant 6.1903 lectures have appeared on the calendar.
-        The gate produces an explicit result; it is not auto-marked passed.
+        These are preparation requirements, not OST2 course modules. They must be met before starting the course.
       </p>
       <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Requirements</p>
         <ul class="aside-links">
-          <li>Read and explain short C programs independently.</li>
-          <li>Understand signed and unsigned integer types.</li>
-          <li>Explain integer overflow and type conversions.</li>
-          <li>Use pointers, arrays and pointer arithmetic correctly.</li>
-          <li>Understand C strings and null termination.</li>
-          <li>Understand and use structures.</li>
-          <li>Compile and debug a small C programme independently.</li>
+          {prerequisites.map((p) => <li>{p}</li>)}
         </ul>
       </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="syllabus" aria-labelledby="syllabus-title">
+      <SectionHeader eyebrow="Syllabus" title="Course syllabus" id="syllabus-title" />
+      <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
+        This is an organised presentation of the course subject matter, not necessarily the official sequence of OST2 lectures.
+      </p>
       <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
-        <p class="card-kicker" style="margin-bottom: 0.4rem;">Possible results</p>
-        <ul class="aside-links">
-          <li><strong>Not ready:</strong> continue C preparation and reassess later. The course is delayed.</li>
-          <li><strong>Ready:</strong> OST2 Secure Development 1001 may begin (conditional start February 15, 2027).</li>
-        </ul>
-        <p class="tiny faint" style="margin-top: 0.75rem;">No result is recorded yet. The gate is not auto-passed.</p>
+        <ol class="aside-links">
+          {syllabus.map((t) => <li>{t}</li>)}
+        </ol>
       </div>
     </section>
   </div>
 
   <div class="container-page section-tight">
     <section id="schedule" aria-labelledby="schedule-title">
-      <SectionHeader eyebrow="Schedule" title="Planned study sessions" id="schedule-title" />
+      <SectionHeader eyebrow="Schedule" title="Five-week learning schedule" id="schedule-title" />
       <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
         Five weeks beginning February 15, 2027. Three hours per week (2 hours course material, 1 hour practical
         exercises), reallocated from the existing seven-hour security-research block. Sessions appear in the shared
-        calendar interface.
+        calendar and as notifications.
       </p>
       <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <table class="academic-dates-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Course focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            {schedule.map((row) => (
+              <tr>
+                <th scope="row">{row.date}</th>
+                <td>{row.focus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Weekly structure</p>
         <ul class="aside-links">
-          <li>Week 1 (Feb 15): Stack buffer overflows and prevention.</li>
-          <li>Week 2 (Feb 22): Heap buffer overflows and detection.</li>
-          <li>Week 3 (Mar 1): Non-linear out-of-bounds writes and integer issues.</li>
-          <li>Week 4 (Mar 8): Signedness, truncation and sign extension.</li>
-          <li>Week 5 (Mar 15): Mitigation review and practical application.</li>
+          <li>Two hours of OST2 course material.</li>
+          <li>One hour of practical exercises.</li>
+          <li>The relevant learning objective for that week.</li>
+          <li>A clear link to the corresponding external learning resources.</li>
         </ul>
         <p class="tiny faint" style="margin-top: 0.75rem;">
           Each week: 15:00–17:00 UTC course material, 17:00–18:00 UTC practical exercises (18:00–21:00 in Kenya). Times
@@ -285,9 +281,132 @@ const futurePathways = [
         <p class="small muted" style="margin: 0;">
           The seven weekly security-research hours are reallocated as follows: 2 hours OST2 course material, 1 hour
           OST2 practical exercises, 3 hours independent security research, and 1 hour research log and review. Total:
-          7 hours per week. OST2 replaces 3 of the 7 security-research hours; it is not additional workload. OST2
-          sessions are scheduled in the evening (15:00–18:00 UTC) so they do not overlap existing calendar events.
+          7 hours per week.
         </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="resources" aria-labelledby="resources-title">
+      <SectionHeader eyebrow="Resources" title="Learning resources" id="resources-title" />
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Primary course materials</p>
+        <ul class="aside-links">
+          <li>
+            <a href={officialUrl} target="_blank" rel="noopener noreferrer">
+              Official OST2 website <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={courseUrl} target="_blank" rel="noopener noreferrer">
+              Official Secure Development 1001 course page <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={platformUrl} target="_blank" rel="noopener noreferrer">
+              Official course platform listing <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={courseHomeUrl} target="_blank" rel="noopener noreferrer">
+              Official course preview <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={videosUrl} target="_blank" rel="noopener noreferrer">
+              Official course videos (YouTube playlist) <Icon name="external" size={13} />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Reference documentation</p>
+        <ul class="aside-links">
+          <li>
+            <a href="https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard" target="_blank" rel="noopener noreferrer">
+              SEI CERT C Coding Standard <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href="https://cwe.mitre.org/data/definitions/121.html" target="_blank" rel="noopener noreferrer">
+              CWE-121: Stack-based Buffer Overflow <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href="https://cwe.mitre.org/data/definitions/122.html" target="_blank" rel="noopener noreferrer">
+              CWE-122: Heap-based Buffer Overflow <Icon name="external" size={13} />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Practical exercises</p>
+        <ul class="aside-links">
+          <li>Complete the OST2 course labs and quizzes.</li>
+          <li>Read and explain provided short C programs.</li>
+          <li>Identify vulnerability classes in sample code.</li>
+          <li>Write small C programs that demonstrate each vulnerability class in a controlled environment.</li>
+          <li>Apply compiler and tooling mitigations and observe their effect.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Additional technical reading</p>
+        <ul class="aside-links">
+          <li>
+            <a href={catalogueUrl} target="_blank" rel="noopener noreferrer">
+              OST2 course catalogue <Icon name="external" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={learningPathsUrl} target="_blank" rel="noopener noreferrer">
+              OST2 learning paths <Icon name="external" size={13} />
+            </a>
+          </li>
+        </ul>
+        <p class="tiny faint" style="margin-top: 0.75rem;">
+          Official course materials are listed first. Supplementary reference links are provided for context.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="connection" aria-labelledby="connection-title">
+      <SectionHeader eyebrow="Curriculum" title="Connection to the wider curriculum" id="connection-title" />
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="muted" style="white-space: pre-line; overflow-wrap: anywhere;">
+          OST2 complements the existing study programme. It relates to MIT 6-100A: Introduction to Computer Science
+          Programming, MIT 6.1903: Introduction to Low-level Programming in C and Assembly, computer architecture,
+          operating systems, systems security, and future vulnerability research and secure systems engineering.
+
+          OST2 is not an MIT subject and is not assigned MIT academic units. It is an independent cybersecurity training
+          pathway that complements the MIT curriculum.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-page section-tight">
+    <section id="readiness" aria-labelledby="readiness-title">
+      <SectionHeader eyebrow="Gate" title="C-readiness assessment" id="readiness-title" />
+      <p class="small muted" style="margin-top: 0.5rem; max-width: 60ch;">
+        The user must not be treated as ready merely because the relevant 6.1903 lectures have appeared on the calendar.
+        The gate produces an explicit result; it is not auto-marked passed.
+      </p>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Requirements</p>
+        <ul class="aside-links">
+          {prerequisites.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <div class="panel" style="margin-top: 1rem; padding: 1.25rem 1.5rem;">
+        <p class="card-kicker" style="margin-bottom: 0.4rem;">Possible results</p>
+        <ul class="aside-links">
+          <li><strong>Not ready:</strong> continue C preparation and reassess later. The course is delayed.</li>
+          <li><strong>Ready:</strong> OST2 Secure Development 1001 may begin (conditional start February 15, 2027).</li>
+        </ul>
+        <p class="tiny faint" style="margin-top: 0.75rem;">No result is recorded yet. The gate is not auto-passed.</p>
       </div>
     </section>
   </div>
