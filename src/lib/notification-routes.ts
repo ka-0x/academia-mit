@@ -1,4 +1,5 @@
-export type RoutableNotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project';
+export type RoutableNotificationKind =
+  'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project' | 'cybersecurity';
 
 /** Whether a summary is a generated study-plan block ("Course — Activity"). */
 export function isStudySummary(summary: string): boolean {
@@ -17,6 +18,7 @@ export function notificationKindFor(
   if (/^Quant Research\b/.test(s)) return 'quant';
   if (/^Security Research\b/.test(s)) return 'security';
   if (/^Weekly Research Review\b/.test(s)) return 'review';
+  if (/^OST2\b/i.test(s)) return 'cybersecurity';
   if (isStudySummary(s)) return 'study';
   if (isRegistrar || !course) return 'deadline';
   if (/\bdue\b/i.test(s)) return 'due';
@@ -32,15 +34,19 @@ export interface NotificationRouteContext {
   projectSlug?: string | null;
 }
 
-export function notificationUrlFor(kind: RoutableNotificationKind, ctx: NotificationRouteContext): string {
+export function notificationUrlFor(kind: RoutableNotificationKind, ctx: NotificationRouteContext | null | undefined): string {
+  const safeCtx = ctx ?? {};
   if (kind === 'project') {
-    return ctx.projectSlug ? `/projects/${ctx.projectSlug}` : '/projects';
+    return safeCtx.projectSlug ? `/projects/${safeCtx.projectSlug}` : '/projects';
   }
   if (kind === 'quant' || kind === 'security' || kind === 'review') {
-    return ctx.researchId ? `/research/programme/${ctx.researchId}` : '/research#research-programme';
+    return safeCtx.researchId ? `/research/programme/${safeCtx.researchId}` : '/research#research-programme';
+  }
+  if (kind === 'cybersecurity') {
+    return '/pathways/ost2';
   }
   if (kind === 'class' || kind === 'due' || kind === 'exam' || kind === 'study') {
-    return ctx.courseSlug ? `/classes/${ctx.courseSlug}#academic-workspace` : '/curriculum#calendar';
+    return safeCtx.courseSlug ? `/classes/${safeCtx.courseSlug}#academic-workspace` : '/curriculum#calendar';
   }
   return '/curriculum#calendar';
 }

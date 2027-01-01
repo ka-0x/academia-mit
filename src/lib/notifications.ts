@@ -1,11 +1,11 @@
-import { getCalendarSources } from './calendar';
-import { getClasses, type ClassData } from './classes';
-import { parseIcs } from './ics';
-import { getSemester } from './site';
-import { makeActivityId } from './workspace';
-import { researchIdFromUid } from './research';
-import { notificationKindFor, notificationUrlFor } from './notification-routes';
-import { projectSlugFromSummary, projectSlugFromId } from './project-registry';
+import { getCalendarSources } from './calendar.ts';
+import type { ClassData } from './classes.ts';
+import { parseIcs } from './ics.ts';
+import { getSemester } from './site.ts';
+import { makeActivityId } from './workspace.ts';
+import { researchIdFromUid } from './research.ts';
+import { notificationKindFor, notificationUrlFor } from './notification-routes.ts';
+import { projectSlugFromSummary, projectSlugFromId } from './project-registry.ts';
 
 /**
  * Builds the reminder list for the notification bell in the header.
@@ -18,7 +18,8 @@ import { projectSlugFromSummary, projectSlugFromId } from './project-registry';
  * browser knows the reader's current time.
  */
 
-export type NotificationKind = 'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project';
+export type NotificationKind =
+  'class' | 'due' | 'exam' | 'deadline' | 'study' | 'quant' | 'security' | 'review' | 'project' | 'cybersecurity';
 
 export interface ReminderItem {
   id: string;
@@ -97,7 +98,12 @@ function yamlReminders(classes: ClassData[]): PendingYaml[] {
         if (!kind) continue;
         const hint = timeHint(text);
         const time = hint ?? (kind === 'exam' ? '09:00' : '23:59');
-        const activityId = makeActivityId(week.number, entryIndex, entry.kind, entry.title || entry.label || entry.kind);
+        const activityId = makeActivityId(
+          week.number,
+          entryIndex,
+          entry.kind,
+          entry.title || entry.label || entry.kind,
+        );
         const item: ReminderItem = {
           id: `y-${hash(`${klass.slug}|${entry.date}|${text}`)}`,
           kind,
@@ -125,7 +131,7 @@ function courseOf(summary: string, codes: string[]): { course: string | null; re
 }
 
 /** Reads the "Objective:" line from a generated study-plan description (or its first line). */
-function objectiveOf(description: string): string | null {
+export function objectiveOf(description: string | null | undefined): string | null {
   const text = (description || '').trim();
   if (!text) return null;
   const match = /^Objective:\s*(.+)$/m.exec(text);
@@ -139,6 +145,7 @@ export async function getNotifications(): Promise<NotificationsData> {
   const from = nowMs - DAY_MS;
   const to = nowMs + RANGE_DAYS * DAY_MS;
 
+  const { getClasses } = await import('./classes.ts');
   const classes = await getClasses();
   const codes = [...new Set(classes.map((klass) => klass.code).filter(Boolean))].sort((a, b) => b.length - a.length);
 
@@ -153,7 +160,9 @@ export async function getNotifications(): Promise<NotificationsData> {
     return Number.isFinite(ms) && ms >= from && ms <= to;
   });
   const yamlDueKeys = new Set(
-    yaml.filter(({ item }) => item.kind === 'due').map(({ item, date }) => `${(item.course ?? '').toLowerCase()}|${date}`),
+    yaml
+      .filter(({ item }) => item.kind === 'due')
+      .map(({ item, date }) => `${(item.course ?? '').toLowerCase()}|${date}`),
   );
 
   const items: ReminderItem[] = yaml.map(({ item }) => item);
@@ -177,11 +186,14 @@ export async function getNotifications(): Promise<NotificationsData> {
       // "projectId:" line in the description, falling back to the registered
       // capstone titles.
       const explicitProject = /(?:^|\n)\s*projectId\s*:\s*([a-z0-9-]+)/i.exec(event.description || '')?.[1];
-      const projectSlug = projectSlugFromSummary(summary) ?? (explicitProject ? projectSlugFromId(explicitProject) ?? explicitProject : null);
+      const projectSlug =
+        projectSlugFromSummary(summary) ??
+        (explicitProject ? (projectSlugFromId(explicitProject) ?? explicitProject) : null);
       const kind = notificationKindFor(summary, course, isRegistrar, projectSlug);
       const isResearchKind = kind === 'quant' || kind === 'security' || kind === 'review';
       const isStudyKind = kind === 'study';
-      const objective = isResearchKind || isStudyKind ? objectiveOf(event.description) : undefined;
+      const objective =
+        isResearchKind || isStudyKind || kind === 'cybersecurity' ? objectiveOf(event.description) : undefined;
       const date = event.start.slice(0, 10);
       // Skip an all-day calendar due date when the class file already lists the same due item that day.
       if (kind === 'due' && event.allDay && course && yamlDueKeys.has(`${course.toLowerCase()}|${date}`)) continue;
@@ -189,7 +201,7 @@ export async function getNotifications(): Promise<NotificationsData> {
       // Research kinds open the exact research workspace. Class study blocks
       // and class reminders open the matching course page. Never route a class
       // study event to a research page that does not exist.
-      const courseSlug = course ? slugByCode.get(course.toLowerCase()) ?? null : null;
+      const courseSlug = course ? (slugByCode.get(course.toLowerCase()) ?? null) : null;
       const url = notificationUrlFor(kind, { courseSlug, researchId: researchIdFromUid(event.uid), projectSlug });
       const item: ReminderItem = {
         id: `c-${hash(`${source.id}|${event.uid}|${event.start}|${summary}`)}`,

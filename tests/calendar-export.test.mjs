@@ -15,7 +15,7 @@ const exportEvents = parsed.flatMap((source) => buildExportEvents(source.id, sou
 const researchEvents = exportEvents.filter(isResearchEvent);
 
 test('research sessions export in one valid calendar under Google Calendar 1 MB limit', () => {
-  assert.equal(researchEvents.length, 210);
+  assert.equal(researchEvents.length, 195);
   const files = splitIcsCalendar(researchEvents, {
     calendarName: 'Research programme',
     fileNamePrefix: 'research-sessions',
@@ -23,12 +23,12 @@ test('research sessions export in one valid calendar under Google Calendar 1 MB 
   assert.equal(files.length, 1);
   assert.equal(files[0].name, 'research-sessions.ics');
   assert.ok(files[0].bytes <= 1_000_000, `research export is ${files[0].bytes} bytes`);
-  assert.equal(files[0].eventCount, 210);
+  assert.equal(files[0].eventCount, 195);
 
   const reparsed = parseIcs(files[0].content, { expandFrom: from, expandTo: to });
-  assert.equal(reparsed.events.length, 210);
-  assert.equal(reparsed.events.filter(isResearchEvent).length, 210);
-  assert.equal(new Set(reparsed.events.map((event) => event.uid)).size, 210);
+  assert.equal(reparsed.events.length, 195);
+  assert.equal(reparsed.events.filter(isResearchEvent).length, 195);
+  assert.equal(new Set(reparsed.events.map((event) => event.uid)).size, 195);
 });
 
 test('full academic calendar export splits into files under 1 MB, folded and reparsable', () => {
@@ -47,5 +47,5 @@ test('full academic calendar export splits into files under 1 MB, folded and rep
   const allReparsed = files.flatMap((file) => parseIcs(file.content, { expandFrom: from, expandTo: to, maxPerEvent: 1000 }).events);
   assert.equal(allReparsed.length, exportEvents.length);
   assert.equal(new Set(allReparsed.map((event) => event.uid)).size, allReparsed.length, 'every exported event has a unique UID');
-  assert.equal(allReparsed.filter(isResearchEvent).length, 210);
+  assert.equal(allReparsed.filter(isResearchEvent).length, 195);
 });

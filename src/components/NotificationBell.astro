@@ -86,6 +86,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     quant: 'Quant research',
     security: 'Security research',
     review: 'Research review',
+    cybersecurity: 'Cybersecurity training',
     project: 'Capstone project',
   };
 
@@ -121,7 +122,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         try {
           const raw = localStorage.getItem(key);
           const parsed: unknown = raw ? JSON.parse(raw) : [];
-          return new Set(Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : []);
+          return new Set(
+            Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : [],
+          );
         } catch {
           return new Set();
         }
@@ -177,11 +180,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           const due = triggers.filter((t) => t.triggerMs <= now && now - t.triggerMs <= 24 * 60 * 60 * 1000);
           if (due.length > 0) {
             const last = due[due.length - 1];
-            list.push({ key: `${reminderKey(ev.id, last.hours)}${suffix}`, event: ev, hours: last.hours, triggerMs: last.triggerMs, due: true });
+            list.push({
+              key: `${reminderKey(ev.id, last.hours)}${suffix}`,
+              event: ev,
+              hours: last.hours,
+              triggerMs: last.triggerMs,
+              due: true,
+            });
           } else {
             const next = triggers.find((t) => t.triggerMs > now);
             if (next && next.triggerMs - now <= 72 * 60 * 60 * 1000) {
-              list.push({ key: `${reminderKey(ev.id, next.hours)}${suffix}`, event: ev, hours: next.hours, triggerMs: next.triggerMs, due: false });
+              list.push({
+                key: `${reminderKey(ev.id, next.hours)}${suffix}`,
+                event: ev,
+                hours: next.hours,
+                triggerMs: next.triggerMs,
+                due: false,
+              });
             }
           }
         }
@@ -198,13 +213,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         taskNotifs = taskNotifications(taskList, loadTaskState(), new Date(now));
         const taskRead = readSet(TASK_NOTIFICATION_READ_KEY);
         const taskUnread = taskNotifs.filter((n) => !taskRead.has(n.id)).length;
-        const unreadCount = items.filter((item) => isActive(item, now) && !read.has(item.id)).length + extraUnread + taskUnread;
+        const unreadCount =
+          items.filter((item) => isActive(item, now) && !read.has(item.id)).length + extraUnread + taskUnread;
         badge.hidden = unreadCount === 0;
         badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
-        toggle.setAttribute(
-          'aria-label',
-          unreadCount > 0 ? `Notifications, ${unreadCount} new` : 'Notifications',
-        );
+        toggle.setAttribute('aria-label', unreadCount > 0 ? `Notifications, ${unreadCount} new` : 'Notifications');
       };
 
       const renderList = (
@@ -316,15 +329,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           return;
         }
         refreshExtraReminders(now);
-        const active = items
-          .filter((item) => isActive(item, now))
-          .sort((a, b) => startMs(a) - startMs(b));
+        const active = items.filter((item) => isActive(item, now)).sort((a, b) => startMs(a) - startMs(b));
         const upcoming = items
           .filter((item) => startMs(item) > now + WINDOW_MS && startMs(item) <= now + UPCOMING_MS)
           .sort((a, b) => startMs(a) - startMs(b))
           .slice(0, 8);
 
-        body.appendChild(renderList('Next 24 hours', active, now, read, 'Nothing due or scheduled in the next 24 hours.'));
+        body.appendChild(
+          renderList('Next 24 hours', active, now, read, 'Nothing due or scheduled in the next 24 hours.'),
+        );
         if (extraReminders.length > 0) body.appendChild(renderExtraReminders(now));
         taskNotifs = taskNotifications(taskList, loadTaskState(), new Date(now));
         if (taskNotifs.length > 0) body.appendChild(renderTaskNotifs(taskNotifs));
@@ -353,7 +366,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           top.className = 'notif-item-top';
           const kind = document.createElement('span');
           kind.className = 'notif-kind';
-          kind.textContent = n.kind === 'revision' ? 'Revision required' : n.kind === 'overdue' ? 'Overdue' : n.kind === 'due-soon' ? 'Due soon' : n.kind === 'awaiting-review' ? 'Awaiting review' : 'Task ready';
+          kind.textContent =
+            n.kind === 'revision'
+              ? 'Revision required'
+              : n.kind === 'overdue'
+                ? 'Overdue'
+                : n.kind === 'due-soon'
+                  ? 'Due soon'
+                  : n.kind === 'awaiting-review'
+                    ? 'Awaiting review'
+                    : 'Task ready';
           top.appendChild(kind);
           if (n.course) {
             const code = document.createElement('span');
@@ -413,7 +435,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           const when = document.createElement('span');
           when.className = 'notif-when';
           const start = new Date(r.event.start);
-          when.textContent = start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+          when.textContent =
+            start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) +
+            ' · ' +
+            start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
           top.appendChild(when);
           box.appendChild(top);
           const name = document.createElement('span');
@@ -506,8 +531,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         for (const r of extraReminders) {
           if (!r.due || sent.has(r.key)) continue;
           const start = new Date(r.event.start);
-          const when = start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-          const parts = [r.event.organizer, when, r.event.location, r.event.meetingUrl ? `Meeting: ${r.event.meetingUrl}` : null, r.event.registrationUrl ? `Register: ${r.event.registrationUrl}` : null].filter(Boolean);
+          const when =
+            start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) +
+            ' · ' +
+            start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+          const parts = [
+            r.event.organizer,
+            when,
+            r.event.location,
+            r.event.meetingUrl ? `Meeting: ${r.event.meetingUrl}` : null,
+            r.event.registrationUrl ? `Register: ${r.event.registrationUrl}` : null,
+          ].filter(Boolean);
           try {
             const notification = new Notification(`Reminder (${r.hours} h): ${r.event.title}`, {
               body: parts.join(' · '),
